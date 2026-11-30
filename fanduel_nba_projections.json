@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T02:09:19.831873Z",
+  "updated": "2026-11-30T02:24:19.290081Z",
   "slates": [
     {
       "slateId": "1063906",
@@ -35,7 +35,7 @@
     },
     {
       "slateId": "1063683",
-      "count": 159
+      "count": 160
     },
     {
       "slateId": "1063679",
@@ -890,7 +890,7 @@
         "position": "PG",
         "team": "LAC",
         "opp": "",
-        "slateId": "1063906",
+        "slateId": "1063697",
         "fdId": "2419",
         "numberFireId": "2419",
         "injury": "",
@@ -899,16 +899,16 @@
         "startTime": ""
       },
       "stats": {
-        "min": 11.48,
-        "fpts": 9.2,
-        "pts": 3.1,
-        "reb": 1.5,
-        "ast": 1.7,
-        "stl": 0.7,
-        "blk": 0.1,
-        "to": 0.6,
-        "salary": 4100.0,
-        "value": 2.24,
+        "min": 22.0,
+        "fpts": 17.6,
+        "pts": 6.0,
+        "reb": 3.0,
+        "ast": 3.1,
+        "stl": 1.3,
+        "blk": 0.2,
+        "to": 1.2,
+        "salary": 0.0,
+        "value": 0.0,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0
@@ -1250,7 +1250,7 @@
         "position": "SF",
         "team": "GS",
         "opp": "",
-        "slateId": "1063906",
+        "slateId": "1063697",
         "fdId": "3149",
         "numberFireId": "3149",
         "injury": "",
@@ -1259,16 +1259,16 @@
         "startTime": ""
       },
       "stats": {
-        "min": 10.48,
-        "fpts": 9.5,
-        "pts": 4.5,
-        "reb": 1.9,
-        "ast": 1.1,
-        "stl": 0.4,
-        "blk": 0.2,
-        "to": 0.7,
-        "salary": 3900.0,
-        "value": 2.44,
+        "min": 22.0,
+        "fpts": 19.7,
+        "pts": 9.5,
+        "reb": 4.1,
+        "ast": 2.3,
+        "stl": 0.8,
+        "blk": 0.3,
+        "to": 1.5,
+        "salary": 0.0,
+        "value": 0.0,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0

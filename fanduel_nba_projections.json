@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T02:09:19.433409Z",
+  "updated": "2026-12-01T02:24:16.551863Z",
   "slates": [
     {
       "slateId": "1064271",
@@ -35,14 +35,14 @@
     },
     {
       "slateId": "1064047",
-      "count": 195
+      "count": 196
     },
     {
       "slateId": "1064044",
       "count": 196
     }
   ],
-  "playerCount": 189,
+  "playerCount": 188,
   "players": {
     "julius randle": {
       "info": {
@@ -2450,7 +2450,7 @@
         "position": "SF",
         "team": "SA",
         "opp": "",
-        "slateId": "1064047",
+        "slateId": "1064271",
         "fdId": "2134",
         "numberFireId": "2134",
         "injury": "",
@@ -2459,14 +2459,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 22.0,
-        "fpts": 17.0,
-        "pts": 9.8,
-        "reb": 2.5,
+        "min": 21.0,
+        "fpts": 16.3,
+        "pts": 9.5,
+        "reb": 2.4,
         "ast": 1.7,
-        "stl": 0.6,
+        "stl": 0.5,
         "blk": 0.2,
-        "to": 0.8,
+        "to": 0.7,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -4777,36 +4777,6 @@
         "stl": 0.4,
         "blk": 0.1,
         "to": 0.4,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "jaime jaquez jr.": {
-      "info": {
-        "player": "Jaime Jaquez Jr.",
-        "position": "SF",
-        "team": "MIL",
-        "opp": "",
-        "slateId": "1064047",
-        "fdId": "3205",
-        "numberFireId": "3205",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 29.5,
-        "fpts": 27.9,
-        "pts": 13.9,
-        "reb": 5.0,
-        "ast": 4.5,
-        "stl": 0.8,
-        "blk": 0.3,
-        "to": 2.1,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

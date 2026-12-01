@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01T21:39:18.016411Z",
+  "updated": "2026-12-01T22:24:22.153574Z",
   "slates": [
     {
       "slateId": "1064694",
@@ -50,7 +50,7 @@
       "count": 196
     }
   ],
-  "playerCount": 224,
+  "playerCount": 222,
   "players": {
     "al horford": {
       "info": {
@@ -928,7 +928,7 @@
         "position": "SG",
         "team": "POR",
         "opp": "",
-        "slateId": "1064694",
+        "slateId": "1064456",
         "fdId": "220",
         "numberFireId": "220",
         "injury": "",
@@ -937,16 +937,16 @@
         "startTime": ""
       },
       "stats": {
-        "min": 30.5,
-        "fpts": 30.2,
-        "pts": 15.4,
+        "min": 31.0,
+        "fpts": 30.6,
+        "pts": 15.7,
         "reb": 4.5,
-        "ast": 5.3,
+        "ast": 5.4,
         "stl": 1.2,
         "blk": 0.1,
-        "to": 2.4,
-        "salary": 6300.0,
-        "value": 4.79,
+        "to": 2.5,
+        "salary": 0.0,
+        "value": 0.0,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0
@@ -1318,7 +1318,7 @@
         "position": "SF",
         "team": "POR",
         "opp": "",
-        "slateId": "1064694",
+        "slateId": "1064456",
         "fdId": "3236",
         "numberFireId": "3236",
         "injury": "",
@@ -1327,16 +1327,16 @@
         "startTime": ""
       },
       "stats": {
-        "min": 31.0,
-        "fpts": 23.2,
-        "pts": 12.0,
-        "reb": 4.5,
-        "ast": 1.9,
+        "min": 32.5,
+        "fpts": 24.0,
+        "pts": 12.6,
+        "reb": 4.6,
+        "ast": 2.0,
         "stl": 1.1,
         "blk": 0.4,
-        "to": 1.5,
-        "salary": 4700.0,
-        "value": 4.94,
+        "to": 1.6,
+        "salary": 0.0,
+        "value": 0.0,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0
@@ -1348,7 +1348,7 @@
         "position": "C",
         "team": "POR",
         "opp": "",
-        "slateId": "1064694",
+        "slateId": "1064456",
         "fdId": "3294",
         "numberFireId": "3294",
         "injury": "",
@@ -1357,16 +1357,16 @@
         "startTime": ""
       },
       "stats": {
-        "min": 30.0,
-        "fpts": 36.2,
-        "pts": 12.4,
-        "reb": 11.9,
+        "min": 30.5,
+        "fpts": 36.8,
+        "pts": 12.6,
+        "reb": 12.2,
         "ast": 2.1,
         "stl": 0.7,
         "blk": 1.9,
         "to": 1.4,
-        "salary": 7700.0,
-        "value": 4.7,
+        "salary": 0.0,
+        "value": 0.0,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0
@@ -5775,66 +5775,6 @@
         "stl": 0.1,
         "blk": 0.1,
         "to": 0.2,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "yanic konan niederhauser": {
-      "info": {
-        "player": "Yanic Konan Niederhauser",
-        "position": "C",
-        "team": "LAC",
-        "opp": "",
-        "slateId": "1064448",
-        "fdId": "3438",
-        "numberFireId": "3438",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 5.56,
-        "fpts": 5.8,
-        "pts": 2.3,
-        "reb": 1.7,
-        "ast": 0.2,
-        "stl": 0.1,
-        "blk": 0.4,
-        "to": 0.3,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "fred vanvleet": {
-      "info": {
-        "player": "Fred VanVleet",
-        "position": "PG",
-        "team": "HOU",
-        "opp": "",
-        "slateId": "1064448",
-        "fdId": "2494",
-        "numberFireId": "2494",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 16.28,
-        "fpts": 15.6,
-        "pts": 7.4,
-        "reb": 1.6,
-        "ast": 3.1,
-        "stl": 0.6,
-        "blk": 0.2,
-        "to": 0.8,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

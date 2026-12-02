@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02T05:24:20.966788Z",
+  "updated": "2026-12-02T06:39:19.733623Z",
   "slates": [
     {
       "slateId": "1064694",
@@ -39,7 +39,7 @@
     },
     {
       "slateId": "1064448",
-      "count": 195
+      "count": 196
     },
     {
       "slateId": "1064440",
@@ -50,7 +50,7 @@
       "count": 196
     }
   ],
-  "playerCount": 218,
+  "playerCount": 217,
   "players": {
     "al horford": {
       "info": {
@@ -5655,36 +5655,6 @@
         "stl": 0.2,
         "blk": 0.2,
         "to": 0.3,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "josh green": {
-      "info": {
-        "player": "Josh Green",
-        "position": "SG",
-        "team": "UTAH",
-        "opp": "",
-        "slateId": "1064456",
-        "fdId": "2882",
-        "numberFireId": "2882",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 25.0,
-        "fpts": 14.6,
-        "pts": 7.0,
-        "reb": 2.7,
-        "ast": 1.4,
-        "stl": 0.9,
-        "blk": 0.2,
-        "to": 1.0,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T22:39:16.846832Z",
+  "updated": "2026-12-04T22:54:25.000044Z",
   "slates": [
     {
       "slateId": "1065759",
@@ -348,7 +348,7 @@
         "position": "PF",
         "team": "PHI",
         "opp": "",
-        "slateId": "1065759",
+        "slateId": "1065571",
         "fdId": "3165",
         "numberFireId": "3165",
         "injury": "",
@@ -357,16 +357,16 @@
         "startTime": ""
       },
       "stats": {
-        "min": 24.0,
-        "fpts": 20.7,
-        "pts": 8.0,
+        "min": 24.5,
+        "fpts": 20.9,
+        "pts": 8.2,
         "reb": 5.6,
         "ast": 1.2,
         "stl": 0.9,
         "blk": 0.8,
         "to": 0.9,
-        "salary": 0.0,
-        "value": 0.0,
+        "salary": 4300.0,
+        "value": 4.86,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0

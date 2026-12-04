@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04T20:39:26.272576Z",
+  "updated": "2026-12-04T20:54:19.281225Z",
   "slates": [
     {
       "slateId": "1065759",
@@ -7,10 +7,10 @@
     },
     {
       "slateId": "1065571",
-      "count": 27
+      "count": 28
     }
   ],
-  "playerCount": 27,
+  "playerCount": 28,
   "players": {
     "lebron james": {
       "info": {
@@ -815,6 +815,36 @@
         "stl": 1.0,
         "blk": 0.4,
         "to": 1.9,
+        "salary": 0.0,
+        "value": 0.0,
+        "ceiling": 0.0,
+        "floor": 0.0,
+        "ownership": 0.0
+      }
+    },
+    "morez johnson jr.": {
+      "info": {
+        "player": "Morez Johnson Jr.",
+        "position": "",
+        "team": "DAL",
+        "opp": "",
+        "slateId": "1065571",
+        "fdId": "3501",
+        "numberFireId": "3501",
+        "injury": "",
+        "injuryDetails": "",
+        "homeAway": "",
+        "startTime": ""
+      },
+      "stats": {
+        "min": 16.0,
+        "fpts": 15.5,
+        "pts": 6.8,
+        "reb": 4.4,
+        "ast": 1.5,
+        "stl": 0.6,
+        "blk": 0.2,
+        "to": 1.2,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

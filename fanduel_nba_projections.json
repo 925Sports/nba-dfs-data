@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-04T20:54:19.281225Z",
+  "updated": "2026-12-04T21:39:18.812940Z",
   "slates": [
     {
       "slateId": "1065759",
-      "count": 27
+      "count": 28
     },
     {
       "slateId": "1065571",
@@ -15,7 +15,7 @@
     "lebron james": {
       "info": {
         "player": "LeBron James",
-        "position": "",
+        "position": "PF",
         "team": "PHI",
         "opp": "",
         "slateId": "1065759",
@@ -28,12 +28,12 @@
       },
       "stats": {
         "min": 35.0,
-        "fpts": 42.3,
+        "fpts": 42.6,
         "pts": 20.2,
         "reb": 7.3,
         "ast": 7.1,
         "stl": 1.3,
-        "blk": 0.6,
+        "blk": 0.7,
         "to": 3.0,
         "salary": 0.0,
         "value": 0.0,
@@ -45,7 +45,7 @@
     "kentavious caldwell-pope": {
       "info": {
         "player": "Kentavious Caldwell-Pope",
-        "position": "",
+        "position": "SG",
         "team": "PHI",
         "opp": "",
         "slateId": "1065759",
@@ -57,11 +57,11 @@
         "startTime": ""
       },
       "stats": {
-        "min": 24.0,
-        "fpts": 18.5,
-        "pts": 8.8,
-        "reb": 3.1,
-        "ast": 2.5,
+        "min": 23.5,
+        "fpts": 18.0,
+        "pts": 8.6,
+        "reb": 3.0,
+        "ast": 2.4,
         "stl": 0.9,
         "blk": 0.2,
         "to": 1.1,
@@ -75,7 +75,7 @@
     "joel embiid": {
       "info": {
         "player": "Joel Embiid",
-        "position": "",
+        "position": "C",
         "team": "PHI",
         "opp": "",
         "slateId": "1065759",
@@ -105,7 +105,7 @@
     "anfernee simons": {
       "info": {
         "player": "Anfernee Simons",
-        "position": "",
+        "position": "SG",
         "team": "PHI",
         "opp": "",
         "slateId": "1065759",
@@ -118,8 +118,8 @@
       },
       "stats": {
         "min": 19.5,
-        "fpts": 16.4,
-        "pts": 10.6,
+        "fpts": 16.5,
+        "pts": 10.7,
         "reb": 2.1,
         "ast": 1.6,
         "stl": 0.5,
@@ -135,7 +135,7 @@
     "nickeil alexander-walker": {
       "info": {
         "player": "Nickeil Alexander-Walker",
-        "position": "",
+        "position": "SG",
         "team": "ATL",
         "opp": "",
         "slateId": "1065759",
@@ -165,7 +165,7 @@
     "luguentz dort": {
       "info": {
         "player": "Luguentz Dort",
-        "position": "",
+        "position": "SF",
         "team": "ATL",
         "opp": "",
         "slateId": "1065759",
@@ -195,7 +195,7 @@
     "onyeka okongwu": {
       "info": {
         "player": "Onyeka Okongwu",
-        "position": "",
+        "position": "C",
         "team": "ATL",
         "opp": "",
         "slateId": "1065759",
@@ -225,7 +225,7 @@
     "tyrese maxey": {
       "info": {
         "player": "Tyrese Maxey",
-        "position": "",
+        "position": "PG",
         "team": "PHI",
         "opp": "",
         "slateId": "1065759",
@@ -238,8 +238,8 @@
       },
       "stats": {
         "min": 38.0,
-        "fpts": 46.1,
-        "pts": 26.6,
+        "fpts": 46.2,
+        "pts": 26.7,
         "reb": 4.5,
         "ast": 6.2,
         "stl": 1.7,
@@ -255,7 +255,7 @@
     "jalen johnson": {
       "info": {
         "player": "Jalen Johnson",
-        "position": "",
+        "position": "PF",
         "team": "ATL",
         "opp": "",
         "slateId": "1065759",
@@ -285,7 +285,7 @@
     "aaron wiggins": {
       "info": {
         "player": "Aaron Wiggins",
-        "position": "",
+        "position": "SF",
         "team": "ATL",
         "opp": "",
         "slateId": "1065759",
@@ -315,7 +315,7 @@
     "dyson daniels": {
       "info": {
         "player": "Dyson Daniels",
-        "position": "",
+        "position": "SF",
         "team": "ATL",
         "opp": "",
         "slateId": "1065759",
@@ -345,7 +345,7 @@
     "dominick barlow": {
       "info": {
         "player": "Dominick Barlow",
-        "position": "",
+        "position": "PF",
         "team": "PHI",
         "opp": "",
         "slateId": "1065759",
@@ -375,7 +375,7 @@
     "vj edgecombe": {
       "info": {
         "player": "VJ Edgecombe",
-        "position": "",
+        "position": "SG",
         "team": "PHI",
         "opp": "",
         "slateId": "1065759",
@@ -435,7 +435,7 @@
     "kyrie irving": {
       "info": {
         "player": "Kyrie Irving",
-        "position": "",
+        "position": "PG",
         "team": "DAL",
         "opp": "",
         "slateId": "1065759",
@@ -465,7 +465,7 @@
     "de'aaron fox": {
       "info": {
         "player": "De'Aaron Fox",
-        "position": "",
+        "position": "PG",
         "team": "SA",
         "opp": "",
         "slateId": "1065759",
@@ -478,8 +478,8 @@
       },
       "stats": {
         "min": 32.0,
-        "fpts": 34.4,
-        "pts": 17.4,
+        "fpts": 34.5,
+        "pts": 17.5,
         "reb": 4.0,
         "ast": 6.6,
         "stl": 1.3,
@@ -495,7 +495,7 @@
     "pj washington": {
       "info": {
         "player": "PJ Washington",
-        "position": "",
+        "position": "PF",
         "team": "DAL",
         "opp": "",
         "slateId": "1065759",
@@ -525,7 +525,7 @@
     "keldon johnson": {
       "info": {
         "player": "Keldon Johnson",
-        "position": "",
+        "position": "SF",
         "team": "SA",
         "opp": "",
         "slateId": "1065759",
@@ -537,12 +537,12 @@
         "startTime": ""
       },
       "stats": {
-        "min": 20.0,
-        "fpts": 18.9,
-        "pts": 10.0,
-        "reb": 4.6,
-        "ast": 1.4,
-        "stl": 0.6,
+        "min": 18.5,
+        "fpts": 17.4,
+        "pts": 9.3,
+        "reb": 4.3,
+        "ast": 1.3,
+        "stl": 0.5,
         "blk": 0.1,
         "to": 0.8,
         "salary": 0.0,
@@ -555,7 +555,7 @@
     "daniel gafford": {
       "info": {
         "player": "Daniel Gafford",
-        "position": "",
+        "position": "C",
         "team": "DAL",
         "opp": "",
         "slateId": "1065759",
@@ -585,7 +585,7 @@
     "devin vassell": {
       "info": {
         "player": "Devin Vassell",
-        "position": "",
+        "position": "SF",
         "team": "SA",
         "opp": "",
         "slateId": "1065759",
@@ -597,9 +597,9 @@
         "startTime": ""
       },
       "stats": {
-        "min": 33.0,
-        "fpts": 28.3,
-        "pts": 14.8,
+        "min": 32.5,
+        "fpts": 28.2,
+        "pts": 14.7,
         "reb": 4.3,
         "ast": 3.0,
         "stl": 1.2,
@@ -615,7 +615,7 @@
     "naji marshall": {
       "info": {
         "player": "Naji Marshall",
-        "position": "",
+        "position": "SF",
         "team": "DAL",
         "opp": "",
         "slateId": "1065759",
@@ -645,7 +645,7 @@
     "julian champagnie": {
       "info": {
         "player": "Julian Champagnie",
-        "position": "",
+        "position": "SF",
         "team": "SA",
         "opp": "",
         "slateId": "1065759",
@@ -658,8 +658,8 @@
       },
       "stats": {
         "min": 29.0,
-        "fpts": 25.1,
-        "pts": 12.2,
+        "fpts": 25.2,
+        "pts": 12.3,
         "reb": 5.8,
         "ast": 1.8,
         "stl": 0.9,
@@ -675,7 +675,7 @@
     "victor wembanyama": {
       "info": {
         "player": "Victor Wembanyama",
-        "position": "",
+        "position": "C",
         "team": "SA",
         "opp": "",
         "slateId": "1065759",
@@ -688,9 +688,9 @@
       },
       "stats": {
         "min": 33.75,
-        "fpts": 61.4,
-        "pts": 28.1,
-        "reb": 13.4,
+        "fpts": 61.8,
+        "pts": 28.3,
+        "reb": 13.5,
         "ast": 3.7,
         "stl": 1.3,
         "blk": 3.5,
@@ -705,7 +705,7 @@
     "zaccharie risacher": {
       "info": {
         "player": "Zaccharie Risacher",
-        "position": "",
+        "position": "SF",
         "team": "DAL",
         "opp": "",
         "slateId": "1065759",
@@ -735,7 +735,7 @@
     "stephon castle": {
       "info": {
         "player": "Stephon Castle",
-        "position": "",
+        "position": "SG",
         "team": "SA",
         "opp": "",
         "slateId": "1065759",
@@ -748,9 +748,9 @@
       },
       "stats": {
         "min": 33.75,
-        "fpts": 39.4,
-        "pts": 18.2,
-        "reb": 6.0,
+        "fpts": 39.7,
+        "pts": 18.4,
+        "reb": 6.1,
         "ast": 8.4,
         "stl": 1.3,
         "blk": 0.3,
@@ -765,7 +765,7 @@
     "cooper flagg": {
       "info": {
         "player": "Cooper Flagg",
-        "position": "",
+        "position": "SF",
         "team": "DAL",
         "opp": "",
         "slateId": "1065759",
@@ -795,7 +795,7 @@
     "dylan harper": {
       "info": {
         "player": "Dylan Harper",
-        "position": "",
+        "position": "SG",
         "team": "SA",
         "opp": "",
         "slateId": "1065759",
@@ -808,8 +808,8 @@
       },
       "stats": {
         "min": 30.5,
-        "fpts": 31.7,
-        "pts": 15.8,
+        "fpts": 31.8,
+        "pts": 15.9,
         "reb": 4.8,
         "ast": 5.2,
         "stl": 1.0,
@@ -828,7 +828,7 @@
         "position": "",
         "team": "DAL",
         "opp": "",
-        "slateId": "1065571",
+        "slateId": "1065759",
         "fdId": "3501",
         "numberFireId": "3501",
         "injury": "",

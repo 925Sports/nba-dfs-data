@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T18:39:22.982742Z",
+  "updated": "2026-12-06T19:09:24.669418Z",
   "slates": [
     {
       "slateId": "1066339",
@@ -2364,7 +2364,7 @@
         "position": "SG",
         "team": "OKC",
         "opp": "",
-        "slateId": "1066339",
+        "slateId": "1066131",
         "fdId": "3441",
         "numberFireId": "3441",
         "injury": "",
@@ -2373,16 +2373,16 @@
         "startTime": ""
       },
       "stats": {
-        "min": 14.17,
-        "fpts": 10.5,
-        "pts": 4.1,
-        "reb": 2.8,
-        "ast": 1.0,
-        "stl": 0.5,
-        "blk": 0.2,
-        "to": 0.6,
+        "min": 21.0,
+        "fpts": 15.6,
+        "pts": 6.1,
+        "reb": 4.2,
+        "ast": 1.6,
+        "stl": 0.7,
+        "blk": 0.3,
+        "to": 0.9,
         "salary": 3500.0,
-        "value": 3.0,
+        "value": 4.46,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0

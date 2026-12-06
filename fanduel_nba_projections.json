@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T06:09:17.598120Z",
+  "updated": "2026-12-06T07:09:17.611425Z",
   "slates": [
     {
       "slateId": "1065861",
@@ -15,22 +15,22 @@
     },
     {
       "slateId": "1065857",
-      "count": 37
+      "count": 36
     },
     {
       "slateId": "1065826",
-      "count": 71
+      "count": 70
     },
     {
       "slateId": "1065825",
-      "count": 71
+      "count": 70
     },
     {
       "slateId": "1065823",
       "count": 70
     }
   ],
-  "playerCount": 58,
+  "playerCount": 57,
   "players": {
     "mike conley": {
       "info": {
@@ -1735,36 +1735,6 @@
         "stl": 0.1,
         "blk": 0.1,
         "to": 0.1,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "ty jerome": {
-      "info": {
-        "player": "Ty Jerome",
-        "position": "PG",
-        "team": "MEM",
-        "opp": "",
-        "slateId": "1065857",
-        "fdId": "2773",
-        "numberFireId": "2773",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 27.5,
-        "fpts": 33.9,
-        "pts": 19.9,
-        "reb": 3.4,
-        "ast": 5.3,
-        "stl": 1.1,
-        "blk": 0.3,
-        "to": 2.2,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

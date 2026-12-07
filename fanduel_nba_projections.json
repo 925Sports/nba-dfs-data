@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07T02:43:49.139845Z",
+  "updated": "2026-12-07T03:09:17.611611Z",
   "slates": [
     {
       "slateId": "1066339",
@@ -15,11 +15,11 @@
     },
     {
       "slateId": "1066134",
-      "count": 67
+      "count": 68
     },
     {
       "slateId": "1066131",
-      "count": 160
+      "count": 161
     },
     {
       "slateId": "1066130",
@@ -384,7 +384,7 @@
         "position": "PF",
         "team": "SAC",
         "opp": "",
-        "slateId": "1066339",
+        "slateId": "1066131",
         "fdId": "2884",
         "numberFireId": "2884",
         "injury": "",
@@ -393,16 +393,16 @@
         "startTime": ""
       },
       "stats": {
-        "min": 15.51,
-        "fpts": 15.2,
-        "pts": 6.2,
-        "reb": 4.1,
-        "ast": 0.9,
-        "stl": 0.6,
-        "blk": 0.5,
-        "to": 0.6,
+        "min": 23.0,
+        "fpts": 22.2,
+        "pts": 9.2,
+        "reb": 6.1,
+        "ast": 1.4,
+        "stl": 0.8,
+        "blk": 0.7,
+        "to": 0.9,
         "salary": 4400.0,
-        "value": 3.45,
+        "value": 5.05,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0
@@ -5238,6 +5238,36 @@
         "ownership": 0.0
       }
     },
+    "anthony davis": {
+      "info": {
+        "player": "Anthony Davis",
+        "position": "PF",
+        "team": "WSH",
+        "opp": "",
+        "slateId": "1066131",
+        "fdId": "2137",
+        "numberFireId": "2137",
+        "injury": "",
+        "injuryDetails": "",
+        "homeAway": "",
+        "startTime": ""
+      },
+      "stats": {
+        "min": 34.5,
+        "fpts": 40.3,
+        "pts": 18.3,
+        "reb": 10.8,
+        "ast": 2.5,
+        "stl": 1.1,
+        "blk": 1.3,
+        "to": 1.9,
+        "salary": 10000.0,
+        "value": 4.03,
+        "ceiling": 0.0,
+        "floor": 0.0,
+        "ownership": 0.0
+      }
+    },
     "karl-anthony towns": {
       "info": {
         "player": "Karl-Anthony Towns",
@@ -5861,36 +5891,6 @@
         "stl": 0.1,
         "blk": 0.1,
         "to": 0.1,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "anthony davis": {
-      "info": {
-        "player": "Anthony Davis",
-        "position": "PF",
-        "team": "WSH",
-        "opp": "",
-        "slateId": "1066123",
-        "fdId": "2137",
-        "numberFireId": "2137",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 34.5,
-        "fpts": 40.3,
-        "pts": 18.3,
-        "reb": 10.8,
-        "ast": 2.5,
-        "stl": 1.1,
-        "blk": 1.3,
-        "to": 1.9,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

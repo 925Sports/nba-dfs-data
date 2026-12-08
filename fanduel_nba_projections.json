@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08T03:54:24.433651Z",
+  "updated": "2026-12-08T04:24:26.495084Z",
   "slates": [
     {
       "slateId": "1066668",
@@ -11,7 +11,7 @@
     },
     {
       "slateId": "1066527",
-      "count": 33
+      "count": 34
     },
     {
       "slateId": "1066519",
@@ -19,7 +19,7 @@
     },
     {
       "slateId": "1066509",
-      "count": 129
+      "count": 130
     },
     {
       "slateId": "1066450",
@@ -34,7 +34,7 @@
       "count": 32
     }
   ],
-  "playerCount": 109,
+  "playerCount": 110,
   "players": {
     "julius randle": {
       "info": {
@@ -1799,6 +1799,36 @@
         "stl": 0.5,
         "blk": 0.5,
         "to": 0.9,
+        "salary": 0.0,
+        "value": 0.0,
+        "ceiling": 0.0,
+        "floor": 0.0,
+        "ownership": 0.0
+      }
+    },
+    "naz reid": {
+      "info": {
+        "player": "Naz Reid",
+        "position": "PF",
+        "team": "CHA",
+        "opp": "",
+        "slateId": "1066527",
+        "fdId": "2844",
+        "numberFireId": "2844",
+        "injury": "",
+        "injuryDetails": "",
+        "homeAway": "",
+        "startTime": ""
+      },
+      "stats": {
+        "min": 32.0,
+        "fpts": 32.1,
+        "pts": 14.6,
+        "reb": 7.6,
+        "ast": 2.7,
+        "stl": 1.1,
+        "blk": 1.0,
+        "to": 2.0,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

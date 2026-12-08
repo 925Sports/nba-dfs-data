@@ -8,11 +8,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: nba-dk-refresh
+  cancel-in-progress: false
+
 jobs:
   dk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -24,10 +31,19 @@ jobs:
       - name: Fetch FanDuel NBA projections
         run: python fetch_fanduel_nba.py
 
-      - name: Commit
+      - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add drafttable.csv players.csv fanduel_nba_projections.json || true
-          git diff --cached --quiet || git commit -m "nba slate refresh $(date -u +%F)"
-          git push
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "nba slate refresh $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "Push rejected, retry $i"
+            sleep 5
+          done
+          exit 1

@@ -2376,6 +2376,7 @@ function lineupLegal(lu, isShowdown) {
 const PLAYERS_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/players.csv";
 const DRAFTTABLE_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/drafttable.csv";
 const STATS_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/nba_stats.csv";
+const SHEET_MIN_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYY3lCP1jiJ3x4cHr87LhcNraa7KGZRKFo1jOa9EoS5VuUEehS2faNZTTM0mhKutJ-t1CDeZF0leXh/pub?gid=242480999&single=true&output=csv";
 const LOG_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/nba_game_log.csv";
 const DVP_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/nba_dvp.csv";
 const STARTERS_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/projected_starters.csv";
@@ -3078,64 +3079,69 @@ function renderOnOff() {
   }
   bindNames(table);
 }
+function projPane(p) {
+  const sources = [
+    ["Sheet", p.baseProj || p.proj || 0],
+    ["Average", p.avgProj || 0],
+    ["DVP", p.dvpProj || 0],
+    ["DVP Adj", p.dvpAdj || 0],
+    ["Total", p.totalProj || 0],
+    ["Implied", p.implied || 0],
+  ].filter(([, v]) => v > 0);
+  if (!sources.length) return `<p class="note">No projection sources for this player yet.</p>`;
+  const max = Math.max(...sources.map(([, v]) => v));
+  const bars = sources.map(([label, v]) => {
+    const pct = Math.max(4, Math.round((v / max) * 100));
+    return `<div style="display:flex; align-items:center; gap:0.5rem; margin:0.28rem 0;">
+      <div style="width:72px; font-size:0.74rem; color:var(--muted);">${label}</div>
+      <div style="flex:1; background:var(--card2); border-radius:4px; height:18px; overflow:hidden;">
+        <div style="width:${pct}%; height:100%; background:var(--aqua); border-radius:4px;"></div>
+      </div>
+      <div style="width:42px; text-align:right; font-variant-numeric:tabular-nums;">${v.toFixed(1)}</div>
+    </div>`;
+  }).join("");
+  const blend = sources.reduce((s, [, v]) => s + v, 0) / sources.length;
+  return `<p class="note">Each bar is a different read on the same player. Sheet is the number the optimizer uses today. Average is his rate times minutes. DVP is what the opponent allows. Total is the mean of the ones that have a value.</p>
+    ${bars}
+    <p class="note" style="margin-top:0.5rem;">Equal blend of the bars above: <b>${blend.toFixed(1)}</b></p>`;
+}
 function onOffCard(p) {
   if (!logByName) ensureLogs().then(() => { const drawer = document.getElementById("playerDrawer"); if (drawer && drawer.classList.contains("open")) renderPlayerCard(p); });
-  const mode = window.cardOnOffMode || "out";
+  const mode = window.cardOnOffMode || "all";
   const hits = [];
   onOffRows.forEach((r) => {
     if (!samePlayer(foldName(r.teammate), foldName(p.name)) || r.team !== canonTeam(p.team)) return;
-    if (r.repl < 2 && r.minOff < 10) return;
+    if (r.minOn < 20 || r.minOff < 20) return;
     const star = allRows.find((x) => samePlayer(foldName(x.name), foldName(r.player)) && canonTeam(x.team) === canonTeam(p.team));
     if (!star) return;
     const out = isOutStatus(star.injury);
     const q = isQStatus(star.injury);
     if (mode === "out" && !out) return;
     if (mode === "q" && !q) return;
-    if (mode === "both" && !out && !q) return;
     const onRate = r.minOn >= 8 ? r.fpOn / r.minOn : 0;
     const offRate = r.minOff >= 8 ? r.fpOff / r.minOff : 0;
-    if (!offRate) return;
-    hits.push({ star: star.name, status: star.injury, out, q, onRate, offRate, sampleMin: r.minOn + r.minOff });
+    if (!onRate && !offRate) return;
+    const diff = onRate - offRate;
+    hits.push({ star: star.name, status: star.injury, out, q, onRate, offRate, diff, sampleMin: r.minOn + r.minOff });
   });
-  hits.sort((a, b) => (b.out - a.out) || (b.q - a.q) || b.offRate - a.offRate);
-  const why = p.onOffWhy ? `<p class="note" style="margin:0 0 0.45rem;">${esc(p.onOffWhy)}</p>` : "";
-  if (!hits.length) return why + `<div class="row" style="margin-bottom:0.4rem;"><label>Show <select id="cardOnOffMode"><option value="out"${mode === "out" ? " selected" : ""}>Confirmed out</option><option value="q"${mode === "q" ? " selected" : ""}>Questionable</option><option value="both"${mode === "both" ? " selected" : ""}>Out + Questionable</option></select></label></div><p class="note">No sample for this filter yet.</p>`;
-  const primary = hits[0];
+  hits.sort((a, b) => b.diff - a.diff);
   const shown = shownMinutes(p);
-  const projMin = shown.proj;
-  const avgMin = shown.avg;
-  const delta = (base, scaled) => {
-    if (base == null || !isFinite(base) || !isFinite(scaled)) return "";
-    const d = scaled - base;
-    if (Math.abs(d) < 0.05) return "";
-    return ` <span style="color:${d > 0 ? "var(--good)" : "var(--muted)"}; font-size:0.72rem;">(${d > 0 ? "+" : ""}${d.toFixed(1)})</span>`;
+  const projMin = shown.proj || 0;
+  const why = p.onOffWhy ? `<p class="note" style="margin:0 0 0.45rem;">${esc(p.onOffWhy)}</p>` : "";
+  const filter = `<div class="row" style="margin-bottom:0.4rem;"><label>Show <select id="cardOnOffMode"><option value="all"${mode === "all" ? " selected" : ""}>All teammates</option><option value="out"${mode === "out" ? " selected" : ""}>Confirmed out</option><option value="q"${mode === "q" ? " selected" : ""}>Questionable</option></select></label></div>`;
+  if (!hits.length) return why + filter + `<p class="note">No sample for this filter yet. Needs at least 20 minutes on and off.</p>`;
+  const helps = hits.filter((h) => h.diff > 0.02);
+  const hurts = hits.filter((h) => h.diff < -0.02);
+  const row = (h) => {
+    const onProj = projMin > 0 ? (h.onRate * projMin).toFixed(1) : "—";
+    const offProj = projMin > 0 ? (h.offRate * projMin).toFixed(1) : "—";
+    return `<tr><td>${nameBtn(h.star)} ${injuryTag(h.status)}</td><td>${h.onRate.toFixed(2)}</td><td>${h.offRate.toFixed(2)}</td><td style="color:${h.diff > 0 ? "var(--good)" : "var(--bad)"}">${h.diff > 0 ? "+" : ""}${h.diff.toFixed(2)}</td><td>${onProj}</td><td>${offProj}</td><td>${Math.round(h.sampleMin)}</td></tr>`;
   };
-  const cell = (key) => {
-    const scaled = perMinStat(p[key], avgMin, projMin);
-    return scaled == null ? "—" : scaled.toFixed(1) + delta(p[key], scaled);
-  };
-  const shots = shotAverages(p.name);
-  const shot = (perGame) => {
-    const scaled = perMinStat(perGame, avgMin, projMin);
-    return scaled == null ? "—" : scaled.toFixed(1) + delta(perGame, scaled);
-  };
-  const onoff = primary.offRate * projMin;
-  const baseFp = p.baseProj || p.proj || 0;
-  const driverRows = hits.slice(0, 5).map((h) => `<tr><td>${nameBtn(h.star)} ${injuryTag(h.status)}</td><td>${h.onRate ? h.onRate.toFixed(2) : "—"}</td><td>${h.offRate.toFixed(2)}</td><td>${Math.round(h.sampleMin)}</td></tr>`).join("");
-  return why + `
-    <div class="row" style="margin-bottom:0.4rem;"><label>Show <select id="cardOnOffMode"><option value="out"${mode === "out" ? " selected" : ""}>Confirmed out</option><option value="q"${mode === "q" ? " selected" : ""}>Questionable</option><option value="both"${mode === "both" ? " selected" : ""}>Out + Questionable</option></select></label></div>
-    <div class="lu-label">On / off court · ${esc(p.name)}</div>
-    <p class="note" style="margin:0 0 0.35rem;">Each stat is his per-minute average times his projected minutes. The minutes column is that projection, with the difference from his average. ONOFF FP is the off-court points per minute times those minutes.</p>
-    <div class="log-wrap"><table>
-      <thead><tr><th></th><th>Proj min</th><th>PTS</th><th>REB</th><th>AST</th><th>2PA</th><th>3PA</th><th>FTA</th><th>USG</th><th>ONOFF FP</th></tr></thead>
-      <tbody><tr><td>${nameBtn(p.name)}</td><td>${minDiffHtml(projMin, avgMin)}</td><td>${cell("pts")}</td><td>${cell("reb")}</td><td>${cell("ast")}</td><td>${shot(shots ? shots.fga - shots.fg3a : null)}</td><td>${shot(shots ? shots.fg3a : null)}</td><td>${shot(shots ? shots.fta : null)}</td><td>${shots ? shots.usg.toFixed(1) : "—"}</td><td>${onoff.toFixed(1)}${delta(baseFp, onoff)}</td></tr></tbody>
-    </table></div>
-    <div class="lu-label" style="margin-top:0.6rem;">Drivers</div>
-    <div class="log-wrap"><table>
-      <thead><tr><th>If off</th><th>With</th><th>Without</th><th>Sample min</th></tr></thead>
-      <tbody>${driverRows}</tbody>
-    </table></div>
-  `;
+  const table = (list, title) => list.length ? `<div class="lu-label" style="margin-top:0.5rem;">${title}</div><table><thead><tr><th>Teammate</th><th>With</th><th>Without</th><th>Δ</th><th>With proj</th><th>Without proj</th><th>Min</th></tr></thead><tbody>${list.map(row).join("")}</tbody></table>` : "";
+  const note = projMin > 0
+    ? `With and Without are fantasy points per minute. With proj and Without proj are that rate times ${esc(p.name)}'s ${projMin.toFixed(0)} projected minutes. Positive Δ means he helps the teammate. Negative means the teammate is better without him.`
+    : `With and Without are fantasy points per minute. Projected minutes are missing, so the proj columns are blank.`;
+  return why + filter + `<p class="note">${note}</p>` + table(helps, "Helps when on") + table(hurts, "Hurts when on");
 }
 
 function parseOddsDate(text) {
@@ -3270,6 +3276,10 @@ async function loadData() {
         pPra: numOrZero(s.PointsReboundsAssists),
         dvpRank: String(s["DVP Rank"] || "").trim(),
         dvpProj: numOrZero(s["DvP Projection"]),
+        avgProj: numOrZero(s["Average Projected"]),
+        dvpAdj: numOrZero(s["DVP Adjusted"]),
+        totalProj: numOrZero(s["Total Projection"]),
+        implied: numOrZero(s["Implied FP"]),
         oppPm: numOrZero(s["Opp +/-"]),
         minAvg: numOrZero(s["MIN Avg"]),
         projMin: numOrZero(s["Projected Minutes"]),
@@ -3288,6 +3298,7 @@ async function loadData() {
       };
     });
     allRows.forEach((p) => { trustProjection(p); rememberPos(p.name, p.pos, p.team); });
+    fillMinutesFromSheet();
     const classicByName = new Map();
     allRows.forEach((p) => {
       if (p.pos === "CPT" || p.pos === "UTIL" || p.phantom) return;
@@ -4927,6 +4938,32 @@ function allLogs(name) {
   }
   return games || [];
 }
+async function fillMinutesFromSheet() {
+  try {
+    const res = await fetch(cacheBust(SHEET_MIN_URL));
+    if (!res.ok) return;
+    const parsed = Papa.parse(await res.text(), { header: true, skipEmptyLines: true });
+    const byId = new Map();
+    parsed.data.forEach((r) => {
+      const id = r["Draftable ID"];
+      const m = numOrZero(r["MIN Avg"]);
+      if (id && m > 0 && m <= 48) byId.set(id, m);
+    });
+    let filled = 0;
+    allRows.forEach((p) => {
+      if ((p.minutes || 0) > 0) return;
+      const m = byId.get(p.id);
+      if (!m) return;
+      p.minAvg = p.minAvg || m;
+      p.projMin = m;
+      p.minutes = m;
+      p.feedMinutes = m;
+      p.ppm = m > 0 ? p.proj / m : 0;
+      filled += 1;
+    });
+    if (filled) renderPool();
+  } catch (e) {}
+}
 function fillMinutesFromLogs() {
   if (!logByName || !allRows.length) return;
   let filled = 0;
@@ -5368,6 +5405,7 @@ function renderPlayerCard(p) {
     </div>
     <div class="dk-tabs">
       <button type="button" data-dtab="ov" class="${drawerTab === "ov" ? "on" : ""}">Overview</button>
+      <button type="button" data-dtab="proj" class="${drawerTab === "proj" ? "on" : ""}">Projections</button>
       <button type="button" data-dtab="onoff" class="${drawerTab === "onoff" ? "on" : ""}">On/Off</button>
       <button type="button" data-dtab="log" class="${drawerTab === "log" ? "on" : ""}">Game Log</button>
       <button type="button" data-dtab="splits" class="${drawerTab === "splits" ? "on" : ""}">Splits</button>
@@ -5398,6 +5436,7 @@ function renderPlayerCard(p) {
 }
 
 function drawerPane(p, games, loading, mates, opp, exp) {
+  if (drawerTab === "proj") return projPane(p);
   if (drawerTab === "onoff") return onOffCard(p);
   if (drawerTab === "log") return gameLogPane(p, games, loading);
   if (drawerTab === "splits") return splitsPane(p, games, loading);

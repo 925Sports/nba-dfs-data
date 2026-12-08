@@ -482,11 +482,11 @@ tr.swapped-row td.swap { color:var(--aqua); font-weight:600; }
       <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">Contest presets <span class="chev">▾</span></div>
       <div class="card-body">
         <div class="presets">
-          <button class="preset" type="button" data-preset="open" data-tip="Best lineups only. Highest projection under the cap, your locks, and your exposure. No ownership lean and no salary shape. A studs-and-value lineup is allowed when it scores more.">Normal<small>Best score</small></button>
+          <button class="preset active" type="button" data-preset="open" data-tip="Best lineups only. Highest projection under the cap, your locks, and your exposure. No ownership lean and no salary shape. A studs-and-value lineup is allowed when it scores more.">Normal<small>Best score</small></button>
           <button class="preset" type="button" data-preset="balanced" data-tip="Flat-slate shape. At most one player at $9,000 or more and one at $4,500 or less. The other six stay in the middle. It still takes the highest projection inside that shape.">Fair & Balanced<small>Even salaries</small></button>
           <button class="preset" type="button" data-preset="cash" data-tip="One cash lineup. Spend to $400 left, play the chalk, and keep a light point-guard teammate.">Cash Floor<small>SE · 50/50</small></button>
           <button class="preset" type="button" data-preset="chalk" data-tip="Eat the chalk. One lineup for a 50/50 or head-to-head. Ownership lean stays on the popular values.">Eat the Chalk<small>SE · H2H</small></button>
-          <button class="preset active" type="button" data-preset="gpp" data-tip="20-max default. One point guard plus a teammate, two to three from a team, and a nudge toward the higher total.">GPP Leverage<small>20-max</small></button>
+          <button class="preset" type="button" data-preset="gpp" data-tip="20-max default. One point guard plus a teammate, two to three from a team, and a nudge toward the higher total.">GPP Leverage<small>20-max</small></button>
           <button class="preset" type="button" data-preset="milly" data-tip="150-max. Lower exposure, more leverage, a bring-back bonus, and lineups that differ by at least 3 players.">Milly Winner<small>150-max</small></button>
           <button class="preset" type="button" data-preset="stars" data-tip="Two players at $9,000 or more and two at $4,500 or less. The rest is the value that makes the salary work.">Stars & Scrubs<small>20-max</small></button>
           <button class="preset" type="button" data-preset="unique" data-tip="Four different players from the last lineup. Leaves more salary if that is what makes the low-owned piece fit.">Four Uniques<small>20 / 150</small></button>
@@ -502,7 +502,7 @@ tr.swapped-row td.swap { color:var(--aqua); font-weight:600; }
         </div>
       </div>
     </div>
-    <div class="card">
+    <div class="card collapsed">
       <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">Optimizer settings <span class="chev">▾</span></div>
       <div class="card-body">
         <div class="global-max">
@@ -2271,7 +2271,12 @@ function generateLineups(pool, settings, stacks = [], groups = []) {
         lastReason = groupProblemText(problems[0]);
         continue;
       }
-      if (!settings.isShowdown) parkLatest(roster);
+      if (!settings.isShowdown) {
+        const before = Object.values(roster).map((p) => p.name + gameTime(p)).join();
+        parkLatest(roster);
+        const after = Object.values(roster).map((p) => p.name + gameTime(p)).join();
+        if (before !== after) usedSlack = usedSlack;
+      }
       const uniqFail = uniqueOk(roster, prevSets, relaxUniqueFlag ? Math.max(0, settings.minUnique - 1) : settings.minUnique);
       if (uniqFail) {
         lastReason = uniqFail === "same"
@@ -2347,6 +2352,7 @@ function generateLineups(pool, settings, stacks = [], groups = []) {
   if (relaxedUnique) notes.push("Uniqueness was loosened by one player near the end.");
   if (usedSlack) notes.push("A few players went 1 lineup over the exposure cap so the set could finish.");
   if (teamSlack) notes.push("A few lineups used one extra player from a team so the set could finish.");
+  notes.push("Late games were seated last for swap.");
   relaxCounts.forEach((n, msg) => {
     notes.push(`${n} lineup${n === 1 ? "" : "s"} could not hold this rule: ${msg}`);
   });
@@ -7111,7 +7117,7 @@ function syncPresets() {
   });
   const active = document.querySelector(".preset.active");
   if (active && !active.hidden) return;
-  const next = document.querySelector(sd ? '.preset[data-preset="sd_gpp"]' : '.preset[data-preset="gpp"]');
+  const next = document.querySelector(sd ? '.preset[data-preset="sd_gpp"]' : '.preset[data-preset="open"]');
   if (next) next.click();
 }
 function playerKey(p) {

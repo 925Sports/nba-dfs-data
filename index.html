@@ -3080,30 +3080,56 @@ function renderOnOff() {
   bindNames(table);
 }
 function projPane(p) {
+  const onoff = onOffProjection(p);
   const sources = [
-    ["Sheet", p.baseProj || p.proj || 0],
+    ["Projection", p.baseProj || p.proj || 0],
     ["Average", p.avgProj || 0],
     ["DVP", p.dvpProj || 0],
     ["DVP Adj", p.dvpAdj || 0],
     ["Total", p.totalProj || 0],
-    ["Implied", p.implied || 0],
+    ["On court", onoff.on || 0],
+    ["Off court", onoff.off || 0],
+    ["Vs opp", onoff.vsOpp || 0],
   ].filter(([, v]) => v > 0);
   if (!sources.length) return `<p class="note">No projection sources for this player yet.</p>`;
-  const max = Math.max(...sources.map(([, v]) => v));
+  const max = Math.max(...sources.map(([, v]) => v), 1);
   const bars = sources.map(([label, v]) => {
-    const pct = Math.max(4, Math.round((v / max) * 100));
-    return `<div style="display:flex; align-items:center; gap:0.5rem; margin:0.28rem 0;">
-      <div style="width:72px; font-size:0.74rem; color:var(--muted);">${label}</div>
-      <div style="flex:1; background:var(--card2); border-radius:4px; height:18px; overflow:hidden;">
-        <div style="width:${pct}%; height:100%; background:var(--aqua); border-radius:4px;"></div>
+    const pct = Math.max(6, Math.round((v / max) * 100));
+    return `<div style="flex:1; min-width:52px; display:flex; flex-direction:column; align-items:center; gap:0.25rem;">
+      <div style="font-size:0.72rem; font-variant-numeric:tabular-nums;">${v.toFixed(1)}</div>
+      <div style="width:100%; max-width:48px; height:120px; background:var(--card2); border-radius:4px; display:flex; align-items:flex-end; overflow:hidden;">
+        <div style="width:100%; height:${pct}%; background:var(--aqua); border-radius:4px 4px 0 0;"></div>
       </div>
-      <div style="width:42px; text-align:right; font-variant-numeric:tabular-nums;">${v.toFixed(1)}</div>
+      <div style="font-size:0.68rem; color:var(--muted); text-align:center; line-height:1.15;">${label}</div>
     </div>`;
   }).join("");
   const blend = sources.reduce((s, [, v]) => s + v, 0) / sources.length;
-  return `<p class="note">Each bar is a different read on the same player. Sheet is the number the optimizer uses today. Average is his rate times minutes. DVP is what the opponent allows. Total is the mean of the ones that have a value.</p>
-    ${bars}
-    <p class="note" style="margin-top:0.5rem;">Equal blend of the bars above: <b>${blend.toFixed(1)}</b></p>`;
+  return `<p class="note">Projection is the number the optimizer uses. Average is his rate times minutes. On court and Off court are his fantasy points per minute with and without teammates, times his projected minutes. Vs opp is his rate in prior games against this opponent, times those minutes.</p>
+    <div style="display:flex; gap:0.4rem; align-items:flex-end; margin:0.6rem 0 0.4rem;">${bars}</div>
+    <p class="note">Equal blend of the bars above: <b>${blend.toFixed(1)}</b></p>`;
+}
+function onOffProjection(p) {
+  const shown = shownMinutes(p);
+  const mins = shown.proj || 0;
+  if (!mins || !onOffRows.length) return {};
+  let onFp = 0, onMin = 0, offFp = 0, offMin = 0;
+  onOffRows.forEach((r) => {
+    if (!samePlayer(foldName(r.teammate), foldName(p.name)) || r.team !== canonTeam(p.team)) return;
+    if (r.minOn >= 20) { onFp += r.fpOn; onMin += r.minOn; }
+    if (r.minOff >= 20) { offFp += r.fpOff; offMin += r.minOff; }
+  });
+  const on = onMin >= 40 ? (onFp / onMin) * mins : 0;
+  const off = offMin >= 40 ? (offFp / offMin) * mins : 0;
+  let vsOpp = 0;
+  const games = logsFor(p.name);
+  if (Array.isArray(games) && p.opp) {
+    const prior = games.filter((g) => g.min > 0 && (g.opp || "").toUpperCase() === canonTeam(p.opp));
+    if (prior.length) {
+      const rate = prior.reduce((s, g) => s + g.fpts, 0) / prior.reduce((s, g) => s + g.min, 0);
+      vsOpp = rate * mins;
+    }
+  }
+  return { on, off, vsOpp };
 }
 function onOffCard(p) {
   if (!logByName) ensureLogs().then(() => { const drawer = document.getElementById("playerDrawer"); if (drawer && drawer.classList.contains("open")) renderPlayerCard(p); });

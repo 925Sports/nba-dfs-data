@@ -1,1 +1,2228 @@
-{"updated": "2026-12-09T22:54:40.807377+00:00", "players": {}}
+{
+  "updated": "2026-12-09T23:03:27.807979+00:00",
+  "players": {
+    "scottie barnes": {
+      "name": "Scottie Barnes",
+      "team": "TOR",
+      "minutes": "33.8704",
+      "ownership": 0,
+      "export_id": "137784-157822",
+      "floor": "39.3",
+      "ceiling": "66.3"
+    },
+    "shai gilgeous alexander": {
+      "name": "Shai Gilgeous-Alexander",
+      "team": "OKC",
+      "minutes": "33.0762",
+      "ownership": 0,
+      "export_id": "137784-84680",
+      "floor": "35.6",
+      "ceiling": "61.5"
+    },
+    "franz wagner": {
+      "name": "Franz Wagner",
+      "team": "ORL",
+      "minutes": "33.5009",
+      "ownership": 0,
+      "export_id": "137784-157851",
+      "floor": "34.6",
+      "ceiling": "59.8"
+    },
+    "anthony davis": {
+      "name": "Anthony Davis",
+      "team": "WAS",
+      "minutes": "34.3655",
+      "ownership": 0,
+      "export_id": "137784-15755",
+      "floor": "33.2",
+      "ceiling": "60.2"
+    },
+    "karl anthony towns": {
+      "name": "Karl-Anthony Towns",
+      "team": "NYK",
+      "minutes": "34.3426",
+      "ownership": 0,
+      "export_id": "137784-58462",
+      "floor": "33.7",
+      "ceiling": "58.2"
+    },
+    "joel embiid": {
+      "name": "Joel Embiid",
+      "team": "PHI",
+      "minutes": "33.8853",
+      "ownership": 0,
+      "export_id": "137784-49111",
+      "floor": "33.7",
+      "ceiling": "58"
+    },
+    "julius randle": {
+      "name": "Julius Randle",
+      "team": "BKN",
+      "minutes": "33.7884",
+      "ownership": 0,
+      "export_id": "137784-42669",
+      "floor": "29.2",
+      "ceiling": "53"
+    },
+    "kelel ware": {
+      "name": "Kel'el Ware",
+      "team": "MIL",
+      "minutes": "34.9309",
+      "ownership": 0,
+      "export_id": "137784-203730",
+      "floor": "28.6",
+      "ceiling": "52.915"
+    },
+    "tyrese maxey": {
+      "name": "Tyrese Maxey",
+      "team": "PHI",
+      "minutes": "34.0350",
+      "ownership": 0,
+      "export_id": "137784-145331",
+      "floor": "29.4",
+      "ceiling": "51.8"
+    },
+    "jalen brunson": {
+      "name": "Jalen Brunson",
+      "team": "NYK",
+      "minutes": "33.3891",
+      "ownership": 0,
+      "export_id": "137784-84690",
+      "floor": "29.2",
+      "ceiling": "51.8"
+    },
+    "immanuel quickley": {
+      "name": "Immanuel Quickley",
+      "team": "TOR",
+      "minutes": "33.3008",
+      "ownership": 0,
+      "export_id": "137784-145348",
+      "floor": "28.2",
+      "ceiling": "51.6"
+    },
+    "lebron james": {
+      "name": "LeBron James",
+      "team": "PHI",
+      "minutes": "34.1797",
+      "ownership": 0,
+      "export_id": "137784-9488",
+      "floor": "27.5",
+      "ceiling": "49.4"
+    },
+    "tyrese haliburton": {
+      "name": "Tyrese Haliburton",
+      "team": "IND",
+      "minutes": "26.3238",
+      "ownership": 0,
+      "export_id": "137784-145337",
+      "floor": "26",
+      "ceiling": "50.1"
+    },
+    "ausar thompson": {
+      "name": "Ausar Thompson",
+      "team": "DET",
+      "minutes": "33.5200",
+      "ownership": 0,
+      "export_id": "137784-188426",
+      "floor": "25.5",
+      "ceiling": "49.1"
+    },
+    "pascal siakam": {
+      "name": "Pascal Siakam",
+      "team": "IND",
+      "minutes": "31.2433",
+      "ownership": 0,
+      "export_id": "137784-60021",
+      "floor": "25.9",
+      "ceiling": "48.3"
+    },
+    "michael porter": {
+      "name": "Michael Porter",
+      "team": "BKN",
+      "minutes": "33.8379",
+      "ownership": 0,
+      "export_id": "137784-84682",
+      "floor": "24.8",
+      "ceiling": "48.7"
+    },
+    "trae young": {
+      "name": "Trae Young",
+      "team": "WAS",
+      "minutes": "33.8353",
+      "ownership": 0,
+      "export_id": "137784-84671",
+      "floor": "25.1",
+      "ceiling": "47.8"
+    },
+    "dayron sharpe": {
+      "name": "Day'Ron Sharpe",
+      "team": "BKN",
+      "minutes": "30.7000",
+      "ownership": 0,
+      "export_id": "137784-157839",
+      "floor": "24.5",
+      "ceiling": "47.8"
+    },
+    "aj dybantsa": {
+      "name": "AJ Dybantsa",
+      "team": "WAS",
+      "minutes": "34.3842",
+      "ownership": 0,
+      "export_id": "137784-248945",
+      "floor": "23.8",
+      "ceiling": "45.9"
+    },
+    "zion williamson": {
+      "name": "Zion Williamson",
+      "team": "NOP",
+      "minutes": "31.2371",
+      "ownership": 0,
+      "export_id": "137784-110310",
+      "floor": "23.7",
+      "ceiling": "45.6"
+    },
+    "devin booker": {
+      "name": "Devin Booker",
+      "team": "PHX",
+      "minutes": "32.7087",
+      "ownership": 0,
+      "export_id": "137784-58460",
+      "floor": "23.685",
+      "ceiling": "45.3"
+    },
+    "jeremiah fears": {
+      "name": "Jeremiah Fears",
+      "team": "NOP",
+      "minutes": "30.8106",
+      "ownership": 0,
+      "export_id": "137784-228131",
+      "floor": "22.4",
+      "ceiling": "44.7"
+    },
+    "desmond bane": {
+      "name": "Desmond Bane",
+      "team": "ORL",
+      "minutes": "33.5030",
+      "ownership": 0,
+      "export_id": "137784-145334",
+      "floor": "22.485",
+      "ceiling": "44"
+    },
+    "kyshawn george": {
+      "name": "Kyshawn George",
+      "team": "WAS",
+      "minutes": "34.0005",
+      "ownership": 0,
+      "export_id": "137784-203722",
+      "floor": "22.3",
+      "ceiling": "44.4150"
+    },
+    "ajay mitchell": {
+      "name": "Ajay Mitchell",
+      "team": "OKC",
+      "minutes": "32.4830",
+      "ownership": 0,
+      "export_id": "137784-203808",
+      "floor": "23.2",
+      "ceiling": "43.5"
+    },
+    "mikel brown": {
+      "name": "Mikel Brown",
+      "team": "BKN",
+      "minutes": "31.7953",
+      "ownership": 0,
+      "export_id": "137784-248957",
+      "floor": "22",
+      "ceiling": "44"
+    },
+    "daniss jenkins": {
+      "name": "Daniss Jenkins",
+      "team": "DET",
+      "minutes": "33.4660",
+      "ownership": 0,
+      "export_id": "137784-203812",
+      "floor": "22.3",
+      "ceiling": "43.2"
+    },
+    "naz reid": {
+      "name": "Naz Reid",
+      "team": "CHA",
+      "minutes": "32.8847",
+      "ownership": 0,
+      "export_id": "137784-110995",
+      "floor": "22.3",
+      "ceiling": "43"
+    },
+    "tyler herro": {
+      "name": "Tyler Herro",
+      "team": "MIL",
+      "minutes": "31.2731",
+      "ownership": 0,
+      "export_id": "137784-110312",
+      "floor": "21.7",
+      "ceiling": "43.3"
+    },
+    "josh giddey": {
+      "name": "Josh Giddey",
+      "team": "CHI",
+      "minutes": "28.9923",
+      "ownership": 0,
+      "export_id": "137784-157905",
+      "floor": "21.5",
+      "ceiling": "43.6"
+    },
+    "isaiah joe": {
+      "name": "Isaiah Joe",
+      "team": "DET",
+      "minutes": "32.6897",
+      "ownership": 0,
+      "export_id": "137784-145330",
+      "floor": "20.5",
+      "ceiling": "43.7"
+    },
+    "jakob poeltl": {
+      "name": "Jakob Poeltl",
+      "team": "TOR",
+      "minutes": "31.3115",
+      "ownership": 0,
+      "export_id": "137784-58378",
+      "floor": "21.9",
+      "ceiling": "42.1150"
+    },
+    "brandon miller": {
+      "name": "Brandon Miller",
+      "team": "CHA",
+      "minutes": "31.7913",
+      "ownership": 0,
+      "export_id": "137784-188419",
+      "floor": "21",
+      "ceiling": "42.9"
+    },
+    "coby white": {
+      "name": "Coby White",
+      "team": "CHA",
+      "minutes": "30.3496",
+      "ownership": 0,
+      "export_id": "137784-110326",
+      "floor": "20.8",
+      "ceiling": "42.6"
+    },
+    "dejounte murray": {
+      "name": "Dejounte Murray",
+      "team": "PHX",
+      "minutes": "30.8789",
+      "ownership": 0,
+      "export_id": "137784-67708",
+      "floor": "21.5",
+      "ceiling": "41.8"
+    },
+    "isaiah hartenstein": {
+      "name": "Isaiah Hartenstein",
+      "team": "OKC",
+      "minutes": "30.8648",
+      "ownership": 0,
+      "export_id": "137784-80825",
+      "floor": "21.8",
+      "ceiling": "41.1000"
+    },
+    "andrew nembhard": {
+      "name": "Andrew Nembhard",
+      "team": "IND",
+      "minutes": "31.9488",
+      "ownership": 0,
+      "export_id": "137784-171747",
+      "floor": "21.2",
+      "ceiling": "40.6"
+    },
+    "jalen suggs": {
+      "name": "Jalen Suggs",
+      "team": "ORL",
+      "minutes": "30.8193",
+      "ownership": 0,
+      "export_id": "137784-157850",
+      "floor": "20.3",
+      "ceiling": "41.6"
+    },
+    "aday mara": {
+      "name": "Aday Mara",
+      "team": "OKC",
+      "minutes": "24.5959",
+      "ownership": 0,
+      "export_id": "137784-248962",
+      "floor": "20",
+      "ceiling": "41.5150"
+    },
+    "vj edgecombe": {
+      "name": "VJ Edgecombe",
+      "team": "PHI",
+      "minutes": "34.3700",
+      "ownership": 0,
+      "export_id": "137784-228133",
+      "floor": "21",
+      "ceiling": "40.3"
+    },
+    "ryan rollins": {
+      "name": "Ryan Rollins",
+      "team": "MIL",
+      "minutes": "30.4026",
+      "ownership": 0,
+      "export_id": "137784-171772",
+      "floor": "19.6",
+      "ceiling": "40.3"
+    },
+    "trey murphy": {
+      "name": "Trey Murphy",
+      "team": "NOP",
+      "minutes": "30.6587",
+      "ownership": 0,
+      "export_id": "137784-157847",
+      "floor": "19.385",
+      "ceiling": "40"
+    },
+    "john collins": {
+      "name": "John Collins",
+      "team": "DET",
+      "minutes": "31.0560",
+      "ownership": 0,
+      "export_id": "137784-66236",
+      "floor": "18.8",
+      "ceiling": "39.9"
+    },
+    "josh hart": {
+      "name": "Josh Hart",
+      "team": "NYK",
+      "minutes": "33.6095",
+      "ownership": 0,
+      "export_id": "137784-40562",
+      "floor": "19.5",
+      "ceiling": "38.6"
+    },
+    "jalen smith": {
+      "name": "Jalen Smith",
+      "team": "CHI",
+      "minutes": "27.4251",
+      "ownership": 0,
+      "export_id": "137784-145322",
+      "floor": "18.4",
+      "ceiling": "39.3"
+    },
+    "ivica zubac": {
+      "name": "Ivica Zubac",
+      "team": "IND",
+      "minutes": "28.4953",
+      "ownership": 0,
+      "export_id": "137784-70827",
+      "floor": "18.7",
+      "ceiling": "38.3"
+    },
+    "miles bridges": {
+      "name": "Miles Bridges",
+      "team": "PHX",
+      "minutes": "30.5188",
+      "ownership": 0,
+      "export_id": "137784-84678",
+      "floor": "18.7",
+      "ceiling": "38.1"
+    },
+    "matas buzelis": {
+      "name": "Matas Buzelis",
+      "team": "CHI",
+      "minutes": "29.6325",
+      "ownership": 0,
+      "export_id": "137784-203761",
+      "floor": "17.7",
+      "ceiling": "38.7"
+    },
+    "wendell carter": {
+      "name": "Wendell Carter",
+      "team": "ORL",
+      "minutes": "32.8450",
+      "ownership": 0,
+      "export_id": "137784-84676",
+      "floor": "18.8",
+      "ceiling": "37"
+    },
+    "goga bitadze": {
+      "name": "Goga Bitadze",
+      "team": "ORL",
+      "minutes": "27.4816",
+      "ownership": 0,
+      "export_id": "137784-110359",
+      "floor": "17.8",
+      "ceiling": "37.8"
+    },
+    "norman powell": {
+      "name": "Norman Powell",
+      "team": "CHI",
+      "minutes": "27.2348",
+      "ownership": 0,
+      "export_id": "137784-16293",
+      "floor": "17.2",
+      "ceiling": "37.9"
+    },
+    "anthony black": {
+      "name": "Anthony Black",
+      "team": "ORL",
+      "minutes": "27.8269",
+      "ownership": 0,
+      "export_id": "137784-188408",
+      "floor": "17.7",
+      "ceiling": "37"
+    },
+    "alex sarr": {
+      "name": "Alex Sarr",
+      "team": "WAS",
+      "minutes": "28.4887",
+      "ownership": 0,
+      "export_id": "137784-203764",
+      "floor": "17.4",
+      "ceiling": "37.1"
+    },
+    "moussa diabat\u00e9": {
+      "name": "Moussa Diabat\u00e9",
+      "team": "CHA",
+      "minutes": "31.4563",
+      "ownership": 0,
+      "export_id": "137784-171765",
+      "floor": "17.8",
+      "ceiling": "35.5"
+    },
+    "danny wolf": {
+      "name": "Danny Wolf",
+      "team": "BKN",
+      "minutes": "29.2384",
+      "ownership": 0,
+      "export_id": "137784-228111",
+      "floor": "16.9",
+      "ceiling": "35.5"
+    },
+    "dillon brooks": {
+      "name": "Dillon Brooks",
+      "team": "PHX",
+      "minutes": "30.7210",
+      "ownership": 0,
+      "export_id": "137784-60233",
+      "floor": "16.5",
+      "ceiling": "35.5"
+    },
+    "khaman maluach": {
+      "name": "Khaman Maluach",
+      "team": "PHX",
+      "minutes": "26.6827",
+      "ownership": 0,
+      "export_id": "137784-228130",
+      "floor": "16.6",
+      "ceiling": "35.3"
+    },
+    "collin murray boyles": {
+      "name": "Collin Murray-Boyles",
+      "team": "TOR",
+      "minutes": "23.9179",
+      "ownership": 0,
+      "export_id": "137784-228122",
+      "floor": "16.2",
+      "ceiling": "35.4"
+    },
+    "jared mccain": {
+      "name": "Jared McCain",
+      "team": "OKC",
+      "minutes": "31.9110",
+      "ownership": 0,
+      "export_id": "137784-203731",
+      "floor": "15.9",
+      "ceiling": "34.5"
+    },
+    "derik queen": {
+      "name": "Derik Queen",
+      "team": "NOP",
+      "minutes": "20.7352",
+      "ownership": 0,
+      "export_id": "137784-228132",
+      "floor": "13.8",
+      "ceiling": "35.9"
+    },
+    "grayson allen": {
+      "name": "Grayson Allen",
+      "team": "CHA",
+      "minutes": "30.2529",
+      "ownership": 0,
+      "export_id": "137784-84711",
+      "floor": "15.1",
+      "ceiling": "33.8"
+    },
+    "mikal bridges": {
+      "name": "Mikal Bridges",
+      "team": "NYK",
+      "minutes": "33.2335",
+      "ownership": 0,
+      "export_id": "137784-84670",
+      "floor": "15.7",
+      "ceiling": "33.1150"
+    },
+    "kevin huerter": {
+      "name": "Kevin Huerter",
+      "team": "DET",
+      "minutes": "29.5357",
+      "ownership": 0,
+      "export_id": "137784-84704",
+      "floor": "15.6",
+      "ceiling": "33"
+    },
+    "jaime jaquez": {
+      "name": "Jaime Jaquez",
+      "team": "MIL",
+      "minutes": "27.6142",
+      "ownership": 0,
+      "export_id": "137784-188422",
+      "floor": "15.4",
+      "ceiling": "33.4"
+    },
+    "jalen green": {
+      "name": "Jalen Green",
+      "team": "NOP",
+      "minutes": "24.4783",
+      "ownership": 0,
+      "export_id": "137784-157907",
+      "floor": "14",
+      "ceiling": "33.3"
+    },
+    "egor d\u00ebmin": {
+      "name": "Egor D\u00ebmin",
+      "team": "BKN",
+      "minutes": "23.2246",
+      "ownership": 0,
+      "export_id": "137784-228109",
+      "floor": "13.4",
+      "ceiling": "33.4"
+    },
+    "aaron nesmith": {
+      "name": "Aaron Nesmith",
+      "team": "IND",
+      "minutes": "31.8662",
+      "ownership": 0,
+      "export_id": "137784-145333",
+      "floor": "14.4",
+      "ceiling": "32.1"
+    },
+    "kyle kuzma": {
+      "name": "Kyle Kuzma",
+      "team": "MIL",
+      "minutes": "27.4210",
+      "ownership": 0,
+      "export_id": "137784-58377",
+      "floor": "14.2",
+      "ceiling": "32"
+    },
+    "saddiq bey": {
+      "name": "Saddiq Bey",
+      "team": "NOP",
+      "minutes": "25.6726",
+      "ownership": 0,
+      "export_id": "137784-145328",
+      "floor": "14.2",
+      "ceiling": "31.9"
+    },
+    "rj barrett": {
+      "name": "RJ Barrett",
+      "team": "TOR",
+      "minutes": "19.0523",
+      "ownership": 0,
+      "export_id": "137784-110357",
+      "floor": "0",
+      "ceiling": "40.4150"
+    },
+    "alex caruso": {
+      "name": "Alex Caruso",
+      "team": "OKC",
+      "minutes": "26.4537",
+      "ownership": 0,
+      "export_id": "137784-23981",
+      "floor": "13.4",
+      "ceiling": "31.1"
+    },
+    "dominick barlow": {
+      "name": "Dominick Barlow",
+      "team": "PHI",
+      "minutes": "27.3387",
+      "ownership": 0,
+      "export_id": "137784-171925",
+      "floor": "13.6",
+      "ceiling": "30.5150"
+    },
+    "yves missi": {
+      "name": "Yves Missi",
+      "team": "NOP",
+      "minutes": "21.7819",
+      "ownership": 0,
+      "export_id": "137784-203729",
+      "floor": "12.7",
+      "ceiling": "31.7"
+    },
+    "duncan robinson": {
+      "name": "Duncan Robinson",
+      "team": "DET",
+      "minutes": "32.0828",
+      "ownership": 0,
+      "export_id": "137784-85137",
+      "floor": "12.7",
+      "ceiling": "30.4"
+    },
+    "jakobe walter": {
+      "name": "Ja'Kobe Walter",
+      "team": "TOR",
+      "minutes": "31.1700",
+      "ownership": 0,
+      "export_id": "137784-203727",
+      "floor": "13",
+      "ceiling": "30.2"
+    },
+    "tre jones": {
+      "name": "Tre Jones",
+      "team": "CHI",
+      "minutes": "18.3240",
+      "ownership": 0,
+      "export_id": "137784-145323",
+      "floor": "10.5",
+      "ceiling": "32.6"
+    },
+    "collin gillespie": {
+      "name": "Collin Gillespie",
+      "team": "PHX",
+      "minutes": "24.8009",
+      "ownership": 0,
+      "export_id": "137784-171668",
+      "floor": "12.5",
+      "ceiling": "30.2"
+    },
+    "tj mcconnell": {
+      "name": "T.J. McConnell",
+      "team": "IND",
+      "minutes": "15.5237",
+      "ownership": 0,
+      "export_id": "137784-18393",
+      "floor": "6.585",
+      "ceiling": "34.7"
+    },
+    "brayden burries": {
+      "name": "Brayden Burries",
+      "team": "MIL",
+      "minutes": "21.4635",
+      "ownership": 0,
+      "export_id": "137784-248946",
+      "floor": "11.9",
+      "ceiling": "30.3"
+    },
+    "noah clowney": {
+      "name": "Noah Clowney",
+      "team": "BKN",
+      "minutes": "26.1169",
+      "ownership": 0,
+      "export_id": "137784-188431",
+      "floor": "12.5",
+      "ceiling": "29.1"
+    },
+    "kelly oubre": {
+      "name": "Kelly Oubre",
+      "team": "IND",
+      "minutes": "25.7587",
+      "ownership": 0,
+      "export_id": "137784-58153",
+      "floor": "12",
+      "ceiling": "28.9"
+    },
+    "obi toppin": {
+      "name": "Obi Toppin",
+      "team": "IND",
+      "minutes": "20.7552",
+      "ownership": 0,
+      "export_id": "137784-145339",
+      "floor": "10.7",
+      "ceiling": "30"
+    },
+    "ronald holland": {
+      "name": "Ronald Holland",
+      "team": "DET",
+      "minutes": "22.0982",
+      "ownership": 0,
+      "export_id": "137784-203762",
+      "floor": "11",
+      "ceiling": "29.6"
+    },
+    "jamal shead": {
+      "name": "Jamal Shead",
+      "team": "TOR",
+      "minutes": "21.2009",
+      "ownership": 0,
+      "export_id": "137784-203798",
+      "floor": "9.9",
+      "ceiling": "29.9"
+    },
+    "tristan da silva": {
+      "name": "Tristan da Silva",
+      "team": "ORL",
+      "minutes": "27.1654",
+      "ownership": 0,
+      "export_id": "137784-203716",
+      "floor": "11.6",
+      "ceiling": "27.4"
+    },
+    "buddy hield": {
+      "name": "Buddy Hield",
+      "team": "CHI",
+      "minutes": "22.2937",
+      "ownership": 0,
+      "export_id": "137784-23665",
+      "floor": "10.1",
+      "ceiling": "27.7"
+    },
+    "elijah harkless": {
+      "name": "Elijah Harkless",
+      "team": "DET",
+      "minutes": "16.7705",
+      "ownership": 0,
+      "export_id": "137784-213508",
+      "floor": "5.3700",
+      "ceiling": "30.4"
+    },
+    "nic claxton": {
+      "name": "Nic Claxton",
+      "team": "CHI",
+      "minutes": "18.3872",
+      "ownership": 0,
+      "export_id": "137784-110354",
+      "floor": "9.6",
+      "ceiling": "27.1"
+    },
+    "bilal coulibaly": {
+      "name": "Bilal Coulibaly",
+      "team": "WAS",
+      "minutes": "24.6102",
+      "ownership": 0,
+      "export_id": "137784-188416",
+      "floor": "10.1",
+      "ceiling": "25.8150"
+    },
+    "oso ighodaro": {
+      "name": "Oso Ighodaro",
+      "team": "PHX",
+      "minutes": "22.1107",
+      "ownership": 0,
+      "export_id": "137784-203780",
+      "floor": "10",
+      "ceiling": "26"
+    },
+    "kevin porter": {
+      "name": "Kevin Porter",
+      "team": "ORL",
+      "minutes": "13.9371",
+      "ownership": 0,
+      "export_id": "137784-110345",
+      "floor": "0",
+      "ceiling": "29.8150"
+    },
+    "jordan poole": {
+      "name": "Jordan Poole",
+      "team": "NOP",
+      "minutes": "18.8321",
+      "ownership": 0,
+      "export_id": "137784-110322",
+      "floor": "8.5",
+      "ceiling": "26.9"
+    },
+    "allen graves": {
+      "name": "Allen Graves",
+      "team": "TOR",
+      "minutes": "23.6226",
+      "ownership": 0,
+      "export_id": "137784-248959",
+      "floor": "9.6",
+      "ceiling": "25.8"
+    },
+    "kenrich williams": {
+      "name": "Kenrich Williams",
+      "team": "OKC",
+      "minutes": "23.4913",
+      "ownership": 0,
+      "export_id": "137784-85305",
+      "floor": "9.8",
+      "ceiling": "25.4"
+    },
+    "landry shamet": {
+      "name": "Landry Shamet",
+      "team": "NYK",
+      "minutes": "30.7266",
+      "ownership": 0,
+      "export_id": "137784-84724",
+      "floor": "9.885",
+      "ceiling": "24.4"
+    },
+    "ousmane dieng": {
+      "name": "Ousmane Dieng",
+      "team": "MIL",
+      "minutes": "20.1181",
+      "ownership": 0,
+      "export_id": "137784-171795",
+      "floor": "8.5",
+      "ceiling": "25.5"
+    },
+    "jordan goodwin": {
+      "name": "Jordan Goodwin",
+      "team": "PHX",
+      "minutes": "18.3118",
+      "ownership": 0,
+      "export_id": "137784-160174",
+      "floor": "7.6",
+      "ceiling": "25"
+    },
+    "herbert jones": {
+      "name": "Herbert Jones",
+      "team": "NOP",
+      "minutes": "20.7105",
+      "ownership": 0,
+      "export_id": "137784-157848",
+      "floor": "7.6",
+      "ceiling": "23.5"
+    },
+    "andre drummond": {
+      "name": "Andre Drummond",
+      "team": "NYK",
+      "minutes": "14.5964",
+      "ownership": 0,
+      "export_id": "137784-15557",
+      "floor": "0",
+      "ceiling": "26.1"
+    },
+    "keon ellis": {
+      "name": "Keon Ellis",
+      "team": "BKN",
+      "minutes": "21.8294",
+      "ownership": 0,
+      "export_id": "137784-171669",
+      "floor": "7",
+      "ceiling": "22.6"
+    },
+    "dennis schr\u00f6der": {
+      "name": "Dennis Schr\u00f6der",
+      "team": "CHA",
+      "minutes": "18.8726",
+      "ownership": 0,
+      "export_id": "137784-40201",
+      "floor": "5.8700",
+      "ceiling": "22.8"
+    },
+    "anfernee simons": {
+      "name": "Anfernee Simons",
+      "team": "PHI",
+      "minutes": "20.4741",
+      "ownership": 0,
+      "export_id": "137784-84717",
+      "floor": "6",
+      "ceiling": "22.2"
+    },
+    "grant williams": {
+      "name": "Grant Williams",
+      "team": "CHA",
+      "minutes": "19.6986",
+      "ownership": 0,
+      "export_id": "137784-110318",
+      "floor": "6.2",
+      "ceiling": "21.9"
+    },
+    "miles mcbride": {
+      "name": "Miles McBride",
+      "team": "NYK",
+      "minutes": "19.8522",
+      "ownership": 0,
+      "export_id": "137784-157824",
+      "floor": "6.385",
+      "ceiling": "21.7"
+    },
+    "kentavious caldwell pope": {
+      "name": "Kentavious Caldwell-Pope",
+      "team": "PHI",
+      "minutes": "24.6275",
+      "ownership": 0,
+      "export_id": "137784-15636",
+      "floor": "7.2",
+      "ceiling": "20.9"
+    },
+    "isaac okoro": {
+      "name": "Isaac Okoro",
+      "team": "CHI",
+      "minutes": "25.2285",
+      "ownership": 0,
+      "export_id": "137784-145341",
+      "floor": "7.1",
+      "ceiling": "20.3"
+    },
+    "trendon watford": {
+      "name": "Trendon Watford",
+      "team": "NOP",
+      "minutes": "16.0887",
+      "ownership": 0,
+      "export_id": "137784-158856",
+      "floor": "5",
+      "ceiling": "21.2"
+    },
+    "jamison battle": {
+      "name": "Jamison Battle",
+      "team": "TOR",
+      "minutes": "20.0888",
+      "ownership": 0,
+      "export_id": "137784-213367",
+      "floor": "5.6",
+      "ceiling": "19.8"
+    },
+    "mohamed diawara": {
+      "name": "Mohamed Diawara",
+      "team": "NYK",
+      "minutes": "17.5345",
+      "ownership": 0,
+      "export_id": "137784-228167",
+      "floor": "4.4",
+      "ceiling": "20.5"
+    },
+    "will riley": {
+      "name": "Will Riley",
+      "team": "WAS",
+      "minutes": "16.8296",
+      "ownership": 0,
+      "export_id": "137784-228117",
+      "floor": "4.2",
+      "ceiling": "20.1"
+    },
+    "jabari walker": {
+      "name": "Jabari Walker",
+      "team": "PHI",
+      "minutes": "14.2742",
+      "ownership": 0,
+      "export_id": "137784-171764",
+      "floor": "0",
+      "ceiling": "20.8"
+    },
+    "jose alvarado": {
+      "name": "Jose Alvarado",
+      "team": "NYK",
+      "minutes": "14.0073",
+      "ownership": 0,
+      "export_id": "137784-158373",
+      "floor": "1.6850",
+      "ceiling": "21"
+    },
+    "ryan kalkbrenner": {
+      "name": "Ryan Kalkbrenner",
+      "team": "CHA",
+      "minutes": "12.9631",
+      "ownership": 0,
+      "export_id": "137784-228147",
+      "floor": "0",
+      "ceiling": "20.1"
+    },
+    "bennett stirtz": {
+      "name": "Bennett Stirtz",
+      "team": "OKC",
+      "minutes": "16.1530",
+      "ownership": 0,
+      "export_id": "137784-248963",
+      "floor": "3",
+      "ceiling": "19.5"
+    },
+    "patrick williams": {
+      "name": "Patrick Williams",
+      "team": "CHI",
+      "minutes": "16.5306",
+      "ownership": 0,
+      "export_id": "137784-145308",
+      "floor": "3.5",
+      "ceiling": "18.8150"
+    },
+    "tre johnson": {
+      "name": "Tre Johnson",
+      "team": "WAS",
+      "minutes": "14.5929",
+      "ownership": 0,
+      "export_id": "137784-228118",
+      "floor": "0",
+      "ceiling": "19.3"
+    },
+    "nikola vu\u010devi\u0107": {
+      "name": "Nikola Vu\u010devi\u0107",
+      "team": "ORL",
+      "minutes": "9.8343",
+      "ownership": 0,
+      "export_id": "137784-14514",
+      "floor": "0",
+      "ceiling": "21.4"
+    },
+    "luke kennard": {
+      "name": "Luke Kennard",
+      "team": "PHX",
+      "minutes": "16.1507",
+      "ownership": 0,
+      "export_id": "137784-66046",
+      "floor": "3",
+      "ceiling": "17.9"
+    },
+    "sion james": {
+      "name": "Sion James",
+      "team": "CHA",
+      "minutes": "17.1892",
+      "ownership": 0,
+      "export_id": "137784-228148",
+      "floor": "3.1",
+      "ceiling": "16.7"
+    },
+    "noa essengue": {
+      "name": "Noa Essengue",
+      "team": "CHI",
+      "minutes": "11.3645",
+      "ownership": 0,
+      "export_id": "137784-228123",
+      "floor": "0",
+      "ceiling": "18.3"
+    },
+    "nate ament": {
+      "name": "Nate Ament",
+      "team": "MIL",
+      "minutes": "14.7199",
+      "ownership": 0,
+      "export_id": "137784-248947",
+      "floor": "2",
+      "ceiling": "16.9"
+    },
+    "grant nelson": {
+      "name": "Grant Nelson",
+      "team": "BKN",
+      "minutes": "10.7973",
+      "ownership": 0,
+      "export_id": "137784-241122",
+      "floor": "0",
+      "ceiling": "18.3"
+    },
+    "jarace walker": {
+      "name": "Jarace Walker",
+      "team": "IND",
+      "minutes": "9.5367",
+      "ownership": 0,
+      "export_id": "137784-188409",
+      "floor": "0",
+      "ceiling": "19"
+    },
+    "pete nance": {
+      "name": "Pete Nance",
+      "team": "MIL",
+      "minutes": "14.3246",
+      "ownership": 0,
+      "export_id": "137784-194829",
+      "floor": "1.5",
+      "ceiling": "16.3"
+    },
+    "christian anderson": {
+      "name": "Christian Anderson",
+      "team": "CHA",
+      "minutes": "10.0364",
+      "ownership": 0,
+      "export_id": "137784-248950",
+      "floor": "0",
+      "ceiling": "15.8"
+    },
+    "jalen slawson": {
+      "name": "Jalen Slawson",
+      "team": "IND",
+      "minutes": "8.0961",
+      "ownership": 0,
+      "export_id": "137784-188449",
+      "floor": "0",
+      "ceiling": "16.8"
+    },
+    "adem bona": {
+      "name": "Adem Bona",
+      "team": "PHI",
+      "minutes": "9.2196",
+      "ownership": 0,
+      "export_id": "137784-203771",
+      "floor": "0",
+      "ceiling": "17.5"
+    },
+    "micah peavy": {
+      "name": "Micah Peavy",
+      "team": "OKC",
+      "minutes": "13.2810",
+      "ownership": 0,
+      "export_id": "137784-228169",
+      "floor": "0",
+      "ceiling": "13.9"
+    },
+    "aj green": {
+      "name": "AJ Green",
+      "team": "MIL",
+      "minutes": "12.4915",
+      "ownership": 0,
+      "export_id": "137784-171672",
+      "floor": "0",
+      "ceiling": "14.3"
+    },
+    "khris middleton": {
+      "name": "Khris Middleton",
+      "team": "WAS",
+      "minutes": "10.6044",
+      "ownership": 0,
+      "export_id": "137784-16261",
+      "floor": "0",
+      "ceiling": "14.6"
+    },
+    "deandre ayton": {
+      "name": "Deandre Ayton",
+      "team": "WAS",
+      "minutes": "9.3718",
+      "ownership": 0,
+      "export_id": "137784-84673",
+      "floor": "0",
+      "ceiling": "14.5"
+    },
+    "tolu smith": {
+      "name": "Tolu Smith",
+      "team": "DET",
+      "minutes": "5.7004",
+      "ownership": 0,
+      "export_id": "137784-213259",
+      "floor": "0",
+      "ceiling": "16.4"
+    },
+    "ryan dunn": {
+      "name": "Ryan Dunn",
+      "team": "PHX",
+      "minutes": "8.2199",
+      "ownership": 0,
+      "export_id": "137784-203724",
+      "floor": "0",
+      "ceiling": "13.7"
+    },
+    "jordan hawkins": {
+      "name": "Jordan Hawkins",
+      "team": "CHI",
+      "minutes": "9.5671",
+      "ownership": 0,
+      "export_id": "137784-188421",
+      "floor": "0",
+      "ceiling": "13.1"
+    },
+    "larry nance": {
+      "name": "Larry Nance",
+      "team": "IND",
+      "minutes": "7.8773",
+      "ownership": 0,
+      "export_id": "137784-20992",
+      "floor": "0",
+      "ceiling": "12.8"
+    },
+    "james wiseman": {
+      "name": "James Wiseman",
+      "team": "NYK",
+      "minutes": "5.6945",
+      "ownership": 0,
+      "export_id": "137784-145347",
+      "floor": "0",
+      "ceiling": "13.8"
+    },
+    "jericho sims": {
+      "name": "Jericho Sims",
+      "team": "MIL",
+      "minutes": "6.6217",
+      "ownership": 0,
+      "export_id": "137784-157825",
+      "floor": "0",
+      "ceiling": "13"
+    },
+    "tidjane sala\u00fcn": {
+      "name": "Tidjane Sala\u00fcn",
+      "team": "CHA",
+      "minutes": "6.3247",
+      "ownership": 0,
+      "export_id": "137784-203766",
+      "floor": "0",
+      "ceiling": "9.9"
+    },
+    "kyle anderson": {
+      "name": "Kyle Anderson",
+      "team": "TOR",
+      "minutes": "4.1164",
+      "ownership": 0,
+      "export_id": "137784-23716",
+      "floor": "0",
+      "ceiling": "10.5150"
+    },
+    "nique clifford": {
+      "name": "Nique Clifford",
+      "team": "OKC",
+      "minutes": "5.6036",
+      "ownership": 0,
+      "export_id": "137784-228124",
+      "floor": "0",
+      "ceiling": "9.7"
+    },
+    "tyler kolek": {
+      "name": "Tyler Kolek",
+      "team": "NYK",
+      "minutes": "4.2362",
+      "ownership": 0,
+      "export_id": "137784-203789",
+      "floor": "0",
+      "ceiling": "9.8"
+    },
+    "justin edwards": {
+      "name": "Justin Edwards",
+      "team": "PHI",
+      "minutes": "5.1802",
+      "ownership": 0,
+      "export_id": "137784-203772",
+      "floor": "0",
+      "ceiling": "8.6"
+    },
+    "jevon carter": {
+      "name": "Jevon Carter",
+      "team": "ORL",
+      "minutes": "4.2908",
+      "ownership": 0,
+      "export_id": "137784-84696",
+      "floor": "0",
+      "ceiling": "9"
+    },
+    "rayan rupert": {
+      "name": "Rayan Rupert",
+      "team": "PHI",
+      "minutes": "3.8038",
+      "ownership": 0,
+      "export_id": "137784-188456",
+      "floor": "0",
+      "ceiling": "7.5"
+    },
+    "braden smith": {
+      "name": "Braden Smith",
+      "team": "IND",
+      "minutes": "4.0586",
+      "ownership": 0,
+      "export_id": "137784-249005",
+      "floor": "0",
+      "ceiling": "7.2"
+    },
+    "chaz lanier": {
+      "name": "Chaz Lanier",
+      "team": "DET",
+      "minutes": "4.8472",
+      "ownership": 0,
+      "export_id": "137784-228145",
+      "floor": "0",
+      "ceiling": "7.2"
+    },
+    "brooks barnhizer": {
+      "name": "Brooks Barnhizer",
+      "team": "OKC",
+      "minutes": "3.8599",
+      "ownership": 0,
+      "export_id": "137784-228156",
+      "floor": "0",
+      "ceiling": "6.7"
+    },
+    "zach collins": {
+      "name": "Zach Collins",
+      "team": "CHI",
+      "minutes": "3.7183",
+      "ownership": 0,
+      "export_id": "137784-80815",
+      "floor": "0",
+      "ceiling": "6"
+    },
+    "leonard miller": {
+      "name": "Leonard Miller",
+      "team": "CHI",
+      "minutes": "3.1964",
+      "ownership": 0,
+      "export_id": "137784-188452",
+      "floor": "0",
+      "ceiling": "5"
+    },
+    "bennedict mathurin": {
+      "name": "Bennedict Mathurin",
+      "team": "NOP",
+      "minutes": "0.2508",
+      "ownership": 0,
+      "export_id": "137784-171746",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "josh minott": {
+      "name": "Josh Minott",
+      "team": "BKN",
+      "minutes": "0.2565",
+      "ownership": 0,
+      "export_id": "137784-171776",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "deandre jordan": {
+      "name": "DeAndre Jordan",
+      "team": "NOP",
+      "minutes": "0.2558",
+      "ownership": 0,
+      "export_id": "137784-9561",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "kasparas jaku\u010dionis": {
+      "name": "Kasparas Jaku\u010dionis",
+      "team": "MIL",
+      "minutes": "0.1938",
+      "ownership": 0,
+      "export_id": "137784-228114",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "bub carrington": {
+      "name": "Bub Carrington",
+      "team": "WAS",
+      "minutes": "0.2203",
+      "ownership": 0,
+      "export_id": "137784-203721",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "karlo matkovi\u0107": {
+      "name": "Karlo Matkovi\u0107",
+      "team": "NOP",
+      "minutes": "0.2477",
+      "ownership": 0,
+      "export_id": "137784-171793",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "tacko fall": {
+      "name": "Tacko Fall",
+      "team": "PHI",
+      "minutes": "0.2167",
+      "ownership": 0,
+      "export_id": "137784-112710",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "duop reath": {
+      "name": "Duop Reath",
+      "team": "PHX",
+      "minutes": "0.1969",
+      "ownership": 0,
+      "export_id": "137784-194767",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "caris levert": {
+      "name": "Caris LeVert",
+      "team": "MIL",
+      "minutes": "0.1827",
+      "ownership": 0,
+      "export_id": "137784-23798",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "bryce mcgowens": {
+      "name": "Bryce McGowens",
+      "team": "NOP",
+      "minutes": "0.2551",
+      "ownership": 0,
+      "export_id": "137784-171785",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "tre mann": {
+      "name": "Tre Mann",
+      "team": "WAS",
+      "minutes": "0.2051",
+      "ownership": 0,
+      "export_id": "137784-157831",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "nate bittle": {
+      "name": "Nate Bittle",
+      "team": "TOR",
+      "minutes": "0.2189",
+      "ownership": 0,
+      "export_id": "137784-254369",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "rasheer fleming": {
+      "name": "Rasheer Fleming",
+      "team": "PHX",
+      "minutes": "0.1852",
+      "ownership": 0,
+      "export_id": "137784-228173",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jay huff": {
+      "name": "Jay Huff",
+      "team": "IND",
+      "minutes": "0.2237",
+      "ownership": 0,
+      "export_id": "137784-159097",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "caleb love": {
+      "name": "Caleb Love",
+      "team": "PHI",
+      "minutes": "0.2143",
+      "ownership": 0,
+      "export_id": "137784-228180",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "labaron philon": {
+      "name": "Labaron Philon",
+      "team": "PHI",
+      "minutes": "0.2159",
+      "ownership": 0,
+      "export_id": "137784-248944",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "koa peat": {
+      "name": "Koa Peat",
+      "team": "PHX",
+      "minutes": "0.1732",
+      "ownership": 0,
+      "export_id": "137784-248934",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "terance mann": {
+      "name": "Terance Mann",
+      "team": "BKN",
+      "minutes": "0.2561",
+      "ownership": 0,
+      "export_id": "137784-110315",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jase richardson": {
+      "name": "Jase Richardson",
+      "team": "ORL",
+      "minutes": "0.2597",
+      "ownership": 0,
+      "export_id": "137784-228128",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "pac\u00f4me dadiet": {
+      "name": "Pac\u00f4me Dadiet",
+      "team": "NYK",
+      "minutes": "0.2305",
+      "ownership": 0,
+      "export_id": "137784-203760",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jamaree bouyea": {
+      "name": "Jamaree Bouyea",
+      "team": "PHX",
+      "minutes": "0.1500",
+      "ownership": 0,
+      "export_id": "137784-171679",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "anthony gill": {
+      "name": "Anthony Gill",
+      "team": "WAS",
+      "minutes": "0.1456",
+      "ownership": 0,
+      "export_id": "137784-145548",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "alijah martin": {
+      "name": "Alijah Martin",
+      "team": "TOR",
+      "minutes": "0.2194",
+      "ownership": 0,
+      "export_id": "137784-228155",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "tyler nickel": {
+      "name": "Tyler Nickel",
+      "team": "NYK",
+      "minutes": "0.2289",
+      "ownership": 0,
+      "export_id": "137784-248985",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "reece beekman": {
+      "name": "Reece Beekman",
+      "team": "WAS",
+      "minutes": "0.1284",
+      "ownership": 0,
+      "export_id": "137784-203794",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "tyler bilodeau": {
+      "name": "Tyler Bilodeau",
+      "team": "BKN",
+      "minutes": "0.1742",
+      "ownership": 0,
+      "export_id": "137784-249009",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jamal cain": {
+      "name": "Jamal Cain",
+      "team": "ORL",
+      "minutes": "0.2598",
+      "ownership": 0,
+      "export_id": "137784-180555",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jaden akins": {
+      "name": "Jaden Akins",
+      "team": "NYK",
+      "minutes": "0.1455",
+      "ownership": 0,
+      "export_id": "137784-254356",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "drew timme": {
+      "name": "Drew Timme",
+      "team": "PHX",
+      "minutes": "0.1201",
+      "ownership": 0,
+      "export_id": "137784-188862",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "bogoljub markovi\u0107": {
+      "name": "Bogoljub Markovi\u0107",
+      "team": "MIL",
+      "minutes": "0.1077",
+      "ownership": 0,
+      "export_id": "137784-228149",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "dalton knecht": {
+      "name": "Dalton Knecht",
+      "team": "NYK",
+      "minutes": "0.1475",
+      "ownership": 0,
+      "export_id": "137784-203717",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "pat spencer": {
+      "name": "Pat Spencer",
+      "team": "PHX",
+      "minutes": "0.1005",
+      "ownership": 0,
+      "export_id": "137784-174501",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "alex morales": {
+      "name": "Alex Morales",
+      "team": "ORL",
+      "minutes": "0.1712",
+      "ownership": 0,
+      "export_id": "137784-194881",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "kam jones": {
+      "name": "Kam Jones",
+      "team": "MIL",
+      "minutes": "0.0935",
+      "ownership": 0,
+      "export_id": "137784-228161",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "kobe brown": {
+      "name": "Kobe Brown",
+      "team": "IND",
+      "minutes": "0.1528",
+      "ownership": 0,
+      "export_id": "137784-188418",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "nikola topi\u0107": {
+      "name": "Nikola Topi\u0107",
+      "team": "OKC",
+      "minutes": "0.1284",
+      "ownership": 0,
+      "export_id": "137784-203763",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "royce oneale": {
+      "name": "Royce O'Neale",
+      "team": "CHA",
+      "minutes": "0.1555",
+      "ownership": 0,
+      "export_id": "137784-18338",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "ebuka okorie": {
+      "name": "Ebuka Okorie",
+      "team": "DET",
+      "minutes": "0.1335",
+      "ownership": 0,
+      "export_id": "137784-248953",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "isaac jones": {
+      "name": "Isaac Jones",
+      "team": "DET",
+      "minutes": "0.1350",
+      "ownership": 0,
+      "export_id": "137784-203785",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "john ukomadu": {
+      "name": "John Ukomadu",
+      "team": "WAS",
+      "minutes": "0.0774",
+      "ownership": 0,
+      "export_id": "137784-254401",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "gary trent": {
+      "name": "Gary Trent",
+      "team": "MIL",
+      "minutes": "0.0760",
+      "ownership": 0,
+      "export_id": "137784-84695",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "cormac ryan": {
+      "name": "Cormac Ryan",
+      "team": "MIL",
+      "minutes": "0.0551",
+      "ownership": 0,
+      "export_id": "137784-213216",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "josh dix": {
+      "name": "Josh Dix",
+      "team": "OKC",
+      "minutes": "0.1281",
+      "ownership": 0,
+      "export_id": "137784-249007",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "cade cunningham": {
+      "name": "Cade Cunningham",
+      "team": "DET",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-157808",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jaylen brown": {
+      "name": "Jaylen Brown",
+      "team": "PHI",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-67026",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "paolo banchero": {
+      "name": "Paolo Banchero",
+      "team": "ORL",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-171770",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "kawhi leonard": {
+      "name": "Kawhi Leonard",
+      "team": "TOR",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-14513",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "og anunoby": {
+      "name": "OG Anunoby",
+      "team": "NYK",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-68090",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "caleb wilson": {
+      "name": "Caleb Wilson",
+      "team": "CHI",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-248960",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "paul reed": {
+      "name": "Paul Reed",
+      "team": "DET",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-145329",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jalen duren": {
+      "name": "Jalen Duren",
+      "team": "DET",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-171779",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "kon knueppel": {
+      "name": "Kon Knueppel",
+      "team": "CHA",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-228135",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "dean wade": {
+      "name": "Dean Wade",
+      "team": "PHI",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-110883",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "javonte green": {
+      "name": "Javonte Green",
+      "team": "DET",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-112709",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "moritz wagner": {
+      "name": "Moritz Wagner",
+      "team": "BKN",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-84714",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jaylin williams": {
+      "name": "Jaylin Williams",
+      "team": "OKC",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-171758",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jaylin sellers": {
+      "name": "Jaylin Sellers",
+      "team": "CHI",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-249033",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "dailyn swain": {
+      "name": "Dailyn Swain",
+      "team": "CHI",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-248961",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "ariel hukporti": {
+      "name": "Ariel Hukporti",
+      "team": "PHI",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-203787",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "pj hall": {
+      "name": "PJ Hall",
+      "team": "CHA",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-203790",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "kevin mccullar": {
+      "name": "Kevin McCullar",
+      "team": "TOR",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-203788",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "taurean prince": {
+      "name": "Taurean Prince",
+      "team": "DET",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-23572",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "malachi smith": {
+      "name": "Malachi Smith",
+      "team": "TOR",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-197659",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "colin castleton": {
+      "name": "Colin Castleton",
+      "team": "ORL",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-189468",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "trayce jackson davis": {
+      "name": "Trayce Jackson-Davis",
+      "team": "TOR",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-188450",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "tristan vukcevic": {
+      "name": "Tristan Vukcevic",
+      "team": "WAS",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-188451",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "quenton jackson": {
+      "name": "Quenton Jackson",
+      "team": "IND",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-179762",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "chaney johnson": {
+      "name": "Chaney Johnson",
+      "team": "BKN",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-233066",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "hannes steinbach": {
+      "name": "Hannes Steinbach",
+      "team": "CHA",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-248949",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "joshua jefferson": {
+      "name": "Joshua Jefferson",
+      "team": "BKN",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-248958",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "justin champagnie": {
+      "name": "Justin Champagnie",
+      "team": "WAS",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-158855",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "ugonna onyenso": {
+      "name": "Ugonna Onyenso",
+      "team": "DET",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-248986",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "izaiyah nelson": {
+      "name": "Izaiyah Nelson",
+      "team": "ORL",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-248984",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "malik dia": {
+      "name": "Malik Dia",
+      "team": "NOP",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-253087",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jordan clarkson": {
+      "name": "Jordan Clarkson",
+      "team": "NYK",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-20640",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "tobe awaka": {
+      "name": "Tobe Awaka",
+      "team": "CHI",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-248999",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jaden bradley": {
+      "name": "Jaden Bradley",
+      "team": "TOR",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-249013",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jaron pierre": {
+      "name": "Jaron Pierre",
+      "team": "NOP",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-249012",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "felix okpara": {
+      "name": "Felix Okpara",
+      "team": "WAS",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-249018",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "julian reese": {
+      "name": "Julian Reese",
+      "team": "NOP",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-233180",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "chet holmgren": {
+      "name": "Chet Holmgren",
+      "team": "OKC",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-171759",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jalen williams": {
+      "name": "Jalen Williams",
+      "team": "OKC",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-171760",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "mark williams": {
+      "name": "Mark Williams",
+      "team": "PHX",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-171786",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "drake powell": {
+      "name": "Drake Powell",
+      "team": "BKN",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-228107",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "nolan traore": {
+      "name": "Nolan Traore",
+      "team": "BKN",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-228110",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "ben saraf": {
+      "name": "Ben Saraf",
+      "team": "BKN",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-228108",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "thomas sorber": {
+      "name": "Thomas Sorber",
+      "team": "OKC",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-228112",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "liam mcneeley": {
+      "name": "Liam McNeeley",
+      "team": "CHA",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-228134",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "kylan boswell": {
+      "name": "Kylan Boswell",
+      "team": "CHA",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-249143",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "michael ajayi": {
+      "name": "Michael Ajayi",
+      "team": "CHA",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-249144",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jamir watkins": {
+      "name": "Jamir Watkins",
+      "team": "WAS",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-228163",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "noah penda": {
+      "name": "Noah Penda",
+      "team": "ORL",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-228164",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "myles turner": {
+      "name": "Myles Turner",
+      "team": "MIL",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-58253",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "jonathan isaac": {
+      "name": "Jonathan Isaac",
+      "team": "ORL",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-80811",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "aj johnson": {
+      "name": "AJ Johnson",
+      "team": "NOP",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-203765",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "ben sheppard": {
+      "name": "Ben Sheppard",
+      "team": "IND",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-188410",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "cason wallace": {
+      "name": "Cason Wallace",
+      "team": "OKC",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-188415",
+      "floor": "0",
+      "ceiling": "0"
+    },
+    "johnny furphy": {
+      "name": "Johnny Furphy",
+      "team": "IND",
+      "minutes": "0",
+      "ownership": 0,
+      "export_id": "137784-203773",
+      "floor": "0",
+      "ceiling": "0"
+    }
+  }
+}

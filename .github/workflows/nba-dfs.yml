@@ -37,58 +37,77 @@ jobs:
         run: |
           python3 - << 'EOF'
           import os, json, urllib.request
-          from datetime import datetime, timezone
+          from datetime import datetime, timezone, timedelta
 
           key = os.environ.get("STAT_API_KEY")
           if not key:
               print("No STAT_API_KEY")
               exit(0)
 
-          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-
           def get(url):
-              req = urllib.request.Request(url, headers={"Authorization": f"ApiKey {key}"})
+              req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}"})
               with urllib.request.urlopen(req) as r:
                   return json.load(r)
 
-          try:
-              slates = get(f"https://api.stat-api.com/api/v1/dfs/slates?league=NBA&date={today}&limit=5")
+          # Try today, then tomorrow
+          dates = [
+              datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+              (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
+          ]
+
+          slate_id = None
+          for d in dates:
+              slates = get(f"https://api.stat-api.com/api/v1/dfs/slates?league=NBA&date={d}&limit=20")
               slate_list = slates.get("slates") or []
-              if not slate_list:
-                  print("No slate today")
-                  open("stat_api_nba.json", "w").write(json.dumps({"updated": datetime.now(timezone.utc).isoformat(), "players": {}}))
-              else:
-                  slate_id = slate_list[0]["id"]
-                  proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=200")
-                  players = proj.get("player_stats") or proj.get("projections") or []
+              # Prefer the main classic slate
+              for s in slate_list:
+                  if s.get("main") and s.get("game_type") == "classic":
+                      slate_id = s["id"]
+                      break
+              if slate_id:
+                  break
+              # Fallback to first classic
+              for s in slate_list:
+                  if s.get("game_type") == "classic":
+                      slate_id = s["id"]
+                      break
+              if slate_id:
+                  break
 
-                  out = {"updated": datetime.now(timezone.utc).isoformat(), "players": {}}
-                  for p in players:
-                      name = (p.get("player") or {}).get("name") or p.get("name") or ""
-                      if not name:
-                          continue
-                      minutes = p.get("minutes_mean") or (p.get("opportunity") or {}).get("minutes_mean") or 0
-                      ownership = (p.get("ownership") or {}).get("ownership_pct") or p.get("ownership_pct") or 0
-                      export_id = p.get("operator_player_export_id") or p.get("export_id") or ""
-                      floor = p.get("floor") or 0
-                      ceiling = p.get("ceiling") or 0
+          if not slate_id:
+              print("No suitable slate found")
+              open("stat_api_nba.json", "w").write(json.dumps({"updated": datetime.now(timezone.utc).isoformat(), "players": {}}))
+          else:
+              proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=300")
+              players = proj.get("projections") or []
 
-                      key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
-                      out["players"][key_name] = {
-                          "name": name,
-                          "team": (p.get("player") or {}).get("team") or p.get("team") or "",
-                          "minutes": minutes,
-                          "ownership": ownership,
-                          "export_id": export_id,
-                          "floor": floor,
-                          "ceiling": ceiling
-                      }
+              out = {"updated": datetime.now(timezone.utc).isoformat(), "players": {}}
+              for p in players:
+                  pl = p.get("player") or {}
+                  name = pl.get("name") or ""
+                  if not name:
+                      continue
+                  opp = p.get("opportunity") or {}
+                  minutes = opp.get("minutes_mean") or 0
+                  ownership = (p.get("ownership") or {}).get("ownership_pct") or 0
+                  export_id = pl.get("operator_player_export_id") or ""
+                  floor = (p.get("projection") or {}).get("floor") or 0
+                  ceiling = (p.get("projection") or {}).get("ceiling") or 0
 
-                  with open("stat_api_nba.json", "w") as f:
-                      json.dump(out, f, indent=2)
-                  print(f"Wrote {len(out['players'])} players")
-          except Exception as e:
-              print("STAT-API error:", e)
+                  key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
+                  out["players"][key_name] = {
+                      "name": name,
+                      "team": pl.get("team") or "",
+                      "minutes": minutes,
+                      "ownership": ownership,
+                      "export_id": export_id,
+                      "floor": floor,
+                      "ceiling": ceiling
+                  }
+
+              with open("stat_api_nba.json", "w") as f:
+                  json.dump(out, f, indent=2)
+              print(f"Wrote {len(out['players'])} players from slate {slate_id}")
           EOF
 
       - name: Commit and push
@@ -103,7 +122,6 @@ jobs:
           git commit -m "nba slate refresh $(date -u +%F)" || true
           for i in 1 2 3 4 5; do
             git pull --rebase origin main || true
-            # If rebase hit a conflict on the json, take ours and continue
             if [ -f stat_api_nba.json ] && grep -q '<<<<<<<' stat_api_nba.json; then
               git checkout --ours stat_api_nba.json
               git add stat_api_nba.json

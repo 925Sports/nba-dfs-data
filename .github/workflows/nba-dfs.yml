@@ -49,65 +49,65 @@ jobs:
               with urllib.request.urlopen(req) as r:
                   return json.load(r)
 
-          # Try today, then tomorrow
-          dates = [
-              datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-              (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
-          ]
-
-          slate_id = None
-          for d in dates:
-              slates = get(f"https://api.stat-api.com/api/v1/dfs/slates?league=NBA&date={d}&limit=20")
+          def get_main_classic_slate(date_str):
+              slates = get(f"https://api.stat-api.com/api/v1/dfs/slates?league=NBA&date={date_str}&limit=20")
               slate_list = slates.get("slates") or []
-              # Prefer the main classic slate
               for s in slate_list:
                   if s.get("main") and s.get("game_type") == "classic":
-                      slate_id = s["id"]
-                      break
-              if slate_id:
-                  break
-              # Fallback to first classic
+                      return s["id"]
               for s in slate_list:
                   if s.get("game_type") == "classic":
-                      slate_id = s["id"]
-                      break
-              if slate_id:
-                  break
+                      return s["id"]
+              return None
 
-          if not slate_id:
-              print("No suitable slate found")
-              open("stat_api_nba.json", "w").write(json.dumps({"updated": datetime.now(timezone.utc).isoformat(), "players": {}}))
-          else:
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          tomorrow = (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
+
+          out = {"updated": datetime.now(timezone.utc).isoformat(), "players": {}}
+
+          for d in [today, tomorrow]:
+              slate_id = get_main_classic_slate(d)
+              if not slate_id:
+                  print(f"No classic slate for {d}")
+                  continue
+              print(f"Pulling slate {slate_id} for {d}")
               proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=300")
               players = proj.get("projections") or []
-
-              out = {"updated": datetime.now(timezone.utc).isoformat(), "players": {}}
               for p in players:
                   pl = p.get("player") or {}
                   name = pl.get("name") or ""
                   if not name:
                       continue
                   opp = p.get("opportunity") or {}
-                  minutes = opp.get("minutes_mean") or 0
+                  proj_block = p.get("projection") or {}
+                  breakdown = p.get("breakdown") or {}
                   ownership = (p.get("ownership") or {}).get("ownership_pct") or 0
-                  export_id = pl.get("operator_player_export_id") or ""
-                  floor = (p.get("projection") or {}).get("floor") or 0
-                  ceiling = (p.get("projection") or {}).get("ceiling") or 0
 
                   key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
                   out["players"][key_name] = {
                       "name": name,
                       "team": pl.get("team") or "",
-                      "minutes": minutes,
+                      "position": pl.get("position") or "",
+                      "opponent": pl.get("opponent") or "",
+                      "minutes": opp.get("minutes_mean") or 0,
+                      "minutes_p10": opp.get("minutes_p10") or 0,
+                      "minutes_p90": opp.get("minutes_p90") or 0,
+                      "play_probability": opp.get("play_probability") or 0,
+                      "start_probability": opp.get("start_probability") or 0,
                       "ownership": ownership,
-                      "export_id": export_id,
-                      "floor": floor,
-                      "ceiling": ceiling
+                      "export_id": pl.get("operator_player_export_id") or "",
+                      "fantasy_pts": proj_block.get("fantasy_pts") or 0,
+                      "floor": proj_block.get("floor") or 0,
+                      "ceiling": proj_block.get("ceiling") or 0,
+                      "pts": breakdown.get("pts") or 0,
+                      "reb": breakdown.get("reb") or 0,
+                      "ast": breakdown.get("ast") or 0,
+                      "slate_date": d
                   }
 
-              with open("stat_api_nba.json", "w") as f:
-                  json.dump(out, f, indent=2)
-              print(f"Wrote {len(out['players'])} players from slate {slate_id}")
+          with open("stat_api_nba.json", "w") as f:
+              json.dump(out, f, indent=2)
+          print(f"Wrote {len(out['players'])} total players")
           EOF
 
       - name: Commit and push

@@ -2,7 +2,7 @@ name: NBA DraftKings
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "7,37 * * * *"          # ~every 30 min, off the top of the hour
   workflow_dispatch:
 
 permissions:
@@ -31,11 +31,71 @@ jobs:
       - name: Fetch FanDuel NBA projections
         run: python fetch_fanduel_nba.py
 
+      - name: Pull STAT-API projections
+        env:
+          STAT_API_KEY: ${{ secrets.STAT_API_KEY }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, urllib.request
+          from datetime import datetime, timezone
+
+          key = os.environ.get("STAT_API_KEY")
+          if not key:
+              print("No STAT_API_KEY")
+              exit(0)
+
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+          def get(url):
+              req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}"})
+              with urllib.request.urlopen(req) as r:
+                  return json.load(r)
+
+          try:
+              slates = get(f"https://api.stat-api.com/api/v1/dfs/slates?league=NBA&date={today}&limit=5")
+              slate_list = slates.get("slates") or []
+              if not slate_list:
+                  print("No slate today")
+                  open("stat_api_nba.json", "w").write(json.dumps({"updated": datetime.now(timezone.utc).isoformat(), "players": {}}))
+              else:
+                  slate_id = slate_list[0]["id"]
+                  proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=200")
+                  players = proj.get("player_stats") or proj.get("projections") or []
+
+                  out = {"updated": datetime.now(timezone.utc).isoformat(), "players": {}}
+                  for p in players:
+                      name = (p.get("player") or {}).get("name") or p.get("name") or ""
+                      if not name:
+                          continue
+                      minutes = p.get("minutes_mean") or (p.get("opportunity") or {}).get("minutes_mean") or 0
+                      ownership = (p.get("ownership") or {}).get("ownership_pct") or p.get("ownership_pct") or 0
+                      export_id = p.get("operator_player_export_id") or p.get("export_id") or ""
+                      floor = p.get("floor") or 0
+                      ceiling = p.get("ceiling") or 0
+
+                      key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
+                      out["players"][key_name] = {
+                          "name": name,
+                          "team": (p.get("player") or {}).get("team") or p.get("team") or "",
+                          "minutes": minutes,
+                          "ownership": ownership,
+                          "export_id": export_id,
+                          "floor": floor,
+                          "ceiling": ceiling
+                      }
+
+                  with open("stat_api_nba.json", "w") as f:
+                      json.dump(out, f, indent=2)
+                  print(f"Wrote {len(out['players'])} players")
+          except Exception as e:
+              print("STAT-API error:", e)
+          EOF
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add drafttable.csv players.csv fanduel_nba_projections.json || true
+          git add drafttable.csv players.csv fanduel_nba_projections.json stat_api_nba.json || true
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0

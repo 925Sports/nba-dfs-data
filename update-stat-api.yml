@@ -1,0 +1,75 @@
+name: Update STAT-API NBA
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'               # ~every 30 min
+    - cron: '2,17,32,47 21-23 * * *'      # every 15 min evening (UTC)
+  workflow_dispatch:
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull STAT-API projections
+        env:
+          STAT_API_KEY: ${{ secrets.STAT_API_KEY }}
+        run: |
+          python3 - << 'EOF'
+          import os, json, urllib.request
+          from datetime import datetime, timezone
+
+          key = os.environ["STAT_API_KEY"]
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+          def get(url):
+              req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}"})
+              with urllib.request.urlopen(req) as r:
+                  return json.load(r)
+
+          slates = get(f"https://api.stat-api.com/api/v1/dfs/slates?league=NBA&date={today}&limit=5")
+          slate_list = slates.get("slates") or []
+          if not slate_list:
+              print("No slate today")
+              open("stat_api_nba.json", "w").write(json.dumps({"updated": datetime.now(timezone.utc).isoformat(), "players": {}}))
+              exit(0)
+
+          slate_id = slate_list[0]["id"]
+          proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=200")
+          players = proj.get("player_stats") or proj.get("projections") or []
+
+          out = {"updated": datetime.now(timezone.utc).isoformat(), "players": {}}
+          for p in players:
+              name = (p.get("player") or {}).get("name") or p.get("name") or ""
+              if not name:
+                  continue
+              minutes = p.get("minutes_mean") or (p.get("opportunity") or {}).get("minutes_mean") or 0
+              ownership = (p.get("ownership") or {}).get("ownership_pct") or p.get("ownership_pct") or 0
+              export_id = p.get("operator_player_export_id") or p.get("export_id") or ""
+              floor = p.get("floor") or 0
+              ceiling = p.get("ceiling") or 0
+
+              key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
+              out["players"][key_name] = {
+                  "name": name,
+                  "team": (p.get("player") or {}).get("team") or p.get("team") or "",
+                  "minutes": minutes,
+                  "ownership": ownership,
+                  "export_id": export_id,
+                  "floor": floor,
+                  "ceiling": ceiling
+              }
+
+          with open("stat_api_nba.json", "w") as f:
+              json.dump(out, f, indent=2)
+          print(f"Wrote {len(out['players'])} players")
+          EOF
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add stat_api_nba.json
+          git diff --staged --quiet || git commit -m "stat-api nba refresh"
+          git push

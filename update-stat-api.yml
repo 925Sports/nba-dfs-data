@@ -1,16 +1,35 @@
-name: Update STAT-API NBA
+name: NBA DraftKings
 
 on:
   schedule:
-    - cron: '7,37 * * * *'               # ~every 30 min
-    - cron: '2,17,32,47 21-23 * * *'      # every 15 min evening (UTC)
+    - cron: "7,37 * * * *"          # ~every 30 min, off the top of the hour
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-dk-refresh
+  cancel-in-progress: false
+
 jobs:
-  update:
+  dk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+
+      - name: Fetch DraftKings slate
+        run: python fetch_draftkings.py
+
+      - name: Fetch FanDuel NBA projections
+        run: python fetch_fanduel_nba.py
 
       - name: Pull STAT-API projections
         env:
@@ -20,56 +39,71 @@ jobs:
           import os, json, urllib.request
           from datetime import datetime, timezone
 
-          key = os.environ["STAT_API_KEY"]
+          key = os.environ.get("STAT_API_KEY")
+          if not key:
+              print("No STAT_API_KEY")
+              exit(0)
+
           today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
           def get(url):
-              req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}"})
+              req = urllib.request.Request(url, headers={"Authorization": f"ApiKey {key}"})
               with urllib.request.urlopen(req) as r:
                   return json.load(r)
 
-          slates = get(f"https://api.stat-api.com/api/v1/dfs/slates?league=NBA&date={today}&limit=5")
-          slate_list = slates.get("slates") or []
-          if not slate_list:
-              print("No slate today")
-              open("stat_api_nba.json", "w").write(json.dumps({"updated": datetime.now(timezone.utc).isoformat(), "players": {}}))
-              exit(0)
+          try:
+              slates = get(f"https://api.stat-api.com/api/v1/dfs/slates?league=NBA&date={today}&limit=5")
+              slate_list = slates.get("slates") or []
+              if not slate_list:
+                  print("No slate today")
+                  open("stat_api_nba.json", "w").write(json.dumps({"updated": datetime.now(timezone.utc).isoformat(), "players": {}}))
+              else:
+                  slate_id = slate_list[0]["id"]
+                  proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=200")
+                  players = proj.get("player_stats") or proj.get("projections") or []
 
-          slate_id = slate_list[0]["id"]
-          proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=200")
-          players = proj.get("player_stats") or proj.get("projections") or []
+                  out = {"updated": datetime.now(timezone.utc).isoformat(), "players": {}}
+                  for p in players:
+                      name = (p.get("player") or {}).get("name") or p.get("name") or ""
+                      if not name:
+                          continue
+                      minutes = p.get("minutes_mean") or (p.get("opportunity") or {}).get("minutes_mean") or 0
+                      ownership = (p.get("ownership") or {}).get("ownership_pct") or p.get("ownership_pct") or 0
+                      export_id = p.get("operator_player_export_id") or p.get("export_id") or ""
+                      floor = p.get("floor") or 0
+                      ceiling = p.get("ceiling") or 0
 
-          out = {"updated": datetime.now(timezone.utc).isoformat(), "players": {}}
-          for p in players:
-              name = (p.get("player") or {}).get("name") or p.get("name") or ""
-              if not name:
-                  continue
-              minutes = p.get("minutes_mean") or (p.get("opportunity") or {}).get("minutes_mean") or 0
-              ownership = (p.get("ownership") or {}).get("ownership_pct") or p.get("ownership_pct") or 0
-              export_id = p.get("operator_player_export_id") or p.get("export_id") or ""
-              floor = p.get("floor") or 0
-              ceiling = p.get("ceiling") or 0
+                      key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
+                      out["players"][key_name] = {
+                          "name": name,
+                          "team": (p.get("player") or {}).get("team") or p.get("team") or "",
+                          "minutes": minutes,
+                          "ownership": ownership,
+                          "export_id": export_id,
+                          "floor": floor,
+                          "ceiling": ceiling
+                      }
 
-              key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
-              out["players"][key_name] = {
-                  "name": name,
-                  "team": (p.get("player") or {}).get("team") or p.get("team") or "",
-                  "minutes": minutes,
-                  "ownership": ownership,
-                  "export_id": export_id,
-                  "floor": floor,
-                  "ceiling": ceiling
-              }
-
-          with open("stat_api_nba.json", "w") as f:
-              json.dump(out, f, indent=2)
-          print(f"Wrote {len(out['players'])} players")
+                  with open("stat_api_nba.json", "w") as f:
+                      json.dump(out, f, indent=2)
+                  print(f"Wrote {len(out['players'])} players")
+          except Exception as e:
+              print("STAT-API error:", e)
           EOF
 
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add stat_api_nba.json
-          git diff --staged --quiet || git commit -m "stat-api nba refresh"
-          git push
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add drafttable.csv players.csv fanduel_nba_projections.json stat_api_nba.json || true
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "nba slate refresh $(date -u +%F)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            echo "Push rejected, retry $i"
+            sleep 5
+          done
+          exit 1

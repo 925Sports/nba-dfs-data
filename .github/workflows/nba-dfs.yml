@@ -55,20 +55,20 @@ jobs:
 
           def to_pct(val):
               if val is None or val == "":
-                  return 0
+                  return 0.0
               try:
                   v = float(val)
-                  return v * 100 if v <= 1 else v
+                  return v * 100.0 if v <= 1.0 else v
               except:
-                  return 0
+                  return 0.0
 
-          def site_from_op(op):
+          def site_code(op):
               op = (op or "").lower()
-              if "draftkings" in op or op == "dk":
+              if "draftkings" in op:
                   return "dk"
-              if "fanduel" in op or op == "fd":
+              if "fanduel" in op:
                   return "fd"
-              return op[:2] or "xx"
+              return ""
 
           today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
           tomorrow = (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
@@ -87,12 +87,12 @@ jobs:
                   proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=300")
                   players = proj if isinstance(proj, list) else (proj.get("projections") or proj.get("player_stats") or [])
 
-                  contests_resp = get(f"https://api.stat-api.com/api/v1/dfs/contests?slate_id={slate_id}&limit=40")
+                  contests_resp = get(f"https://api.stat-api.com/api/v1/dfs/contests?slate_id={slate_id}&limit=50")
                   contest_list = contests_resp.get("contests") or []
                   contest_list.sort(key=lambda c: c.get("prize_pool") or 0, reverse=True)
 
                   ownership_map = {}
-                  for contest in contest_list[:10]:
+                  for contest in contest_list:
                       cid = contest.get("id")
                       try:
                           cproj = get(f"https://api.stat-api.com/api/v1/dfs/contests/{cid}/projections?limit=300")
@@ -102,8 +102,11 @@ jobs:
                           if not cplayers:
                               continue
 
-                          op = cproj.get("contest", {}).get("operator") or ""
-                          site = site_from_op(op)
+                          op = (cproj.get("contest") or {}).get("operator") or ""
+                          site = site_code(op)
+                          if not site:
+                              continue
+
                           ct = contest.get("contest_type")
                           kind = "gpp" if ct == 0 else "cash" if ct == 1 else None
                           if not kind:

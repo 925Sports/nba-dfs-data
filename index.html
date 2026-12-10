@@ -398,12 +398,6 @@ tr.swapped-row td.swap { color:var(--aqua); font-weight:600; }
   .app-header { align-items:flex-start; }
 }
 .lev-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; }
-
-.min-blue { color: #60a5fa; font-weight: 700; }
-.min-green { color: #34d399; font-weight: 700; }
-.min-yellow { color: #fbbf24; font-weight: 700; }
-.min-red { color: #f87171; font-weight: 700; }
-
 </style>
 </head>
 <body>
@@ -3091,27 +3085,8 @@ function renderOnOff() {
   }
   bindNames(table);
 }
-
-function minConfidenceClass(p) {
-  const sa = statApiPlayers[normalizeName(p.name)] || {};
-  const mean = +sa.minutes || p.minutes || 0;
-  const p10 = +sa.minutes_p10 || mean * 0.85;
-  const p90 = +sa.minutes_p90 || mean * 1.15;
-  const band = p90 - p10;
-  const recent = p.minAvg || mean;
-  if (mean > recent * 1.15 && band < 8) return "min-blue";
-  if (mean >= recent * 0.9 && band < 10) return "min-green";
-  if (band < 14) return "min-yellow";
-  return "min-red";
-}
-
 function projPane(p) {
   const onoff = onOffProjection(p);
-  const sa = statApiPlayers[normalizeName(p.name)] || {};
-  const floor = +sa.floor || 0;
-  const ceil = +sa.ceiling || 0;
-  const saFp = +sa.fantasy_pts || 0;
-
   const sources = [
     ["Projection", p.baseProj || p.proj || 0],
     ["Average", p.avgProj || 0],
@@ -3121,9 +3096,6 @@ function projPane(p) {
     ["On court", onoff.on || 0],
     ["Off court", onoff.off || 0],
     ["Vs opp", onoff.vsOpp || 0],
-    ["STAT-API", saFp],
-    ["Floor", floor],
-    ["Ceiling", ceil],
   ].filter(([, v]) => v > 0);
   if (!sources.length) return `<p class="note">No projection sources for this player yet.</p>`;
   const max = Math.max(...sources.map(([, v]) => v), 1);
@@ -3137,12 +3109,8 @@ function projPane(p) {
       <div style="font-size:0.68rem; color:var(--muted); text-align:center; line-height:1.15;">${label}</div>
     </div>`;
   }).join("");
-  const vals = sources.map(([, v]) => v).sort((a, b) => a - b);
-  const trimmed = vals.length > 2 ? vals.slice(1, -1) : vals;
-  const blend = trimmed.length ? trimmed.reduce((s, v) => s + v, 0) / trimmed.length : 0;
-  return `<p class="note">Projection is the number the optimizer uses. Average is his rate times minutes. On court and Off court are his fantasy points per minute with and without teammates, times his projected minutes. Vs opp is his rate in prior games against this opponent, times those minutes. STAT-API, Floor, and Ceiling come from the latest STAT-API slate.</p>
-    <div style="display:flex; gap:0.4rem; align-items:flex-end; margin:0.6rem 0 0.4rem;">${bars}</div>
-    <p class="note">Blended average (outliers removed): <b>${blend.toFixed(1)}</b></p>`; Average is his rate times minutes. On court and Off court are his fantasy points per minute with and without teammates, times his projected minutes. Vs opp is his rate in prior games against this opponent, times those minutes.</p>
+  const blend = sources.reduce((s, [, v]) => s + v, 0) / sources.length;
+  return `<p class="note">Projection is the number the optimizer uses. Average is his rate times minutes. On court and Off court are his fantasy points per minute with and without teammates, times his projected minutes. Vs opp is his rate in prior games against this opponent, times those minutes.</p>
     <div style="display:flex; gap:0.4rem; align-items:flex-end; margin:0.6rem 0 0.4rem;">${bars}</div>
     <p class="note">Equal blend of the bars above: <b>${blend.toFixed(1)}</b></p>`;
 }
@@ -3267,7 +3235,7 @@ async function loadOddsFallback() {
 }
 
 async function loadData() {
-  await loadStatApi();
+  loadStatApi(); // non-blocking
   const status = document.getElementById("status");
   loadDvpSheet();
   const onOffPromise = loadOnOff();
@@ -7633,12 +7601,17 @@ let statApiPlayers = {};
 
 async function loadStatApi() {
   try {
-    const res = await fetch(STAT_API_URL);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    const res = await fetch(STAT_API_URL, { signal: controller.signal });
+    clearTimeout(timeout);
+    if (!res.ok) throw new Error("HTTP " + res.status);
     const json = await res.json();
     statApiPlayers = json.players || {};
     console.log("STAT-API players loaded:", Object.keys(statApiPlayers).length);
   } catch (e) {
-    console.warn("STAT-API load failed", e);
+    console.warn("STAT-API load failed (non-blocking):", e);
+    statApiPlayers = {};
   }
 }
 

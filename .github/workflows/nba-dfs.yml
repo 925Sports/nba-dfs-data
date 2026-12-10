@@ -74,15 +74,13 @@ jobs:
               operator = slate.get("operator") or ""
               print(f"Pulling slate {slate_id} ({operator}) for {d}")
 
-              # Base projections
               proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=300")
               players = proj if isinstance(proj, list) else (proj.get("projections") or proj.get("player_stats") or [])
 
-              # Contest ownership (GPP + Cash)
               contests = get(f"https://api.stat-api.com/api/v1/dfs/contests?slate_id={slate_id}&limit=30")
               contest_list = contests.get("contests") or []
-              gpp_contest = next((c for c in contest_list if (c.get("contest_type") or "").lower() == "gpp"), None)
-              cash_contest = next((c for c in contest_list if (c.get("contest_type") or "").lower() in ("cash", "doubleup", "50/50")), None)
+              gpp_contest = next((c for c in contest_list if str(c.get("contest_type") or "").lower() == "gpp"), None)
+              cash_contest = next((c for c in contest_list if str(c.get("contest_type") or "").lower() in ("cash", "doubleup", "50/50")), None)
 
               ownership_map = {}
               for label, contest in [("gpp", gpp_contest), ("cash", cash_contest)]:
@@ -109,7 +107,6 @@ jobs:
                   except Exception as e:
                       print(f"Contest {label} failed:", e)
 
-              # Merge into players
               for p in players:
                   if not isinstance(p, dict):
                       continue

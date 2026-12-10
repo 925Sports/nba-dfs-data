@@ -62,6 +62,14 @@ jobs:
               except:
                   return 0
 
+          def site_from_op(op):
+              op = (op or "").lower()
+              if "draftkings" in op or op == "dk":
+                  return "dk"
+              if "fanduel" in op or op == "fd":
+                  return "fd"
+              return op[:2] or "xx"
+
           today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
           tomorrow = (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
 
@@ -74,20 +82,17 @@ jobs:
                   if game_type not in ("classic", "showdown", "single_game"):
                       continue
                   slate_id = slate.get("id")
-                  operator = (slate.get("operator") or "").lower()
-                  print(f"Slate {slate_id} | {operator} | {game_type} | {d}")
+                  print(f"Slate {slate_id} | {game_type} | {d}")
 
                   proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=300")
                   players = proj if isinstance(proj, list) else (proj.get("projections") or proj.get("player_stats") or [])
 
-                  contests_resp = get(f"https://api.stat-api.com/api/v1/dfs/contests?slate_id={slate_id}&limit=30")
+                  contests_resp = get(f"https://api.stat-api.com/api/v1/dfs/contests?slate_id={slate_id}&limit=40")
                   contest_list = contests_resp.get("contests") or []
-
-                  # Sort by prize pool so we prefer larger contests
                   contest_list.sort(key=lambda c: c.get("prize_pool") or 0, reverse=True)
 
                   ownership_map = {}
-                  for contest in contest_list[:8]:
+                  for contest in contest_list[:10]:
                       cid = contest.get("id")
                       try:
                           cproj = get(f"https://api.stat-api.com/api/v1/dfs/contests/{cid}/projections?limit=300")
@@ -97,14 +102,13 @@ jobs:
                           if not cplayers:
                               continue
 
-                          # Operator from contest response if slate is empty
-                          op = (cproj.get("contest", {}).get("operator") or operator or "").lower()
+                          op = cproj.get("contest", {}).get("operator") or ""
+                          site = site_from_op(op)
                           ct = contest.get("contest_type")
                           kind = "gpp" if ct == 0 else "cash" if ct == 1 else None
-                          if not kind or not op:
+                          if not kind:
                               continue
 
-                          site = "dk" if "draftkings" in op else "fd" if "fanduel" in op else op[:2]
                           label = f"{kind}_{site}"
 
                           for cp in cplayers:
@@ -148,7 +152,6 @@ jobs:
                           "position": pl.get("position") or "",
                           "opponent": pl.get("opponent") or "",
                           "slate_date": d,
-                          "operator": operator,
                           "game_type": game_type,
                       })
 

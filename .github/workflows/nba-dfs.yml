@@ -54,14 +54,14 @@ jobs:
               return data.get("slates") or []
 
           def pick_contest(contests, kind):
-              # kind: "gpp" or "cash"
+              # contest_type: 0 = GPP/Tournament, 1 = Cash
               filtered = []
               for c in contests:
-                  ct = str(c.get("contest_type") or "").lower()
+                  ct = c.get("contest_type")
                   name = str(c.get("name") or "").lower()
-                  if kind == "gpp" and ("gpp" in ct or "tournament" in name or "gpp" in name):
+                  if kind == "gpp" and (ct == 0 or "gpp" in name or "tournament" in name):
                       filtered.append(c)
-                  if kind == "cash" and ("cash" in ct or "double" in name or "50/50" in name or "h2h" in name):
+                  if kind == "cash" and (ct == 1 or "cash" in name or "double" in name or "50/50" in name):
                       filtered.append(c)
               if not filtered:
                   return None
@@ -82,15 +82,16 @@ jobs:
                   operator = (slate.get("operator") or "").lower()
                   print(f"Slate {slate_id} | {operator} | {game_type} | {d}")
 
-                  # Base projections
                   proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=300")
                   players = proj if isinstance(proj, list) else (proj.get("projections") or proj.get("player_stats") or [])
 
-                  # Contests for ownership
                   contests_resp = get(f"https://api.stat-api.com/api/v1/dfs/contests?slate_id={slate_id}&limit=40")
                   contest_list = contests_resp.get("contests") or []
+                  print("Contests found:", len(contest_list))
+
                   gpp = pick_contest(contest_list, "gpp")
                   cash = pick_contest(contest_list, "cash")
+                  print("Using GPP:", gpp.get("id") if gpp else None, "Cash:", cash.get("id") if cash else None)
 
                   ownership_map = {}
                   for label, contest in [("gpp", gpp), ("cash", cash)]:
@@ -109,22 +110,22 @@ jobs:
                               key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
                               own_obj = cp.get("ownership") or {}
                               own = 0
+                              cpt = 0
+                              flex = 0
                               if isinstance(own_obj, dict):
                                   own = own_obj.get("ownership_pct") or own_obj.get("projected_ownership") or 0
-                                  if own and own < 1:
-                                      own = own * 100
-                              cpt = own_obj.get("captain_ownership") or 0 if isinstance(own_obj, dict) else 0
-                              flex = own_obj.get("flex_ownership") or 0 if isinstance(own_obj, dict) else 0
-                              if cpt and cpt < 1: cpt *= 100
-                              if flex and flex < 1: flex *= 100
+                                  cpt = own_obj.get("captain_ownership") or 0
+                                  flex = own_obj.get("flex_ownership") or 0
+                                  if own and own < 1: own *= 100
+                                  if cpt and cpt < 1: cpt *= 100
+                                  if flex and flex < 1: flex *= 100
                               ownership_map.setdefault(key_name, {}).setdefault(label, {})
                               ownership_map[key_name][label]["own"] = own
                               ownership_map[key_name][label]["cpt"] = cpt
                               ownership_map[key_name][label]["flex"] = flex
                       except Exception as e:
-                          print(f"Contest {label} failed for {slate_id}:", e)
+                          print(f"Contest {label} failed:", e)
 
-                  # Merge players
                   for p in players:
                       if not isinstance(p, dict):
                           continue

@@ -53,20 +53,6 @@ jobs:
               data = get(f"https://api.stat-api.com/api/v1/dfs/slates?league=NBA&date={date_str}&limit=50")
               return data.get("slates") or []
 
-          def pick_contest(contests, kind):
-              # contest_type: 0 = GPP/Tournament, 1 = Cash
-              filtered = []
-              for c in contests:
-                  ct = c.get("contest_type")
-                  name = str(c.get("name") or "").lower()
-                  if kind == "gpp" and (ct == 0 or "gpp" in name or "tournament" in name):
-                      filtered.append(c)
-                  if kind == "cash" and (ct == 1 or "cash" in name or "double" in name or "50/50" in name):
-                      filtered.append(c)
-              if not filtered:
-                  return None
-              return max(filtered, key=lambda x: x.get("prize_pool") or x.get("max_entries") or 0)
-
           today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
           tomorrow = (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
 
@@ -80,25 +66,26 @@ jobs:
                       continue
                   slate_id = slate.get("id")
                   operator = (slate.get("operator") or "").lower()
-                  print(f"Slate {slate_id} | {operator} | {game_type} | {d}")
+                  print(f"\n=== Slate {slate_id} | {operator} | {game_type} | {d} ===")
 
                   proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=300")
                   players = proj if isinstance(proj, list) else (proj.get("projections") or proj.get("player_stats") or [])
 
-                  contests_resp = get(f"https://api.stat-api.com/api/v1/dfs/contests?slate_id={slate_id}&limit=40")
+                  contests_resp = get(f"https://api.stat-api.com/api/v1/dfs/contests?slate_id={slate_id}&limit=15")
                   contest_list = contests_resp.get("contests") or []
-                  print("Contests found:", len(contest_list))
+                  print("CONTESTS FOUND:", len(contest_list))
+                  if contest_list:
+                      print("FIRST CONTEST KEYS:", list(contest_list[0].keys()))
+                      print("FIRST CONTEST:", json.dumps(contest_list[0], indent=2)[:800])
 
-                  gpp = pick_contest(contest_list, "gpp")
-                  cash = pick_contest(contest_list, "cash")
-                  print("Using GPP:", gpp.get("id") if gpp else None, "Cash:", cash.get("id") if cash else None)
-
+                  # Grab first two contests for ownership test
                   ownership_map = {}
-                  for label, contest in [("gpp", gpp), ("cash", cash)]:
-                      if not contest:
-                          continue
+                  for idx, contest in enumerate(contest_list[:2]):
+                      cid = contest.get("id")
+                      print(f"Trying contest {cid}")
                       try:
-                          cproj = get(f"https://api.stat-api.com/api/v1/dfs/contests/{contest['id']}/projections?limit=300")
+                          cproj = get(f"https://api.stat-api.com/api/v1/dfs/contests/{cid}/projections?limit=3")
+                          print("CONTEST PROJ SAMPLE:", json.dumps(cproj, indent=2)[:1000])
                           cplayers = cproj if isinstance(cproj, list) else (cproj.get("projections") or cproj.get("player_stats") or [])
                           for cp in cplayers:
                               if not isinstance(cp, dict):
@@ -109,22 +96,15 @@ jobs:
                                   continue
                               key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
                               own_obj = cp.get("ownership") or {}
+                              print(f"  {name} ownership object:", own_obj)
                               own = 0
-                              cpt = 0
-                              flex = 0
                               if isinstance(own_obj, dict):
                                   own = own_obj.get("ownership_pct") or own_obj.get("projected_ownership") or 0
-                                  cpt = own_obj.get("captain_ownership") or 0
-                                  flex = own_obj.get("flex_ownership") or 0
-                                  if own and own < 1: own *= 100
-                                  if cpt and cpt < 1: cpt *= 100
-                                  if flex and flex < 1: flex *= 100
-                              ownership_map.setdefault(key_name, {}).setdefault(label, {})
-                              ownership_map[key_name][label]["own"] = own
-                              ownership_map[key_name][label]["cpt"] = cpt
-                              ownership_map[key_name][label]["flex"] = flex
+                                  if own and own < 1:
+                                      own = own * 100
+                              ownership_map.setdefault(key_name, {})[f"contest_{idx}"] = own
                       except Exception as e:
-                          print(f"Contest {label} failed:", e)
+                          print("Contest failed:", e)
 
                   for p in players:
                       if not isinstance(p, dict):
@@ -153,17 +133,12 @@ jobs:
                           "ceiling": (p.get("projection") or {}).get("ceiling") or 0,
                           "salary": pl.get("salary") or 0,
                           "export_id": pl.get("operator_player_export_id") or "",
-                          "ownership_gpp": owns.get("gpp", {}).get("own", 0),
-                          "ownership_cash": owns.get("cash", {}).get("own", 0),
-                          "ownership_cpt_gpp": owns.get("gpp", {}).get("cpt", 0),
-                          "ownership_flex_gpp": owns.get("gpp", {}).get("flex", 0),
-                          "ownership_cpt_cash": owns.get("cash", {}).get("cpt", 0),
-                          "ownership_flex_cash": owns.get("cash", {}).get("flex", 0),
+                          "ownership_test": owns,
                       })
 
           with open("stat_api_nba.json", "w") as f:
               json.dump(out, f, indent=2)
-          print(f"Wrote {len(out['players'])} total players")
+          print(f"\nWrote {len(out['players'])} total players")
           EOF
 
       - name: Commit and push

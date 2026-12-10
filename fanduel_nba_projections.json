@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T21:54:26.070561Z",
+  "updated": "2026-12-10T22:09:36.889008Z",
   "slates": [
     {
       "slateId": "1067681",
@@ -50,12 +50,12 @@
       "count": 33
     }
   ],
-  "playerCount": 370,
+  "playerCount": 369,
   "players": {
     "kyle anderson": {
       "info": {
         "player": "Kyle Anderson",
-        "position": "",
+        "position": "PF",
         "team": "TOR",
         "opp": "",
         "slateId": "1067681",
@@ -85,7 +85,7 @@
     "jakob poeltl": {
       "info": {
         "player": "Jakob Poeltl",
-        "position": "",
+        "position": "C",
         "team": "TOR",
         "opp": "",
         "slateId": "1067681",
@@ -115,7 +115,7 @@
     "caris levert": {
       "info": {
         "player": "Caris LeVert",
-        "position": "",
+        "position": "SF",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -145,7 +145,7 @@
     "kyle kuzma": {
       "info": {
         "player": "Kyle Kuzma",
-        "position": "",
+        "position": "SF",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -175,7 +175,7 @@
     "gary trent jr.": {
       "info": {
         "player": "Gary Trent Jr.",
-        "position": "",
+        "position": "SG",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -205,7 +205,7 @@
     "rj barrett": {
       "info": {
         "player": "RJ Barrett",
-        "position": "",
+        "position": "SG",
         "team": "TOR",
         "opp": "",
         "slateId": "1067681",
@@ -235,7 +235,7 @@
     "tyler herro": {
       "info": {
         "player": "Tyler Herro",
-        "position": "",
+        "position": "SG",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -265,7 +265,7 @@
     "immanuel quickley": {
       "info": {
         "player": "Immanuel Quickley",
-        "position": "",
+        "position": "PG",
         "team": "TOR",
         "opp": "",
         "slateId": "1067681",
@@ -295,7 +295,7 @@
     "scottie barnes": {
       "info": {
         "player": "Scottie Barnes",
-        "position": "",
+        "position": "PF",
         "team": "TOR",
         "opp": "",
         "slateId": "1067681",
@@ -325,7 +325,7 @@
     "jericho sims": {
       "info": {
         "player": "Jericho Sims",
-        "position": "",
+        "position": "C",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -355,7 +355,7 @@
     "ousmane dieng": {
       "info": {
         "player": "Ousmane Dieng",
-        "position": "",
+        "position": "SF",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -385,7 +385,7 @@
     "ryan rollins": {
       "info": {
         "player": "Ryan Rollins",
-        "position": "",
+        "position": "PG",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -415,7 +415,7 @@
     "a.j. green": {
       "info": {
         "player": "A.J. Green",
-        "position": "",
+        "position": "SG",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -445,7 +445,7 @@
     "jaime jaquez jr.": {
       "info": {
         "player": "Jaime Jaquez Jr.",
-        "position": "",
+        "position": "SF",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -505,7 +505,7 @@
     "pete nance": {
       "info": {
         "player": "Pete Nance",
-        "position": "",
+        "position": "PF",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -535,7 +535,7 @@
     "kel'el ware": {
       "info": {
         "player": "Kel'el Ware",
-        "position": "",
+        "position": "C",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -565,7 +565,7 @@
     "ja'kobe walter": {
       "info": {
         "player": "Ja'Kobe Walter",
-        "position": "",
+        "position": "SG",
         "team": "TOR",
         "opp": "",
         "slateId": "1067681",
@@ -595,7 +595,7 @@
     "jamal shead": {
       "info": {
         "player": "Jamal Shead",
-        "position": "",
+        "position": "PG",
         "team": "TOR",
         "opp": "",
         "slateId": "1067681",
@@ -625,7 +625,7 @@
     "jamison battle": {
       "info": {
         "player": "Jamison Battle",
-        "position": "",
+        "position": "SF",
         "team": "TOR",
         "opp": "",
         "slateId": "1067681",
@@ -655,7 +655,7 @@
     "collin murray-boyles": {
       "info": {
         "player": "Collin Murray-Boyles",
-        "position": "",
+        "position": "PF",
         "team": "TOR",
         "opp": "",
         "slateId": "1067681",
@@ -685,7 +685,7 @@
     "kasparas jakucionis": {
       "info": {
         "player": "Kasparas Jakucionis",
-        "position": "",
+        "position": "SG",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -715,7 +715,7 @@
     "kam jones": {
       "info": {
         "player": "Kam Jones",
-        "position": "",
+        "position": "PG",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -745,7 +745,7 @@
     "alijah martin": {
       "info": {
         "player": "Alijah Martin",
-        "position": "",
+        "position": "SG",
         "team": "TOR",
         "opp": "",
         "slateId": "1067681",
@@ -775,7 +775,7 @@
     "cormac ryan": {
       "info": {
         "player": "Cormac Ryan",
-        "position": "",
+        "position": "SG",
         "team": "MIL",
         "opp": "",
         "slateId": "1067681",
@@ -895,7 +895,7 @@
     "jaden bradley": {
       "info": {
         "player": "Jaden Bradley",
-        "position": "",
+        "position": "PG",
         "team": "TOR",
         "opp": "",
         "slateId": "1067681",
@@ -955,7 +955,7 @@
     "kyrie irving": {
       "info": {
         "player": "Kyrie Irving",
-        "position": "",
+        "position": "PG",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -985,7 +985,7 @@
     "robert williams": {
       "info": {
         "player": "Robert Williams",
-        "position": "",
+        "position": "C",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1015,7 +1015,7 @@
     "ja morant": {
       "info": {
         "player": "Ja Morant",
-        "position": "",
+        "position": "PG",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1045,7 +1045,7 @@
     "pj washington": {
       "info": {
         "player": "PJ Washington",
-        "position": "",
+        "position": "PF",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1075,7 +1075,7 @@
     "daniel gafford": {
       "info": {
         "player": "Daniel Gafford",
-        "position": "",
+        "position": "C",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1105,7 +1105,7 @@
     "caleb martin": {
       "info": {
         "player": "Caleb Martin",
-        "position": "",
+        "position": "SG",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1135,7 +1135,7 @@
     "deni avdija": {
       "info": {
         "player": "Deni Avdija",
-        "position": "",
+        "position": "PF",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1165,7 +1165,7 @@
     "naji marshall": {
       "info": {
         "player": "Naji Marshall",
-        "position": "",
+        "position": "SF",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1195,7 +1195,7 @@
     "santi aldama": {
       "info": {
         "player": "Santi Aldama",
-        "position": "",
+        "position": "PF",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1225,7 +1225,7 @@
     "micah potter": {
       "info": {
         "player": "Micah Potter",
-        "position": "",
+        "position": "PF",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1285,7 +1285,7 @@
     "max christie": {
       "info": {
         "player": "Max Christie",
-        "position": "",
+        "position": "SG",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1315,7 +1315,7 @@
     "scoot henderson": {
       "info": {
         "player": "Scoot Henderson",
-        "position": "",
+        "position": "PG",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1345,7 +1345,7 @@
     "jett howard": {
       "info": {
         "player": "Jett Howard",
-        "position": "",
+        "position": "SF",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1375,7 +1375,7 @@
     "marcus sasser": {
       "info": {
         "player": "Marcus Sasser",
-        "position": "",
+        "position": "PG",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1405,7 +1405,7 @@
     "sidy cissoko": {
       "info": {
         "player": "Sidy Cissoko",
-        "position": "",
+        "position": "SF",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1435,7 +1435,7 @@
     "toumani camara": {
       "info": {
         "player": "Toumani Camara",
-        "position": "",
+        "position": "SF",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1465,7 +1465,7 @@
     "zaccharie risacher": {
       "info": {
         "player": "Zaccharie Risacher",
-        "position": "",
+        "position": "SF",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1495,7 +1495,7 @@
     "donovan clingan": {
       "info": {
         "player": "Donovan Clingan",
-        "position": "",
+        "position": "C",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1525,7 +1525,7 @@
     "branden carlson": {
       "info": {
         "player": "Branden Carlson",
-        "position": "",
+        "position": "C",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1555,7 +1555,7 @@
     "cooper flagg": {
       "info": {
         "player": "Cooper Flagg",
-        "position": "",
+        "position": "SF",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1585,7 +1585,7 @@
     "walter clayton jr.": {
       "info": {
         "player": "Walter Clayton Jr.",
-        "position": "",
+        "position": "PG",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1615,7 +1615,7 @@
     "yang hansen": {
       "info": {
         "player": "Yang Hansen",
-        "position": "",
+        "position": "C",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1645,7 +1645,7 @@
     "chris youngblood": {
       "info": {
         "player": "Chris Youngblood",
-        "position": "",
+        "position": "SG",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1675,7 +1675,7 @@
     "moussa cisse": {
       "info": {
         "player": "Moussa Cisse",
-        "position": "",
+        "position": "C",
         "team": "DAL",
         "opp": "",
         "slateId": "1067681",
@@ -1705,7 +1705,7 @@
     "john tonje": {
       "info": {
         "player": "John Tonje",
-        "position": "",
+        "position": "SG",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1765,7 +1765,7 @@
     "jayson kent": {
       "info": {
         "player": "Jayson Kent",
-        "position": "",
+        "position": "SF",
         "team": "POR",
         "opp": "",
         "slateId": "1067681",
@@ -1855,7 +1855,7 @@
     "lebron james": {
       "info": {
         "player": "LeBron James",
-        "position": "",
+        "position": "PF",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -1885,7 +1885,7 @@
     "kentavious caldwell-pope": {
       "info": {
         "player": "Kentavious Caldwell-Pope",
-        "position": "",
+        "position": "SG",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -1915,7 +1915,7 @@
     "joel embiid": {
       "info": {
         "player": "Joel Embiid",
-        "position": "",
+        "position": "C",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -1975,7 +1975,7 @@
     "john collins": {
       "info": {
         "player": "John Collins",
-        "position": "",
+        "position": "PF",
         "team": "DET",
         "opp": "",
         "slateId": "1067675",
@@ -2005,7 +2005,7 @@
     "anfernee simons": {
       "info": {
         "player": "Anfernee Simons",
-        "position": "",
+        "position": "SG",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -2035,7 +2035,7 @@
     "kevin huerter": {
       "info": {
         "player": "Kevin Huerter",
-        "position": "",
+        "position": "SG",
         "team": "DET",
         "opp": "",
         "slateId": "1067675",
@@ -2065,7 +2065,7 @@
     "duncan robinson": {
       "info": {
         "player": "Duncan Robinson",
-        "position": "",
+        "position": "SG",
         "team": "DET",
         "opp": "",
         "slateId": "1067675",
@@ -2095,7 +2095,7 @@
     "tacko fall": {
       "info": {
         "player": "Tacko Fall",
-        "position": "",
+        "position": "C",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -2125,7 +2125,7 @@
     "tyrese maxey": {
       "info": {
         "player": "Tyrese Maxey",
-        "position": "",
+        "position": "PG",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -2155,7 +2155,7 @@
     "isaiah joe": {
       "info": {
         "player": "Isaiah Joe",
-        "position": "",
+        "position": "SG",
         "team": "DET",
         "opp": "",
         "slateId": "1067675",
@@ -2185,7 +2185,7 @@
     "jabari walker": {
       "info": {
         "player": "Jabari Walker",
-        "position": "",
+        "position": "PF",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -2215,7 +2215,7 @@
     "dominick barlow": {
       "info": {
         "player": "Dominick Barlow",
-        "position": "",
+        "position": "PF",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -2245,7 +2245,7 @@
     "ausar thompson": {
       "info": {
         "player": "Ausar Thompson",
-        "position": "",
+        "position": "SF",
         "team": "DET",
         "opp": "",
         "slateId": "1067675",
@@ -2275,7 +2275,7 @@
     "rayan rupert": {
       "info": {
         "player": "Rayan Rupert",
-        "position": "",
+        "position": "SG",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -2305,7 +2305,7 @@
     "ron holland ii": {
       "info": {
         "player": "Ron Holland II",
-        "position": "",
+        "position": "SF",
         "team": "DET",
         "opp": "",
         "slateId": "1067675",
@@ -2335,7 +2335,7 @@
     "adem bona": {
       "info": {
         "player": "Adem Bona",
-        "position": "",
+        "position": "C",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -2365,7 +2365,7 @@
     "daniss jenkins": {
       "info": {
         "player": "Daniss Jenkins",
-        "position": "",
+        "position": "PG",
         "team": "DET",
         "opp": "",
         "slateId": "1067675",
@@ -2395,7 +2395,7 @@
     "isaac jones": {
       "info": {
         "player": "Isaac Jones",
-        "position": "",
+        "position": "PF",
         "team": "DET",
         "opp": "",
         "slateId": "1067675",
@@ -2425,7 +2425,7 @@
     "justin edwards": {
       "info": {
         "player": "Justin Edwards",
-        "position": "",
+        "position": "SF",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -2455,7 +2455,7 @@
     "elijah harkless": {
       "info": {
         "player": "Elijah Harkless",
-        "position": "",
+        "position": "SG",
         "team": "DET",
         "opp": "",
         "slateId": "1067675",
@@ -2485,7 +2485,7 @@
     "tolu smith": {
       "info": {
         "player": "Tolu Smith",
-        "position": "",
+        "position": "PF",
         "team": "DET",
         "opp": "",
         "slateId": "1067675",
@@ -2515,7 +2515,7 @@
     "vj edgecombe": {
       "info": {
         "player": "VJ Edgecombe",
-        "position": "",
+        "position": "SG",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -2545,7 +2545,7 @@
     "chaz lanier": {
       "info": {
         "player": "Chaz Lanier",
-        "position": "",
+        "position": "SG",
         "team": "DET",
         "opp": "",
         "slateId": "1067675",
@@ -2575,7 +2575,7 @@
     "caleb love": {
       "info": {
         "player": "Caleb Love",
-        "position": "",
+        "position": "SG",
         "team": "PHI",
         "opp": "",
         "slateId": "1067675",
@@ -2665,7 +2665,7 @@
     "james harden": {
       "info": {
         "player": "James Harden",
-        "position": "",
+        "position": "PG",
         "team": "CLE",
         "opp": "",
         "slateId": "1067659",
@@ -2695,7 +2695,7 @@
     "klay thompson": {
       "info": {
         "player": "Klay Thompson",
-        "position": "",
+        "position": "SG",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -2725,7 +2725,7 @@
     "giannis antetokounmpo": {
       "info": {
         "player": "Giannis Antetokounmpo",
-        "position": "",
+        "position": "PF",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -2755,7 +2755,7 @@
     "tim hardaway jr.": {
       "info": {
         "player": "Tim Hardaway Jr.",
-        "position": "",
+        "position": "SG",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -2785,7 +2785,7 @@
     "andrew wiggins": {
       "info": {
         "player": "Andrew Wiggins",
-        "position": "",
+        "position": "SF",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -2815,7 +2815,7 @@
     "mario hezonja": {
       "info": {
         "player": "Mario Hezonja",
-        "position": "",
+        "position": "SF",
         "team": "CLE",
         "opp": "",
         "slateId": "1067659",
@@ -2845,7 +2845,7 @@
     "bobby portis": {
       "info": {
         "player": "Bobby Portis",
-        "position": "",
+        "position": "C",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -2875,7 +2875,7 @@
     "donovan mitchell": {
       "info": {
         "player": "Donovan Mitchell",
-        "position": "",
+        "position": "SG",
         "team": "CLE",
         "opp": "",
         "slateId": "1067659",
@@ -2905,7 +2905,7 @@
     "bam adebayo": {
       "info": {
         "player": "Bam Adebayo",
-        "position": "",
+        "position": "C",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -2935,7 +2935,7 @@
     "jarrett allen": {
       "info": {
         "player": "Jarrett Allen",
-        "position": "",
+        "position": "C",
         "team": "CLE",
         "opp": "",
         "slateId": "1067659",
@@ -2965,7 +2965,7 @@
     "thomas bryant": {
       "info": {
         "player": "Thomas Bryant",
-        "position": "",
+        "position": "C",
         "team": "CLE",
         "opp": "",
         "slateId": "1067659",
@@ -2995,7 +2995,7 @@
     "sam merrill": {
       "info": {
         "player": "Sam Merrill",
-        "position": "",
+        "position": "SG",
         "team": "CLE",
         "opp": "",
         "slateId": "1067659",
@@ -3025,7 +3025,7 @@
     "evan mobley": {
       "info": {
         "player": "Evan Mobley",
-        "position": "",
+        "position": "PF",
         "team": "CLE",
         "opp": "",
         "slateId": "1067659",
@@ -3055,7 +3055,7 @@
     "davion mitchell": {
       "info": {
         "player": "Davion Mitchell",
-        "position": "",
+        "position": "PG",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -3085,7 +3085,7 @@
     "nikola jovic": {
       "info": {
         "player": "Nikola Jovic",
-        "position": "",
+        "position": "PF",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -3115,7 +3115,7 @@
     "peyton watson": {
       "info": {
         "player": "Peyton Watson",
-        "position": "",
+        "position": "SF",
         "team": "CLE",
         "opp": "",
         "slateId": "1067659",
@@ -3175,7 +3175,7 @@
     "simone fontecchio": {
       "info": {
         "player": "Simone Fontecchio",
-        "position": "",
+        "position": "PF",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -3205,7 +3205,7 @@
     "dru smith": {
       "info": {
         "player": "Dru Smith",
-        "position": "",
+        "position": "PG",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -3235,7 +3235,7 @@
     "jaylon tyson": {
       "info": {
         "player": "Jaylon Tyson",
-        "position": "",
+        "position": "SF",
         "team": "CLE",
         "opp": "",
         "slateId": "1067659",
@@ -3265,7 +3265,7 @@
     "pelle larsson": {
       "info": {
         "player": "Pelle Larsson",
-        "position": "",
+        "position": "SG",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -3325,7 +3325,7 @@
     "keshad johnson": {
       "info": {
         "player": "Keshad Johnson",
-        "position": "",
+        "position": "SF",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -3355,7 +3355,7 @@
     "tyrese proctor": {
       "info": {
         "player": "Tyrese Proctor",
-        "position": "",
+        "position": "PG",
         "team": "CLE",
         "opp": "",
         "slateId": "1067659",
@@ -3385,7 +3385,7 @@
     "myron gardner": {
       "info": {
         "player": "Myron Gardner",
-        "position": "",
+        "position": "SF",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -3415,7 +3415,7 @@
     "vladislav goldin": {
       "info": {
         "player": "Vladislav Goldin",
-        "position": "",
+        "position": "C",
         "team": "MIA",
         "opp": "",
         "slateId": "1067659",
@@ -3595,7 +3595,7 @@
     "deandre jordan": {
       "info": {
         "player": "DeAndre Jordan",
-        "position": "",
+        "position": "C",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -3625,7 +3625,7 @@
     "julius randle": {
       "info": {
         "player": "Julius Randle",
-        "position": "",
+        "position": "PF",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -3638,8 +3638,8 @@
       },
       "stats": {
         "min": 34.5,
-        "fpts": 38.3,
-        "pts": 20.8,
+        "fpts": 38.1,
+        "pts": 20.6,
         "reb": 6.8,
         "ast": 5.3,
         "stl": 1.1,
@@ -3655,7 +3655,7 @@
     "michael porter jr.": {
       "info": {
         "player": "Michael Porter Jr.",
-        "position": "",
+        "position": "SF",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -3668,8 +3668,8 @@
       },
       "stats": {
         "min": 34.5,
-        "fpts": 38.4,
-        "pts": 23.1,
+        "fpts": 38.1,
+        "pts": 22.8,
         "reb": 7.3,
         "ast": 3.0,
         "stl": 1.1,
@@ -3685,7 +3685,7 @@
     "zion williamson": {
       "info": {
         "player": "Zion Williamson",
-        "position": "",
+        "position": "PF",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -3698,8 +3698,8 @@
       },
       "stats": {
         "min": 34.0,
-        "fpts": 37.2,
-        "pts": 20.7,
+        "fpts": 37.4,
+        "pts": 20.9,
         "reb": 6.4,
         "ast": 3.6,
         "stl": 1.2,
@@ -3715,7 +3715,7 @@
     "jordan poole": {
       "info": {
         "player": "Jordan Poole",
-        "position": "",
+        "position": "PG",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -3745,7 +3745,7 @@
     "terance mann": {
       "info": {
         "player": "Terance Mann",
-        "position": "",
+        "position": "SG",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -3758,8 +3758,8 @@
       },
       "stats": {
         "min": 3.51,
-        "fpts": 2.3,
-        "pts": 1.1,
+        "fpts": 2.2,
+        "pts": 1.0,
         "reb": 0.4,
         "ast": 0.4,
         "stl": 0.1,
@@ -3775,7 +3775,7 @@
     "saddiq bey": {
       "info": {
         "player": "Saddiq Bey",
-        "position": "",
+        "position": "SF",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -3788,8 +3788,8 @@
       },
       "stats": {
         "min": 26.5,
-        "fpts": 24.8,
-        "pts": 13.9,
+        "fpts": 24.9,
+        "pts": 14.0,
         "reb": 4.6,
         "ast": 2.3,
         "stl": 0.8,
@@ -3805,7 +3805,7 @@
     "jalen green": {
       "info": {
         "player": "Jalen Green",
-        "position": "",
+        "position": "SG",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -3818,8 +3818,8 @@
       },
       "stats": {
         "min": 27.0,
-        "fpts": 25.6,
-        "pts": 15.0,
+        "fpts": 25.8,
+        "pts": 15.2,
         "reb": 3.7,
         "ast": 3.0,
         "stl": 1.0,
@@ -3835,7 +3835,7 @@
     "day'ron sharpe": {
       "info": {
         "player": "Day'Ron Sharpe",
-        "position": "",
+        "position": "C",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -3848,8 +3848,8 @@
       },
       "stats": {
         "min": 28.0,
-        "fpts": 33.4,
-        "pts": 11.7,
+        "fpts": 33.3,
+        "pts": 11.6,
         "reb": 9.3,
         "ast": 3.9,
         "stl": 1.3,
@@ -3865,7 +3865,7 @@
     "herbert jones": {
       "info": {
         "player": "Herbert Jones",
-        "position": "",
+        "position": "PF",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -3878,8 +3878,8 @@
       },
       "stats": {
         "min": 19.0,
-        "fpts": 14.4,
-        "pts": 5.8,
+        "fpts": 14.5,
+        "pts": 5.9,
         "reb": 2.4,
         "ast": 1.8,
         "stl": 1.0,
@@ -3895,7 +3895,7 @@
     "trey murphy iii": {
       "info": {
         "player": "Trey Murphy III",
-        "position": "",
+        "position": "SG",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -3908,8 +3908,8 @@
       },
       "stats": {
         "min": 33.0,
-        "fpts": 33.7,
-        "pts": 18.7,
+        "fpts": 34.0,
+        "pts": 19.0,
         "reb": 5.3,
         "ast": 3.5,
         "stl": 1.4,
@@ -3925,7 +3925,7 @@
     "bennedict mathurin": {
       "info": {
         "player": "Bennedict Mathurin",
-        "position": "",
+        "position": "SG",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -3955,7 +3955,7 @@
     "bryce mcgowens": {
       "info": {
         "player": "Bryce McGowens",
-        "position": "",
+        "position": "SG",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -3985,7 +3985,7 @@
     "josh minott": {
       "info": {
         "player": "Josh Minott",
-        "position": "",
+        "position": "SF",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -4015,7 +4015,7 @@
     "keon ellis": {
       "info": {
         "player": "Keon Ellis",
-        "position": "",
+        "position": "SG",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -4028,8 +4028,8 @@
       },
       "stats": {
         "min": 20.0,
-        "fpts": 14.9,
-        "pts": 6.6,
+        "fpts": 14.8,
+        "pts": 6.5,
         "reb": 1.9,
         "ast": 1.2,
         "stl": 1.0,
@@ -4045,7 +4045,7 @@
     "noah clowney": {
       "info": {
         "player": "Noah Clowney",
-        "position": "",
+        "position": "PF",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -4058,8 +4058,8 @@
       },
       "stats": {
         "min": 23.0,
-        "fpts": 19.2,
-        "pts": 10.0,
+        "fpts": 19.1,
+        "pts": 9.9,
         "reb": 3.8,
         "ast": 1.5,
         "stl": 0.6,
@@ -4075,7 +4075,7 @@
     "yves missi": {
       "info": {
         "player": "Yves Missi",
-        "position": "",
+        "position": "C",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -4088,8 +4088,8 @@
       },
       "stats": {
         "min": 17.5,
-        "fpts": 17.5,
-        "pts": 4.8,
+        "fpts": 17.6,
+        "pts": 4.9,
         "reb": 5.5,
         "ast": 1.2,
         "stl": 0.4,
@@ -4105,7 +4105,7 @@
     "aj johnson": {
       "info": {
         "player": "AJ Johnson",
-        "position": "",
+        "position": "SG",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -4135,7 +4135,7 @@
     "karlo matkovic": {
       "info": {
         "player": "Karlo Matkovic",
-        "position": "",
+        "position": "C",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -4165,7 +4165,7 @@
     "egor demin": {
       "info": {
         "player": "Egor Demin",
-        "position": "",
+        "position": "SG",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -4178,8 +4178,8 @@
       },
       "stats": {
         "min": 20.0,
-        "fpts": 17.4,
-        "pts": 8.7,
+        "fpts": 17.3,
+        "pts": 8.6,
         "reb": 2.4,
         "ast": 2.8,
         "stl": 0.7,
@@ -4195,7 +4195,7 @@
     "ben saraf": {
       "info": {
         "player": "Ben Saraf",
-        "position": "",
+        "position": "PG",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -4208,8 +4208,8 @@
       },
       "stats": {
         "min": 7.78,
-        "fpts": 6.2,
-        "pts": 2.9,
+        "fpts": 6.1,
+        "pts": 2.8,
         "reb": 0.8,
         "ast": 1.2,
         "stl": 0.3,
@@ -4225,7 +4225,7 @@
     "drake powell": {
       "info": {
         "player": "Drake Powell",
-        "position": "",
+        "position": "SG",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -4255,7 +4255,7 @@
     "danny wolf": {
       "info": {
         "player": "Danny Wolf",
-        "position": "",
+        "position": "PF",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -4268,8 +4268,8 @@
       },
       "stats": {
         "min": 26.0,
-        "fpts": 24.8,
-        "pts": 11.0,
+        "fpts": 24.6,
+        "pts": 10.8,
         "reb": 6.1,
         "ast": 2.7,
         "stl": 0.6,
@@ -4285,7 +4285,7 @@
     "jeremiah fears": {
       "info": {
         "player": "Jeremiah Fears",
-        "position": "",
+        "position": "PG",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -4298,8 +4298,8 @@
       },
       "stats": {
         "min": 30.5,
-        "fpts": 30.8,
-        "pts": 15.4,
+        "fpts": 31.0,
+        "pts": 15.6,
         "reb": 4.5,
         "ast": 4.6,
         "stl": 1.4,
@@ -4315,7 +4315,7 @@
     "derik queen": {
       "info": {
         "player": "Derik Queen",
-        "position": "",
+        "position": "PF",
         "team": "NO",
         "opp": "",
         "slateId": "1067659",
@@ -4328,8 +4328,8 @@
       },
       "stats": {
         "min": 21.0,
-        "fpts": 23.9,
-        "pts": 9.3,
+        "fpts": 24.0,
+        "pts": 9.4,
         "reb": 6.2,
         "ast": 2.9,
         "stl": 0.8,
@@ -4345,7 +4345,7 @@
     "chaney johnson": {
       "info": {
         "player": "Chaney Johnson",
-        "position": "",
+        "position": "SF",
         "team": "BKN",
         "opp": "",
         "slateId": "1067659",
@@ -4388,8 +4388,8 @@
       },
       "stats": {
         "min": 29.5,
-        "fpts": 26.7,
-        "pts": 14.8,
+        "fpts": 26.5,
+        "pts": 14.6,
         "reb": 2.8,
         "ast": 4.7,
         "stl": 1.0,
@@ -4465,7 +4465,7 @@
     "khris middleton": {
       "info": {
         "player": "Khris Middleton",
-        "position": "",
+        "position": "SF",
         "team": "WSH",
         "opp": "",
         "slateId": "1067659",
@@ -4495,7 +4495,7 @@
     "anthony davis": {
       "info": {
         "player": "Anthony Davis",
-        "position": "",
+        "position": "PF",
         "team": "WSH",
         "opp": "",
         "slateId": "1067659",
@@ -4525,7 +4525,7 @@
     "kelly oubre": {
       "info": {
         "player": "Kelly Oubre",
-        "position": "",
+        "position": "SF",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -4555,7 +4555,7 @@
     "larry nance jr.": {
       "info": {
         "player": "Larry Nance Jr.",
-        "position": "",
+        "position": "C",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -4585,7 +4585,7 @@
     "t.j. mcconnell": {
       "info": {
         "player": "T.J. McConnell",
-        "position": "",
+        "position": "PG",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -4615,7 +4615,7 @@
     "pascal siakam": {
       "info": {
         "player": "Pascal Siakam",
-        "position": "",
+        "position": "PF",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -4645,7 +4645,7 @@
     "ivica zubac": {
       "info": {
         "player": "Ivica Zubac",
-        "position": "",
+        "position": "C",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -4675,7 +4675,7 @@
     "trae young": {
       "info": {
         "player": "Trae Young",
-        "position": "",
+        "position": "PG",
         "team": "WSH",
         "opp": "",
         "slateId": "1067659",
@@ -4705,7 +4705,7 @@
     "deandre ayton": {
       "info": {
         "player": "Deandre Ayton",
-        "position": "",
+        "position": "C",
         "team": "WSH",
         "opp": "",
         "slateId": "1067659",
@@ -4735,7 +4735,7 @@
     "obi toppin": {
       "info": {
         "player": "Obi Toppin",
-        "position": "",
+        "position": "PF",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -4765,7 +4765,7 @@
     "tyrese haliburton": {
       "info": {
         "player": "Tyrese Haliburton",
-        "position": "",
+        "position": "PG",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -4795,7 +4795,7 @@
     "aaron nesmith": {
       "info": {
         "player": "Aaron Nesmith",
-        "position": "",
+        "position": "SF",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -4825,7 +4825,7 @@
     "tre mann": {
       "info": {
         "player": "Tre Mann",
-        "position": "",
+        "position": "PG",
         "team": "WSH",
         "opp": "",
         "slateId": "1067659",
@@ -4855,7 +4855,7 @@
     "jay huff": {
       "info": {
         "player": "Jay Huff",
-        "position": "",
+        "position": "C",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -4885,7 +4885,7 @@
     "andrew nembhard": {
       "info": {
         "player": "Andrew Nembhard",
-        "position": "",
+        "position": "SG",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -4915,7 +4915,7 @@
     "bilal coulibaly": {
       "info": {
         "player": "Bilal Coulibaly",
-        "position": "",
+        "position": "SF",
         "team": "WSH",
         "opp": "",
         "slateId": "1067659",
@@ -4945,7 +4945,7 @@
     "jarace walker": {
       "info": {
         "player": "Jarace Walker",
-        "position": "",
+        "position": "PF",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -4975,7 +4975,7 @@
     "kobe brown": {
       "info": {
         "player": "Kobe Brown",
-        "position": "",
+        "position": "SF",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -5005,7 +5005,7 @@
     "jalen slawson": {
       "info": {
         "player": "Jalen Slawson",
-        "position": "",
+        "position": "SF",
         "team": "IND",
         "opp": "",
         "slateId": "1067659",
@@ -5035,7 +5035,7 @@
     "alexandre sarr": {
       "info": {
         "player": "Alexandre Sarr",
-        "position": "",
+        "position": "C",
         "team": "WSH",
         "opp": "",
         "slateId": "1067659",
@@ -5065,7 +5065,7 @@
     "carlton carrington": {
       "info": {
         "player": "Carlton Carrington",
-        "position": "",
+        "position": "PG",
         "team": "WSH",
         "opp": "",
         "slateId": "1067659",
@@ -5095,7 +5095,7 @@
     "kyshawn george": {
       "info": {
         "player": "Kyshawn George",
-        "position": "",
+        "position": "SG",
         "team": "WSH",
         "opp": "",
         "slateId": "1067659",
@@ -5125,7 +5125,7 @@
     "tre johnson": {
       "info": {
         "player": "Tre Johnson",
-        "position": "",
+        "position": "SG",
         "team": "WSH",
         "opp": "",
         "slateId": "1067659",
@@ -5155,7 +5155,7 @@
     "will riley": {
       "info": {
         "player": "Will Riley",
-        "position": "",
+        "position": "SF",
         "team": "WSH",
         "opp": "",
         "slateId": "1067659",
@@ -5245,7 +5245,7 @@
     "devin booker": {
       "info": {
         "player": "Devin Booker",
-        "position": "",
+        "position": "PG",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5275,7 +5275,7 @@
     "dejounte murray": {
       "info": {
         "player": "Dejounte Murray",
-        "position": "",
+        "position": "PG",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5287,14 +5287,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 25.0,
-        "fpts": 25.8,
-        "pts": 11.6,
-        "reb": 4.3,
-        "ast": 4.5,
+        "min": 25.5,
+        "fpts": 26.2,
+        "pts": 11.8,
+        "reb": 4.4,
+        "ast": 4.6,
         "stl": 1.2,
         "blk": 0.3,
-        "to": 2.2,
+        "to": 2.3,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -5305,7 +5305,7 @@
     "luke kennard": {
       "info": {
         "player": "Luke Kennard",
-        "position": "",
+        "position": "SG",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5317,12 +5317,12 @@
         "startTime": ""
       },
       "stats": {
-        "min": 5.0,
-        "fpts": 3.8,
+        "min": 4.95,
+        "fpts": 3.3,
         "pts": 1.9,
-        "reb": 0.6,
+        "reb": 0.5,
         "ast": 0.5,
-        "stl": 0.2,
+        "stl": 0.1,
         "blk": 0.0,
         "to": 0.2,
         "salary": 0.0,
@@ -5335,7 +5335,7 @@
     "isaiah hartenstein": {
       "info": {
         "player": "Isaiah Hartenstein",
-        "position": "",
+        "position": "C",
         "team": "OKC",
         "opp": "",
         "slateId": "1067659",
@@ -5365,7 +5365,7 @@
     "dillon brooks": {
       "info": {
         "player": "Dillon Brooks",
-        "position": "",
+        "position": "SF",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5395,7 +5395,7 @@
     "alex caruso": {
       "info": {
         "player": "Alex Caruso",
-        "position": "",
+        "position": "SF",
         "team": "OKC",
         "opp": "",
         "slateId": "1067659",
@@ -5425,7 +5425,7 @@
     "miles bridges": {
       "info": {
         "player": "Miles Bridges",
-        "position": "",
+        "position": "PF",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5455,7 +5455,7 @@
     "shai gilgeous-alexander": {
       "info": {
         "player": "Shai Gilgeous-Alexander",
-        "position": "",
+        "position": "PG",
         "team": "OKC",
         "opp": "",
         "slateId": "1067659",
@@ -5485,7 +5485,7 @@
     "kenrich williams": {
       "info": {
         "player": "Kenrich Williams",
-        "position": "",
+        "position": "SF",
         "team": "OKC",
         "opp": "",
         "slateId": "1067659",
@@ -5527,7 +5527,7 @@
         "startTime": ""
       },
       "stats": {
-        "min": 3.74,
+        "min": 3.69,
         "fpts": 3.0,
         "pts": 1.6,
         "reb": 0.6,
@@ -5545,7 +5545,7 @@
     "jordan goodwin": {
       "info": {
         "player": "Jordan Goodwin",
-        "position": "",
+        "position": "SG",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5557,9 +5557,9 @@
         "startTime": ""
       },
       "stats": {
-        "min": 5.89,
-        "fpts": 5.4,
-        "pts": 2.3,
+        "min": 5.83,
+        "fpts": 5.3,
+        "pts": 2.2,
         "reb": 1.3,
         "ast": 0.6,
         "stl": 0.3,
@@ -5575,7 +5575,7 @@
     "jamaree bouyea": {
       "info": {
         "player": "Jamaree Bouyea",
-        "position": "",
+        "position": "PG",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5587,7 +5587,7 @@
         "startTime": ""
       },
       "stats": {
-        "min": 2.15,
+        "min": 2.12,
         "fpts": 1.8,
         "pts": 0.8,
         "reb": 0.3,
@@ -5605,7 +5605,7 @@
     "collin gillespie": {
       "info": {
         "player": "Collin Gillespie",
-        "position": "",
+        "position": "PG",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5635,7 +5635,7 @@
     "pat spencer": {
       "info": {
         "player": "Pat Spencer",
-        "position": "",
+        "position": "PG",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5647,10 +5647,10 @@
         "startTime": ""
       },
       "stats": {
-        "min": 3.52,
-        "fpts": 2.9,
+        "min": 3.48,
+        "fpts": 2.8,
         "pts": 1.3,
-        "reb": 0.5,
+        "reb": 0.4,
         "ast": 0.6,
         "stl": 0.1,
         "blk": 0.0,
@@ -5665,7 +5665,7 @@
     "jared mccain": {
       "info": {
         "player": "Jared McCain",
-        "position": "",
+        "position": "SG",
         "team": "OKC",
         "opp": "",
         "slateId": "1067659",
@@ -5695,7 +5695,7 @@
     "ryan dunn": {
       "info": {
         "player": "Ryan Dunn",
-        "position": "",
+        "position": "SF",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5707,7 +5707,7 @@
         "startTime": ""
       },
       "stats": {
-        "min": 3.67,
+        "min": 3.63,
         "fpts": 3.1,
         "pts": 1.1,
         "reb": 0.9,
@@ -5725,7 +5725,7 @@
     "oso ighodaro": {
       "info": {
         "player": "Oso Ighodaro",
-        "position": "",
+        "position": "C",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5755,7 +5755,7 @@
     "ajay mitchell": {
       "info": {
         "player": "Ajay Mitchell",
-        "position": "",
+        "position": "SG",
         "team": "OKC",
         "opp": "",
         "slateId": "1067659",
@@ -5785,7 +5785,7 @@
     "khaman maluach": {
       "info": {
         "player": "Khaman Maluach",
-        "position": "",
+        "position": "C",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5815,7 +5815,7 @@
     "rasheer fleming": {
       "info": {
         "player": "Rasheer Fleming",
-        "position": "",
+        "position": "PF",
         "team": "PHX",
         "opp": "",
         "slateId": "1067659",
@@ -5827,7 +5827,7 @@
         "startTime": ""
       },
       "stats": {
-        "min": 3.38,
+        "min": 3.34,
         "fpts": 2.6,
         "pts": 1.2,
         "reb": 0.7,
@@ -5845,7 +5845,7 @@
     "micah peavy": {
       "info": {
         "player": "Micah Peavy",
-        "position": "",
+        "position": "SG",
         "team": "OKC",
         "opp": "",
         "slateId": "1067659",
@@ -5875,7 +5875,7 @@
     "brooks barnhizer": {
       "info": {
         "player": "Brooks Barnhizer",
-        "position": "",
+        "position": "SG",
         "team": "OKC",
         "opp": "",
         "slateId": "1067659",
@@ -5917,7 +5917,7 @@
         "startTime": ""
       },
       "stats": {
-        "min": 3.1,
+        "min": 3.06,
         "fpts": 2.5,
         "pts": 1.5,
         "reb": 0.4,
@@ -5947,14 +5947,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 3.55,
-        "fpts": 2.7,
+        "min": 3.51,
+        "fpts": 2.8,
         "pts": 1.4,
         "reb": 0.6,
         "ast": 0.3,
         "stl": 0.1,
         "blk": 0.0,
-        "to": 0.2,
+        "to": 0.1,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -6007,7 +6007,7 @@
         "startTime": ""
       },
       "stats": {
-        "min": 1.14,
+        "min": 1.13,
         "fpts": 0.9,
         "pts": 0.5,
         "reb": 0.3,
@@ -6055,7 +6055,7 @@
     "nikola vucevic": {
       "info": {
         "player": "Nikola Vucevic",
-        "position": "",
+        "position": "C",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6085,7 +6085,7 @@
     "norman powell": {
       "info": {
         "player": "Norman Powell",
-        "position": "",
+        "position": "SG",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6115,7 +6115,7 @@
     "buddy hield": {
       "info": {
         "player": "Buddy Hield",
-        "position": "",
+        "position": "SG",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6145,7 +6145,7 @@
     "zach collins": {
       "info": {
         "player": "Zach Collins",
-        "position": "",
+        "position": "C",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6175,7 +6175,7 @@
     "wendell carter jr.": {
       "info": {
         "player": "Wendell Carter Jr.",
-        "position": "",
+        "position": "C",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6205,7 +6205,7 @@
     "jevon carter": {
       "info": {
         "player": "Jevon Carter",
-        "position": "",
+        "position": "PG",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6235,7 +6235,7 @@
     "goga bitadze": {
       "info": {
         "player": "Goga Bitadze",
-        "position": "",
+        "position": "C",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6265,7 +6265,7 @@
     "kevin porter jr.": {
       "info": {
         "player": "Kevin Porter Jr.",
-        "position": "",
+        "position": "PG",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6295,7 +6295,7 @@
     "nicolas claxton": {
       "info": {
         "player": "Nicolas Claxton",
-        "position": "",
+        "position": "C",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6325,7 +6325,7 @@
     "patrick williams": {
       "info": {
         "player": "Patrick Williams",
-        "position": "",
+        "position": "PF",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6355,7 +6355,7 @@
     "isaac okoro": {
       "info": {
         "player": "Isaac Okoro",
-        "position": "",
+        "position": "SF",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6385,7 +6385,7 @@
     "jalen smith": {
       "info": {
         "player": "Jalen Smith",
-        "position": "",
+        "position": "C",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6415,7 +6415,7 @@
     "tre jones": {
       "info": {
         "player": "Tre Jones",
-        "position": "",
+        "position": "PG",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6445,7 +6445,7 @@
     "desmond bane": {
       "info": {
         "player": "Desmond Bane",
-        "position": "",
+        "position": "SG",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6475,7 +6475,7 @@
     "jalen suggs": {
       "info": {
         "player": "Jalen Suggs",
-        "position": "",
+        "position": "PG",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6505,7 +6505,7 @@
     "josh giddey": {
       "info": {
         "player": "Josh Giddey",
-        "position": "",
+        "position": "PG",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6535,7 +6535,7 @@
     "franz wagner": {
       "info": {
         "player": "Franz Wagner",
-        "position": "",
+        "position": "SF",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6565,7 +6565,7 @@
     "jamal cain": {
       "info": {
         "player": "Jamal Cain",
-        "position": "",
+        "position": "SF",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6595,7 +6595,7 @@
     "anthony black": {
       "info": {
         "player": "Anthony Black",
-        "position": "",
+        "position": "PG",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6625,7 +6625,7 @@
     "leonard miller": {
       "info": {
         "player": "Leonard Miller",
-        "position": "",
+        "position": "PF",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6655,7 +6655,7 @@
     "colin castleton": {
       "info": {
         "player": "Colin Castleton",
-        "position": "",
+        "position": "C",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6715,7 +6715,7 @@
     "matas buzelis": {
       "info": {
         "player": "Matas Buzelis",
-        "position": "",
+        "position": "SF",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6745,7 +6745,7 @@
     "tristan da silva": {
       "info": {
         "player": "Tristan Da Silva",
-        "position": "",
+        "position": "SF",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6775,7 +6775,7 @@
     "jase richardson": {
       "info": {
         "player": "Jase Richardson",
-        "position": "",
+        "position": "PG",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6805,7 +6805,7 @@
     "alex morales": {
       "info": {
         "player": "Alex Morales",
-        "position": "",
+        "position": "SG",
         "team": "ORL",
         "opp": "",
         "slateId": "1067659",
@@ -6865,7 +6865,7 @@
     "tobe awaka": {
       "info": {
         "player": "Tobe Awaka",
-        "position": "",
+        "position": "PF",
         "team": "CHI",
         "opp": "",
         "slateId": "1067659",
@@ -6895,7 +6895,7 @@
     "andre drummond": {
       "info": {
         "player": "Andre Drummond",
-        "position": "",
+        "position": "C",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -6925,7 +6925,7 @@
     "karl-anthony towns": {
       "info": {
         "player": "Karl-Anthony Towns",
-        "position": "",
+        "position": "C",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -6985,7 +6985,7 @@
     "og anunoby": {
       "info": {
         "player": "OG Anunoby",
-        "position": "",
+        "position": "PF",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -7015,7 +7015,7 @@
     "josh hart": {
       "info": {
         "player": "Josh Hart",
-        "position": "",
+        "position": "SF",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -7045,7 +7045,7 @@
     "royce o'neale": {
       "info": {
         "player": "Royce O'Neale",
-        "position": "",
+        "position": "PF",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7075,7 +7075,7 @@
     "grayson allen": {
       "info": {
         "player": "Grayson Allen",
-        "position": "",
+        "position": "SG",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7105,7 +7105,7 @@
     "mikal bridges": {
       "info": {
         "player": "Mikal Bridges",
-        "position": "",
+        "position": "SF",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -7135,7 +7135,7 @@
     "landry shamet": {
       "info": {
         "player": "Landry Shamet",
-        "position": "",
+        "position": "SG",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -7165,7 +7165,7 @@
     "jalen brunson": {
       "info": {
         "player": "Jalen Brunson",
-        "position": "",
+        "position": "PG",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -7195,7 +7195,7 @@
     "coby white": {
       "info": {
         "player": "Coby White",
-        "position": "",
+        "position": "PG",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7225,7 +7225,7 @@
     "grant williams": {
       "info": {
         "player": "Grant Williams",
-        "position": "",
+        "position": "C",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7255,7 +7255,7 @@
     "naz reid": {
       "info": {
         "player": "Naz Reid",
-        "position": "",
+        "position": "PF",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7285,7 +7285,7 @@
     "james wiseman": {
       "info": {
         "player": "James Wiseman",
-        "position": "",
+        "position": "C",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -7315,7 +7315,7 @@
     "miles mcbride": {
       "info": {
         "player": "Miles McBride",
-        "position": "",
+        "position": "PG",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -7345,7 +7345,7 @@
     "jose alvarado": {
       "info": {
         "player": "Jose Alvarado",
-        "position": "",
+        "position": "PG",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -7375,7 +7375,7 @@
     "moussa diabate": {
       "info": {
         "player": "Moussa Diabate",
-        "position": "",
+        "position": "C",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7405,7 +7405,7 @@
     "brandon miller": {
       "info": {
         "player": "Brandon Miller",
-        "position": "",
+        "position": "SF",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7435,7 +7435,7 @@
     "tidjane salaun": {
       "info": {
         "player": "Tidjane Salaun",
-        "position": "",
+        "position": "PF",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7465,7 +7465,7 @@
     "dalton knecht": {
       "info": {
         "player": "Dalton Knecht",
-        "position": "",
+        "position": "SF",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -7495,7 +7495,7 @@
     "pacome dadiet": {
       "info": {
         "player": "Pacome Dadiet",
-        "position": "",
+        "position": "SG",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -7525,7 +7525,7 @@
     "tyler kolek": {
       "info": {
         "player": "Tyler Kolek",
-        "position": "",
+        "position": "PG",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -7555,7 +7555,7 @@
     "pj hall": {
       "info": {
         "player": "PJ Hall",
-        "position": "",
+        "position": "C",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7585,7 +7585,7 @@
     "liam mcneeley": {
       "info": {
         "player": "Liam McNeeley",
-        "position": "",
+        "position": "SF",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7615,7 +7615,7 @@
     "sion james": {
       "info": {
         "player": "Sion James",
-        "position": "",
+        "position": "SG",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7645,7 +7645,7 @@
     "ryan kalkbrenner": {
       "info": {
         "player": "Ryan Kalkbrenner",
-        "position": "",
+        "position": "C",
         "team": "CHA",
         "opp": "",
         "slateId": "1067659",
@@ -7675,7 +7675,7 @@
     "mohamed diawara": {
       "info": {
         "player": "Mohamed Diawara",
-        "position": "",
+        "position": "PF",
         "team": "NY",
         "opp": "",
         "slateId": "1067659",
@@ -8708,13 +8708,13 @@
       },
       "stats": {
         "min": 30.0,
-        "fpts": 31.4,
-        "pts": 10.4,
-        "reb": 11.2,
+        "fpts": 33.9,
+        "pts": 11.4,
+        "reb": 12.0,
         "ast": 1.8,
         "stl": 0.8,
-        "blk": 1.3,
-        "to": 1.4,
+        "blk": 1.5,
+        "to": 1.5,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -8858,12 +8858,12 @@
       },
       "stats": {
         "min": 34.5,
-        "fpts": 33.6,
-        "pts": 17.5,
-        "reb": 5.4,
-        "ast": 3.3,
-        "stl": 1.3,
-        "blk": 1.0,
+        "fpts": 36.6,
+        "pts": 19.1,
+        "reb": 5.9,
+        "ast": 3.4,
+        "stl": 1.4,
+        "blk": 1.1,
         "to": 2.2,
         "salary": 0.0,
         "value": 0.0,
@@ -8888,13 +8888,13 @@
       },
       "stats": {
         "min": 34.0,
-        "fpts": 33.4,
-        "pts": 17.3,
-        "reb": 7.3,
-        "ast": 3.3,
-        "stl": 1.1,
-        "blk": 0.5,
-        "to": 2.4,
+        "fpts": 36.4,
+        "pts": 18.9,
+        "reb": 7.9,
+        "ast": 3.4,
+        "stl": 1.2,
+        "blk": 0.6,
+        "to": 2.5,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -8918,13 +8918,13 @@
       },
       "stats": {
         "min": 25.0,
-        "fpts": 28.3,
-        "pts": 15.5,
-        "reb": 2.8,
-        "ast": 4.4,
+        "fpts": 30.0,
+        "pts": 16.8,
+        "reb": 3.1,
+        "ast": 4.5,
         "stl": 1.1,
         "blk": 0.4,
-        "to": 1.7,
+        "to": 1.8,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -8948,13 +8948,13 @@
       },
       "stats": {
         "min": 36.0,
-        "fpts": 36.6,
-        "pts": 20.9,
-        "reb": 4.7,
-        "ast": 4.8,
+        "fpts": 39.3,
+        "pts": 22.7,
+        "reb": 5.1,
+        "ast": 4.9,
         "stl": 1.4,
-        "blk": 0.3,
-        "to": 2.2,
+        "blk": 0.4,
+        "to": 2.3,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -9007,14 +9007,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 6.17,
-        "fpts": 4.5,
-        "pts": 2.3,
-        "reb": 0.7,
-        "ast": 0.5,
+        "min": 4.52,
+        "fpts": 3.8,
+        "pts": 1.8,
+        "reb": 0.6,
+        "ast": 0.4,
         "stl": 0.2,
         "blk": 0.1,
-        "to": 0.3,
+        "to": 0.2,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -9038,10 +9038,10 @@
       },
       "stats": {
         "min": 29.0,
-        "fpts": 25.1,
-        "pts": 15.4,
-        "reb": 3.4,
-        "ast": 2.9,
+        "fpts": 26.9,
+        "pts": 16.8,
+        "reb": 3.6,
+        "ast": 3.0,
         "stl": 0.9,
         "blk": 0.1,
         "to": 1.7,
@@ -9097,14 +9097,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 7.49,
-        "fpts": 6.5,
-        "pts": 3.6,
-        "reb": 1.0,
-        "ast": 1.0,
+        "min": 5.49,
+        "fpts": 5.4,
+        "pts": 2.9,
+        "reb": 0.8,
+        "ast": 0.8,
         "stl": 0.2,
         "blk": 0.0,
-        "to": 0.4,
+        "to": 0.3,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -9172,36 +9172,6 @@
         "ownership": 0.0
       }
     },
-    "joan beringer": {
-      "info": {
-        "player": "Joan Beringer",
-        "position": "C",
-        "team": "MIN",
-        "opp": "",
-        "slateId": "1067296",
-        "fdId": "3450",
-        "numberFireId": "3450",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 14.02,
-        "fpts": 15.6,
-        "pts": 5.6,
-        "reb": 4.6,
-        "ast": 0.6,
-        "stl": 0.4,
-        "blk": 1.0,
-        "to": 0.6,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
     "rocco zikarsky": {
       "info": {
         "player": "Rocco Zikarsky",
@@ -9217,12 +9187,12 @@
         "startTime": ""
       },
       "stats": {
-        "min": 5.52,
-        "fpts": 6.8,
-        "pts": 2.7,
-        "reb": 1.9,
-        "ast": 0.4,
-        "stl": 0.2,
+        "min": 4.05,
+        "fpts": 5.2,
+        "pts": 2.1,
+        "reb": 1.5,
+        "ast": 0.3,
+        "stl": 0.1,
         "blk": 0.3,
         "to": 0.3,
         "salary": 0.0,
@@ -9307,14 +9277,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 2.73,
-        "fpts": 2.3,
-        "pts": 1.3,
-        "reb": 0.4,
-        "ast": 0.3,
+        "min": 2.0,
+        "fpts": 1.9,
+        "pts": 1.0,
+        "reb": 0.3,
+        "ast": 0.2,
         "stl": 0.1,
         "blk": 0.0,
-        "to": 0.2,
+        "to": 0.1,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -9398,8 +9368,8 @@
       },
       "stats": {
         "min": 25.0,
-        "fpts": 23.2,
-        "pts": 10.5,
+        "fpts": 23.4,
+        "pts": 10.7,
         "reb": 4.9,
         "ast": 1.7,
         "stl": 0.7,
@@ -9518,11 +9488,11 @@
       },
       "stats": {
         "min": 32.0,
-        "fpts": 32.9,
-        "pts": 18.7,
+        "fpts": 33.0,
+        "pts": 19.0,
         "reb": 5.5,
         "ast": 3.7,
-        "stl": 0.9,
+        "stl": 0.8,
         "blk": 0.6,
         "to": 2.4,
         "salary": 0.0,
@@ -9547,14 +9517,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 11.5,
-        "fpts": 9.4,
-        "pts": 3.1,
-        "reb": 1.6,
-        "ast": 1.7,
-        "stl": 0.7,
-        "blk": 0.1,
-        "to": 0.6,
+        "min": 22.0,
+        "fpts": 17.8,
+        "pts": 6.1,
+        "reb": 3.0,
+        "ast": 3.2,
+        "stl": 1.3,
+        "blk": 0.2,
+        "to": 1.2,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -9608,9 +9578,9 @@
       },
       "stats": {
         "min": 28.0,
-        "fpts": 22.1,
-        "pts": 10.3,
-        "reb": 4.0,
+        "fpts": 22.4,
+        "pts": 10.4,
+        "reb": 4.2,
         "ast": 1.5,
         "stl": 1.0,
         "blk": 0.9,
@@ -9668,10 +9638,10 @@
       },
       "stats": {
         "min": 33.0,
-        "fpts": 33.5,
-        "pts": 18.9,
-        "reb": 2.6,
-        "ast": 7.5,
+        "fpts": 33.7,
+        "pts": 19.2,
+        "reb": 2.7,
+        "ast": 7.4,
         "stl": 1.0,
         "blk": 0.2,
         "to": 3.4,
@@ -9698,10 +9668,10 @@
       },
       "stats": {
         "min": 30.5,
-        "fpts": 21.8,
-        "pts": 12.3,
-        "reb": 4.3,
-        "ast": 1.3,
+        "fpts": 21.9,
+        "pts": 12.4,
+        "reb": 4.4,
+        "ast": 1.2,
         "stl": 0.8,
         "blk": 0.3,
         "to": 0.9,
@@ -9728,9 +9698,9 @@
       },
       "stats": {
         "min": 26.0,
-        "fpts": 21.7,
-        "pts": 10.2,
-        "reb": 4.8,
+        "fpts": 21.9,
+        "pts": 10.3,
+        "reb": 4.9,
         "ast": 3.0,
         "stl": 0.8,
         "blk": 0.0,
@@ -9817,14 +9787,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 7.34,
-        "fpts": 8.1,
-        "pts": 3.0,
-        "reb": 2.3,
-        "ast": 0.5,
-        "stl": 0.3,
-        "blk": 0.4,
-        "to": 0.5,
+        "min": 5.92,
+        "fpts": 6.4,
+        "pts": 2.4,
+        "reb": 1.9,
+        "ast": 0.4,
+        "stl": 0.2,
+        "blk": 0.3,
+        "to": 0.4,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -9937,12 +9907,12 @@
         "startTime": ""
       },
       "stats": {
-        "min": 6.9,
-        "fpts": 5.2,
-        "pts": 2.8,
-        "reb": 1.0,
-        "ast": 0.4,
-        "stl": 0.3,
+        "min": 5.56,
+        "fpts": 4.1,
+        "pts": 2.3,
+        "reb": 0.9,
+        "ast": 0.3,
+        "stl": 0.2,
         "blk": 0.0,
         "to": 0.3,
         "salary": 0.0,
@@ -9967,14 +9937,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 3.6,
-        "fpts": 2.6,
-        "pts": 1.2,
-        "reb": 0.5,
-        "ast": 0.5,
+        "min": 2.9,
+        "fpts": 2.3,
+        "pts": 1.0,
+        "reb": 0.4,
+        "ast": 0.4,
         "stl": 0.1,
         "blk": 0.0,
-        "to": 0.2,
+        "to": 0.1,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10027,11 +9997,11 @@
         "startTime": ""
       },
       "stats": {
-        "min": 2.18,
-        "fpts": 1.7,
-        "pts": 0.8,
+        "min": 1.75,
+        "fpts": 1.3,
+        "pts": 0.6,
         "reb": 0.3,
-        "ast": 0.2,
+        "ast": 0.1,
         "stl": 0.1,
         "blk": 0.0,
         "to": 0.1,
@@ -10057,14 +10027,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 6.33,
-        "fpts": 6.1,
-        "pts": 2.4,
-        "reb": 0.9,
-        "ast": 1.4,
-        "stl": 0.3,
+        "min": 5.1,
+        "fpts": 4.9,
+        "pts": 2.0,
+        "reb": 0.8,
+        "ast": 1.1,
+        "stl": 0.2,
         "blk": 0.0,
-        "to": 0.4,
+        "to": 0.3,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10087,14 +10057,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 5.9,
-        "fpts": 4.0,
-        "pts": 2.1,
-        "reb": 0.8,
-        "ast": 0.5,
+        "min": 4.75,
+        "fpts": 3.3,
+        "pts": 1.7,
+        "reb": 0.6,
+        "ast": 0.4,
         "stl": 0.2,
         "blk": 0.0,
-        "to": 0.4,
+        "to": 0.3,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10117,14 +10087,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 6.84,
-        "fpts": 7.0,
-        "pts": 2.8,
-        "reb": 2.0,
-        "ast": 0.3,
-        "stl": 0.2,
-        "blk": 0.4,
-        "to": 0.4,
+        "min": 5.51,
+        "fpts": 5.4,
+        "pts": 2.3,
+        "reb": 1.6,
+        "ast": 0.2,
+        "stl": 0.1,
+        "blk": 0.3,
+        "to": 0.3,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10147,14 +10117,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 9.29,
-        "fpts": 8.5,
-        "pts": 4.5,
-        "reb": 1.4,
-        "ast": 1.2,
-        "stl": 0.3,
-        "blk": 0.1,
-        "to": 0.7,
+        "min": 7.48,
+        "fpts": 6.6,
+        "pts": 3.7,
+        "reb": 1.2,
+        "ast": 0.9,
+        "stl": 0.2,
+        "blk": 0.0,
+        "to": 0.5,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10207,14 +10177,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 2.25,
-        "fpts": 2.3,
-        "pts": 0.9,
-        "reb": 0.6,
+        "min": 1.82,
+        "fpts": 1.9,
+        "pts": 0.8,
+        "reb": 0.5,
         "ast": 0.2,
         "stl": 0.1,
-        "blk": 0.1,
-        "to": 0.2,
+        "blk": 0.0,
+        "to": 0.1,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10237,10 +10207,10 @@
         "startTime": ""
       },
       "stats": {
-        "min": 3.37,
-        "fpts": 3.1,
-        "pts": 1.4,
-        "reb": 0.7,
+        "min": 2.71,
+        "fpts": 2.6,
+        "pts": 1.1,
+        "reb": 0.5,
         "ast": 0.3,
         "stl": 0.1,
         "blk": 0.1,
@@ -10268,8 +10238,8 @@
       },
       "stats": {
         "min": 24.0,
-        "fpts": 29.1,
-        "pts": 8.5,
+        "fpts": 28.9,
+        "pts": 8.3,
         "reb": 9.1,
         "ast": 4.9,
         "stl": 1.0,
@@ -10328,8 +10298,8 @@
       },
       "stats": {
         "min": 29.0,
-        "fpts": 30.3,
-        "pts": 17.6,
+        "fpts": 30.0,
+        "pts": 17.3,
         "reb": 5.9,
         "ast": 2.0,
         "stl": 0.8,
@@ -10387,14 +10357,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 7.33,
-        "fpts": 7.5,
-        "pts": 2.5,
-        "reb": 2.2,
-        "ast": 0.4,
-        "stl": 0.2,
-        "blk": 0.5,
-        "to": 0.3,
+        "min": 4.88,
+        "fpts": 4.8,
+        "pts": 1.6,
+        "reb": 1.5,
+        "ast": 0.3,
+        "stl": 0.1,
+        "blk": 0.3,
+        "to": 0.2,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10417,13 +10387,13 @@
         "startTime": ""
       },
       "stats": {
-        "min": 6.06,
-        "fpts": 4.1,
-        "pts": 1.5,
-        "reb": 0.8,
-        "ast": 0.4,
-        "stl": 0.3,
-        "blk": 0.1,
+        "min": 4.03,
+        "fpts": 2.4,
+        "pts": 1.0,
+        "reb": 0.6,
+        "ast": 0.2,
+        "stl": 0.2,
+        "blk": 0.0,
         "to": 0.2,
         "salary": 0.0,
         "value": 0.0,
@@ -10477,14 +10447,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 9.44,
-        "fpts": 6.4,
-        "pts": 3.4,
-        "reb": 1.1,
-        "ast": 0.8,
-        "stl": 0.3,
+        "min": 6.28,
+        "fpts": 4.2,
+        "pts": 2.2,
+        "reb": 0.7,
+        "ast": 0.6,
+        "stl": 0.2,
         "blk": 0.0,
-        "to": 0.4,
+        "to": 0.3,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10508,12 +10478,12 @@
       },
       "stats": {
         "min": 24.0,
-        "fpts": 21.2,
-        "pts": 8.1,
+        "fpts": 21.4,
+        "pts": 8.0,
         "reb": 5.7,
         "ast": 1.4,
         "stl": 0.7,
-        "blk": 1.0,
+        "blk": 1.1,
         "to": 0.9,
         "salary": 0.0,
         "value": 0.0,
@@ -10778,13 +10748,13 @@
       },
       "stats": {
         "min": 37.0,
-        "fpts": 37.9,
-        "pts": 21.1,
+        "fpts": 37.7,
+        "pts": 20.6,
         "reb": 4.2,
-        "ast": 7.2,
+        "ast": 7.3,
         "stl": 1.2,
         "blk": 0.3,
-        "to": 3.5,
+        "to": 3.4,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10807,14 +10777,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 8.88,
-        "fpts": 8.0,
-        "pts": 4.6,
-        "reb": 1.3,
-        "ast": 0.8,
-        "stl": 0.3,
-        "blk": 0.1,
-        "to": 0.6,
+        "min": 25.0,
+        "fpts": 21.8,
+        "pts": 12.8,
+        "reb": 3.5,
+        "ast": 2.3,
+        "stl": 0.8,
+        "blk": 0.2,
+        "to": 1.7,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10837,14 +10807,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 5.65,
-        "fpts": 5.7,
-        "pts": 2.1,
-        "reb": 0.7,
-        "ast": 1.6,
+        "min": 3.76,
+        "fpts": 3.9,
+        "pts": 1.4,
+        "reb": 0.5,
+        "ast": 1.1,
         "stl": 0.2,
-        "blk": 0.1,
-        "to": 0.5,
+        "blk": 0.0,
+        "to": 0.4,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10897,14 +10867,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 4.78,
-        "fpts": 5.1,
-        "pts": 2.0,
-        "reb": 1.5,
-        "ast": 0.5,
-        "stl": 0.2,
+        "min": 3.18,
+        "fpts": 3.4,
+        "pts": 1.3,
+        "reb": 0.9,
+        "ast": 0.4,
+        "stl": 0.1,
         "blk": 0.1,
-        "to": 0.3,
+        "to": 0.2,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10927,14 +10897,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 5.57,
-        "fpts": 4.4,
-        "pts": 2.2,
-        "reb": 0.6,
-        "ast": 0.6,
-        "stl": 0.2,
+        "min": 3.71,
+        "fpts": 3.0,
+        "pts": 1.4,
+        "reb": 0.5,
+        "ast": 0.4,
+        "stl": 0.1,
         "blk": 0.1,
-        "to": 0.3,
+        "to": 0.2,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10957,14 +10927,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 1.25,
-        "fpts": 0.8,
-        "pts": 0.5,
-        "reb": 0.2,
+        "min": 0.83,
+        "fpts": 0.6,
+        "pts": 0.3,
+        "reb": 0.1,
         "ast": 0.1,
         "stl": 0.0,
         "blk": 0.0,
-        "to": 0.1,
+        "to": 0.0,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -10988,8 +10958,8 @@
       },
       "stats": {
         "min": 34.0,
-        "fpts": 28.5,
-        "pts": 14.2,
+        "fpts": 28.2,
+        "pts": 13.9,
         "reb": 5.5,
         "ast": 2.4,
         "stl": 1.1,
@@ -11077,14 +11047,14 @@
         "startTime": ""
       },
       "stats": {
-        "min": 8.03,
-        "fpts": 6.9,
-        "pts": 4.1,
-        "reb": 1.1,
-        "ast": 0.6,
-        "stl": 0.2,
+        "min": 5.34,
+        "fpts": 4.4,
+        "pts": 2.6,
+        "reb": 0.7,
+        "ast": 0.4,
+        "stl": 0.1,
         "blk": 0.1,
-        "to": 0.3,
+        "to": 0.2,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,
@@ -11138,13 +11108,13 @@
       },
       "stats": {
         "min": 35.0,
-        "fpts": 32.7,
-        "pts": 15.6,
-        "reb": 4.6,
+        "fpts": 32.6,
+        "pts": 15.3,
+        "reb": 4.7,
         "ast": 4.6,
         "stl": 1.3,
         "blk": 1.0,
-        "to": 2.2,
+        "to": 2.1,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

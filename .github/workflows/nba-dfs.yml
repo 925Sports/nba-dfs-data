@@ -72,34 +72,52 @@ jobs:
                   continue
               print(f"Pulling slate {slate_id} for {d}")
               proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=300")
-              players = proj if isinstance(proj, list) else (proj.get("projections") or [])
+
+              # Handle both dict and list responses
+              if isinstance(proj, dict):
+                  players = proj.get("projections") or proj.get("player_stats") or []
+              elif isinstance(proj, list):
+                  players = proj
+              else:
+                  players = []
 
               for p in players:
+                  if not isinstance(p, dict):
+                      continue
                   pl = p.get("player") or {}
-                  name = pl.get("name") or ""
+                  if not isinstance(pl, dict):
+                      pl = {}
+                  name = pl.get("name") or p.get("name") or ""
                   if not name:
                       continue
                   opp = p.get("opportunity") or {}
+                  if not isinstance(opp, dict):
+                      opp = {}
                   proj_block = p.get("projection") or {}
+                  if not isinstance(proj_block, dict):
+                      proj_block = {}
                   breakdown = p.get("breakdown") or {}
-                  ownership = (p.get("ownership") or {}).get("ownership_pct") or 0
+                  if not isinstance(breakdown, dict):
+                      breakdown = {}
+                  ownership_obj = p.get("ownership") or {}
+                  ownership = ownership_obj.get("ownership_pct") if isinstance(ownership_obj, dict) else 0
 
                   key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
                   out["players"][key_name] = {
                       "name": name,
-                      "team": pl.get("team") or "",
-                      "position": pl.get("position") or "",
-                      "opponent": pl.get("opponent") or "",
-                      "minutes": opp.get("minutes_mean") or 0,
+                      "team": pl.get("team") or p.get("team") or "",
+                      "position": pl.get("position") or p.get("position") or "",
+                      "opponent": pl.get("opponent") or p.get("opponent") or "",
+                      "minutes": opp.get("minutes_mean") or p.get("minutes_mean") or 0,
                       "minutes_p10": opp.get("minutes_p10") or 0,
                       "minutes_p90": opp.get("minutes_p90") or 0,
                       "play_probability": opp.get("play_probability") or 0,
                       "start_probability": opp.get("start_probability") or 0,
                       "ownership": ownership,
-                      "export_id": pl.get("operator_player_export_id") or "",
-                      "fantasy_pts": proj_block.get("fantasy_pts") or 0,
-                      "floor": proj_block.get("floor") or 0,
-                      "ceiling": proj_block.get("ceiling") or 0,
+                      "export_id": pl.get("operator_player_export_id") or p.get("export_id") or "",
+                      "fantasy_pts": proj_block.get("fantasy_pts") or p.get("fantasy_pts") or 0,
+                      "floor": proj_block.get("floor") or p.get("floor") or 0,
+                      "ceiling": proj_block.get("ceiling") or p.get("ceiling") or 0,
                       "pts": breakdown.get("pts") or 0,
                       "reb": breakdown.get("reb") or 0,
                       "ast": breakdown.get("ast") or 0,

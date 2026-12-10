@@ -31,7 +31,7 @@ jobs:
       - name: Fetch FanDuel NBA projections
         run: python fetch_fanduel_nba.py
 
-      - name: Pull STAT-API projections
+      - name: Pull STAT-API projections + ownership
         env:
           STAT_API_KEY: ${{ secrets.STAT_API_KEY }}
         run: |
@@ -54,10 +54,10 @@ jobs:
               slate_list = slates.get("slates") or []
               for s in slate_list:
                   if s.get("main") and s.get("game_type") == "classic":
-                      return s["id"]
+                      return s
               for s in slate_list:
                   if s.get("game_type") == "classic":
-                      return s["id"]
+                      return s
               return None
 
           today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -66,21 +66,50 @@ jobs:
           out = {"updated": datetime.now(timezone.utc).isoformat(), "players": {}}
 
           for d in [today, tomorrow]:
-              slate_id = get_main_classic_slate(d)
-              if not slate_id:
+              slate = get_main_classic_slate(d)
+              if not slate:
                   print(f"No classic slate for {d}")
                   continue
-              print(f"Pulling slate {slate_id} for {d}")
+              slate_id = slate["id"]
+              operator = slate.get("operator") or ""
+              print(f"Pulling slate {slate_id} ({operator}) for {d}")
+
+              # Base projections
               proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=300")
+              players = proj if isinstance(proj, list) else (proj.get("projections") or proj.get("player_stats") or [])
 
-              # Handle both dict and list responses
-              if isinstance(proj, dict):
-                  players = proj.get("projections") or proj.get("player_stats") or []
-              elif isinstance(proj, list):
-                  players = proj
-              else:
-                  players = []
+              # Contest ownership (GPP + Cash)
+              contests = get(f"https://api.stat-api.com/api/v1/dfs/contests?slate_id={slate_id}&limit=30")
+              contest_list = contests.get("contests") or []
+              gpp_contest = next((c for c in contest_list if (c.get("contest_type") or "").lower() == "gpp"), None)
+              cash_contest = next((c for c in contest_list if (c.get("contest_type") or "").lower() in ("cash", "doubleup", "50/50")), None)
 
+              ownership_map = {}
+              for label, contest in [("gpp", gpp_contest), ("cash", cash_contest)]:
+                  if not contest:
+                      continue
+                  cid = contest.get("id")
+                  try:
+                      cproj = get(f"https://api.stat-api.com/api/v1/dfs/contests/{cid}/projections?limit=300")
+                      cplayers = cproj if isinstance(cproj, list) else (cproj.get("projections") or cproj.get("player_stats") or [])
+                      for cp in cplayers:
+                          if not isinstance(cp, dict):
+                              continue
+                          name = ((cp.get("player") or {}).get("name") or cp.get("name") or "").strip()
+                          if not name:
+                              continue
+                          own = 0
+                          own_obj = cp.get("ownership") or {}
+                          if isinstance(own_obj, dict):
+                              own = own_obj.get("ownership_pct") or own_obj.get("projected_ownership") or 0
+                              if own and own < 1:
+                                  own = own * 100
+                          key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
+                          ownership_map.setdefault(key_name, {})[label] = own
+                  except Exception as e:
+                      print(f"Contest {label} failed:", e)
+
+              # Merge into players
               for p in players:
                   if not isinstance(p, dict):
                       continue
@@ -99,10 +128,10 @@ jobs:
                   breakdown = p.get("breakdown") or {}
                   if not isinstance(breakdown, dict):
                       breakdown = {}
-                  ownership_obj = p.get("ownership") or {}
-                  ownership = ownership_obj.get("ownership_pct") if isinstance(ownership_obj, dict) else 0
 
                   key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
+                  owns = ownership_map.get(key_name, {})
+
                   out["players"][key_name] = {
                       "name": name,
                       "team": pl.get("team") or p.get("team") or "",
@@ -113,15 +142,19 @@ jobs:
                       "minutes_p90": opp.get("minutes_p90") or 0,
                       "play_probability": opp.get("play_probability") or 0,
                       "start_probability": opp.get("start_probability") or 0,
-                      "ownership": ownership,
+                      "ownership": owns.get("gpp") or 0,
+                      "ownership_gpp": owns.get("gpp") or 0,
+                      "ownership_cash": owns.get("cash") or 0,
                       "export_id": pl.get("operator_player_export_id") or p.get("export_id") or "",
+                      "salary": pl.get("salary") or p.get("salary") or 0,
                       "fantasy_pts": proj_block.get("fantasy_pts") or p.get("fantasy_pts") or 0,
                       "floor": proj_block.get("floor") or p.get("floor") or 0,
                       "ceiling": proj_block.get("ceiling") or p.get("ceiling") or 0,
                       "pts": breakdown.get("pts") or 0,
                       "reb": breakdown.get("reb") or 0,
                       "ast": breakdown.get("ast") or 0,
-                      "slate_date": d
+                      "slate_date": d,
+                      "operator": operator
                   }
 
           with open("stat_api_nba.json", "w") as f:

@@ -63,10 +63,10 @@ jobs:
                   return 0.0
 
           def site_code(op):
-              op = (op or "").lower()
-              if "draftkings" in op:
+              op = (op or "").lower().strip()
+              if "draft" in op:
                   return "dk"
-              if "fanduel" in op:
+              if "fan" in op:
                   return "fd"
               return ""
 
@@ -130,12 +130,13 @@ jobs:
                               cpt = to_pct(own_obj.get("captain_ownership"))
                               flex = to_pct(own_obj.get("flex_ownership"))
 
-                              ownership_map.setdefault(key_name, {})
-                              ownership_map[key_name][label] = {
-                                  "own": own,
-                                  "cpt": cpt,
-                                  "flex": flex
-                              }
+                              if own > 0:
+                                  ownership_map.setdefault(key_name, {})
+                                  ownership_map[key_name][label] = {
+                                      "own": own,
+                                      "cpt": cpt,
+                                      "flex": flex
+                                  }
                       except Exception as e:
                           print(f"Contest {cid} failed:", e)
 

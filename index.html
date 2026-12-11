@@ -404,17 +404,12 @@ tr.swapped-row td.swap { color:var(--aqua); font-weight:600; }
 .min-yellow { color: #fbbf24; font-weight: 700; }
 .min-red { color: #f87171; font-weight: 700; }
 td.own-col, th.own-col { text-align: center; }
-
-
-.card-header { padding: 0.6rem 0.9rem; font-weight: 600; }
-.card { margin-bottom: 1rem; }
-tbody tr:hover td { background: rgba(71,198,200,0.05); }
+.own-toggle { display: flex; gap: 0.4rem; align-items: center; background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 0.25rem 0.5rem; font-size: 0.78rem; }
 .min-legend { display: flex; gap: 0.75rem; font-size: 0.72rem; color: var(--muted); margin: 0.3rem 0 0.6rem; }
 .min-legend span { display: flex; align-items: center; gap: 0.25rem; }
 .min-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
-.own-toggle { display: flex; gap: 0.4rem; align-items: center; background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 0.25rem 0.5rem; font-size: 0.78rem; }
-.own-toggle select { background: transparent; border: none; color: var(--text); padding: 0.15rem 0.3rem; }
-.boom-card { border: 1px solid rgba(62,224,180,0.3); background: rgba(62,224,180,0.06); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 0.8rem; }
+tbody tr:hover td { background: rgba(71,198,200,0.05); }
+.card { margin-bottom: 1rem; }
 
 </style>
 </head>
@@ -628,7 +623,27 @@ tbody tr:hover td { background: rgba(71,198,200,0.05); }
       </div>
     </div>
     <div class="card">
-      <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">Player pool <span class="head-meta" id="poolMeta"></span> <span class="chev">▾</span></div>
+      <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">
+<div class="own-toggle" style="margin:0.4rem 0 0.5rem;">
+  <label>Ownership
+    <select id="ownSite">
+      <option value="dk">DraftKings</option>
+      <option value="fd">FanDuel</option>
+    </select>
+    <select id="ownType">
+      <option value="gpp">GPP</option>
+      <option value="cash">Cash</option>
+    </select>
+  </label>
+</div>
+<div class="min-legend">
+  <span><i style="background:#60a5fa"></i> High confidence</span>
+  <span><i style="background:#34d399"></i> Solid</span>
+  <span><i style="background:#fbbf24"></i> Medium</span>
+  <span><i style="background:#f87171"></i> Low confidence</span>
+</div>
+
+Player pool <span class="head-meta" id="poolMeta"></span> <span class="chev">▾</span></div>
       <div class="card-body">
         <div class="note" style="margin-bottom:0.45rem;">The exposure choice sits on the matchup line. Hover it to see what that tag does. Play follows the global max. Lock is every lineup. Apply sheet tags writes the cheat-sheet tag onto each player and leaves locks alone. Own est is a model for this slate, not a contest field. It gives more of the field to starters with minutes in the higher total, and it adds up to a full lineup.</div>
         <div class="chip-row" id="posChips"></div>
@@ -3121,6 +3136,11 @@ function getOwnership(p, site, type) {
   const sa = statApiPlayers[normalizeName(p.name)] || {};
   const key = `ownership_${type}_${site}`;
   return +sa[key] || 0;
+}
+
+function getPlayProb(p) {
+  const sa = statApiPlayers[normalizeName(p.name)] || {};
+  return +sa.play_probability || 0;
 }
 
 function projPane(p) {

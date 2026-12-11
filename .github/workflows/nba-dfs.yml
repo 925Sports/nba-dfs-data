@@ -70,6 +70,9 @@ jobs:
                   return "fd"
               return ""
 
+          def better(a, b):
+              return a if (a or 0) >= (b or 0) else b
+
           today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
           tomorrow = (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
 
@@ -130,7 +133,7 @@ jobs:
                               cpt = to_pct(own_obj.get("captain_ownership"))
                               flex = to_pct(own_obj.get("flex_ownership"))
 
-                              if own > 0:
+                              if own > 0 or cpt > 0 or flex > 0:
                                   ownership_map.setdefault(key_name, {})
                                   ownership_map[key_name][label] = {
                                       "own": own,
@@ -159,25 +162,42 @@ jobs:
                           "game_type": game_type,
                       })
 
+                      opp = p.get("opportunity") or {}
+                      proj_block = p.get("projection") or {}
+                      breakdown = p.get("breakdown") or {}
+
                       entry.update({
-                          "minutes": (p.get("opportunity") or {}).get("minutes_mean") or 0,
-                          "fantasy_pts": (p.get("projection") or {}).get("fantasy_pts") or 0,
-                          "floor": (p.get("projection") or {}).get("floor") or 0,
-                          "ceiling": (p.get("projection") or {}).get("ceiling") or 0,
-                          "salary": pl.get("salary") or 0,
-                          "export_id": pl.get("operator_player_export_id") or "",
-                          "ownership_gpp_dk": owns.get("gpp_dk", {}).get("own", 0),
-                          "ownership_cash_dk": owns.get("cash_dk", {}).get("own", 0),
-                          "ownership_gpp_fd": owns.get("gpp_fd", {}).get("own", 0),
-                          "ownership_cash_fd": owns.get("cash_fd", {}).get("own", 0),
-                          "ownership_cpt_gpp_dk": owns.get("gpp_dk", {}).get("cpt", 0),
-                          "ownership_flex_gpp_dk": owns.get("gpp_dk", {}).get("flex", 0),
-                          "ownership_cpt_cash_dk": owns.get("cash_dk", {}).get("cpt", 0),
-                          "ownership_flex_cash_dk": owns.get("cash_dk", {}).get("flex", 0),
-                          "ownership_cpt_gpp_fd": owns.get("gpp_fd", {}).get("cpt", 0),
-                          "ownership_flex_gpp_fd": owns.get("gpp_fd", {}).get("flex", 0),
-                          "ownership_cpt_cash_fd": owns.get("cash_fd", {}).get("cpt", 0),
-                          "ownership_flex_cash_fd": owns.get("cash_fd", {}).get("flex", 0),
+                          "minutes": opp.get("minutes_mean") or entry.get("minutes") or 0,
+                          "minutes_p10": opp.get("minutes_p10") or entry.get("minutes_p10") or 0,
+                          "minutes_p90": opp.get("minutes_p90") or entry.get("minutes_p90") or 0,
+                          "play_probability": opp.get("play_probability") or entry.get("play_probability") or 0,
+                          "start_probability": opp.get("start_probability") or entry.get("start_probability") or 0,
+                          "fantasy_pts": proj_block.get("fantasy_pts") or entry.get("fantasy_pts") or 0,
+                          "floor": proj_block.get("floor") or entry.get("floor") or 0,
+                          "ceiling": proj_block.get("ceiling") or entry.get("ceiling") or 0,
+                          "salary": pl.get("salary") or entry.get("salary") or 0,
+                          "export_id": pl.get("operator_player_export_id") or entry.get("export_id") or "",
+                          "pts": breakdown.get("pts") or entry.get("pts") or 0,
+                          "reb": breakdown.get("reb") or entry.get("reb") or 0,
+                          "ast": breakdown.get("ast") or entry.get("ast") or 0,
+                          "stl": breakdown.get("stl") or entry.get("stl") or 0,
+                          "blk": breakdown.get("blk") or entry.get("blk") or 0,
+                          "tov": breakdown.get("tov") or entry.get("tov") or 0,
+                          "fg3m": breakdown.get("fg3m") or entry.get("fg3m") or 0,
+                          "dd_prob": breakdown.get("double_double_probability") or entry.get("dd_prob") or 0,
+                          "td_prob": breakdown.get("triple_double_probability") or entry.get("td_prob") or 0,
+                          "ownership_gpp_dk": better(owns.get("gpp_dk", {}).get("own", 0), entry.get("ownership_gpp_dk", 0)),
+                          "ownership_cash_dk": better(owns.get("cash_dk", {}).get("own", 0), entry.get("ownership_cash_dk", 0)),
+                          "ownership_gpp_fd": better(owns.get("gpp_fd", {}).get("own", 0), entry.get("ownership_gpp_fd", 0)),
+                          "ownership_cash_fd": better(owns.get("cash_fd", {}).get("own", 0), entry.get("ownership_cash_fd", 0)),
+                          "ownership_cpt_gpp_dk": better(owns.get("gpp_dk", {}).get("cpt", 0), entry.get("ownership_cpt_gpp_dk", 0)),
+                          "ownership_flex_gpp_dk": better(owns.get("gpp_dk", {}).get("flex", 0), entry.get("ownership_flex_gpp_dk", 0)),
+                          "ownership_cpt_cash_dk": better(owns.get("cash_dk", {}).get("cpt", 0), entry.get("ownership_cpt_cash_dk", 0)),
+                          "ownership_flex_cash_dk": better(owns.get("cash_dk", {}).get("flex", 0), entry.get("ownership_flex_cash_dk", 0)),
+                          "ownership_cpt_gpp_fd": better(owns.get("gpp_fd", {}).get("cpt", 0), entry.get("ownership_cpt_gpp_fd", 0)),
+                          "ownership_flex_gpp_fd": better(owns.get("gpp_fd", {}).get("flex", 0), entry.get("ownership_flex_gpp_fd", 0)),
+                          "ownership_cpt_cash_fd": better(owns.get("cash_fd", {}).get("cpt", 0), entry.get("ownership_cpt_cash_fd", 0)),
+                          "ownership_flex_cash_fd": better(owns.get("cash_fd", {}).get("flex", 0), entry.get("ownership_flex_cash_fd", 0)),
                       })
 
           with open("stat_api_nba.json", "w") as f:

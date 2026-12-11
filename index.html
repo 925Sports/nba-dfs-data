@@ -403,6 +403,7 @@ tr.swapped-row td.swap { color:var(--aqua); font-weight:600; }
 .min-green { color: #34d399; font-weight: 700; }
 .min-yellow { color: #fbbf24; font-weight: 700; }
 .min-red { color: #f87171; font-weight: 700; }
+td.own-col, th.own-col { text-align: center; }
 
 </style>
 </head>
@@ -3135,9 +3136,7 @@ function projPane(p) {
       <div style="font-size:0.68rem; color:var(--muted); text-align:center; line-height:1.15;">${label}</div>
     </div>`;
   }).join("");
-  const vals = sources.map(([, v]) => v).sort((a, b) => a - b);
-  const trimmed = vals.length > 2 ? vals.slice(1, -1) : vals;
-  const blend = trimmed.length ? trimmed.reduce((s, v) => s + v, 0) / trimmed.length : 0;
+  const blend = sources.reduce((s, [, v]) => s + v, 0) / sources.length;
   return `<p class="note">Projection is the number the optimizer uses. Average is his rate times minutes. On court and Off court are his fantasy points per minute with and without teammates, times his projected minutes. Vs opp is his rate in prior games against this opponent, times those minutes.</p>
     <div style="display:flex; gap:0.4rem; align-items:flex-end; margin:0.6rem 0 0.4rem;">${bars}</div>
     <p class="note">Equal blend of the bars above: <b>${blend.toFixed(1)}</b></p>`;
@@ -7621,26 +7620,6 @@ function runSimulation() {
     step.i = 0;
     step();
   }, 30);
-}
-
-
-const STAT_API_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/stat_api_nba.json";
-let statApiPlayers = {};
-
-async function loadStatApi() {
-  try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
-    const res = await fetch(STAT_API_URL, { signal: controller.signal });
-    clearTimeout(timeout);
-    if (!res.ok) throw new Error("HTTP " + res.status);
-    const json = await res.json();
-    statApiPlayers = json.players || {};
-    console.log("STAT-API players loaded:", Object.keys(statApiPlayers).length);
-  } catch (e) {
-    console.warn("STAT-API load failed (non-blocking):", e);
-    statApiPlayers = {};
-  }
 }
 
 const PRESETS = {

@@ -617,21 +617,7 @@ td.own-col, th.own-col { text-align: center; }
       </div>
     </div>
     <div class="card">
-      <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">
-<div style="display:flex; gap:0.6rem; align-items:center; margin:0.4rem 0 0.6rem; font-size:0.8rem;">
-  <label>Ownership
-    <select id="ownSite">
-      <option value="dk">DraftKings</option>
-      <option value="fd">FanDuel</option>
-    </select>
-    <select id="ownType">
-      <option value="gpp">GPP</option>
-      <option value="cash">Cash</option>
-    </select>
-  </label>
-</div>
-
-Player pool <span class="head-meta" id="poolMeta"></span> <span class="chev">▾</span></div>
+      <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">Player pool <span class="head-meta" id="poolMeta"></span> <span class="chev">▾</span></div>
       <div class="card-body">
         <div class="note" style="margin-bottom:0.45rem;">The exposure choice sits on the matchup line. Hover it to see what that tag does. Play follows the global max. Lock is every lineup. Apply sheet tags writes the cheat-sheet tag onto each player and leaves locks alone. Own est is a model for this slate, not a contest field. It gives more of the field to starters with minutes in the higher total, and it adds up to a full lineup.</div>
         <div class="chip-row" id="posChips"></div>
@@ -3126,11 +3112,6 @@ function getOwnership(p, site, type) {
   return +sa[key] || 0;
 }
 
-function getPlayProb(p) {
-  const sa = statApiPlayers[normalizeName(p.name)] || {};
-  return +sa.play_probability || 0;
-}
-
 function projPane(p) {
   const onoff = onOffProjection(p);
   const sources = [
@@ -3281,7 +3262,7 @@ async function loadOddsFallback() {
 }
 
 async function loadData() {
-  loadStatApi(); // non-blocking
+  loadStatApi();
   const status = document.getElementById("status");
   loadDvpSheet();
   const onOffPromise = loadOnOff();
@@ -7639,6 +7620,23 @@ function runSimulation() {
     step.i = 0;
     step();
   }, 30);
+}
+
+
+const STAT_API_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/stat_api_nba.json";
+let statApiPlayers = {};
+
+function loadStatApi() {
+  fetch(STAT_API_URL)
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(json => {
+      statApiPlayers = json.players || {};
+      console.log("STAT-API players loaded:", Object.keys(statApiPlayers).length);
+    })
+    .catch(e => {
+      console.warn("STAT-API load failed (non-blocking):", e);
+      statApiPlayers = {};
+    });
 }
 
 const PRESETS = {

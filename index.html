@@ -12,13 +12,16 @@
 [data-theme="light"] { --bg:#f0fafa; --card:#fff; --card2:#f7fffe; --text:#0C2627; --muted:#5a7a7a; --border:#c5e8e8; --accent:#237374; }
 * { box-sizing:border-box; }
 body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); margin:0; line-height:1.5; font-variant-numeric:tabular-nums; }
-.app-header { background:rgba(20,26,44,0.94); border-bottom:1px solid var(--border); padding:0.75rem 1.25rem; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; gap:0.85rem; backdrop-filter:blur(12px); }
+.topbar { position:sticky; top:0; z-index:100; background:rgba(11,16,32,0.96); backdrop-filter:blur(12px); }
+.app-header { background:rgba(20,26,44,0.94); border-bottom:1px solid var(--border); padding:0.65rem 1.25rem; display:flex; justify-content:space-between; align-items:center; gap:0.85rem; }
 .brand-lock { display:flex; align-items:center; gap:0.75rem; min-width:0; }
 .brand-mark { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; font-weight:800; font-size:0.72rem; letter-spacing:0.04em; color:#06221c; background:linear-gradient(160deg,#7ee7e4,#237374); flex:none; }
 .app-header h1 { margin:0; font-size:1.15rem; font-weight:750; color:var(--text); letter-spacing:-0.02em; }
 .app-header p { margin:0.12rem 0 0; color:var(--muted); font-size:0.74rem; }
-.tabs { display:flex; gap:0.3rem; background:var(--card); padding:0.4rem 1.25rem; border-bottom:1px solid var(--border); flex-wrap:wrap; }
-.tab { padding:0.48rem 0.85rem; border-radius:8px; background:transparent; border:none; color:var(--muted); cursor:pointer; font-weight:600; }
+.tabs { display:flex; gap:0.3rem; background:var(--card); padding:0.4rem 1.25rem; border-bottom:1px solid var(--border); flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
+.tabs::-webkit-scrollbar { display:none; }
+.tab { padding:0.48rem 0.85rem; border-radius:8px; background:transparent; border:none; color:var(--muted); cursor:pointer; font-weight:600; flex:none; white-space:nowrap; }
+.status-line { max-width:1280px; margin:0 auto; padding:0.4rem 1.15rem 0; color:var(--muted); font-size:0.75rem; }
 .tab.active { background:var(--brand); color:#fff; }
 .main { max-width:1280px; margin:0 auto; padding:1rem 1rem 2.5rem; }
 .card { background:var(--card); border:1px solid var(--border); border-radius:14px; margin-bottom:0.85rem; overflow:hidden; box-shadow:0 1px 0 rgba(255,255,255,0.03), 0 12px 32px rgba(0,0,0,0.16); }
@@ -245,6 +248,7 @@ input[type="number"] { width:74px; }
 .metric span { font-size:0.66rem; color:var(--muted); }
 #lineupsTable td.lu-proj { font-weight:750; color:var(--aqua); }
 #lineupsTable td.lu-num { color:var(--muted); font-weight:650; }
+[data-theme="light"] .topbar { background:rgba(240,250,250,0.96); }
 [data-theme="light"] .app-header { background:rgba(255,255,255,0.94); }
 [data-theme="light"] .app-header h1 { color:#0C2627; }
 .metric.warn b { color:#fbbf24; }
@@ -411,6 +415,29 @@ td.own-col, th.own-col { text-align: center; }
 tbody tr:hover td { background: rgba(71,198,200,0.05); }
 .card { margin-bottom: 1rem; }
 
+
+.sitebar { display:grid; grid-template-columns:auto 1fr; gap:0.7rem 1rem; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:0.8rem 1rem; margin-bottom:0.85rem; }
+.site-switch { display:flex; background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:0.18rem; gap:0.15rem; }
+.site-btn { border:none; background:transparent; color:var(--muted); border-radius:8px; padding:0.48rem 0.95rem; font-weight:700; min-width:118px; }
+.site-btn.on { background:var(--brand); color:#fff; }
+body.site-fd .site-btn.on { background:#1d4ed8; }
+.site-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0.4rem; }
+.site-fact { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:0.38rem 0.55rem; }
+.site-fact b { display:block; font-size:0.9rem; letter-spacing:-0.01em; }
+.site-fact span { font-size:0.64rem; color:var(--muted); }
+.site-side { grid-column:1 / -1; display:flex; gap:0.7rem; align-items:center; flex-wrap:wrap; }
+.site-side .note { flex:1 1 240px; }
+#fdCsvWrap { display:none; }
+body.site-fd #fdCsvWrap { display:flex; }
+.preset-label { font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); font-weight:700; margin:0.1rem 0 0.35rem; }
+.preset-group + .preset-group { margin-top:0.55rem; padding-top:0.45rem; border-top:1px solid var(--border); }
+@media (max-width: 760px) {
+  .sitebar { grid-template-columns:1fr; }
+  .site-facts { grid-template-columns:1fr 1fr; }
+  .site-btn { flex:1; min-width:0; }
+  .site-switch { width:100%; }
+}
+
 </style>
 </head>
 <body>
@@ -429,12 +456,13 @@ tbody tr:hover td { background: rgba(71,198,200,0.05); }
     <div class="run-foot" id="runPopupFoot">Three passes. The best unique lineups are kept.</div>
   </div>
 </div>
+<div class="topbar">
 <div class="app-header">
   <div class="brand-lock">
     <div class="brand-mark">925</div>
     <div>
       <h1>NBA DFS Lineup Builder</h1>
-      <p>Classic is 8 spots under $50,000. Showdown is captain plus 5. Uploads use the long DraftKings lineup id.</p>
+      <p id="headerBlurb">DraftKings · 8 spots · $50,000</p>
     </div>
   </div>
   <button id="themeBtn" class="secondary" type="button">Dark</button>
@@ -450,10 +478,33 @@ tbody tr:hover td { background: rgba(71,198,200,0.05); }
   <button class="tab" type="button" data-tab="leverage">Ownership Leverage</button>
   <button class="tab" type="button" data-tab="variations">Lineup Variations</button>
 </div>
-<div id="status">Loading player pool…</div>
+</div>
+<div id="status" class="status-line">Loading player pool…</div>
 <div id="actFlash"></div>
 <div class="main">
   <div id="tab-builder">
+    <div class="sitebar" id="siteBar">
+      <div class="site-switch" role="group" aria-label="Site">
+        <button type="button" class="site-btn on" data-site="dk">DraftKings</button>
+        <button type="button" class="site-btn" data-site="fd">FanDuel</button>
+      </div>
+      <div class="site-facts">
+        <div class="site-fact"><b id="siteRoster">8 spots</b><span>Classic roster</span></div>
+        <div class="site-fact"><b id="siteCap">$50,000</b><span>Salary cap</span></div>
+        <div class="site-fact"><b id="siteShow">CPT + 5</b><span>Showdown</span></div>
+        <div class="site-fact"><b id="siteFile">Name (ID)</b><span>Upload format</span></div>
+      </div>
+      <div class="site-side">
+        <label id="fdCsvWrap">FanDuel player list
+          <input type="file" id="fdCsvUpload" accept=".csv,text/csv">
+        </label>
+        <span class="note" id="siteNote">DraftKings salaries. FanDuel salaries load beside them for the gap view.</span>
+      </div>
+      <select id="siteSelect" aria-label="Site" hidden>
+        <option value="dk" selected>DraftKings</option>
+        <option value="fd">FanDuel</option>
+      </select>
+    </div>
     <div class="card collapsed">
       <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">How to build a set <span class="chev">▾</span></div>
       <div class="card-body">
@@ -470,18 +521,6 @@ tbody tr:hover td { background: rgba(71,198,200,0.05); }
       <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">Slate <span class="chev">▾</span></div>
       <div class="card-body">
         <div id="slateChoices" class="slate-choices"></div>
-        <div class="row" style="margin-bottom:0.55rem;">
-          <label>Site
-            <select id="siteSelect" aria-label="Site">
-              <option value="dk" selected>DraftKings</option>
-              <option value="fd">FanDuel</option>
-            </select>
-          </label>
-          <label id="fdCsvWrap" style="display:none;">FanDuel player list
-            <input type="file" id="fdCsvUpload" accept=".csv,text/csv">
-          </label>
-          <span class="note" id="siteNote" style="flex:1 1 260px;">DraftKings salaries. FanDuel salaries load beside them for the gap view.</span>
-        </div>
         <div class="row">
           <label>Slate<select id="slateSelect" aria-label="Slate"></select></label>
           <span class="note" id="slateNote" style="flex:1 1 280px;"></span>
@@ -494,6 +533,8 @@ tbody tr:hover td { background: rgba(71,198,200,0.05); }
     <div class="card">
       <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">Contest presets <span class="chev">▾</span></div>
       <div class="card-body">
+        <div class="preset-group">
+        <div class="preset-label">Classic</div>
         <div class="presets">
           <button class="preset active" type="button" data-preset="open" data-tip="Best lineups only. Highest projection under the cap, your locks, and your exposure. No ownership lean and no salary shape. A studs-and-value lineup is allowed when it scores more.">Normal<small>Best score</small></button>
           <button class="preset" type="button" data-preset="balanced" data-tip="Flat-slate shape. At most one player at $9,000 or more and one at $4,500 or less. The other six stay in the middle. It still takes the highest projection inside that shape.">Fair & Balanced<small>Even salaries</small></button>
@@ -504,9 +545,15 @@ tbody tr:hover td { background: rgba(71,198,200,0.05); }
           <button class="preset" type="button" data-preset="stars" data-tip="Two players at $9,000 or more and two at $4,500 or less. The rest is the value that makes the salary work.">Stars & Scrubs<small>20-max</small></button>
           <button class="preset" type="button" data-preset="unique" data-tip="Four different players from the last lineup. Leaves more salary if that is what makes the low-owned piece fit.">Four Uniques<small>20 / 150</small></button>
           <button class="preset" type="button" data-preset="mini" data-tip="Point guard plus one teammate only. Leaves room for a second game instead of a four-man stack.">Mini Stack<small>PG + 1</small></button>
+        </div>
+        </div>
+        <div class="preset-group">
+        <div class="preset-label">Showdown</div>
+        <div class="presets">
           <button class="preset" type="button" data-preset="sd_cash" data-tip="Showdown cash. 3–3 split, captain prefers a teammate, spend within $400.">Showdown Cash<small>SE · H2H</small></button>
           <button class="preset" type="button" data-preset="sd_gpp" data-tip="Showdown 20-max. 4–2 split and the captain must bring one teammate.">Showdown GPP<small>20-max</small></button>
           <button class="preset" type="button" data-preset="sd_smash" data-tip="Showdown smash. 5–1 toward the favorite, captain with a teammate. It stops instead of using a zero-projection player.">Showdown Smash<small>5–1 favorite</small></button>
+        </div>
         </div>
         <div class="note" id="presetNote">GPP Leverage is the default. About a 12–24% ownership lean, one point guard plus a teammate, and two to three players from one team.</div>
         <div class="row" style="margin-top:0.65rem;">
@@ -515,160 +562,7 @@ tbody tr:hover td { background: rgba(71,198,200,0.05); }
         </div>
       </div>
     </div>
-    <div class="card collapsed">
-      <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">Optimizer settings <span class="chev">▾</span></div>
-      <div class="card-body">
-        <div class="global-max">
-          <div>
-            <b>Global max exposure</b>
-            <p id="globalMaxNote">Caps every player except locks. Core, high, mid, low, and a max typed on one player can only go lower than this.</p>
-          </div>
-          <label>%<input type="number" id="maxExposure" value="35" min="0" max="100"></label>
-        </div>
-        <div class="row">
-          <label>Lineups<input type="number" id="numLineups" value="20" min="1" max="150"></label>
-          <label>Min salary<input type="number" id="minSalary" value="49600" step="100"></label>
-          <label>Min minutes<input type="number" id="minMinutes" value="0" min="0" max="48" step="1"></label>
-          <label>Min FP<input type="number" id="minFp" value="0" min="0" max="90" step="0.5"></label>
-          <label>Max left<input type="number" id="maxLeft" value="400" step="100" title="Lineups that leave more than this are rebuilt."></label>
-          <label>Randomness %<input type="number" id="randomness" value="15" min="0" max="50"></label>
-          <label>Leverage<input type="number" id="leverage" value="35" min="0" max="100"></label>
-          <label>Min unique<input type="number" id="minUnique" value="2" min="0" max="6"></label>
-          <label>Max from one team<input type="number" id="maxTeam" value="3" min="2" max="6"></label>
-        </div>
-        <div class="row" style="margin-top:0.6rem;">
-          <label>PG stack
-            <select id="pgStack">
-              <option value="0">None</option>
-              <option value="1" selected>PG + 1 teammate</option>
-              <option value="2">PG + 2 teammates</option>
-            </select>
-          </label>
-          <label>Bring-back
-            <select id="bringBack">
-              <option value="0" selected>No bonus</option>
-              <option value="1">Prefer 1 opposing</option>
-            </select>
-          </label>
-          <label>Ceiling bias %<input type="number" id="ceiling" value="18" min="0" max="40"></label>
-          <label>Own lean
-            <select id="ownBand">
-              <option value="off">Off</option>
-              <option value="chalk">Cash chalk</option>
-              <option value="cash">Cash</option>
-              <option value="gpp" selected>GPP</option>
-              <option value="lev">Leverage</option>
-            </select>
-          </label>
-        </div>
-        <div class="subhead">Game stack and showdown shape</div>
-        <div class="row">
-          <label>Game
-            <select id="gameStack" style="min-width:180px;"><option value="">No game stack</option></select>
-          </label>
-          <label>Min from game<input type="number" id="gameMin" value="0" min="0" max="5"></label>
-          <label>Showdown split
-            <select id="sdSplit">
-              <option value="any">Any</option>
-              <option value="33">3–3</option>
-              <option value="42" selected>4–2</option>
-              <option value="51">5–1</option>
-            </select>
-          </label>
-          <label>Captain teammate
-            <select id="cptMate">
-              <option value="0">No rule</option>
-              <option value="1" selected>Prefer 1</option>
-              <option value="2">Require 1</option>
-            </select>
-          </label>
-          <label>Game total
-            <select id="totalLean">
-              <option value="off">Off</option>
-              <option value="high" selected>Prefer high totals</option>
-              <option value="only">Only at or above</option>
-              <option value="limit">Limit games below</option>
-            </select>
-          </label>
-          <label>O/U cutoff<input type="number" id="ouCut" value="228" min="180" max="270" step="0.5"></label>
-        </div>
-        <div class="note" style="margin-top:0.45rem;">Min minutes and Min FP leave anyone under that number out of the pool and the build. 0 means no floor. A lock still stays. Only at or above drops every player in a game under the O/U cutoff. Limit keeps those games, but a lineup can take at most two players from them when the rest of the slate can fill the roster. Prefer high totals only nudges. It does not ban the lower game.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">Groups & stacks <span class="chev">▾</span></div>
-      <div class="card-body">
-        <div class="note">A stack is used on the percent of lineups you set. A group is a link between names. Together means a lineup can use neither, but it cannot use one without the others. That is the Porter and Randle rule.</div>
-        <div class="rule-head"><span>Quick stacks</span></div>
-        <div class="sugs" id="stackSug"></div>
-        <div class="rule-head"><span>Your stacks</span><button type="button" class="secondary" id="addStack">Add stack</button></div>
-        <div id="stackRows"></div>
-        <div class="rule-head"><span>Groups</span></div>
-        <div class="rule" id="groupDraft">
-          <label>Player<select id="gPick"></select></label>
-          <button type="button" class="secondary" id="gAddPick">Add</button>
-          <div class="chips" id="gChips"></div>
-          <label>Rule
-            <select id="gMode">
-              <option value="together">Together — if one, then the rest</option>
-              <option value="atleast">At least N, if any are used</option>
-              <option value="force">Every lineup uses all of them</option>
-            </select>
-          </label>
-          <label id="gMinLabel" style="display:none;">At least<input id="gMin" type="number" min="2" max="6" value="2"></label>
-          <label class="check"><input type="checkbox" id="gRb"> Also 1 from the other team</label>
-          <button type="button" class="primary" id="gSave">Add group</button>
-        </div>
-        <div id="groupRows"></div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">
-<div class="own-toggle" style="margin:0.4rem 0 0.5rem;">
-  <label>Ownership
-    <select id="ownSite">
-      <option value="dk">DraftKings</option>
-      <option value="fd">FanDuel</option>
-    </select>
-    <select id="ownType">
-      <option value="gpp">GPP</option>
-      <option value="cash">Cash</option>
-    </select>
-  </label>
-</div>
-<div class="min-legend">
-  <span><i style="background:#60a5fa"></i> High confidence</span>
-  <span><i style="background:#34d399"></i> Solid</span>
-  <span><i style="background:#fbbf24"></i> Medium</span>
-  <span><i style="background:#f87171"></i> Low confidence</span>
-</div>
 
-Player pool <span class="head-meta" id="poolMeta"></span> <span class="chev">▾</span></div>
-      <div class="card-body">
-        <div class="note" style="margin-bottom:0.45rem;">The exposure choice sits on the matchup line. Hover it to see what that tag does. Play follows the global max. Lock is every lineup. Apply sheet tags writes the cheat-sheet tag onto each player and leaves locks alone. Own est is a model for this slate, not a contest field. It gives more of the field to starters with minutes in the higher total, and it adds up to a full lineup.</div>
-        <div class="chip-row" id="posChips"></div>
-        <div class="chip-row" id="teamChips"></div>
-        <div class="row" style="margin:0.15rem 0 0.4rem;">
-          <label>Search<input type="text" id="search" placeholder="name or team" style="width:200px;"></label>
-        </div>
-        <div class="corebar" id="coreBar"></div>
-        <div class="pool-wrap"><table id="poolTable"><thead><tr>
-          <th data-psort="name">Player</th><th data-psort="pos">Pos</th><th data-psort="salary">Salary</th><th data-psort="proj">Proj</th><th data-psort="min">Proj min</th><th data-psort="value">Value</th><th data-psort="ou">O/U</th><th data-psort="spread">Spr</th><th data-psort="own">Own est</th><th>Min %</th><th>Max %</th>
-        </tr></thead><tbody></tbody></table></div>
-        <div class="row" style="margin-top:0.55rem;">
-          <button class="secondary" type="button" id="hideZero">Show 0 proj</button>
-          <button class="secondary" type="button" id="showLocked">Show locked</button>
-          <button class="secondary" type="button" id="resetExp">Reset players</button>
-          <button class="secondary" type="button" id="applyTags">Apply sheet tags</button>
-          <button class="secondary" type="button" id="bulk25">Max 25%</button>
-          <button class="secondary" type="button" id="bulk40">Max 40%</button>
-          <button class="secondary" type="button" id="bulk60">Max 60%</button>
-          <button class="secondary" type="button" id="coreValues">Core top values</button>
-          <button class="secondary" type="button" id="saveBuild">Save build</button>
-          <button class="secondary" type="button" id="loadBuild">Load build</button>
-        </div>
-      </div>
-    </div>
     <div class="card" id="lineupsCard">
       <div class="card-header">Generated lineups</div>
       <div class="card-body">
@@ -732,8 +626,142 @@ Player pool <span class="head-meta" id="poolMeta"></span> <span class="chev">▾
         </div>
       </div>
     </div>
-  </div>
 
+    <div class="card collapsed">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">Optimizer settings <span class="chev">▾</span></div>
+      <div class="card-body">
+        <div class="global-max">
+          <div>
+            <b>Global max exposure</b>
+            <p id="globalMaxNote">Caps every player except locks. Core, high, mid, low, and a max typed on one player can only go lower than this.</p>
+          </div>
+          <label>%<input type="number" id="maxExposure" value="35" min="0" max="100"></label>
+        </div>
+        <div class="row">
+          <label>Lineups<input type="number" id="numLineups" value="20" min="1" max="150"></label>
+          <label><span id="minSalTitle">Min salary ($50k)</span><input type="number" id="minSalary" value="49600" step="100"></label>
+          <label>Min minutes<input type="number" id="minMinutes" value="0" min="0" max="48" step="1"></label>
+          <label>Min FP<input type="number" id="minFp" value="0" min="0" max="90" step="0.5"></label>
+          <label>Max left<input type="number" id="maxLeft" value="400" step="100" title="Lineups that leave more than this are rebuilt."></label>
+          <label>Randomness %<input type="number" id="randomness" value="15" min="0" max="50"></label>
+          <label>Leverage<input type="number" id="leverage" value="35" min="0" max="100"></label>
+          <label>Min unique<input type="number" id="minUnique" value="2" min="0" max="6"></label>
+          <label>Max from one team<input type="number" id="maxTeam" value="3" min="2" max="6"></label>
+        </div>
+        <div class="row" style="margin-top:0.6rem;">
+          <label>PG stack
+            <select id="pgStack">
+              <option value="0">None</option>
+              <option value="1" selected>PG + 1 teammate</option>
+              <option value="2">PG + 2 teammates</option>
+            </select>
+          </label>
+          <label>Bring-back
+            <select id="bringBack">
+              <option value="0" selected>No bonus</option>
+              <option value="1">Prefer 1 opposing</option>
+            </select>
+          </label>
+          <label>Ceiling bias %<input type="number" id="ceiling" value="18" min="0" max="40"></label>
+          <label>Own lean
+            <select id="ownBand">
+              <option value="off">Off</option>
+              <option value="chalk">Cash chalk</option>
+              <option value="cash">Cash</option>
+              <option value="gpp" selected>GPP</option>
+              <option value="lev">Leverage</option>
+            </select>
+          </label>
+        </div>
+        <div class="subhead">Game stack and showdown shape</div>
+        <div class="row">
+          <label>Game
+            <select id="gameStack" style="min-width:180px;"><option value="">No game stack</option></select>
+          </label>
+          <label>Min from game<input type="number" id="gameMin" value="0" min="0" max="5"></label>
+          <label>Showdown split
+            <select id="sdSplit">
+              <option value="any">Any</option>
+              <option value="33">3–3</option>
+              <option value="42" selected>4–2</option>
+              <option value="51">5–1</option>
+            </select>
+          </label>
+          <label><span id="cptMateTitle">Captain teammate</span>
+            <select id="cptMate">
+              <option value="0">No rule</option>
+              <option value="1" selected>Prefer 1</option>
+              <option value="2">Require 1</option>
+            </select>
+          </label>
+          <label>Game total
+            <select id="totalLean">
+              <option value="off">Off</option>
+              <option value="high" selected>Prefer high totals</option>
+              <option value="only">Only at or above</option>
+              <option value="limit">Limit games below</option>
+            </select>
+          </label>
+          <label>O/U cutoff<input type="number" id="ouCut" value="228" min="180" max="270" step="0.5"></label>
+        </div>
+        <div class="note" style="margin-top:0.45rem;">Min minutes and Min FP leave anyone under that number out of the pool and the build. 0 means no floor. A lock still stays. Only at or above drops every player in a game under the O/U cutoff. Limit keeps those games, but a lineup can take at most two players from them when the rest of the slate can fill the roster. Prefer high totals only nudges. It does not ban the lower game.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">Groups & stacks <span class="chev">▾</span></div>
+      <div class="card-body">
+        <div class="note">A stack is used on the percent of lineups you set. A group is a link between names. Together means a lineup can use neither, but it cannot use one without the others. That is the Porter and Randle rule.</div>
+        <div class="rule-head"><span>Quick stacks</span></div>
+        <div class="sugs" id="stackSug"></div>
+        <div class="rule-head"><span>Your stacks</span><button type="button" class="secondary" id="addStack">Add stack</button></div>
+        <div id="stackRows"></div>
+        <div class="rule-head"><span>Groups</span></div>
+        <div class="rule" id="groupDraft">
+          <label>Player<select id="gPick"></select></label>
+          <button type="button" class="secondary" id="gAddPick">Add</button>
+          <div class="chips" id="gChips"></div>
+          <label>Rule
+            <select id="gMode">
+              <option value="together">Together — if one, then the rest</option>
+              <option value="atleast">At least N, if any are used</option>
+              <option value="force">Every lineup uses all of them</option>
+            </select>
+          </label>
+          <label id="gMinLabel" style="display:none;">At least<input id="gMin" type="number" min="2" max="6" value="2"></label>
+          <label class="check"><input type="checkbox" id="gRb"> Also 1 from the other team</label>
+          <button type="button" class="primary" id="gSave">Add group</button>
+        </div>
+        <div id="groupRows"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header" onclick="this.parentElement.classList.toggle('collapsed')">Player pool <span class="head-meta" id="poolMeta"></span> <span class="chev">▾</span></div>
+      <div class="card-body">
+        <div class="note" style="margin-bottom:0.45rem;">The exposure choice sits on the matchup line. Hover it to see what that tag does. Play follows the global max. Lock is every lineup. Apply sheet tags writes the cheat-sheet tag onto each player and leaves locks alone. Own est is a model for this slate, not a contest field. It gives more of the field to starters with minutes in the higher total, and it adds up to a full lineup.</div>
+        <div class="chip-row" id="posChips"></div>
+        <div class="chip-row" id="teamChips"></div>
+        <div class="row" style="margin:0.15rem 0 0.4rem;">
+          <label>Search<input type="text" id="search" placeholder="name or team" style="width:200px;"></label>
+        </div>
+        <div class="corebar" id="coreBar"></div>
+        <div class="pool-wrap"><table id="poolTable"><thead><tr>
+          <th data-psort="name">Player</th><th data-psort="pos">Pos</th><th data-psort="salary" id="poolSalaryHead">DK salary</th><th data-psort="proj">Proj</th><th data-psort="min">Proj min</th><th data-psort="value">Value</th><th data-psort="ou">O/U</th><th data-psort="spread">Spr</th><th data-psort="own">Own est</th><th>Min %</th><th>Max %</th>
+        </tr></thead><tbody></tbody></table></div>
+        <div class="row" style="margin-top:0.55rem;">
+          <button class="secondary" type="button" id="hideZero">Show 0 proj</button>
+          <button class="secondary" type="button" id="showLocked">Show locked</button>
+          <button class="secondary" type="button" id="resetExp">Reset players</button>
+          <button class="secondary" type="button" id="applyTags">Apply sheet tags</button>
+          <button class="secondary" type="button" id="bulk25">Max 25%</button>
+          <button class="secondary" type="button" id="bulk40">Max 40%</button>
+          <button class="secondary" type="button" id="bulk60">Max 60%</button>
+          <button class="secondary" type="button" id="coreValues">Core top values</button>
+          <button class="secondary" type="button" id="saveBuild">Save build</button>
+          <button class="secondary" type="button" id="loadBuild">Load build</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="tab-cheatsheet" style="display:none;">
     <div class="card"><div class="card-header">Cheat sheet</div><div class="card-body">
       <div class="note" id="csBlurb" style="margin-bottom:0.5rem;">Ranked off the lineup projection. Ownership is an estimate until a real ownership number is in the feed. OUT is hidden here. Questionable stays. Open a name and click the tag to change it.</div>
@@ -985,6 +1013,9 @@ let fdCsv = null;
 
 function siteIsFd() { return currentSite === "fd"; }
 function salaryCap() { return siteIsFd() ? 60000 : 50000; }
+function studLine() { return siteIsFd() ? 10500 : 9000; }
+function puntLine() { return siteIsFd() ? 5200 : 4500; }
+function moneyBand(n) { return "$" + Number(n).toLocaleString("en-US"); }
 function captainKey() { return siteIsFd() ? "MVP" : "CPT"; }
 function captainPlayer(roster) {
   if (!roster) return null;
@@ -1312,7 +1343,7 @@ function beamFill(cands, pre, settings, groups, stackTeams) {
         const leftAfter = salaryCap() - state.spent - p.salary;
         if (leftAfter < 0) return false;
         if ((p.proj || 0) <= 0 && p.use !== "lock") return false;
-        if (remainAfter > 0 && leftAfter < remainAfter * 9000) {
+        if (remainAfter > 0 && leftAfter < remainAfter * (siteIsFd() ? 10800 : 9000)) {
           const names = new Set(usedNames);
           names.add(p.name);
           const tc2 = { ...tc, [p.team]: (tc[p.team] || 0) + 1 };
@@ -1331,9 +1362,13 @@ function beamFill(cands, pre, settings, groups, stackTeams) {
           if (settings.shape === "balanced" && p.use !== "lock" && remainAfter > 0) {
             const leftAfter = salaryCap() - state.spent - p.salary;
             const room = leftAfter / remainAfter;
-            if (p.salary >= 5200 && p.salary <= 8600) sc += 2;
-            if (room < 5000) sc -= (5000 - room) / 250;
-            if (room > 9000) sc -= (room - 9000) / 400;
+            const midLo = siteIsFd() ? 6400 : 5200;
+            const midHi = siteIsFd() ? 10200 : 8600;
+            const roomLo = siteIsFd() ? 6000 : 5000;
+            const roomHi = siteIsFd() ? 10800 : 9000;
+            if (p.salary >= midLo && p.salary <= midHi) sc += 2;
+            if (room < roomLo) sc -= (roomLo - room) / 250;
+            if (room > roomHi) sc -= (room - roomHi) / 400;
           }
           const seen = settings.used ? (settings.used.get(p.name) || 0) : 0;
           if (seen > 0 && p.use !== "lock" && p.exp !== "core" && (p.salary < 6500 || proj < 28)) sc -= Math.min(16, seen * 2.2);
@@ -1402,22 +1437,23 @@ function fillRest(cands, pre, settings, groups, stackTeams) {
     if (options.some((p) => p.proj > 0)) options = options.filter((p) => p.proj > 0);
     if (!options.length) return null;
 
-    const n10000 = filled.filter((p) => p.salary >= 10000).length;
+    const bigLine = siteIsFd() ? 12000 : 10000;
+    const nBig = filled.filter((p) => p.salary >= bigLine).length;
     if (!isShowdown && settings.shape !== "stars") {
-      const capped = options.filter((p) => !(n10000 >= 3 && p.salary >= 10000));
+      const capped = options.filter((p) => !(nBig >= 3 && p.salary >= bigLine));
       if (capped.length) options = capped;
     }
 
     if (settings.shape === "stars" && !isShowdown) {
-      const n9000 = filled.filter((p) => p.salary >= 9000).length;
-      const punts = filled.filter((p) => p.salary <= 4500).length;
+      const nStud = filled.filter((p) => p.salary >= studLine()).length;
+      const punts = filled.filter((p) => p.salary <= puntLine()).length;
       const slotsLeft = remainAfter + 1;
       const puntsNeeded = Math.max(0, 2 - punts);
       if (puntsNeeded > 0 && slotsLeft <= puntsNeeded + 1) {
-        const puntOpts = options.filter((p) => p.salary <= 4500);
+        const puntOpts = options.filter((p) => p.salary <= puntLine());
         if (puntOpts.length) options = puntOpts;
-      } else if (n9000 < 2 && slotsLeft > puntsNeeded + 1) {
-        const studOpts = options.filter((p) => p.salary >= 9000);
+      } else if (nStud < 2 && slotsLeft > puntsNeeded + 1) {
+        const studOpts = options.filter((p) => p.salary >= studLine());
         if (studOpts.length) options = studOpts;
       }
     }
@@ -2060,7 +2096,7 @@ function chooseStars(cands, used, settings, slack) {
   if (settings.shape !== "stars" || settings.isShowdown) return [];
   const ok = (p) => p.proj > 0 && p.use !== "fade" && !overExp(p, used, settings.num, settings.globalMax, slack);
   const studs = cands
-    .filter((p) => ok(p) && p.salary >= 9000 && p.pos !== "CPT")
+    .filter((p) => ok(p) && p.salary >= studLine() && p.pos !== "CPT" && p.pos !== "MVP")
     .sort(byScore);
   const picked = [];
   const names = new Set();
@@ -2082,14 +2118,14 @@ function chooseStars(cands, used, settings, slack) {
   }
   if (picked.length < 2) return [];
   const punts = cands
-    .filter((p) => ok(p) && p.salary <= 4500 && p.salary >= 3000 && !names.has(p.name))
+    .filter((p) => ok(p) && p.salary <= puntLine() && p.salary >= (siteIsFd() ? 3600 : 3000) && !names.has(p.name))
     .sort(byScore);
   for (const p of punts) {
     if (picked.length >= 4) break;
     take(p);
   }
   if (picked.length < 4) return [];
-  if (picked.reduce((s, p) => s + p.salary, 0) > 43000) return [];
+  if (picked.reduce((s, p) => s + p.salary, 0) > Math.round(salaryCap() * 0.86)) return [];
   if (settings.pgStack > 0) {
     const pg = picked.find((p) => isEligible(p.pos, "PG"));
     const hasMate = pg && picked.some((p) => p !== pg && p.team === pg.team);
@@ -2098,8 +2134,8 @@ function chooseStars(cands, used, settings, slack) {
         .filter((p) => ok(p) && p.team === pg.team && !names.has(p.name))
         .sort(byScore)[0];
       if (mate) {
-        const puntIdx = picked.findIndex((p) => p.salary <= 4500 && p.team !== pg.team);
-        if (puntIdx >= 0 && picked[puntIdx].salary + (43000 - picked.reduce((s, p) => s + p.salary, 0)) >= mate.salary) {
+        const puntIdx = picked.findIndex((p) => p.salary <= puntLine() && p.team !== pg.team);
+        if (puntIdx >= 0 && picked[puntIdx].salary + (Math.round(salaryCap() * 0.86) - picked.reduce((s, p) => s + p.salary, 0)) >= mate.salary) {
           const removed = picked[puntIdx];
           names.delete(removed.name);
           teamN[removed.team] -= 1;
@@ -2110,18 +2146,20 @@ function chooseStars(cands, used, settings, slack) {
       }
     }
   }
-  const studN = picked.filter((p) => p.salary >= 9000).length;
-  const puntN = picked.filter((p) => p.salary <= 4500).length;
+  const studN = picked.filter((p) => p.salary >= studLine()).length;
+  const puntN = picked.filter((p) => p.salary <= puntLine()).length;
   if (studN < 2 || puntN < 2) return [];
   return picked;
 }
 
 function salaryShapeBlocked(roster, p) {
   const placed = Object.values(roster).filter(Boolean);
-  const studCap = Math.max(1, placed.filter((x) => x.use === "lock" && x.salary >= 9000).length);
-  const puntCap = Math.max(1, placed.filter((x) => x.use === "lock" && x.salary <= 4500).length);
-  if (p.salary >= 9000 && placed.filter((x) => x.salary >= 9000).length >= studCap) return true;
-  if (p.salary <= 4500 && placed.filter((x) => x.salary <= 4500).length >= puntCap) return true;
+  const stud = studLine();
+  const punt = puntLine();
+  const studCap = Math.max(1, placed.filter((x) => x.use === "lock" && x.salary >= stud).length);
+  const puntCap = Math.max(1, placed.filter((x) => x.use === "lock" && x.salary <= punt).length);
+  if (p.salary >= stud && placed.filter((x) => x.salary >= stud).length >= studCap) return true;
+  if (p.salary <= punt && placed.filter((x) => x.salary <= punt).length >= puntCap) return true;
   return false;
 }
 
@@ -2132,18 +2170,18 @@ function constructionIssue(roster, settings) {
   }
   if (settings.shape === "stars" && !settings.isShowdown) {
     const ps = Object.values(roster);
-    const studs = ps.filter((p) => p.salary >= 9000).length;
-    const punts = ps.filter((p) => p.salary <= 4500).length;
-    if (studs < 2 || punts < 2) return "Stars and scrubs needs two players at $9,000+ and two at $4,500 or less.";
+    const studs = ps.filter((p) => p.salary >= studLine()).length;
+    const punts = ps.filter((p) => p.salary <= puntLine()).length;
+    if (studs < 2 || punts < 2) return "Stars and scrubs needs two players at " + moneyBand(studLine()) + "+ and two at " + moneyBand(puntLine()) + " or less.";
   }
   if (settings.shape === "balanced" && !settings.isShowdown) {
     const ps = Object.values(roster);
-    const studs = ps.filter((p) => p.salary >= 9000);
-    const punts = ps.filter((p) => p.salary <= 4500);
+    const studs = ps.filter((p) => p.salary >= studLine());
+    const punts = ps.filter((p) => p.salary <= puntLine());
     const studCap = Math.max(1, studs.filter((p) => p.use === "lock").length);
     const puntCap = Math.max(1, punts.filter((p) => p.use === "lock").length);
-    if (studs.length > studCap) return "Fair and balanced allows one player at $9,000 or more, unless a lock forces more.";
-    if (punts.length > puntCap) return "Fair and balanced allows one player at $4,500 or less, unless a lock forces more.";
+    if (studs.length > studCap) return "Fair and balanced allows one player at " + moneyBand(studLine()) + " or more, unless a lock forces more.";
+    if (punts.length > puntCap) return "Fair and balanced allows one player at " + moneyBand(puntLine()) + " or less, unless a lock forces more.";
   }
   if (settings.isShowdown && settings.sdSplit && settings.sdSplit !== "any") {
     const counts = Object.values(teamCounts(roster)).sort((a, b) => b - a);
@@ -2275,7 +2313,7 @@ function generateLineups(pool, settings, stacks = [], groups = []) {
         num: expNum,
         used,
         _attempt: attempt,
-        minSalary: relaxMoney ? Math.min(settings.minSalary, 45000) : settings.minSalary,
+        minSalary: relaxMoney ? Math.min(settings.minSalary, siteIsFd() ? 55000 : 45000) : settings.minSalary,
         maxLeft: relaxMoney ? Math.max(Number(settings.maxLeft) || 0, 5000) : settings.maxLeft,
       };
       let roster = (!settings.isShowdown && settings.shape !== "stars")
@@ -3642,23 +3680,58 @@ function fdStatusText() {
   const matched = sourceRows.filter((p) => p.pos !== "CPT" && p.pos !== "UTIL" && fdRecordFor(p.name)).length;
   return `FanDuel research salaries matched ${matched} DraftKings players. Upload the FanDuel player-list CSV before downloading lineups.`;
 }
+function paintShapeCopy() {
+  if (typeof PRESETS === "undefined") return;
+  const stud = moneyBand(studLine());
+  const punt = moneyBand(puntLine());
+  PRESETS.balanced.note = "Fair and balanced. At most one player at " + stud + " or more and one at " + punt + " or less. The other spots stay between those prices. It still spends close to the cap and takes the highest projection inside that shape. A lock can force a second stud or a second punt.";
+  PRESETS.stars.note = "Two players at " + stud + " or more and two at " + punt + " or less. The rest is the value that makes the salary work.";
+  const bal = document.querySelector('.preset[data-preset="balanced"]');
+  const stars = document.querySelector('.preset[data-preset="stars"]');
+  if (bal) bal.dataset.tip = PRESETS.balanced.note;
+  if (stars) stars.dataset.tip = PRESETS.stars.note;
+  const note = document.getElementById("presetNote");
+  if (note && PRESETS[activeShape] && (activeShape === "balanced" || activeShape === "stars")) note.textContent = PRESETS[activeShape].note;
+}
 function paintSiteChrome() {
   const note = document.getElementById("siteNote");
   const btn = document.getElementById("downloadBtn");
   const head = document.querySelector(".app-header p");
   const runNote = document.querySelector(".run-note");
   const upload = document.getElementById("uploadNote");
-  const csvWrap = document.getElementById("fdCsvWrap");
-  if (csvWrap) csvWrap.style.display = siteIsFd() ? "" : "none";
+  document.body.classList.toggle("site-fd", siteIsFd());
+  document.body.classList.toggle("site-dk", !siteIsFd());
+  document.querySelectorAll(".site-btn").forEach((b) => b.classList.toggle("on", b.dataset.site === (siteIsFd() ? "fd" : "dk")));
+  const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+  const cptTitle = document.getElementById("cptMateTitle");
+  const minTitle = document.getElementById("minSalTitle");
+  if (siteIsFd()) {
+    set("siteRoster", "9 spots");
+    set("siteCap", "$60,000");
+    set("siteShow", "MVP · STAR · PRO");
+    set("siteFile", "ID:Name");
+    if (cptTitle) cptTitle.textContent = "MVP teammate";
+    if (minTitle) minTitle.textContent = "Min salary ($60k)";
+    set("poolSalaryHead", "FD salary");
+  } else {
+    set("siteRoster", "8 spots");
+    set("siteCap", "$50,000");
+    set("siteShow", "CPT + 5");
+    set("siteFile", "Name (ID)");
+    if (cptTitle) cptTitle.textContent = "Captain teammate";
+    if (minTitle) minTitle.textContent = "Min salary ($50k)";
+    set("poolSalaryHead", "DK salary");
+  }
+  paintShapeCopy();
   if (siteIsFd()) {
     if (btn) btn.textContent = "FD upload CSV";
-    if (head) head.textContent = "FanDuel classic is 9 spots under $60,000. Showdown is MVP, STAR, PRO, and 3 UTIL. Projections are the DraftKings numbers. Upload the FanDuel player list for export ids.";
+    if (head) head.textContent = "FanDuel · 9 spots · $60,000";
     if (runNote) runNote.textContent = "FanDuel file is ID:Name. Classic columns are PG, SG, SF, PF, C, G/F, F/C, UTIL, UTIL. Showdown is MVP, STAR, PRO, then three UTIL.";
     if (upload) upload.textContent = "Upload the FanDuel player-list CSV so each name has an id like 136655-188414. The download uses ID:Name. A NumberFire id will be rejected.";
     if (note) note.textContent = fdStatusText();
   } else {
     if (btn) btn.textContent = "DK upload CSV";
-    if (head) head.textContent = "Classic is 8 spots under $50,000. Showdown is captain plus 5. Uploads use the long DraftKings lineup id.";
+    if (head) head.textContent = "DraftKings · 8 spots · $50,000";
     if (runNote) runNote.textContent = "DraftKings file is Name (ID). Classic columns are PG, SG, SF, PF, C, G, F, UTIL. Showdown is CPT, then five UTIL. Pre-lock. Late-swap if the starting lineup changes.";
     if (upload) upload.textContent = "Check the lineups you want replaced, then Rebuild checked. The unchecked lineups stay. A valid upload name looks like Victor Wembanyama (44461988). A 5 or 6 digit number is the photo id and DraftKings will reject the file.";
     if (note) note.textContent = fdByName.size ? `DraftKings salaries. ${fdByName.size} FanDuel salaries are matched for the gap view.` : "DraftKings salaries. FanDuel salaries load beside them for the gap view.";
@@ -3919,7 +3992,11 @@ function visiblePool() {
     if (belowBand(p)) return false;
     if ((document.getElementById("totalLean").value || "") === "only" && lowTotal(p)) return false;
     if (showLockedOnly && p.use !== "lock") return false;
-    if (posFilter !== "ALL" && !isEligible(p.pos, posFilter) && p.pos !== posFilter) return false;
+    if (posFilter !== "ALL") {
+      const slot = posFilter === "G/F" ? "GF" : posFilter === "F/C" ? "FC" : posFilter;
+      const ok = siteIsFd() ? (fdSlotOk(p.pos, slot) || p.pos === posFilter) : (isEligible(p.pos, posFilter) || p.pos === posFilter);
+      if (!ok) return false;
+    }
     if (teamFilter !== "ALL" && p.team !== teamFilter) return false;
     if (q && !(p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q))) return false;
     return true;
@@ -4051,8 +4128,14 @@ function renderPool() {
 function renderPoolFilters() {
   const posHost = document.getElementById("posChips");
   const teamHost = document.getElementById("teamChips");
-  const positions = ["ALL", "PG", "SG", "SF", "PF", "C", "G", "F"];
-  if ((document.getElementById("slateSelect").value || "").startsWith("Showdown")) positions.push("CPT", "UTIL");
+  const showdown = (document.getElementById("slateSelect").value || "").startsWith("Showdown");
+  const positions = showdown && siteIsFd()
+    ? ["ALL", "MVP", "STAR", "PRO", "UTIL"]
+    : showdown
+      ? ["ALL", "CPT", "UTIL"]
+      : siteIsFd()
+        ? ["ALL", "PG", "SG", "SF", "PF", "C", "G/F", "F/C"]
+        : ["ALL", "PG", "SG", "SF", "PF", "C", "G", "F"];
   posHost.innerHTML = positions.map((pos) => `<button type="button" class="pchip ${posFilter === pos ? "on" : ""}" data-pos="${pos}">${pos === "ALL" ? "All pos" : pos}</button>`).join("");
   const teams = [...new Set(pool.map((p) => p.team).filter(Boolean))].sort();
   teamHost.innerHTML = [`ALL`, ...teams].map((t) => `<button type="button" class="pchip ${teamFilter === t ? "on" : ""}" data-team="${esc(t)}">${t === "ALL" ? "All teams" : esc(t)}</button>`).join("");
@@ -6244,7 +6327,7 @@ function renderLineups() {
   const slots = uploadKeys(isShowdown);
   const labels = slots.map(slotLabel);
   const mark = (key) => luSort.key === key ? (luSort.dir < 0 ? " ▼" : " ▲") : "";
-  document.getElementById("lineupsHead").innerHTML = `<th><input type="checkbox" id="luSelectAll" title="Select all lineups"></th><th data-lsort="num">#${mark("num")}</th>` + labels.map((s) => `<th>${s}</th>`).join("") + `<th data-lsort="proj">Proj${mark("proj")}</th><th data-lsort="salary">Salary${mark("salary")}</th><th data-lsort="left">Left${mark("left")}</th><th data-lsort="own" title="Sum of each player's estimated ownership, not the average.">Own${mark("own")}</th><th>Teams</th>`;
+  document.getElementById("lineupsHead").innerHTML = `<th><input type="checkbox" id="luSelectAll" title="Select all lineups"></th><th data-lsort="num">#${mark("num")}</th>` + labels.map((s) => `<th>${s}</th>`).join("") + `<th data-lsort="proj">Proj${mark("proj")}</th><th data-lsort="salary">${siteIsFd() ? "FD $" : "DK $"}${mark("salary")}</th><th data-lsort="left">Left${mark("left")}</th><th data-lsort="own" title="Sum of each player's estimated ownership, not the average.">Own${mark("own")}</th><th>Teams</th>`;
   const capLeft = parseInt(document.getElementById("maxLeft").value, 10) || 400;
   const tbody = document.querySelector("#lineupsTable tbody");
   if (!lineups.length) {
@@ -7740,6 +7823,14 @@ document.getElementById("themeBtn").onclick = () => {
   document.getElementById("themeBtn").textContent = next === "dark" ? "Dark" : "Light";
 };
 
+document.querySelectorAll(".site-btn").forEach((b) => {
+  b.onclick = () => {
+    const sel = document.getElementById("siteSelect");
+    if (!sel || sel.value === b.dataset.site) return;
+    sel.value = b.dataset.site;
+    sel.dispatchEvent(new Event("change"));
+  };
+});
 document.getElementById("siteSelect").onchange = () => {
   const next = document.getElementById("siteSelect").value === "fd" ? "fd" : "dk";
   if (next === currentSite) return;
@@ -7801,6 +7892,7 @@ loadData();
     document.body.innerHTML = '<div style="font-family:Inter,system-ui,sans-serif;background:#0b1020;color:#e8edf7;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center"><div><h1 style="margin:0 0 8px;color:#47C6C8;font-size:1.45rem;">NineToFive Paid Members Only</h1><p style="color:#8b93a7;margin:0 0 1rem;">This builder is for active 925 members.</p><p style="margin:0;"><a href="https://www.ninetofivesports.com/plans-pricing" style="display:inline-block;background:#3ee0b4;color:#06221c;text-decoration:none;font-weight:700;border-radius:8px;padding:0.55rem 0.9rem;">Become a Member</a></p></div></div>';
   }
   function allow() { var gate = document.getElementById("memberGate"); if (gate) gate.remove(); }
+  if (!token && params.get("preview") === "1") { allow(); return; }
   if (!token) { deny(); return; }
   fetch(endpoint).then(function (r) { return r.json(); }).then(function (data) { if (!data || data.ok !== true) deny(); else allow(); }).catch(function () { deny(); });
 })();

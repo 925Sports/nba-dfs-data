@@ -417,6 +417,7 @@ tbody tr:hover td { background: rgba(71,198,200,0.05); }
 
 
 .sitebar { display:grid; grid-template-columns:auto 1fr; gap:0.7rem 1rem; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:0.8rem 1rem; margin-bottom:0.85rem; }
+.site-controls { display:flex; flex-direction:column; gap:0.4rem; }
 .site-switch { display:flex; background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:0.18rem; gap:0.15rem; }
 .site-btn { border:none; background:transparent; color:var(--muted); border-radius:8px; padding:0.48rem 0.95rem; font-weight:700; min-width:118px; }
 .site-btn.on { background:var(--brand); color:#fff; }
@@ -484,9 +485,15 @@ body.site-fd #fdCsvWrap { display:flex; }
 <div class="main">
   <div id="tab-builder">
     <div class="sitebar" id="siteBar">
+      <div class="site-controls">
       <div class="site-switch" role="group" aria-label="Site">
         <button type="button" class="site-btn on" data-site="dk">DraftKings</button>
         <button type="button" class="site-btn" data-site="fd">FanDuel</button>
+      </div>
+      <div class="site-switch" role="group" aria-label="Lineup type">
+        <button type="button" class="site-btn" data-contest="cash">Cash</button>
+        <button type="button" class="site-btn on" data-contest="gpp">GPP</button>
+      </div>
       </div>
       <div class="site-facts">
         <div class="site-fact"><b id="siteRoster">8 spots</b><span>Classic roster</span></div>
@@ -536,11 +543,11 @@ body.site-fd #fdCsvWrap { display:flex; }
         <div class="preset-group">
         <div class="preset-label">Classic</div>
         <div class="presets">
-          <button class="preset active" type="button" data-preset="open" data-tip="Best lineups only. Highest projection under the cap, your locks, and your exposure. No ownership lean and no salary shape. A studs-and-value lineup is allowed when it scores more.">Normal<small>Best score</small></button>
+          <button class="preset" type="button" data-preset="open" data-tip="Best lineups only. Highest projection under the cap, your locks, and your exposure. No ownership lean and no salary shape. A studs-and-value lineup is allowed when it scores more.">Normal<small>Best score</small></button>
           <button class="preset" type="button" data-preset="balanced" data-tip="Flat-slate shape. At most one player at $9,000 or more and one at $4,500 or less. The other six stay in the middle. It still takes the highest projection inside that shape.">Fair & Balanced<small>Even salaries</small></button>
           <button class="preset" type="button" data-preset="cash" data-tip="One cash lineup. Spend to $400 left, play the chalk, and keep a light point-guard teammate.">Cash Floor<small>SE · 50/50</small></button>
           <button class="preset" type="button" data-preset="chalk" data-tip="Eat the chalk. One lineup for a 50/50 or head-to-head. Ownership lean stays on the popular values.">Eat the Chalk<small>SE · H2H</small></button>
-          <button class="preset" type="button" data-preset="gpp" data-tip="20-max default. One point guard plus a teammate, two to three from a team, and a nudge toward the higher total.">GPP Leverage<small>20-max</small></button>
+          <button class="preset active" type="button" data-preset="gpp" data-tip="20-max default. One point guard plus a teammate, two to three from a team, and a nudge toward the higher total.">GPP Leverage<small>20-max</small></button>
           <button class="preset" type="button" data-preset="milly" data-tip="150-max. Lower exposure, more leverage, a bring-back bonus, and lineups that differ by at least 3 players.">Milly Winner<small>150-max</small></button>
           <button class="preset" type="button" data-preset="stars" data-tip="Two players at $9,000 or more and two at $4,500 or less. The rest is the value that makes the salary work.">Stars & Scrubs<small>20-max</small></button>
           <button class="preset" type="button" data-preset="unique" data-tip="Four different players from the last lineup. Leaves more salary if that is what makes the low-owned piece fit.">Four Uniques<small>20 / 150</small></button>
@@ -559,70 +566,6 @@ body.site-fd #fdCsvWrap { display:flex; }
         <div class="row" style="margin-top:0.65rem;">
           <button id="runJump" class="primary" type="button">Run optimizer</button>
           <span class="note">Builds the set and jumps to the lineups. Download stays with the lineups, so it does not sit on top of the other tabs.</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="card" id="lineupsCard">
-      <div class="card-header">Generated lineups</div>
-      <div class="card-body">
-        <div class="runbar">
-          <button id="optimizeBtn" class="primary" type="button">Run optimizer</button>
-          <button id="rerunTop" class="secondary" type="button">Re-run lineups</button>
-          <span id="runMeta" class="note"></span>
-          <span class="note run-note">DraftKings file is Name (ID). Classic columns are PG, SG, SF, PF, C, G, F, UTIL. Showdown is CPT, then five UTIL. Pre-lock. Late-swap if the starting lineup changes.</span>
-        </div>
-        <div id="optStatus" class="note" style="margin-bottom:0.4rem;"></div>
-        <div id="review" class="review"></div>
-        <div id="teamExposure" class="note" style="margin-bottom:0.4rem;"></div>
-        <div class="lineups-wrap"><table id="lineupsTable"><thead><tr id="lineupsHead"></tr></thead><tbody></tbody></table></div>
-
-        <div id="exposureBlock" hidden>
-        <div class="subhead" id="exposureHead">Player exposure</div>
-        <div class="exposure-filter">
-          <label>Filter
-            <select id="expPosFilter">
-              <option value="">All</option>
-              <option>PG</option><option>SG</option><option>SF</option><option>PF</option><option>C</option>
-              <option>G</option><option>F</option><option>CPT</option><option>UTIL</option>
-            </select>
-          </label>
-          <button id="selectSug" class="secondary" type="button">Select all suggestions</button>
-          <button id="clearSug" class="secondary" type="button">Clear selection</button>
-          <button id="applySug" class="primary" type="button">Apply selected suggested FP</button>
-          <button id="rerunBtn" class="primary" type="button">Re-run lineups</button>
-        </div>
-        <p class="note" style="margin:0.15rem 0 0.45rem;">Suggested FP is a higher projection so a player under Min % can show up more often. Check Apply, then re-run. It does not change the lineup until you re-run.</p>
-        <div class="lab-wrap" style="max-height:320px;"><table id="expTable"><thead><tr id="expHead"></tr></thead><tbody></tbody></table></div>
-        </div>
-
-        <div class="lu-actions">
-          <button id="downloadBtn" class="primary" type="button" disabled>DK upload CSV</button>
-          <button id="rebuildBtn" class="primary" type="button">Rebuild checked</button>
-          <button id="exportChecked" class="secondary" type="button" disabled>Export checked</button>
-          <button id="detailBtn" class="secondary" type="button" disabled>Detail CSV</button>
-          <button id="copyText" class="secondary" type="button" disabled>Copy as text</button>
-          <button id="selectAllLu" class="secondary" type="button">Select all</button>
-          <button id="clearLu" class="secondary" type="button">Clear checks</button>
-          <span id="luCheckedCount" class="note">0 selected</span>
-          <button id="runSim" class="primary" type="button">Run simulation</button>
-          <label>Sims<input type="number" id="simCount" value="1500" min="200" max="4000" step="100"></label>
-          <label>Field<input type="number" id="simField" value="150" min="20" max="400" step="10"></label>
-          <label class="check"><input type="checkbox" id="simCorr" checked> Correlated</label>
-          <label class="check"><input type="checkbox" id="simContest" checked> Contest sim</label>
-        </div>
-        <p class="note" id="uploadNote">Check the lineups you want replaced, then Rebuild checked. The unchecked lineups stay. A valid upload name looks like Victor Wembanyama (44461988). A 5 or 6 digit number is the photo id and DraftKings will reject the file.</p>
-        <div id="simStatus" class="note" style="margin-top:0.35rem;"></div>
-        <div id="simSection" style="display:none;">
-          <div class="subhead">Simulation results</div>
-          <p class="note" id="simDesc" style="margin:0 0 0.4rem;"></p>
-          <div class="sim-tools">
-            <button id="simSelectAll" class="secondary" type="button">Select all</button>
-            <button id="simClear" class="secondary" type="button">Clear</button>
-            <button id="simExport" class="primary" type="button">Export checked lineups</button>
-            <span id="simCheckedCount" class="note">0 selected</span>
-          </div>
-          <div class="lab-wrap" style="max-height:380px;"><table id="simTable"><thead><tr id="simHead"></tr></thead><tbody></tbody></table></div>
         </div>
       </div>
     </div>
@@ -761,6 +704,70 @@ body.site-fd #fdCsvWrap { display:flex; }
         </div>
       </div>
     </div>
+    <div class="card" id="lineupsCard">
+      <div class="card-header">Generated lineups</div>
+      <div class="card-body">
+        <div class="runbar">
+          <button id="optimizeBtn" class="primary" type="button">Run optimizer</button>
+          <button id="rerunTop" class="secondary" type="button">Re-run lineups</button>
+          <span id="runMeta" class="note"></span>
+          <span class="note run-note">DraftKings file is Name (ID). Classic columns are PG, SG, SF, PF, C, G, F, UTIL. Showdown is CPT, then five UTIL. Pre-lock. Late-swap if the starting lineup changes.</span>
+        </div>
+        <div id="optStatus" class="note" style="margin-bottom:0.4rem;"></div>
+        <div id="review" class="review"></div>
+        <div id="teamExposure" class="note" style="margin-bottom:0.4rem;"></div>
+        <div class="lineups-wrap"><table id="lineupsTable"><thead><tr id="lineupsHead"></tr></thead><tbody></tbody></table></div>
+
+        <div id="exposureBlock" hidden>
+        <div class="subhead" id="exposureHead">Player exposure</div>
+        <div class="exposure-filter">
+          <label>Filter
+            <select id="expPosFilter">
+              <option value="">All</option>
+              <option>PG</option><option>SG</option><option>SF</option><option>PF</option><option>C</option>
+              <option>G</option><option>F</option><option>CPT</option><option>UTIL</option>
+            </select>
+          </label>
+          <button id="selectSug" class="secondary" type="button">Select all suggestions</button>
+          <button id="clearSug" class="secondary" type="button">Clear selection</button>
+          <button id="applySug" class="primary" type="button">Apply selected suggested FP</button>
+          <button id="rerunBtn" class="primary" type="button">Re-run lineups</button>
+        </div>
+        <p class="note" style="margin:0.15rem 0 0.45rem;">Suggested FP is a higher projection so a player under Min % can show up more often. Check Apply, then re-run. It does not change the lineup until you re-run.</p>
+        <div class="lab-wrap" style="max-height:320px;"><table id="expTable"><thead><tr id="expHead"></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div class="lu-actions">
+          <button id="downloadBtn" class="primary" type="button" disabled>DK upload CSV</button>
+          <button id="rebuildBtn" class="primary" type="button">Rebuild checked</button>
+          <button id="exportChecked" class="secondary" type="button" disabled>Export checked</button>
+          <button id="detailBtn" class="secondary" type="button" disabled>Detail CSV</button>
+          <button id="copyText" class="secondary" type="button" disabled>Copy as text</button>
+          <button id="selectAllLu" class="secondary" type="button">Select all</button>
+          <button id="clearLu" class="secondary" type="button">Clear checks</button>
+          <span id="luCheckedCount" class="note">0 selected</span>
+          <button id="runSim" class="primary" type="button">Run simulation</button>
+          <label>Sims<input type="number" id="simCount" value="1500" min="200" max="4000" step="100"></label>
+          <label>Field<input type="number" id="simField" value="150" min="20" max="400" step="10"></label>
+          <label class="check"><input type="checkbox" id="simCorr" checked> Correlated</label>
+          <label class="check"><input type="checkbox" id="simContest" checked> Contest sim</label>
+        </div>
+        <p class="note" id="uploadNote">Check the lineups you want replaced, then Rebuild checked. The unchecked lineups stay. A valid upload name looks like Victor Wembanyama (44461988). A 5 or 6 digit number is the photo id and DraftKings will reject the file.</p>
+        <div id="simStatus" class="note" style="margin-top:0.35rem;"></div>
+        <div id="simSection" style="display:none;">
+          <div class="subhead">Simulation results</div>
+          <p class="note" id="simDesc" style="margin:0 0 0.4rem;"></p>
+          <div class="sim-tools">
+            <button id="simSelectAll" class="secondary" type="button">Select all</button>
+            <button id="simClear" class="secondary" type="button">Clear</button>
+            <button id="simExport" class="primary" type="button">Export checked lineups</button>
+            <span id="simCheckedCount" class="note">0 selected</span>
+          </div>
+          <div class="lab-wrap" style="max-height:380px;"><table id="simTable"><thead><tr id="simHead"></tr></thead><tbody></tbody></table></div>
+        </div>
+      </div>
+    </div>
+
   </div>
   <div id="tab-cheatsheet" style="display:none;">
     <div class="card"><div class="card-header">Cheat sheet</div><div class="card-body">
@@ -768,7 +775,7 @@ body.site-fd #fdCsvWrap { display:flex; }
       <div class="tier-row" id="csTiers"></div>
       <div class="row" style="margin-bottom:0.55rem;">
         <label>Search<input type="text" id="csSearch" placeholder="name or team" style="width:140px;"></label>
-        <label>Position<select id="csPos"><option value="ALL">All</option><option>PG</option><option>SG</option><option>SF</option><option>PF</option><option>C</option><option>G</option><option>F</option></select></label>
+        <label>Position<select id="csPos"><option value="ALL">All</option><option>PG</option><option>SG</option><option>SF</option><option>PF</option><option>C</option><option>G</option><option>F</option><option>G/F</option><option>F/C</option></select></label>
         <label>View
           <select id="csMode">
             <option value="all">All projected</option>
@@ -804,11 +811,11 @@ body.site-fd #fdCsvWrap { display:flex; }
           <p class="note">The first tag is the role. The second is how often to roster him. Hover either one for the reason. Open the player and click the gold box to change the tag. That writes back to the builder.</p>
         </div>
       </details>
-      <div id="salaryGaps"></div>
+      <details class="sp-sec" id="gapFold"><summary>Salary gaps, DraftKings vs FanDuel</summary><div id="salaryGaps"></div></details>
       <div id="csTeams"></div>
       <div class="cs-wrap"><table id="csTable"><thead><tr>
         <th data-sort="rank">Rank</th><th data-sort="name">Name</th><th data-sort="pos">Pos</th><th data-sort="team">Team</th><th data-sort="opp">Opp</th><th data-sort="tip">Tip</th>
-        <th data-sort="salary">Salary</th><th data-sort="dkSal">DK $</th><th data-sort="fdSal">FD $</th><th data-sort="gap">Gap</th><th data-sort="proj">Proj</th><th data-sort="min">MIN</th>
+        <th data-sort="salary">Build $</th><th data-sort="dkSal">DK $</th><th data-sort="fdSal">FD $</th><th data-sort="gap">Gap</th><th data-sort="proj">Proj</th><th data-sort="min">MIN</th>
         <th data-sort="pts">PTS</th><th data-sort="reb">REB</th><th data-sort="ast">AST</th><th data-sort="threes">3PM</th><th data-sort="stl">STL</th><th data-sort="blk">BLK</th><th data-sort="to">TO</th>
         <th data-sort="dkVal">DK val</th><th data-sort="fdVal">FD val</th><th data-sort="own">Own est</th>
         <th data-sort="ou">O/U</th><th data-sort="spread">Spr</th><th data-sort="fd">FD pts</th>
@@ -859,12 +866,12 @@ body.site-fd #fdCsvWrap { display:flex; }
           <option value="heat">Heat</option>
         </select>
       </label>
-      <label class="check"><input type="checkbox" id="dvpSlate"> This slate only</label>
+      <label class="check"><input type="checkbox" id="dvpSlate" checked> This slate only</label>
     </div>
     <div class="log-wrap dvp-wrap"><table id="dvpTable"></table></div>
   </div></div></div>
   <div id="tab-onoff" style="display:none;"><div class="card"><div class="card-header">On / Off court</div><div class="card-body">
-    <div class="note" style="margin-bottom:0.45rem;">Automatic from play-by-play. ONOFF FP is the off-court points per minute times his projected minutes. Proj min is that projection, and the number beside it is the difference from his average. PTS, REB, AST, and shot attempts are the season average per minute times those same minutes. Usage stays a per-40 rate.</div>
+    <div class="note" style="margin-bottom:0.45rem;">Off-court rate times his projected minutes. The minute column also shows the change from his average. Switch to Projected box for the counting stats. Usage stays per 40.</div>
     <div class="row" style="align-items:center; margin-bottom:0.5rem;">
       <label>Team <select id="onoffTeam"><option value="">All teams</option></select></label>
       <label>Show
@@ -907,7 +914,7 @@ body.site-fd #fdCsvWrap { display:flex; }
     <div id="stacksList"></div>
   </div></div></div>
   <div id="tab-leverage" style="display:none;"><div class="card"><div class="card-header">Ownership leverage</div><div class="card-body">
-    <div class="note" id="levNote" style="margin-bottom:0.5rem;">Ownership is estimated from value, not a live field. Leverage is projection minus 1.2 times that estimate. A high number means the projection is ahead of the estimated popularity.</div>
+    <div class="note" id="levNote" style="margin-bottom:0.5rem;">Own is a model for this slate, not a contest field. Leverage is projection minus 1.2 times that estimate. Value uses the salary of the site you have selected.</div>
     <div class="row" style="margin-bottom:0.55rem;">
       <label>Position<select id="levPos"><option value="ALL">All</option><option>PG</option><option>SG</option><option>SF</option><option>PF</option><option>C</option></select></label>
       <label>Min proj<input type="number" id="levMin" value="18" step="0.5"></label>
@@ -925,7 +932,7 @@ body.site-fd #fdCsvWrap { display:flex; }
     </div>
   </div></div></div>
   <div id="tab-variations" style="display:none;"><div class="card"><div class="card-header">Lineup variations</div><div class="card-body">
-    <div class="note" style="margin-bottom:0.5rem;">Load a lineup and G, F, and UTIL are marked for late swap. Build variations ranks the best projection swaps first. The change versus the base shows next to FP. A name opens the player card.</div>
+    <div class="note" id="varBlurb" style="margin-bottom:0.5rem;">Load a lineup. On DraftKings, G, F, and UTIL start checked for late swap. Build variations ranks the best projection swaps first.</div>
     <div class="var-build">
       <div>
         <div class="subhead">Available players</div>
@@ -1013,6 +1020,9 @@ let fdCsv = null;
 
 function siteIsFd() { return currentSite === "fd"; }
 function salaryCap() { return siteIsFd() ? 60000 : 50000; }
+function pricedCopy(p) { return p && (p.pos === "CPT" || p.pos === "MVP" || p.pos === "STAR" || p.pos === "PRO"); }
+function studViewLine() { return siteIsFd() ? 9600 : 8000; }
+function valueViewCap() { return siteIsFd() ? 9000 : 7500; }
 function studLine() { return siteIsFd() ? 10500 : 9000; }
 function puntLine() { return siteIsFd() ? 5200 : 4500; }
 function moneyBand(n) { return "$" + Number(n).toLocaleString("en-US"); }
@@ -2501,6 +2511,7 @@ let hideZero = true;
 let showLockedOnly = false;
 let idSeq = 1;
 let activeShape = "gpp";
+let contestMode = "gpp";
 let posFilter = "ALL";
 let teamFilter = "ALL";
 let poolSort = { key: "proj", dir: -1 };
@@ -3701,7 +3712,7 @@ function paintSiteChrome() {
   const upload = document.getElementById("uploadNote");
   document.body.classList.toggle("site-fd", siteIsFd());
   document.body.classList.toggle("site-dk", !siteIsFd());
-  document.querySelectorAll(".site-btn").forEach((b) => b.classList.toggle("on", b.dataset.site === (siteIsFd() ? "fd" : "dk")));
+  document.querySelectorAll(".site-btn[data-site]").forEach((b) => b.classList.toggle("on", b.dataset.site === (siteIsFd() ? "fd" : "dk")));
   const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
   const cptTitle = document.getElementById("cptMateTitle");
   const minTitle = document.getElementById("minSalTitle");
@@ -3736,6 +3747,18 @@ function paintSiteChrome() {
     if (upload) upload.textContent = "Check the lineups you want replaced, then Rebuild checked. The unchecked lineups stay. A valid upload name looks like Victor Wembanyama (44461988). A 5 or 6 digit number is the photo id and DraftKings will reject the file.";
     if (note) note.textContent = fdByName.size ? `DraftKings salaries. ${fdByName.size} FanDuel salaries are matched for the gap view.` : "DraftKings salaries. FanDuel salaries load beside them for the gap view.";
   }
+  const studOpt = document.querySelector('#csMode option[value="studs"]');
+  const puntOpt = document.querySelector('#csMode option[value="punts"]');
+  if (studOpt) studOpt.textContent = siteIsFd() ? "Studs $9.6k+" : "Studs $8k+";
+  if (puntOpt) puntOpt.textContent = siteIsFd() ? "Punts $5.2k or less" : "Punts $4.5k or less";
+  const varBlurb = document.getElementById("varBlurb");
+  if (varBlurb) varBlurb.textContent = siteIsFd()
+    ? "Load a lineup. On FanDuel, G/F, F/C, and both UTIL spots start checked for late swap."
+    : "Load a lineup. On DraftKings, G, F, and UTIL start checked for late swap.";
+  const badge = document.getElementById("varCountBadge");
+  const leftEl = document.getElementById("varLeft");
+  if (badge && !Object.keys(handRoster).length) badge.textContent = siteIsFd() ? "0/9" : "0/8";
+  if (leftEl && !Object.keys(handRoster).some((k) => handRoster[k])) leftEl.textContent = money(salaryCap()) + " left";
 }
 function applySite() {
   if (!sourceRows.length) {
@@ -4357,10 +4380,14 @@ function sheetRows() {
     if (p.proj < minProj) return false;
     if (valueOf(p) < minVal && dkValue(p) < minVal && fdValue(p) < minVal && mode !== "fade") return false;
     const real = rosterPos(p);
-    if (pos !== "ALL" && !isEligible(real, pos) && real !== pos) return false;
-    if (mode === "studs" && p.salary < 8000) return false;
-    if (mode === "values" && !(valueOf(p) >= 5.4 && p.salary < 7500)) return false;
-    if (mode === "punts" && !(p.salary <= 4500 && p.proj > 0)) return false;
+    if (pos !== "ALL") {
+      const slot = pos === "G/F" ? "GF" : pos === "F/C" ? "FC" : pos;
+      const ok = siteIsFd() ? (fdSlotOk(real, slot) || real === pos) : (isEligible(real, pos) || real === pos);
+      if (!ok) return false;
+    }
+    if (mode === "studs" && p.salary < studViewLine()) return false;
+    if (mode === "values" && !(valueOf(p) >= 5.4 && p.salary < valueViewCap())) return false;
+    if (mode === "punts" && !(p.salary <= puntLine() && p.proj > 0)) return false;
     if (mode === "favs" && !p.fav) return false;
     if (mode === "q" && !isQStatus(p.injury)) return false;
     const role = playTag(p).role;
@@ -4393,8 +4420,12 @@ function renderCheatSheet() {
   const blurb = document.getElementById("csBlurb");
   if (blurb) {
     blurb.textContent = sd
-      ? "Showdown ranks use the utility salary and the base projection. Captain is 1.5× both. OUT is hidden. Open a name and click the tag to change it."
-      : "Ranked off the lineup projection. Ownership is an estimate until a real ownership number is in the feed. OUT is hidden here. Questionable stays. Open a name and click the tag to change it.";
+      ? (siteIsFd()
+        ? "FanDuel showdown ranks use the utility salary and the base projection. MVP is 2×, STAR is 1.5×, PRO is 1.2×. OUT is hidden."
+        : "DraftKings showdown ranks use the utility salary and the base projection. Captain is 1.5× both. OUT is hidden.")
+      : (siteIsFd()
+        ? "Ranked on the FanDuel salary. Studs are $9,600 or more. Punts are $5,200 or less. OUT is hidden. Questionable stays."
+        : "Ranked on the DraftKings salary. Studs are $8,000 or more. Punts are $4,500 or less. OUT is hidden. Questionable stays.");
   }
   let rows = sheetRows();
   const allProj = pool.filter((p) => sheetPlayer(p) && p.proj > 0 && !isOutStatus(p.injury));
@@ -4670,8 +4701,12 @@ function renderSlatePreview() {
   const games = gameList().sort((a, b) => b.ou - a.ou || b.proj - a.proj);
   const isShowdown = (document.getElementById("slateSelect").value || "").startsWith("Showdown");
   if (lab) lab.textContent = isShowdown
-    ? "Showdown is captain plus 5. The captain row is priced at 1.5×, and the projection is scaled the same way. A name opens the player card."
-    : "Classic is 8 spots under $50,000. High total and a short spread is the environment. A name opens the player card.";
+    ? (siteIsFd()
+      ? "FanDuel showdown is MVP, STAR, PRO, and 3 UTIL under $60,000. MVP is 2×. A name opens the player card."
+      : "DraftKings showdown is captain plus 5 under $50,000. The captain row is 1.5×. A name opens the player card.")
+    : (siteIsFd()
+      ? "FanDuel classic is 9 spots under $60,000. High total and a short spread is the environment."
+      : "DraftKings classic is 8 spots under $50,000. High total and a short spread is the environment.");
   if (!games.length) {
     host.innerHTML = `<div class="note">No games on this slate.</div>`;
     return;
@@ -4691,7 +4726,7 @@ function renderSlatePreview() {
     const seen = new Set();
     const list = [];
     pool.forEach((p) => {
-      if (p.pos === "CPT" || p.proj <= 0 || isOutStatus(p.injury) || seen.has(p.name)) return;
+      if (pricedCopy(p) || p.proj <= 0 || isOutStatus(p.injury) || seen.has(p.name)) return;
       if (!isEligible(primaryPos(p), pos) && posToken(p) !== pos) return;
       seen.add(p.name);
       list.push(p);
@@ -4702,12 +4737,16 @@ function renderSlatePreview() {
   const ideas = stackIdeas().slice(0, 8);
   const stackRows = ideas.map((s, i) => `<div class="sp-row"><span>${i + 1}. ${nameBtn(s.pg.name)} + ${s.mates.map((m) => nameBtn(m.name)).join(" + ")} <span class="cs-sub">${esc(s.pg.team)}</span></span><span>${s.fp.toFixed(1)} · ${s.val.toFixed(2)}x</span></div>`).join("") || `<div class="sp-row">No point-guard stack on this slate.</div>`;
   const rules = isShowdown
-    ? `<p class="note">Captain plus five utility spots, under $50,000. The captain salary in the pool is already 1.5×, and the projection is scaled to match. Pair the captain with a teammate. Bring-back is a bonus, not a rule.</p>`
-    : `<p class="note">Eight spots: PG, SG, SF, PF, C, G, F, UTIL, under $50,000. One point-guard stack, two or three from that team. A five-man stack is not the edge.</p>`;
+    ? (siteIsFd()
+      ? `<p class="note">MVP, STAR, PRO, and three UTIL, under $60,000. Those multipliers are already on the salary and the projection. Pair the MVP with a teammate. Bring-back is a bonus, not a rule.</p>`
+      : `<p class="note">Captain plus five utility spots, under $50,000. The captain salary in the pool is already 1.5×, and the projection is scaled to match. Pair the captain with a teammate. Bring-back is a bonus, not a rule.</p>`)
+    : (siteIsFd()
+      ? `<p class="note">Nine spots: PG, SG, SF, PF, C, G/F, F/C, UTIL, UTIL, under $60,000. One point-guard stack, two or three from that team.</p>`
+      : `<p class="note">Eight spots: PG, SG, SF, PF, C, G, F, UTIL, under $50,000. One point-guard stack, two or three from that team. A five-man stack is not the edge.</p>`);
   const seenTop = new Set();
   const tagged = [];
   pool.forEach((p) => {
-    if (p.pos === "CPT" || seenTop.has(p.name) || isOutStatus(p.injury)) return;
+    if (pricedCopy(p) || seenTop.has(p.name) || isOutStatus(p.injury)) return;
     seenTop.add(p.name);
     tagged.push(p);
   });
@@ -4721,10 +4760,10 @@ function renderSlatePreview() {
   const newsSeen = new Set();
   const news = [];
   pool.forEach((p) => {
-    if (p.pos === "CPT" || newsSeen.has(p.name)) return;
+    if (pricedCopy(p) || newsSeen.has(p.name)) return;
     const waiting = isQStatus(p.injury) || isOutStatus(p.injury) || /question|out|doubt/i.test(p.injuryFeed || "");
     if (!waiting) return;
-    if (p.salary < 4500 && p.starter !== "Yes" && !p.news) return;
+    if (p.salary < puntLine() && p.starter !== "Yes" && !p.news) return;
     newsSeen.add(p.name);
     news.push(p);
   });
@@ -5641,10 +5680,10 @@ function newsPane(p) {
   const slate = [];
   const seen = new Set();
   pool.forEach((x) => {
-    if (x.pos === "CPT" || seen.has(x.name) || x.name === p.name) return;
+    if (pricedCopy(x) || seen.has(x.name) || x.name === p.name) return;
     if (!x.news && !isQStatus(x.injury) && !isOutStatus(x.injury)) return;
     if (x.team !== p.team && x.team !== p.opp) return;
-    if (x.salary < 4500 && !x.news) return;
+    if (x.salary < puntLine() && !x.news) return;
     seen.add(x.name);
     slate.push(x);
   });
@@ -5833,10 +5872,13 @@ function stackIdeas() {
     if (group.some((p) => !roleOk(p))) return;
     const fp = group.reduce((s, m) => s + (m.baseProj || m.proj), 0);
     const sal = group.reduce((s, m) => s + m.salary, 0);
-    const spotsLeft = (isShowdown ? 6 : 8) - group.length;
+    const spotsLeft = (isShowdown ? 6 : (siteIsFd() ? 9 : 8)) - group.length;
     const left = salaryCap() - sal;
     const per = spotsLeft > 0 ? left / spotsLeft : 0;
-    if (per < 3400 || sal > 42000 || sal < 14000) return;
+    const minPer = siteIsFd() ? 4000 : 3400;
+    const salHi = Math.round(salaryCap() * 0.84);
+    const salLo = siteIsFd() ? 16000 : 14000;
+    if (per < minPer || sal > salHi || sal < salLo) return;
     const opp = (backs && backs[0]) || uniqueProjected().filter((p) => p.team === pg.opp && roleOk(p))[0] || null;
     ideas.push({ pg, mates, backs: backs || [], fp, sal, val: sal > 0 ? fp / (sal / 1000) : 0, left, per, opp, spots: spotsLeft });
   };
@@ -5866,8 +5908,10 @@ function renderStacks() {
   const blurb = document.getElementById("stackBlurb");
   if (blurb) {
     blurb.textContent = isShowdown
-      ? "Showdown groups are an anchor plus one or two teammates, priced at the utility salary. Captain is 1.5×. Bring-back stays off until you require it. A name opens the player card."
-      : "Point guard plus one or two teammates. Two or three from a team is the build. A five-man stack is not the edge. Bring-back stays off until you require it. A name opens the player card.";
+      ? (siteIsFd()
+        ? "Showdown groups use the utility salary. MVP is 2×, STAR is 1.5×, PRO is 1.2×. Bring-back stays off until you require it."
+        : "Showdown groups use the utility salary. Captain is 1.5×. Bring-back stays off until you require it.")
+      : "Point guard plus one or two teammates. Two or three from a team is the build. A five-man stack is not the edge. Bring-back stays off until you require it.";
   }
   const ideas = stackIdeas();
   const games = gameList().sort((a, b) => b.ou - a.ou || b.proj - a.proj);
@@ -5912,7 +5956,7 @@ function renderStacks() {
   }).join("") || `<tr><td colspan="11" class="note">No point-guard stacks on this slate. The projected pool may be too thin.</td></tr>`;
   host.innerHTML = `${kpis}
     <div class="subhead">Games to stack</div>
-    <p class="note">${isShowdown ? "Best group on that game, priced at the utility salary. " : "Best point-guard group on that game. "}A stack is only listed when every player has a real minute role and the group leaves at least $3,400 for each open spot. 3 + 2 is three from one team and two from the other side. Use puts that group on the percent of lineups you pick.</p>
+    <p class="note">${isShowdown ? "Best group on that game, priced at the utility salary. " : "Best point-guard group on that game. "}A stack is listed when every player has a real minute role and the group leaves at least ${siteIsFd() ? "$4,000" : "$3,400"} for each open spot. 3 + 2 is three from one team and two from the other side. Use puts that group on the percent of lineups you pick.</p>
     <div class="lab-wrap"><table class="sl-table"><thead><tr><th>Game</th><th>O/U</th><th>FP</th><th>Best group</th><th>Bring-back</th><th></th></tr></thead><tbody>${gameRows}</tbody></table></div>
     <div class="subhead">Ranked stacks</div>
     <div class="lab-wrap"><table class="sl-table"><thead><tr><th>#</th><th>Guard</th><th>With</th><th>Team</th><th>FP</th><th>Value</th><th>Salary</th><th>Left</th><th>Own</th><th>Bring-back</th><th></th></tr></thead><tbody>${stackRows}</tbody></table></div>`;
@@ -6843,7 +6887,7 @@ function pivotTone(cur, p) {
 function renderVariations() {
   const status = document.getElementById("varStatus");
   const keys = handKeys();
-  const isShowdown = keys[0] === "CPT";
+  const isShowdown = keys[0] === "CPT" || keys[0] === "MVP";
   const filled = keys.map((k) => handRoster[k]).filter(Boolean);
   if (filled.length !== keys.length) {
     status.textContent = `The lineup has ${filled.length} of ${keys.length} spots. Fill it, check Swap on the spots to change, then build.`;
@@ -6931,10 +6975,16 @@ function handKeys() {
 function varCandidates(isShowdown) {
   const seen = new Set();
   return pool.filter((p) => {
-    if (p.pos === "CPT" && !isShowdown) return false;
-    if (isShowdown && p.pos !== "CPT" && p.pos !== "UTIL") return false;
-    if (!isShowdown && (p.pos === "CPT" || p.pos === "UTIL")) return false;
     if (p.proj <= 0 || p.phantom || isOutStatus(p.injury)) return false;
+    if (isShowdown) {
+      const ok = siteIsFd() ? ["MVP", "STAR", "PRO", "UTIL"].includes(p.pos) : (p.pos === "CPT" || p.pos === "UTIL");
+      if (!ok) return false;
+      const key = p.name + "|" + p.pos;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    }
+    if (pricedCopy(p) || p.pos === "UTIL") return false;
     if (seen.has(p.name)) return false;
     seen.add(p.name);
     return true;
@@ -6977,7 +7027,7 @@ function addToHand(p, keys, isShowdown) {
 }
 function randomFillHand() {
   const keys = handKeys();
-  const isShowdown = keys[0] === "CPT";
+  const isShowdown = keys[0] === "CPT" || keys[0] === "MVP";
   keys.forEach((k) => {
     if (handRoster[k]) return;
     const names = new Set(Object.values(handRoster).filter(Boolean).map((p) => p.name));
@@ -6997,7 +7047,7 @@ function renderHand() {
   const listEl = document.getElementById("varPoolList");
   if (!slots || !listEl) return;
   const keys = handKeys();
-  const isShowdown = keys[0] === "CPT";
+  const isShowdown = keys[0] === "CPT" || keys[0] === "MVP";
   const used = new Set(Object.values(handRoster).filter(Boolean).map((p) => p.name));
   const salary = Object.values(handRoster).reduce((s, p) => s + (p ? p.salary : 0), 0);
   const proj = Object.values(handRoster).reduce((s, p) => s + (p ? p.proj : 0), 0);
@@ -7015,7 +7065,7 @@ function renderHand() {
     const p = handRoster[k];
     const pivots = (handPivots[k] || new Set()).size;
     const tip = p ? tipTime(p.start) : "";
-    const late = p && !isShowdown && (k === "G" || k === "F" || k === "UTIL");
+    const late = p && !isShowdown && (k === "G" || k === "F" || k === "UTIL" || k === "GF" || k === "FC" || /^U\d+$/.test(k));
     return `<div class="hand-slot${late ? " late" : ""}">
       <span class="pos">${slotLabel(k)}</span>
       <span>${p ? `${nameBtn(p.name)} <span class="cs-sub">${esc(rosterPos(p))} · ${esc(p.team)} vs ${esc(p.opp)}${tip ? " · " + esc(tip) : ""}</span>` : `<span class="empty">Empty</span>`}</span>
@@ -7025,7 +7075,9 @@ function renderHand() {
     </div>`;
   }).join("");
   const chips = document.getElementById("varPos");
-  const chipKeys = isShowdown ? ["ALL", "CPT", "UTIL"] : ["ALL", "PG", "SG", "SF", "PF", "C", "G", "F", "UTIL"];
+  const chipKeys = isShowdown
+    ? (siteIsFd() ? ["ALL", "MVP", "STAR", "PRO", "UTIL"] : ["ALL", "CPT", "UTIL"])
+    : (siteIsFd() ? ["ALL", "PG", "SG", "SF", "PF", "C", "G/F", "F/C"] : ["ALL", "PG", "SG", "SF", "PF", "C", "G", "F", "UTIL"]);
   if (!chipKeys.includes(varPosFilter)) varPosFilter = "ALL";
   chips.innerHTML = chipKeys.map((k) => `<button type="button" class="pchip ${varPosFilter === k ? "on" : ""}" data-pos="${k}">${k === "ALL" ? "ALL" : k}</button>`).join("");
   const q = (document.getElementById("varSearch").value || "").toLowerCase();
@@ -7033,8 +7085,9 @@ function renderHand() {
   let list = varCandidates(isShowdown).filter((p) => {
     if (q && !(p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q))) return false;
     if (varPosFilter === "ALL") return true;
-    if (varPosFilter === "UTIL") return isShowdown ? p.pos === "UTIL" : canPlay(p, "UTIL", false);
-    return canPlay(p, varPosFilter, isShowdown) || p.pos === varPosFilter;
+    const slot = varPosFilter === "G/F" ? "GF" : varPosFilter === "F/C" ? "FC" : varPosFilter;
+    if (slot === "UTIL") return isShowdown ? p.pos === "UTIL" : canPlay(p, "UTIL", false);
+    return canPlay(p, slot, isShowdown) || p.pos === varPosFilter;
   });
   if (open === 1) list = list.filter((p) => used.has(p.name) || p.salary <= left);
   list.sort((a, b) => sort === "salary" ? b.salary - a.salary : sort === "own" ? (b.own || 0) - (a.own || 0) : b.proj - a.proj);
@@ -7259,7 +7312,10 @@ function syncPresets() {
   });
   const active = document.querySelector(".preset.active");
   if (active && !active.hidden) return;
-  const next = document.querySelector(sd ? '.preset[data-preset="sd_gpp"]' : '.preset[data-preset="open"]');
+  const key = sd
+    ? (contestMode === "cash" ? "sd_cash" : "sd_gpp")
+    : (contestMode === "cash" ? "cash" : "gpp");
+  const next = document.querySelector('.preset[data-preset="' + key + '"]');
   if (next) next.click();
 }
 function playerKey(p) {
@@ -7799,6 +7855,8 @@ document.querySelectorAll(".preset").forEach((b) => b.onclick = () => {
     note += " Switch to a showdown slate. The split stays off on Classic.";
   }
   document.getElementById("presetNote").textContent = note;
+  contestMode = (activeShape === "cash" || activeShape === "chalk" || activeShape === "sd_cash") ? "cash" : "gpp";
+  document.querySelectorAll("[data-contest]").forEach((x) => x.classList.toggle("on", x.dataset.contest === contestMode));
   paintGlobalMax();
 });
 function paintGlobalMax() {
@@ -7823,7 +7881,17 @@ document.getElementById("themeBtn").onclick = () => {
   document.getElementById("themeBtn").textContent = next === "dark" ? "Dark" : "Light";
 };
 
-document.querySelectorAll(".site-btn").forEach((b) => {
+document.querySelectorAll("[data-contest]").forEach((b) => {
+  b.onclick = () => {
+    const sd = (document.getElementById("slateSelect").value || "").startsWith("Showdown");
+    const key = sd
+      ? (b.dataset.contest === "cash" ? "sd_cash" : "sd_gpp")
+      : (b.dataset.contest === "cash" ? "cash" : "gpp");
+    const btn = document.querySelector('.preset[data-preset="' + key + '"]');
+    if (btn) btn.click();
+  };
+});
+document.querySelectorAll(".site-btn[data-site]").forEach((b) => {
   b.onclick = () => {
     const sel = document.getElementById("siteSelect");
     if (!sel || sel.value === b.dataset.site) return;

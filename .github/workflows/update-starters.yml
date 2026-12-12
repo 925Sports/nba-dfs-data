@@ -16,7 +16,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: RotoWire expected fives
+      - name: STAT-API starters, RotoWire fallback
+        env:
+          STAT_API_KEY: ${{ secrets.STAT_API_KEY }}
         run: python fetch_starters.py
       - name: Commit
         run: |

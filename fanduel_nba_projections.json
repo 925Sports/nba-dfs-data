@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T03:54:27.947220Z",
+  "updated": "2026-12-13T04:09:29.687699Z",
   "slates": [
     {
       "slateId": "1068201",
@@ -50,7 +50,7 @@
       "count": 169
     }
   ],
-  "playerCount": 231,
+  "playerCount": 229,
   "players": {
     "james harden": {
       "info": {
@@ -3985,10 +3985,10 @@
     "sidy cissoko": {
       "info": {
         "player": "Sidy Cissoko",
-        "position": "SF",
+        "position": "PF",
         "team": "POR",
         "opp": "",
-        "slateId": "1067979",
+        "slateId": "1068199",
         "fdId": "3229",
         "numberFireId": "3229",
         "injury": "",
@@ -3997,16 +3997,16 @@
         "startTime": ""
       },
       "stats": {
-        "min": 28.0,
-        "fpts": 18.5,
-        "pts": 8.3,
-        "reb": 3.4,
-        "ast": 2.0,
-        "stl": 1.0,
+        "min": 26.0,
+        "fpts": 16.9,
+        "pts": 7.6,
+        "reb": 3.2,
+        "ast": 1.8,
+        "stl": 0.9,
         "blk": 0.4,
         "to": 1.1,
-        "salary": 0.0,
-        "value": 0.0,
+        "salary": 3900.0,
+        "value": 4.33,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0
@@ -5955,66 +5955,6 @@
         "stl": 1.1,
         "blk": 0.3,
         "to": 1.9,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "luke kennard": {
-      "info": {
-        "player": "Luke Kennard",
-        "position": "SG",
-        "team": "PHX",
-        "opp": "",
-        "slateId": "1067968",
-        "fdId": "2523",
-        "numberFireId": "2523",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 5.69,
-        "fpts": 4.2,
-        "pts": 2.2,
-        "reb": 0.6,
-        "ast": 0.6,
-        "stl": 0.2,
-        "blk": 0.0,
-        "to": 0.2,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "joan beringer": {
-      "info": {
-        "player": "Joan Beringer",
-        "position": "C",
-        "team": "MIN",
-        "opp": "",
-        "slateId": "1067968",
-        "fdId": "3450",
-        "numberFireId": "3450",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 15.45,
-        "fpts": 16.3,
-        "pts": 5.7,
-        "reb": 4.7,
-        "ast": 0.7,
-        "stl": 0.4,
-        "blk": 1.1,
-        "to": 0.6,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

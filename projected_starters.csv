@@ -4,11 +4,11 @@ ATL,SF,Nickeil Alexander-Walker,STAT-API
 ATL,PF,Jalen Johnson,STAT-API
 ATL,C,Onyeka Okongwu,STAT-API
 ATL,PG,Kingston Flemings,STAT-API
+BKN,SG,Trey Murphy III,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
 BKN,PF,Julius Randle,STAT-API
 BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,SF,Danny Wolf,STAT-API
-BKN,SG,Trey Murphy III,STAT-API
 BOS,PG,Derrick White,STAT-API
 BOS,SF,Jayson Tatum,STAT-API
 BOS,SG,Jordan Walsh,STAT-API
@@ -29,11 +29,11 @@ CLE,SG,Donovan Mitchell,RotoWire
 CLE,SF,Meleek Thomas,RotoWire
 CLE,PF,Evan Mobley,RotoWire
 CLE,C,Jarrett Allen,RotoWire
-DEN,C,Nikola Jokic,STAT-API
-DEN,PG,Jamal Murray,STAT-API
-DEN,SG,Christian Braun,STAT-API
-DEN,PF,Aaron Gordon,STAT-API
-DEN,SF,Cameron Johnson,STAT-API
+DEN,PG,Jamal Murray,RotoWire
+DEN,SG,Christian Braun,RotoWire
+DEN,SF,Cameron Johnson,RotoWire
+DEN,PF,Aaron Gordon,RotoWire
+DEN,C,Nikola Jokic,RotoWire
 DET,PG,Daniss Jenkins,STAT-API
 DET,SG,Duncan Robinson,STAT-API
 DET,PF,Ausar Thompson,STAT-API
@@ -111,9 +111,9 @@ PHX,PF,Miles Bridges,RotoWire
 PHX,C,Khaman Maluach,RotoWire
 POR,C,Donovan Clingan,STAT-API
 POR,PG,Ja Morant,STAT-API
+POR,SG,Deni Avdija,STAT-API
 POR,SF,Toumani Camara,STAT-API
-POR,PF,Deni Avdija,STAT-API
-POR,SG,Sidy Cissoko,STAT-API
+POR,PF,Jayson Kent,STAT-API
 SAC,PG,Darius Acuff Jr.,STAT-API
 SAC,C,Domantas Sabonis,STAT-API
 SAC,SG,De'Andre Hunter,STAT-API
@@ -129,11 +129,11 @@ TOR,SF,RJ Barrett,STAT-API
 TOR,PF,Scottie Barnes,STAT-API
 TOR,SG,Ja'Kobe Walter,STAT-API
 TOR,C,Jakob Poeltl,STAT-API
-UTA,SF,Ace Bailey,STAT-API
-UTA,SG,Darryn Peterson,STAT-API
-UTA,PG,Keyonte George,STAT-API
-UTA,PF,Lauri Markkanen,STAT-API
-UTA,C,Jusuf Nurkic,STAT-API
+UTA,PG,Keyonte George,RotoWire
+UTA,SG,Darryn Peterson,RotoWire
+UTA,SF,Ace Bailey,RotoWire
+UTA,PF,Lauri Markkanen,RotoWire
+UTA,C,Jusuf Nurkic,RotoWire
 WAS,PG,Trae Young,RotoWire
 WAS,SG,Kyshawn George,RotoWire
 WAS,SF,AJ Dybantsa,RotoWire

@@ -1,9 +1,9 @@
 Team,Position,Player Name,Source
-ATL,SG,Dyson Daniels,STAT-API
-ATL,SF,Nickeil Alexander-Walker,STAT-API
-ATL,PF,Jalen Johnson,STAT-API
-ATL,C,Onyeka Okongwu,STAT-API
-ATL,PG,Kingston Flemings,STAT-API
+ATL,PG,Kingston Flemings,RotoWire
+ATL,SG,Nickeil Alexander-Walker,RotoWire
+ATL,SF,Dyson Daniels,RotoWire
+ATL,PF,Jalen Johnson,RotoWire
+ATL,C,Onyeka Okongwu,RotoWire
 BKN,SG,Trey Murphy III,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
 BKN,PF,Julius Randle,STAT-API
@@ -109,11 +109,11 @@ PHX,SG,Devin Booker,RotoWire
 PHX,SF,Dillon Brooks,RotoWire
 PHX,PF,Miles Bridges,RotoWire
 PHX,C,Khaman Maluach,RotoWire
-POR,C,Donovan Clingan,STAT-API
-POR,PG,Ja Morant,STAT-API
-POR,SG,Deni Avdija,STAT-API
-POR,SF,Toumani Camara,STAT-API
-POR,PF,Jayson Kent,STAT-API
+POR,PG,Ja Morant,RotoWire
+POR,SG,Jayson Kent,RotoWire
+POR,SF,Toumani Camara,RotoWire
+POR,PF,Deni Avdija,RotoWire
+POR,C,Donovan Clingan,RotoWire
 SAC,PG,Darius Acuff Jr.,STAT-API
 SAC,C,Domantas Sabonis,STAT-API
 SAC,SG,De'Andre Hunter,STAT-API

@@ -1,14 +1,14 @@
 Team,Position,Player Name,Source
-BKN,SG,Trey Murphy III,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
 BKN,PF,Julius Randle,STAT-API
 BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,SF,Danny Wolf,STAT-API
+BKN,SG,Trey Murphy III,STAT-API
 BOS,SF,Jayson Tatum,STAT-API
 BOS,PG,Derrick White,STAT-API
 BOS,SG,Hugo Gonzalez,STAT-API
-BOS,C,Luka Garza,STAT-API
 BOS,PF,Jordan Walsh,STAT-API
+BOS,C,Luka Garza,STAT-API
 CHI,PG,Josh Giddey,STAT-API
 CHI,C,Jalen Smith,STAT-API
 CHI,PF,Matas Buzelis,STAT-API
@@ -39,11 +39,11 @@ NOP,PG,Jeremiah Fears,STAT-API
 NOP,SG,Jalen Green,STAT-API
 NOP,C,Yves Missi,STAT-API
 NOP,SF,Michael Porter Jr.,STAT-API
+OKC,PG,Shai Gilgeous-Alexander,STAT-API
 OKC,SF,Ajay Mitchell,STAT-API
 OKC,SG,Jared McCain,STAT-API
-OKC,PG,Shai Gilgeous-Alexander,STAT-API
-OKC,PF,Alex Caruso,STAT-API
 OKC,C,Aday Mara,STAT-API
+OKC,PF,Alex Caruso,STAT-API
 SAC,PG,Darius Acuff Jr.,STAT-API
 SAC,C,Domantas Sabonis,STAT-API
 SAC,SF,Zach LaVine,STAT-API
@@ -54,8 +54,8 @@ SAS,SF,Julian Champagnie,STAT-API
 SAS,SG,Stephon Castle,STAT-API
 SAS,C,Victor Wembanyama,STAT-API
 SAS,PG,Dylan Harper,STAT-API
-TOR,PG,Immanuel Quickley,STAT-API
-TOR,SF,RJ Barrett,STAT-API
 TOR,PF,Scottie Barnes,STAT-API
+TOR,SF,RJ Barrett,STAT-API
 TOR,SG,Ja'Kobe Walter,STAT-API
+TOR,PG,Immanuel Quickley,STAT-API
 TOR,C,Jakob Poeltl,STAT-API

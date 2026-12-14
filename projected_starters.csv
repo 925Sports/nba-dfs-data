@@ -19,6 +19,11 @@ DET,SG,Isaiah Joe,RotoWire
 DET,SF,Duncan Robinson,RotoWire
 DET,PF,Ausar Thompson,RotoWire
 DET,C,John Collins,RotoWire
+GSW,SG,Brandin Podziemski,STAT-API
+GSW,SF,Yaxel Lendeborg,STAT-API
+GSW,PG,Stephen Curry,STAT-API
+GSW,PF,Gui Santos,STAT-API
+GSW,C,Draymond Green,STAT-API
 HOU,PG,Fred VanVleet,RotoWire
 HOU,SG,Amen Thompson,RotoWire
 HOU,SF,Kevin Durant,RotoWire
@@ -34,11 +39,16 @@ LAC,SG,Brandon Ingram,RotoWire
 LAC,SF,Derrick Jones,RotoWire
 LAC,PF,Rui Hachimura,RotoWire
 LAC,C,Brook Lopez,RotoWire
+MEM,SG,Cedric Coward,STAT-API
+MEM,PG,Cam Spencer,STAT-API
+MEM,SF,Jaylen Wells,STAT-API
+MEM,PF,Kris Murray,STAT-API
+MEM,C,Zach Edey,STAT-API
 NOP,PF,Zion Williamson,STAT-API
+NOP,SF,Michael Porter Jr.,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API
 NOP,SG,Jalen Green,STAT-API
 NOP,C,Yves Missi,STAT-API
-NOP,SF,Michael Porter Jr.,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,RotoWire
 OKC,SG,Jared McCain,RotoWire
 OKC,SF,Ajay Mitchell,RotoWire
@@ -55,9 +65,9 @@ PHI,SG,VJ Edgecombe,STAT-API
 PHI,PG,Tyrese Maxey,STAT-API
 PHI,SF,Dominick Barlow,STAT-API
 SAC,PG,Darius Acuff Jr.,STAT-API
+SAC,C,Domantas Sabonis,STAT-API
 SAC,SG,De'Andre Hunter,STAT-API
 SAC,SF,Zach LaVine,STAT-API
-SAC,C,Domantas Sabonis,STAT-API
 SAC,PF,Leaky Black,STAT-API
 SAS,PG,Stephon Castle,RotoWire
 SAS,SG,Devin Vassell,RotoWire

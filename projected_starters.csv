@@ -6,43 +6,43 @@ ATL,SF,Aaron Wiggins,STAT-API
 ATL,PF,Nickeil Alexander-Walker,STAT-API
 BKN,SG,Trey Murphy III,STAT-API
 BKN,PF,Julius Randle,STAT-API
+BKN,SF,Danny Wolf,STAT-API
 BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
-BKN,SF,Danny Wolf,STAT-API
-BOS,SF,Jayson Tatum,STAT-API
 BOS,PG,Derrick White,STAT-API
-BOS,PF,Paul George,STAT-API
 BOS,C,Neemias Queta,STAT-API
 BOS,SG,Jordan Walsh,STAT-API
+BOS,PF,Payton Pritchard,STAT-API
+BOS,SF,Paul George,STAT-API
 CHA,PF,Naz Reid,STAT-API
 CHA,SF,Brandon Miller,STAT-API
 CHA,C,Moussa Diabate,STAT-API
 CHA,SG,Grayson Allen,STAT-API
 CHA,PG,Coby White,STAT-API
-CHI,PF,Matas Buzelis,STAT-API
 CHI,PG,Josh Giddey,STAT-API
 CHI,SG,Norman Powell,STAT-API
 CHI,SF,Isaac Okoro,STAT-API
+CHI,PF,Matas Buzelis,STAT-API
 CHI,C,Jalen Smith,STAT-API
 DAL,SF,Cooper Flagg,STAT-API
 DAL,PF,PJ Washington,STAT-API
 DAL,C,Daniel Gafford,STAT-API
 DAL,SG,Zaccharie Risacher,STAT-API
 DAL,PG,Walter Clayton Jr.,STAT-API
-DET,PF,Ausar Thompson,STAT-API
 DET,PG,Daniss Jenkins,STAT-API
+DET,PF,Ausar Thompson,STAT-API
 DET,SG,Duncan Robinson,STAT-API
-DET,C,John Collins,STAT-API
 DET,SF,Isaiah Joe,STAT-API
-GSW,SG,Brandin Podziemski,STAT-API
+DET,C,John Collins,STAT-API
 GSW,SF,Yaxel Lendeborg,STAT-API
+GSW,SG,Brandin Podziemski,STAT-API
 GSW,PG,Stephen Curry,STAT-API
 GSW,PF,Gui Santos,STAT-API
 GSW,C,Draymond Green,STAT-API
 HOU,SG,Amen Thompson,STAT-API
 HOU,PF,Jabari Smith Jr.,STAT-API
-HOU,C,Alperen Sengun,STAT-API
 HOU,SF,Kevin Durant,STAT-API
+HOU,C,Alperen Sengun,STAT-API
 HOU,PG,Fred VanVleet,STAT-API
 LAL,PG,Austin Reaves,STAT-API
 LAL,SG,Quentin Grimes,STAT-API
@@ -54,11 +54,11 @@ MEM,PG,Cam Spencer,STAT-API
 MEM,SF,Jaylen Wells,STAT-API
 MEM,PF,Kris Murray,STAT-API
 MEM,C,Zach Edey,STAT-API
-MIA,PF,Giannis Antetokounmpo,STAT-API
 MIA,C,Bam Adebayo,STAT-API
+MIA,PF,Giannis Antetokounmpo,STAT-API
 MIA,PG,Davion Mitchell,STAT-API
-MIA,SG,Klay Thompson,STAT-API
 MIA,SF,Pelle Larsson,STAT-API
+MIA,SG,Klay Thompson,STAT-API
 MIL,SG,Tyler Herro,STAT-API
 MIL,C,Kel'el Ware,STAT-API
 MIL,SF,Jaime Jaquez Jr.,STAT-API
@@ -68,27 +68,27 @@ MIN,SF,Jaden McDaniels,STAT-API
 MIN,SG,Ayo Dosunmu,STAT-API
 MIN,PF,Jonathan Kuminga,STAT-API
 MIN,C,Rudy Gobert,STAT-API
-MIN,PG,Bones Hyland,STAT-API
+MIN,PG,LaMelo Ball,STAT-API
 NOP,PF,Zion Williamson,STAT-API
 NOP,SF,Michael Porter Jr.,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API
 NOP,SG,Jalen Green,STAT-API
 NOP,C,Yves Missi,STAT-API
-NYK,PF,OG Anunoby,STAT-API
-NYK,SF,Mikal Bridges,STAT-API
 NYK,SG,Josh Hart,STAT-API
 NYK,C,Karl-Anthony Towns,STAT-API
+NYK,SF,Mikal Bridges,STAT-API
+NYK,PF,OG Anunoby,STAT-API
 NYK,PG,Jalen Brunson,STAT-API
 ORL,PF,Wendell Carter Jr.,STAT-API
 ORL,SF,Tristan da Silva,STAT-API
 ORL,SG,Desmond Bane,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
 ORL,C,Goga Bitadze,STAT-API
-PHI,C,Joel Embiid,STAT-API
-PHI,SG,VJ Edgecombe,STAT-API
 PHI,PF,LeBron James,STAT-API
+PHI,SG,VJ Edgecombe,STAT-API
 PHI,PG,Tyrese Maxey,STAT-API
 PHI,SF,Dominick Barlow,STAT-API
+PHI,C,Joel Embiid,STAT-API
 PHX,SF,Dillon Brooks,STAT-API
 PHX,SG,Devin Booker,STAT-API
 PHX,PF,Miles Bridges,STAT-API

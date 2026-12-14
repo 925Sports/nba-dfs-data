@@ -1,6 +1,6 @@
 Team,Position,Player Name,Source
-ATL,PG,Kingston Flemings,STAT-API
 ATL,C,Onyeka Okongwu,STAT-API
+ATL,PG,Kingston Flemings,STAT-API
 ATL,SG,Dyson Daniels,STAT-API
 ATL,SF,Aaron Wiggins,STAT-API
 ATL,PF,Nickeil Alexander-Walker,STAT-API
@@ -39,11 +39,11 @@ GSW,SF,Yaxel Lendeborg,STAT-API
 GSW,PG,Stephen Curry,STAT-API
 GSW,PF,Draymond Green,STAT-API
 GSW,C,Gui Santos,STAT-API
-HOU,PG,Fred VanVleet,RotoWire
-HOU,SG,Amen Thompson,RotoWire
-HOU,SF,Kevin Durant,RotoWire
-HOU,PF,Jabari Smith,RotoWire
-HOU,C,Alperen Sengun,RotoWire
+HOU,SG,Amen Thompson,STAT-API
+HOU,PF,Jabari Smith Jr.,STAT-API
+HOU,C,Alperen Sengun,STAT-API
+HOU,SF,Kevin Durant,STAT-API
+HOU,PG,Fred VanVleet,STAT-API
 IND,PG,Braden Smith,RotoWire
 IND,SG,Andrew Nembhard,RotoWire
 IND,SF,Aaron Nesmith,RotoWire
@@ -54,6 +54,11 @@ LAC,SG,Brandon Ingram,RotoWire
 LAC,SF,Derrick Jones,RotoWire
 LAC,PF,Rui Hachimura,RotoWire
 LAC,C,Brook Lopez,RotoWire
+LAL,PG,Austin Reaves,STAT-API
+LAL,SG,Quentin Grimes,STAT-API
+LAL,C,Walker Kessler,STAT-API
+LAL,SF,Matisse Thybulle,STAT-API
+LAL,PF,Jake LaRavia,STAT-API
 MEM,SG,Cedric Coward,STAT-API
 MEM,PG,Cam Spencer,STAT-API
 MEM,SF,Jaylen Wells,STAT-API
@@ -69,24 +74,29 @@ MIL,C,Kel'el Ware,STAT-API
 MIL,PG,Ryan Rollins,STAT-API
 MIL,SF,Jaime Jaquez Jr.,STAT-API
 MIL,PF,Kyle Kuzma,STAT-API
-NOP,PG,Jeremiah Fears,RotoWire
-NOP,SG,Jalen Green,RotoWire
-NOP,SF,Michael Porter,RotoWire
-NOP,PF,Zion Williamson,RotoWire
-NOP,C,Yves Missi,RotoWire
+NOP,PF,Zion Williamson,STAT-API
+NOP,PG,Jeremiah Fears,STAT-API
+NOP,SF,Michael Porter Jr.,STAT-API
+NOP,SG,Jalen Green,STAT-API
+NOP,C,Yves Missi,STAT-API
+NYK,PF,OG Anunoby,STAT-API
+NYK,SF,Mikal Bridges,STAT-API
+NYK,SG,Josh Hart,STAT-API
+NYK,C,Karl-Anthony Towns,STAT-API
+NYK,PG,Jalen Brunson,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,RotoWire
 OKC,SG,Jared McCain,RotoWire
 OKC,SF,Ajay Mitchell,RotoWire
 OKC,PF,Alex Caruso,RotoWire
 OKC,C,Aday Mara,RotoWire
-ORL,PF,Wendell Carter Jr.,STAT-API
 ORL,SF,Tristan da Silva,STAT-API
+ORL,PF,Wendell Carter Jr.,STAT-API
 ORL,SG,Desmond Bane,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
 ORL,C,Goga Bitadze,STAT-API
 PHI,C,Joel Embiid,STAT-API
-PHI,PF,LeBron James,STAT-API
 PHI,SG,VJ Edgecombe,STAT-API
+PHI,PF,LeBron James,STAT-API
 PHI,PG,Tyrese Maxey,STAT-API
 PHI,SF,Dominick Barlow,STAT-API
 PHX,SF,Dillon Brooks,STAT-API

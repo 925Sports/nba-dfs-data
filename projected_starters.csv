@@ -4,11 +4,11 @@ ATL,PG,Kingston Flemings,STAT-API
 ATL,SG,Dyson Daniels,STAT-API
 ATL,SF,Aaron Wiggins,STAT-API
 ATL,PF,Nickeil Alexander-Walker,STAT-API
-BKN,PG,Mikel Brown,RotoWire
-BKN,SG,Trey Murphy,RotoWire
-BKN,SF,Danny Wolf,RotoWire
-BKN,PF,Julius Randle,RotoWire
-BKN,C,Day'Ron Sharpe,RotoWire
+BKN,SG,Trey Murphy III,STAT-API
+BKN,PF,Julius Randle,STAT-API
+BKN,SF,Danny Wolf,STAT-API
+BKN,C,Day'Ron Sharpe,STAT-API
+BKN,PG,Mikel Brown Jr.,STAT-API
 BOS,PG,Derrick White,STAT-API
 BOS,SF,Jayson Tatum,STAT-API
 BOS,SG,Jordan Walsh,STAT-API
@@ -29,11 +29,11 @@ DAL,PF,PJ Washington,STAT-API
 DAL,C,Daniel Gafford,STAT-API
 DAL,SG,Zaccharie Risacher,STAT-API
 DAL,PG,Walter Clayton Jr.,STAT-API
-DET,PG,Daniss Jenkins,RotoWire
-DET,SG,Isaiah Joe,RotoWire
-DET,SF,Duncan Robinson,RotoWire
-DET,PF,Ausar Thompson,RotoWire
-DET,C,John Collins,RotoWire
+DET,SG,Isaiah Joe,STAT-API
+DET,PG,Daniss Jenkins,STAT-API
+DET,PF,Ausar Thompson,STAT-API
+DET,C,John Collins,STAT-API
+DET,SF,Duncan Robinson,STAT-API
 GSW,SG,Brandin Podziemski,STAT-API
 GSW,SF,Yaxel Lendeborg,STAT-API
 GSW,PG,Stephen Curry,STAT-API
@@ -74,6 +74,11 @@ MIL,C,Kel'el Ware,STAT-API
 MIL,PG,Ryan Rollins,STAT-API
 MIL,SF,Jaime Jaquez Jr.,STAT-API
 MIL,PF,Kyle Kuzma,STAT-API
+MIN,C,Rudy Gobert,STAT-API
+MIN,SF,Jonathan Kuminga,STAT-API
+MIN,PF,Jaden McDaniels,STAT-API
+MIN,SG,Ayo Dosunmu,STAT-API
+MIN,PG,Bones Hyland,STAT-API
 NOP,PF,Zion Williamson,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API
 NOP,SF,Michael Porter Jr.,STAT-API
@@ -119,6 +124,11 @@ TOR,SG,Ja'Kobe Walter,STAT-API
 TOR,PG,Immanuel Quickley,STAT-API
 TOR,SF,RJ Barrett,STAT-API
 TOR,C,Jakob Poeltl,STAT-API
+UTA,SG,Darryn Peterson,STAT-API
+UTA,PG,Keyonte George,STAT-API
+UTA,SF,Ace Bailey,STAT-API
+UTA,PF,Lauri Markkanen,STAT-API
+UTA,C,Jusuf Nurkic,STAT-API
 WAS,PF,Anthony Davis,STAT-API
 WAS,PG,Trae Young,STAT-API
 WAS,SF,AJ Dybantsa,STAT-API

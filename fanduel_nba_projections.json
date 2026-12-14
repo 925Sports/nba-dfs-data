@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T05:24:23.104491Z",
+  "updated": "2026-12-14T05:39:26.638055Z",
   "slates": [
     {
       "slateId": "1068686",
@@ -7,7 +7,7 @@
     },
     {
       "slateId": "1068668",
-      "count": 61
+      "count": 62
     },
     {
       "slateId": "1068526",
@@ -1813,6 +1813,36 @@
         "to": 1.0,
         "salary": 4200.0,
         "value": 5.19,
+        "ceiling": 0.0,
+        "floor": 0.0,
+        "ownership": 0.0
+      }
+    },
+    "darius garland": {
+      "info": {
+        "player": "Darius Garland",
+        "position": "PG",
+        "team": "LAC",
+        "opp": "",
+        "slateId": "1068668",
+        "fdId": "2754",
+        "numberFireId": "2754",
+        "injury": "",
+        "injuryDetails": "",
+        "homeAway": "",
+        "startTime": ""
+      },
+      "stats": {
+        "min": 34.0,
+        "fpts": 35.2,
+        "pts": 18.9,
+        "reb": 2.8,
+        "ast": 8.2,
+        "stl": 1.1,
+        "blk": 0.2,
+        "to": 3.3,
+        "salary": 6300.0,
+        "value": 5.59,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0
@@ -3763,36 +3793,6 @@
         "to": 0.3,
         "salary": 1000.0,
         "value": 3.8,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "darius garland": {
-      "info": {
-        "player": "Darius Garland",
-        "position": "PG",
-        "team": "LAC",
-        "opp": "",
-        "slateId": "1068454",
-        "fdId": "2754",
-        "numberFireId": "2754",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 34.0,
-        "fpts": 35.2,
-        "pts": 18.9,
-        "reb": 2.8,
-        "ast": 8.2,
-        "stl": 1.1,
-        "blk": 0.2,
-        "to": 3.3,
-        "salary": 0.0,
-        "value": 0.0,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0

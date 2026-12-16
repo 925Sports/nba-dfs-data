@@ -33,11 +33,14 @@ jobs:
       - name: On/off from play-by-play
         run: python fetch_pbp.py
 
+      - name: With / without teammate splits
+        run: python build_with_without.py
+
       - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add nba_game_log.csv nba_dvp.csv nba_onoff.csv nba_pbp_done.csv
+          git add nba_game_log.csv nba_dvp.csv nba_onoff.csv nba_pbp_done.csv nba_with_without.csv
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0

@@ -1080,8 +1080,6 @@ function canPlay(p, slot, isShowdown) {
   if (siteIsFd()) {
     if (isShowdown) {
       if (slot === "MVP") return p.pos === "MVP";
-      if (slot === "STAR") return p.pos === "STAR";
-      if (slot === "PRO") return p.pos === "PRO";
       return p.pos === "UTIL";
     }
     return fdSlotOk(p.pos, slot);
@@ -1097,7 +1095,7 @@ const CLASSIC = ["C", "PF", "SF", "PG", "SG", "G", "F", "UTIL"];
 const DK_UPLOAD = ["PG", "SG", "SF", "PF", "C", "G", "F", "UTIL"];
 const SHOWDOWN = ["CPT", "U1", "U2", "U3", "U4", "U5"];
 const FD_CLASSIC = ["C", "PF", "SF", "PG", "SG", "FC", "GF", "U1", "U2"];
-const FD_SHOWDOWN = ["MVP", "STAR", "PRO", "U1", "U2", "U3"];
+const FD_SHOWDOWN = ["MVP", "U1", "U2", "U3", "U4", "U5"];
 
 const EXP_BANDS = {
   play:  { min: 0, max: 100, boost: 1, short: "" },
@@ -3582,18 +3580,27 @@ function withFdPrice(src, salary, exportId, pos) {
   if (pos) row.pos = pos;
   return row;
 }
+// FanDuel single-game: 1 MVP (1.5x points, 1.5x salary) + 5 UTIL (1x), $60,000 cap.
+// Salaries in fanduel_nba_projections.json and the FD player-list CSV are base (UTIL)
+// prices. If a salary ever arrives already MVP-priced (about 1.5x the DraftKings UTIL
+// salary), bring it back to the base price first so the MVP is not scaled twice.
+function fdShowdownBaseSalary(base) {
+  const sal = Math.round(Number(base.fdSalary) || 0);
+  const dkUtil = Number(base.dkSalary) || 0;
+  if (sal > 0 && dkUtil > 0 && sal / dkUtil >= 1.45 && sal / dkUtil <= 1.55) return Math.round(sal / 1.5);
+  return sal;
+}
 function showdownCopies(base) {
+  const baseSalary = fdShowdownBaseSalary(base);
   return [
-    ["MVP", 2],
-    ["STAR", 1.5],
-    ["PRO", 1.2],
+    ["MVP", 1.5],
     ["UTIL", 1],
   ].map(([pos, mult]) => ({
     ...base,
     id: String(base.id) + "|" + pos,
     pos,
     proj: Math.round((base.baseProj || 0) * mult * 10) / 10,
-    salary: base.fdSalary,
+    salary: Math.round(baseSalary * mult),
   }));
 }
 function buildFanDuelRows() {
@@ -3720,7 +3727,7 @@ function paintSiteChrome() {
   if (siteIsFd()) {
     set("siteRoster", "9 spots");
     set("siteCap", "$60,000");
-    set("siteShow", "MVP · STAR · PRO");
+    set("siteShow", "MVP + 5 UTIL");
     set("siteFile", "ID:Name");
     if (cptTitle) cptTitle.textContent = "MVP teammate";
     if (minTitle) minTitle.textContent = "Min salary ($60k)";
@@ -3738,7 +3745,7 @@ function paintSiteChrome() {
   if (siteIsFd()) {
     if (btn) btn.textContent = "FD upload CSV";
     if (head) head.textContent = "FanDuel · 9 spots · $60,000";
-    if (runNote) runNote.textContent = "FanDuel file is ID:Name. Classic columns are PG, SG, SF, PF, C, G/F, F/C, UTIL, UTIL. Showdown is MVP, STAR, PRO, then three UTIL.";
+    if (runNote) runNote.textContent = "FanDuel file is ID:Name. Classic columns are PG, SG, SF, PF, C, G/F, F/C, UTIL, UTIL. Showdown is MVP (1.5x points and salary), then five UTIL.";
     if (upload) upload.textContent = "Upload the FanDuel player-list CSV so each name has an id like 136655-188414. The download uses ID:Name. A NumberFire id will be rejected.";
     if (note) note.textContent = fdStatusText();
   } else {
@@ -4100,7 +4107,7 @@ function renderPool() {
     const p = pool.find((x) => x.id === e.target.dataset.id);
     if (!p) return;
     p.proj = parseFloat(e.target.value) || 0;
-    p.baseProj = p.pos === "CPT" || p.pos === "STAR" ? p.proj / 1.5 : p.pos === "MVP" ? p.proj / 2 : p.pos === "PRO" ? p.proj / 1.2 : p.proj;
+    p.baseProj = p.pos === "CPT" || p.pos === "MVP" ? p.proj / 1.5 : p.proj;
     p.projTouched = true;
     rowsNamed(p.name).forEach((row) => { row.projTouched = true; });
     p.ppm = p.minutes > 0 ? p.proj / p.minutes : 0;
@@ -4155,7 +4162,7 @@ function renderPoolFilters() {
   const teamHost = document.getElementById("teamChips");
   const showdown = (document.getElementById("slateSelect").value || "").startsWith("Showdown");
   const positions = showdown && siteIsFd()
-    ? ["ALL", "MVP", "STAR", "PRO", "UTIL"]
+    ? ["ALL", "MVP", "UTIL"]
     : showdown
       ? ["ALL", "CPT", "UTIL"]
       : siteIsFd()
@@ -4423,7 +4430,7 @@ function renderCheatSheet() {
   if (blurb) {
     blurb.textContent = sd
       ? (siteIsFd()
-        ? "FanDuel showdown ranks use the utility salary and the base projection. MVP is 2×, STAR is 1.5×, PRO is 1.2×. OUT is hidden."
+        ? "FanDuel showdown ranks use the utility salary and the base projection. MVP is 1.5× points and 1.5× salary. OUT is hidden."
         : "DraftKings showdown ranks use the utility salary and the base projection. Captain is 1.5× both. OUT is hidden.")
       : (siteIsFd()
         ? "Ranked on the FanDuel salary. Studs are $9,600 or more. Punts are $5,200 or less. OUT is hidden. Questionable stays."
@@ -4704,7 +4711,7 @@ function renderSlatePreview() {
   const isShowdown = (document.getElementById("slateSelect").value || "").startsWith("Showdown");
   if (lab) lab.textContent = isShowdown
     ? (siteIsFd()
-      ? "FanDuel showdown is MVP, STAR, PRO, and 3 UTIL under $60,000. MVP is 2×. A name opens the player card."
+      ? "FanDuel single-game is 1 MVP and 5 UTIL under $60,000. MVP is 1.5× points and 1.5× salary. A name opens the player card."
       : "DraftKings showdown is captain plus 5 under $50,000. The captain row is 1.5×. A name opens the player card.")
     : (siteIsFd()
       ? "FanDuel classic is 9 spots under $60,000. High total and a short spread is the environment."
@@ -4740,7 +4747,7 @@ function renderSlatePreview() {
   const stackRows = ideas.map((s, i) => `<div class="sp-row"><span>${i + 1}. ${nameBtn(s.pg.name)} + ${s.mates.map((m) => nameBtn(m.name)).join(" + ")} <span class="cs-sub">${esc(s.pg.team)}</span></span><span>${s.fp.toFixed(1)} · ${s.val.toFixed(2)}x</span></div>`).join("") || `<div class="sp-row">No point-guard stack on this slate.</div>`;
   const rules = isShowdown
     ? (siteIsFd()
-      ? `<p class="note">MVP, STAR, PRO, and three UTIL, under $60,000. Those multipliers are already on the salary and the projection. Pair the MVP with a teammate. Bring-back is a bonus, not a rule.</p>`
+      ? `<p class="note">1 MVP (1.5× points and salary) and five UTIL, under $60,000. Those multipliers are already on the salary and the projection. Pair the MVP with a teammate. Bring-back is a bonus, not a rule.</p>`
       : `<p class="note">Captain plus five utility spots, under $50,000. The captain salary in the pool is already 1.5×, and the projection is scaled to match. Pair the captain with a teammate. Bring-back is a bonus, not a rule.</p>`)
     : (siteIsFd()
       ? `<p class="note">Nine spots: PG, SG, SF, PF, C, G/F, F/C, UTIL, UTIL, under $60,000. One point-guard stack, two or three from that team.</p>`
@@ -5911,7 +5918,7 @@ function renderStacks() {
   if (blurb) {
     blurb.textContent = isShowdown
       ? (siteIsFd()
-        ? "Showdown groups use the utility salary. MVP is 2×, STAR is 1.5×, PRO is 1.2×. Bring-back stays off until you require it."
+        ? "Showdown groups use the utility salary. The FanDuel MVP is 1.5× points and 1.5× salary. Bring-back stays off until you require it."
         : "Showdown groups use the utility salary. Captain is 1.5×. Bring-back stays off until you require it.")
       : "Point guard plus one or two teammates. Two or three from a team is the build. A five-man stack is not the edge. Bring-back stays off until you require it.";
   }
@@ -6979,7 +6986,7 @@ function varCandidates(isShowdown) {
   return pool.filter((p) => {
     if (p.proj <= 0 || p.phantom || isOutStatus(p.injury)) return false;
     if (isShowdown) {
-      const ok = siteIsFd() ? ["MVP", "STAR", "PRO", "UTIL"].includes(p.pos) : (p.pos === "CPT" || p.pos === "UTIL");
+      const ok = siteIsFd() ? ["MVP", "UTIL"].includes(p.pos) : (p.pos === "CPT" || p.pos === "UTIL");
       if (!ok) return false;
       const key = p.name + "|" + p.pos;
       if (seen.has(key)) return false;
@@ -6994,6 +7001,7 @@ function varCandidates(isShowdown) {
 }
 function slotLabel(k) {
   if (k === "GF") return "G/F";
+  if (k === "MVP" && siteIsFd()) return "MVP - 1.5X Points";
   if (k === "FC") return "F/C";
   if (/^U\d+$/.test(k)) return "UTIL";
   return k;
@@ -7078,7 +7086,7 @@ function renderHand() {
   }).join("");
   const chips = document.getElementById("varPos");
   const chipKeys = isShowdown
-    ? (siteIsFd() ? ["ALL", "MVP", "STAR", "PRO", "UTIL"] : ["ALL", "CPT", "UTIL"])
+    ? (siteIsFd() ? ["ALL", "MVP", "UTIL"] : ["ALL", "CPT", "UTIL"])
     : (siteIsFd() ? ["ALL", "PG", "SG", "SF", "PF", "C", "G/F", "F/C"] : ["ALL", "PG", "SG", "SF", "PF", "C", "G", "F", "UTIL"]);
   if (!chipKeys.includes(varPosFilter)) varPosFilter = "ALL";
   chips.innerHTML = chipKeys.map((k) => `<button type="button" class="pchip ${varPosFilter === k ? "on" : ""}" data-pos="${k}">${k === "ALL" ? "ALL" : k}</button>`).join("");
@@ -7361,7 +7369,12 @@ document.getElementById("loadBuild").onclick = () => {
   document.querySelectorAll(".preset").forEach((x) => x.classList.toggle("active", x.dataset.preset === activeShape));
   const preset = PRESETS[activeShape];
   if (preset) document.getElementById("presetNote").textContent = preset.note;
-  const byKey = new Map((data.players || []).map((p) => [p.key, p]));
+  const byKey = new Map();
+  (data.players || []).forEach((sp) => {
+    // Builds saved before FanDuel single-game became MVP + 5 UTIL stored STAR/PRO rows.
+    const key = String(sp.key || "").replace(/\|(STAR|PRO)$/, "|UTIL");
+    if (!byKey.has(key) || key === sp.key) byKey.set(key, sp);
+  });
   pool.forEach((p) => {
     const saved = byKey.get(playerKey(p));
     if (!saved) return;
@@ -7382,7 +7395,7 @@ document.getElementById("loadBuild").onclick = () => {
     p.weight = p.exp;
     if (saved.proj !== undefined) {
       p.proj = Number(saved.proj) || 0;
-      p.baseProj = p.pos === "CPT" ? p.proj / 1.5 : p.proj;
+      p.baseProj = p.pos === "CPT" || p.pos === "MVP" ? p.proj / 1.5 : p.proj;
       p.projTouched = true;
     }
     if (saved.own !== undefined) {

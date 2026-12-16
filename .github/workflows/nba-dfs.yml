@@ -26,12 +26,30 @@ jobs:
       - run: pip install requests
 
       - name: Fetch DraftKings slate
+        id: dk
+        continue-on-error: true
         run: python fetch_draftkings.py
 
+      - name: Keep existing DraftKings files if the fetch failed
+        if: steps.dk.outcome == 'failure'
+        run: |
+          echo "::warning::DraftKings fetch failed. Restoring the committed drafttable.csv and players.csv so the rest of the refresh still runs."
+          git checkout HEAD -- drafttable.csv players.csv || true
+
       - name: Fetch FanDuel NBA projections
+        id: fd
+        continue-on-error: true
         run: python fetch_fanduel_nba.py
 
+      - name: Keep existing FanDuel projections if the fetch failed
+        if: steps.fd.outcome == 'failure'
+        run: |
+          echo "::warning::FanDuel fetch failed. Restoring the committed fanduel_nba_projections.json."
+          git checkout HEAD -- fanduel_nba_projections.json || true
+
       - name: Pull STAT-API projections + ownership
+        id: statapi
+        continue-on-error: true
         env:
           STAT_API_KEY: ${{ secrets.STAT_API_KEY }}
         run: |
@@ -200,12 +218,24 @@ jobs:
                           "ownership_flex_cash_fd": better(owns.get("cash_fd", {}).get("flex", 0), entry.get("ownership_flex_cash_fd", 0)),
                       })
 
-          with open("stat_api_nba.json", "w") as f:
+          if not out["players"]:
+              print("STAT-API returned no players. Keeping the existing stat_api_nba.json.")
+              exit(0)
+          with open("stat_api_nba.json.tmp", "w") as f:
               json.dump(out, f, indent=2)
+          os.replace("stat_api_nba.json.tmp", "stat_api_nba.json")
           print(f"Wrote {len(out['players'])} total players")
           EOF
 
+      - name: Keep existing STAT-API file if the pull failed
+        if: steps.statapi.outcome == 'failure'
+        run: |
+          echo "::warning::STAT-API pull failed. Restoring the committed stat_api_nba.json."
+          rm -f stat_api_nba.json.tmp
+          git checkout HEAD -- stat_api_nba.json || true
+
       - name: Commit and push
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

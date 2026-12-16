@@ -1,8 +1,8 @@
 Team,Position,Player Name,Source
 BKN,SG,Trey Murphy III,STAT-API
 BKN,PF,Julius Randle,STAT-API
-BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,SF,Danny Wolf,STAT-API
+BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
 BOS,SF,Jayson Tatum,STAT-API
 BOS,PF,Paul George,STAT-API
@@ -10,12 +10,12 @@ BOS,PG,Payton Pritchard,STAT-API
 BOS,C,Neemias Queta,STAT-API
 BOS,SG,Jordan Walsh,STAT-API
 CHA,SF,Brandon Miller,STAT-API
-CHA,C,Moussa Diabate,STAT-API
 CHA,PF,Naz Reid,STAT-API
+CHA,C,Moussa Diabate,STAT-API
 CHA,PG,Coby White,STAT-API
 CHA,SG,Grayson Allen,STAT-API
-CHI,PG,Josh Giddey,STAT-API
 CHI,SG,Norman Powell,STAT-API
+CHI,PG,Josh Giddey,STAT-API
 CHI,PF,Matas Buzelis,STAT-API
 CHI,SF,Isaac Okoro,STAT-API
 CHI,C,Jalen Smith,STAT-API
@@ -29,19 +29,19 @@ DAL,C,Daniel Gafford,STAT-API
 DAL,SG,Caleb Martin,STAT-API
 DAL,PF,Santi Aldama,STAT-API
 DAL,PG,Kyrie Irving,STAT-API
-DEN,SG,Christian Braun,STAT-API
-DEN,PG,Jamal Murray,STAT-API
-DEN,C,Nikola Jokic,STAT-API
-DEN,PF,Aaron Gordon,STAT-API
-DEN,SF,Cameron Johnson,STAT-API
+DEN,PG,Jamal Murray,RotoWire
+DEN,SG,Christian Braun,RotoWire
+DEN,SF,Cameron Johnson,RotoWire
+DEN,PF,Aaron Gordon,RotoWire
+DEN,C,Nikola Jokic,RotoWire
 DET,SG,Duncan Robinson,STAT-API
-DET,PG,Daniss Jenkins,STAT-API
 DET,PF,Ausar Thompson,STAT-API
 DET,SF,Isaiah Joe,STAT-API
+DET,PG,Daniss Jenkins,STAT-API
 DET,C,John Collins,STAT-API
 GSW,SF,Yaxel Lendeborg,STAT-API
-GSW,PG,Stephen Curry,STAT-API
 GSW,SG,Brandin Podziemski,STAT-API
+GSW,PG,Stephen Curry,STAT-API
 GSW,PF,Gui Santos,STAT-API
 GSW,C,Draymond Green,STAT-API
 HOU,PF,Jabari Smith Jr.,STAT-API
@@ -101,14 +101,14 @@ OKC,PF,Alex Caruso,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
 PHX,SG,Devin Booker,STAT-API
 PHX,PF,Miles Bridges,STAT-API
-PHX,PG,Dejounte Murray,STAT-API
 PHX,C,Khaman Maluach,STAT-API
+PHX,PG,Dejounte Murray,STAT-API
 PHX,SF,Dillon Brooks,STAT-API
-POR,PG,Ja Morant,STAT-API
-POR,SG,Deni Avdija,STAT-API
-POR,C,Donovan Clingan,STAT-API
-POR,SF,Toumani Camara,STAT-API
-POR,PF,Jayson Kent,STAT-API
+POR,PG,Ja Morant,RotoWire
+POR,SG,Jayson Kent,RotoWire
+POR,SF,Toumani Camara,RotoWire
+POR,PF,Deni Avdija,RotoWire
+POR,C,Donovan Clingan,RotoWire
 SAC,SF,Zach LaVine,STAT-API
 SAC,PG,Darius Acuff Jr.,STAT-API
 SAC,C,Domantas Sabonis,STAT-API

@@ -19,11 +19,11 @@ CHI,PG,Josh Giddey,STAT-API
 CHI,PF,Matas Buzelis,STAT-API
 CHI,SF,Isaac Okoro,STAT-API
 CHI,C,Jalen Smith,STAT-API
-CLE,PG,James Harden,RotoWire
-CLE,SG,Donovan Mitchell,RotoWire
-CLE,SF,Sam Merrill,RotoWire
-CLE,PF,Evan Mobley,RotoWire
-CLE,C,Jarrett Allen,RotoWire
+CLE,SG,Donovan Mitchell,STAT-API
+CLE,PF,Evan Mobley,STAT-API
+CLE,PG,James Harden,STAT-API
+CLE,C,Jarrett Allen,STAT-API
+CLE,SF,Meleek Thomas,STAT-API
 DAL,SF,Cooper Flagg,STAT-API
 DAL,C,Daniel Gafford,STAT-API
 DAL,SG,Caleb Martin,STAT-API
@@ -99,6 +99,11 @@ OKC,SG,Jared McCain,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,STAT-API
 OKC,PF,Alex Caruso,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
+ORL,SF,Tristan da Silva,STAT-API
+ORL,SG,Desmond Bane,STAT-API
+ORL,PG,Jalen Suggs,STAT-API
+ORL,C,Goga Bitadze,STAT-API
+ORL,PF,Wendell Carter Jr.,STAT-API
 PHX,SG,Devin Booker,STAT-API
 PHX,SF,Dillon Brooks,STAT-API
 PHX,PF,Miles Bridges,STAT-API

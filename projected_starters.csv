@@ -1,13 +1,13 @@
 Team,Position,Player Name,Source
-BKN,SG,Trey Murphy III,STAT-API
 BKN,PF,Julius Randle,STAT-API
+BKN,SG,Trey Murphy III,STAT-API
 BKN,SF,Danny Wolf,STAT-API
 BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
-BOS,SF,Paul George,STAT-API
-BOS,PF,Jayson Tatum,STAT-API
+BOS,SF,Jayson Tatum,STAT-API
 BOS,PG,Payton Pritchard,STAT-API
 BOS,C,Neemias Queta,STAT-API
+BOS,PF,Sam Hauser,STAT-API
 BOS,SG,Jordan Walsh,STAT-API
 CHA,SF,Brandon Miller,STAT-API
 CHA,PF,Naz Reid,STAT-API
@@ -19,11 +19,11 @@ CHI,SG,Norman Powell,STAT-API
 CHI,PF,Matas Buzelis,STAT-API
 CHI,SF,Isaac Okoro,STAT-API
 CHI,C,Jalen Smith,STAT-API
-CLE,PF,Evan Mobley,STAT-API
 CLE,SG,Donovan Mitchell,STAT-API
+CLE,PF,Evan Mobley,STAT-API
 CLE,PG,James Harden,STAT-API
-CLE,SF,Sam Merrill,STAT-API
 CLE,C,Jarrett Allen,STAT-API
+CLE,SF,Sam Merrill,STAT-API
 DAL,SF,Cooper Flagg,STAT-API
 DAL,PG,Kyrie Irving,STAT-API
 DAL,C,Daniel Gafford,STAT-API
@@ -32,13 +32,13 @@ DAL,PF,Santi Aldama,STAT-API
 DET,SG,Duncan Robinson,STAT-API
 DET,PF,Ausar Thompson,STAT-API
 DET,PG,Daniss Jenkins,STAT-API
-DET,SF,Kevin Huerter,STAT-API
+DET,SF,John Collins,STAT-API
 DET,C,Jalen Duren,STAT-API
 GSW,SF,Yaxel Lendeborg,STAT-API
 GSW,PG,Brandin Podziemski,STAT-API
-GSW,PF,Gui Santos,STAT-API
-GSW,SG,De'Anthony Melton,STAT-API
-GSW,C,Draymond Green,STAT-API
+GSW,PF,Draymond Green,STAT-API
+GSW,C,Charles Bassey,STAT-API
+GSW,SG,Gui Santos,STAT-API
 HOU,PF,Jabari Smith Jr.,STAT-API
 HOU,SG,Amen Thompson,STAT-API
 HOU,SF,Kevin Durant,STAT-API
@@ -97,11 +97,11 @@ OKC,C,Isaiah Hartenstein,STAT-API
 ORL,SF,Tristan da Silva,STAT-API
 ORL,SG,Desmond Bane,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
-ORL,C,Goga Bitadze,STAT-API
 ORL,PF,Wendell Carter Jr.,STAT-API
+ORL,C,Goga Bitadze,STAT-API
+PHX,PF,Miles Bridges,STAT-API
 PHX,SG,Devin Booker,STAT-API
 PHX,SF,Dillon Brooks,STAT-API
-PHX,PF,Miles Bridges,STAT-API
 PHX,C,Khaman Maluach,STAT-API
 PHX,PG,Dejounte Murray,STAT-API
 SAC,PF,Keegan Murray,STAT-API
@@ -117,8 +117,8 @@ SAS,C,Victor Wembanyama,STAT-API
 TOR,PF,Scottie Barnes,STAT-API
 TOR,C,Jakob Poeltl,STAT-API
 TOR,SG,Ja'Kobe Walter,STAT-API
-TOR,SF,RJ Barrett,STAT-API
 TOR,PG,Immanuel Quickley,STAT-API
+TOR,SF,RJ Barrett,STAT-API
 UTA,PG,Keyonte George,STAT-API
 UTA,SF,Ace Bailey,STAT-API
 UTA,PF,Lauri Markkanen,STAT-API
@@ -126,6 +126,6 @@ UTA,SG,Jaren Jackson Jr.,STAT-API
 UTA,C,Jusuf Nurkic,STAT-API
 WAS,PG,Trae Young,STAT-API
 WAS,SG,Kyshawn George,STAT-API
-WAS,SF,AJ Dybantsa,STAT-API
 WAS,PF,Anthony Davis,STAT-API
+WAS,SF,AJ Dybantsa,STAT-API
 WAS,C,Alexandre Sarr,STAT-API

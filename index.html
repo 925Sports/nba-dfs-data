@@ -256,6 +256,7 @@ input[type="number"] { width:74px; }
 .expbar i { display:block; height:100%; background:var(--aqua); }
 th[data-psort], th[data-lsort] { cursor:pointer; }
 .ownin, .min { width:52px; font-size:0.75rem; padding:0.28rem 0.3rem; }
+.ownin.own-est { opacity:0.62; font-style:italic; }
 .subhead { font-size:0.78rem; font-weight:600; margin:0.7rem 0 0.3rem; }
 .game-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:0.65rem; }
 .side-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.55rem; }
@@ -2705,10 +2706,13 @@ function modelOwnership(list) {
     const total = open.reduce((sum, p) => sum + chalkScore(p), 0);
     open.forEach((p) => {
       const s = chalkScore(p);
-      p.ownFeed = false;
-      p.own = s > 0 && total > 0 ? Math.min(cap, (100 * s / total) * slots) : 0;
+      p.ownModel = s > 0 && total > 0 ? Math.min(cap, (100 * s / total) * slots) : 0;
+      if (p.ownFeed) return;
+      p.own = p.ownModel;
+      p.ownSource = "model";
     });
   });
+  applyFeedOwnership(list);
 }
 function numOrZero(v) {
   const n = parseFloat(String(v ?? "").replace(/%/g, "").replace(/,/g, ""));
@@ -2917,7 +2921,7 @@ function applyOnOff() {
     p.ppm = p.minutes > 0 ? p.proj / p.minutes : 0;
   });
   if (!onOffEnabled() || !onOffRows.length) {
-    allRows.forEach((p) => { if (!p.ownFeed && !p._ownTouched && !p.phantom) p.own = estimateOwn(p); });
+    allRows.forEach((p) => { if (!p.ownFeed && !p._ownTouched && !p.phantom) { p.own = estimateOwn(p); p.ownModel = p.own; } });
     if (pool.length) modelOwnership(pool);
     return;
   }
@@ -3007,7 +3011,7 @@ function applyOnOff() {
     p.onOffWhy = hit.why;
     p.ppm = p.minutes > 0 ? p.proj / p.minutes : 0;
   });
-  allRows.forEach((p) => { if (!p.ownFeed && !p._ownTouched && !p.phantom) p.own = estimateOwn(p); });
+  allRows.forEach((p) => { if (!p.ownFeed && !p._ownTouched && !p.phantom) { p.own = estimateOwn(p); p.ownModel = p.own; } });
   if (pool.length) modelOwnership(pool);
 }
 function onOffPairs(teamFilter, mode) {
@@ -3169,7 +3173,7 @@ function renderOnOff() {
 }
 
 function minConfidenceClass(p) {
-  const sa = statApiPlayers[normalizeName(p.name)] || {};
+  const sa = statApiRecord(p);
   const mean = +sa.minutes || p.minutes || 0;
   const p10 = +sa.minutes_p10 || mean * 0.85;
   const p90 = +sa.minutes_p90 || mean * 1.15;
@@ -3182,14 +3186,11 @@ function minConfidenceClass(p) {
 }
 
 function getOwnership(p, site, type) {
-  const sa = statApiPlayers[normalizeName(p.name)] || {};
-  const key = `ownership_${type}_${site}`;
-  return +sa[key] || 0;
+  return statApiValue(p, `ownership_${type}_${site}`);
 }
 
 function getPlayProb(p) {
-  const sa = statApiPlayers[normalizeName(p.name)] || {};
-  return +sa.play_probability || 0;
+  return statApiValue(p, "play_probability");
 }
 
 function projPane(p) {
@@ -3342,7 +3343,7 @@ async function loadOddsFallback() {
 }
 
 async function loadData() {
-  loadStatApi();
+  const statApiPromise = loadStatApi();
   const status = document.getElementById("status");
   loadDvpSheet();
   const onOffPromise = loadOnOff();
@@ -3481,14 +3482,14 @@ async function loadData() {
       if (!p.dkId) p.dkId = src.dkId || dkIdFromImage(p.image);
       if (!p.injury && src.injury) p.injury = src.injury;
       p.ppm = p.minutes > 0 ? p.proj / p.minutes : 0;
-      if (!p.ownFeed) p.own = estimateOwn(p);
+      if (!p.ownFeed && !p._ownTouched) p.own = estimateOwn(p);
       if (isOutStatus(p.injury)) applyExp(p, "fade");
     });
     await loadOddsFallback();
     allRows.forEach((p) => {
-      if (!p.ownFeed && !p.phantom) p.own = estimateOwn(p);
+      if (!p.ownFeed && !p._ownTouched && !p.phantom) p.own = estimateOwn(p);
     });
-    ownFromFeed = allRows.some((p) => p.ownFeed);
+    await statApiPromise;
     await onOffPromise;
     rememberFeed();
     applyOnOff();
@@ -4077,7 +4078,7 @@ function renderPool() {
       <td class="${valueClass(val)}">${val.toFixed(2)}x</td>
       <td>${p.ou ? Number(p.ou).toFixed(1) : "—"}</td>
       <td>${sprTxt}</td>
-      <td><input type="number" class="ownin" data-id="${p.id}" value="${Math.round(p.own)}" min="0" max="100"></td>
+      <td><input type="number" class="ownin${ownFromFeed && p.ownSource !== "feed" && p.ownSource !== "manual" ? " own-est" : ""}" data-id="${p.id}" value="${Math.round(p.own)}" min="0" max="100" title="${ownSourceLabel(p)}"></td>
       <td><input type="number" class="min" data-id="${p.id}" value="${p.minExp || 0}" min="0" max="100"></td>
       <td><input type="number" class="max" data-id="${p.id}" value="${p.maxExp}" min="0" max="100"></td>
     </tr>`;
@@ -4115,7 +4116,8 @@ function renderPool() {
     const p = pool.find((x) => x.id === e.target.dataset.id);
     if (p) {
       p.own = Math.max(0, Math.min(100, parseFloat(e.target.value) || 0));
-      p.ownFeed = true;
+      p.ownFeed = false;
+      p.ownSource = "manual";
       p._ownTouched = true;
     }
   });
@@ -7383,8 +7385,19 @@ document.getElementById("loadBuild").onclick = () => {
       p.baseProj = p.pos === "CPT" ? p.proj / 1.5 : p.proj;
       p.projTouched = true;
     }
-    if (saved.own !== undefined) p.own = Number(saved.own) || 0;
+    if (saved.own !== undefined) {
+      const savedOwn = Number(saved.own) || 0;
+      if (Math.abs(savedOwn - (p.own || 0)) >= 0.5) {
+        p.own = savedOwn;
+        p.ownFeed = false;
+        p.ownSource = "manual";
+        p._ownTouched = true;
+      }
+    }
   });
+  contestMode = (activeShape === "cash" || activeShape === "chalk" || activeShape === "sd_cash") ? "cash" : "gpp";
+  document.querySelectorAll("[data-contest]").forEach((x) => x.classList.toggle("on", x.dataset.contest === contestMode));
+  applyFeedOwnership(pool);
   if (Array.isArray(data.stacks)) stacks = data.stacks;
   if (Array.isArray(data.groups)) groups = data.groups;
   renderPool();
@@ -7795,18 +7808,124 @@ function runSimulation() {
 
 const STAT_API_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/stat_api_nba.json";
 let statApiPlayers = {};
+let statApiUpdated = "";
 
-function loadStatApi() {
-  fetch(STAT_API_URL)
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(json => {
-      statApiPlayers = json.players || {};
-      console.log("STAT-API players loaded:", Object.keys(statApiPlayers).length);
-    })
-    .catch(e => {
-      console.warn("STAT-API load failed (non-blocking):", e);
-      statApiPlayers = {};
+function normalizeName(name) {
+  return String(name || "").toLowerCase().replace(/[.'\u2019]/g, "").replace(/-/g, " ").replace(/\s+/g, " ").trim();
+}
+function statApiBaseKey(name) {
+  return normalizeName(name).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
+}
+let statApiIndex = new Map();
+function buildStatApiIndex() {
+  statApiIndex = new Map();
+  Object.entries(statApiPlayers || {}).forEach(([key, entry]) => {
+    if (!entry || typeof entry !== "object") return;
+    [statApiBaseKey(key), statApiBaseKey(entry.name)].forEach((base) => {
+      if (!base) return;
+      if (!statApiIndex.has(base)) statApiIndex.set(base, []);
+      const list = statApiIndex.get(base);
+      if (!list.includes(entry)) list.push(entry);
     });
+  });
+}
+function statApiRowDate(p) {
+  const m = String((p && p.start) || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  return m ? `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}` : "";
+}
+// Every STAT-API record for a player: the exact key plus suffix and accent variants
+// (DK and FD records are often split across "Name" / "Name Jr" or "Jokic" / "Jokić").
+// Records for another team or another slate date are dropped so a stale feed never applies.
+function statApiEntries(p) {
+  const name = typeof p === "string" ? p : (p && p.name);
+  if (!name) return [];
+  const out = [];
+  const exact = statApiPlayers[normalizeName(name)];
+  if (exact) out.push(exact);
+  (statApiIndex.get(statApiBaseKey(name)) || []).forEach((e) => { if (!out.includes(e)) out.push(e); });
+  if (typeof p === "string") return out;
+  const team = canonTeam(p.team || "");
+  const date = statApiRowDate(p);
+  return out.filter((e) => {
+    if (team && e.team && canonTeam(e.team) !== team) return false;
+    if (date && e.slate_date && e.slate_date !== date) return false;
+    return true;
+  });
+}
+function statApiValue(p, field) {
+  let best = 0;
+  statApiEntries(p).forEach((e) => {
+    const v = Number(e[field]);
+    if (Number.isFinite(v) && v > best) best = v;
+  });
+  return best;
+}
+function statApiRecord(p) {
+  const list = statApiEntries(p);
+  return list.find((e) => Number(e.minutes) > 0) || list[0] || {};
+}
+function feedOwnKey(p) {
+  const site = siteIsFd() ? "fd" : "dk";
+  const mode = contestMode === "cash" ? "cash" : "gpp";
+  const pos = String(p.pos || "");
+  const captain = pos === "CPT" || pos === "MVP" || pos === "STAR" || pos === "PRO";
+  const showdown = captain || String(p.slate || "").startsWith("Showdown");
+  if (!showdown) return `ownership_${mode}_${site}`;
+  return `ownership_${captain ? "cpt" : "flex"}_${mode}_${site}`;
+}
+function ownSourceLabel(p) {
+  if (p.ownSource === "manual") return "Manual edit";
+  if (p.ownSource === "feed") return "STAT-API feed";
+  return "Model estimate";
+}
+// Puts STAT-API ownership on each row for the current site (DK/FD) and contest (Cash/GPP).
+// Manual edits are kept. Rows with no feed value (missing or 0) fall back to the model estimate.
+function applyFeedOwnership(list) {
+  const rows = list || pool;
+  let hits = 0;
+  rows.forEach((p) => {
+    if (p._ownTouched) return;
+    const v = statApiValue(p, feedOwnKey(p));
+    if (v > 0) {
+      if (!p.ownFeed && p.ownModel === undefined) p.ownModel = p.own;
+      p.own = Math.round(v * 10) / 10;
+      p.ownFeed = true;
+      p.ownSource = "feed";
+      hits += 1;
+    } else {
+      if (p.ownFeed) p.own = p.ownModel !== undefined ? p.ownModel : (p.phantom ? 0 : estimateOwn(p));
+      p.ownFeed = false;
+      p.ownSource = "model";
+    }
+  });
+  if (rows === pool) ownFromFeed = rows.some((p) => p.ownFeed);
+  return hits;
+}
+function refreshOwnershipViews() {
+  [renderPool, renderCheatSheet, renderLeverage, renderSlatePreview, renderGamePreview, renderStacks].forEach((fn) => {
+    try { if (typeof fn === "function") fn(); } catch (e) {}
+  });
+}
+async function loadStatApi() {
+  try {
+    const sep = STAT_API_URL.includes("?") ? "&" : "?";
+    const r = await fetch(`${STAT_API_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
+    if (!r.ok) throw new Error(String(r.status));
+    const json = await r.json();
+    statApiPlayers = (json && json.players) || {};
+    statApiUpdated = (json && json.updated) || "";
+    console.log("STAT-API players loaded:", Object.keys(statApiPlayers).length, statApiUpdated);
+  } catch (e) {
+    console.warn("STAT-API load failed (non-blocking):", e);
+    statApiPlayers = {};
+    statApiUpdated = "";
+  }
+  buildStatApiIndex();
+  if (pool.length) {
+    modelOwnership(pool);
+    refreshOwnershipViews();
+  }
 }
 
 const PRESETS = {
@@ -7855,8 +7974,13 @@ document.querySelectorAll(".preset").forEach((b) => b.onclick = () => {
     note += " Switch to a showdown slate. The split stays off on Classic.";
   }
   document.getElementById("presetNote").textContent = note;
+  const prevContest = contestMode;
   contestMode = (activeShape === "cash" || activeShape === "chalk" || activeShape === "sd_cash") ? "cash" : "gpp";
   document.querySelectorAll("[data-contest]").forEach((x) => x.classList.toggle("on", x.dataset.contest === contestMode));
+  if (prevContest !== contestMode && pool.length) {
+    applyFeedOwnership(pool);
+    refreshOwnershipViews();
+  }
   paintGlobalMax();
 });
 function paintGlobalMax() {

@@ -1,4 +1,9 @@
 Team,Position,Player Name,Source
+BKN,SG,Trey Murphy III,STAT-API
+BKN,PF,Julius Randle,STAT-API
+BKN,PG,Mikel Brown Jr.,STAT-API
+BKN,SF,Danny Wolf,STAT-API
+BKN,C,Day'Ron Sharpe,STAT-API
 BOS,SF,Jayson Tatum,STAT-API
 BOS,PF,Paul George,STAT-API
 BOS,PG,Payton Pritchard,STAT-API
@@ -6,8 +11,8 @@ BOS,C,Neemias Queta,STAT-API
 BOS,SG,Jordan Walsh,STAT-API
 CHA,SF,Brandon Miller,STAT-API
 CHA,C,Moussa Diabate,STAT-API
-CHA,PG,Coby White,STAT-API
 CHA,PF,Naz Reid,STAT-API
+CHA,PG,Coby White,STAT-API
 CHA,SG,Grayson Allen,STAT-API
 CHI,PG,Josh Giddey,STAT-API
 CHI,SG,Norman Powell,STAT-API
@@ -19,6 +24,11 @@ CLE,SG,Donovan Mitchell,RotoWire
 CLE,SF,Sam Merrill,RotoWire
 CLE,PF,Evan Mobley,RotoWire
 CLE,C,Jarrett Allen,RotoWire
+DAL,SF,Cooper Flagg,STAT-API
+DAL,C,Daniel Gafford,STAT-API
+DAL,SG,Caleb Martin,STAT-API
+DAL,PF,Santi Aldama,STAT-API
+DAL,PG,Kyrie Irving,STAT-API
 DEN,SG,Christian Braun,STAT-API
 DEN,PG,Jamal Murray,STAT-API
 DEN,C,Nikola Jokic,STAT-API
@@ -84,6 +94,11 @@ NYK,PF,OG Anunoby,STAT-API
 NYK,SG,Josh Hart,STAT-API
 NYK,PG,Jalen Brunson,STAT-API
 NYK,SF,Mikal Bridges,STAT-API
+OKC,SF,Ajay Mitchell,STAT-API
+OKC,SG,Jared McCain,STAT-API
+OKC,PG,Shai Gilgeous-Alexander,STAT-API
+OKC,PF,Alex Caruso,STAT-API
+OKC,C,Isaiah Hartenstein,STAT-API
 PHX,SG,Devin Booker,STAT-API
 PHX,SF,Dillon Brooks,STAT-API
 PHX,PF,Miles Bridges,STAT-API
@@ -94,6 +109,11 @@ POR,C,Donovan Clingan,STAT-API
 POR,PF,Deni Avdija,STAT-API
 POR,SG,Sidy Cissoko,STAT-API
 POR,SF,Toumani Camara,STAT-API
+SAC,SF,Zach LaVine,STAT-API
+SAC,PG,Darius Acuff Jr.,STAT-API
+SAC,C,Domantas Sabonis,STAT-API
+SAC,SG,De'Andre Hunter,STAT-API
+SAC,PF,Keegan Murray,STAT-API
 SAS,PG,Stephon Castle,RotoWire
 SAS,SG,Carter Bryant,RotoWire
 SAS,SF,Devin Vassell,RotoWire

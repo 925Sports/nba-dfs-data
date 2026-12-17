@@ -1,0 +1,61 @@
+name: CI check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Inline scripts in index.html parse
+        run: |
+          node -e '
+          const fs = require("fs");
+          const html = fs.readFileSync("index.html", "utf8");
+          const re = /<script(\s[^>]*)?>([\s\S]*?)<\/script>/g;
+          let m, i = 0;
+          while ((m = re.exec(html))) {
+            if (m[1] && /src=/.test(m[1])) continue;
+            fs.writeFileSync("/tmp/inline" + (i++) + ".js", m[2]);
+          }
+          console.log("inline scripts:", i);
+          if (!i) process.exit(1);
+          '
+          for f in /tmp/inline*.js; do node --check "$f"; done
+
+      - name: White-label check (no third-party source names in index.html)
+        run: |
+          if grep -inE 'stat.?api|rotowire|espn|basketball.?ref|bball.?ref|fantasypros|numberfire|sabersim|stokastic|fantasylabs|linestar|daily ?fantasy ?fuel|hashtag ?basketball|pinnacle' index.html; then
+            echo "::error file=index.html::Third-party data source name found in index.html"
+            exit 1
+          fi
+          echo "index.html is white-label clean"
+
+      - name: Python syntax
+        run: python3 -m py_compile *.py
+
+      - name: Data files are valid
+        run: |
+          python3 - <<'EOF'
+          import json, csv
+          feed = json.load(open("projections_feed.json"))
+          assert isinstance(feed.get("players"), dict) and feed["players"], "projections_feed.json has no players"
+          for f in ("stat_api_nba.json", "nba_schedule.json", "fanduel_nba_projections.json"):
+              try:
+                  json.load(open(f))
+              except FileNotFoundError:
+                  pass
+          rows = list(csv.DictReader(open("drafttable.csv", encoding="utf-8")))
+          assert rows, "drafttable.csv is empty"
+          print("feed players:", len(feed["players"]), "drafttable rows:", len(rows))
+          EOF

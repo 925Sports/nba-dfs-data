@@ -47,199 +47,43 @@ jobs:
           echo "::warning::FanDuel fetch failed. Restoring the committed fanduel_nba_projections.json."
           git checkout HEAD -- fanduel_nba_projections.json || true
 
-      - name: Pull STAT-API projections + ownership
+      - name: Pull projections + ownership (scoped by date, site, game type, slate)
         id: statapi
         continue-on-error: true
         env:
           STAT_API_KEY: ${{ secrets.STAT_API_KEY }}
-        run: |
-          python3 - << 'EOF'
-          import os, json, urllib.request
-          from datetime import datetime, timezone, timedelta
+        run: python3 fetch_projections_feed.py
 
-          key = os.environ.get("STAT_API_KEY")
-          if not key:
-              print("No STAT_API_KEY")
-              exit(0)
-
-          def get(url):
-              req = urllib.request.Request(url, headers={"Authorization": f"Bearer {key}"})
-              with urllib.request.urlopen(req) as r:
-                  return json.load(r)
-
-          def get_slates(date_str):
-              data = get(f"https://api.stat-api.com/api/v1/dfs/slates?league=NBA&date={date_str}&limit=50")
-              return data.get("slates") or []
-
-          def to_pct(val):
-              if val is None or val == "":
-                  return 0.0
-              try:
-                  v = float(val)
-                  return v * 100.0 if v <= 1.0 else v
-              except:
-                  return 0.0
-
-          def site_code(op):
-              op = (op or "").lower().strip()
-              if "draft" in op:
-                  return "dk"
-              if "fan" in op:
-                  return "fd"
-              return ""
-
-          def better(a, b):
-              return a if (a or 0) >= (b or 0) else b
-
-          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-          tomorrow = (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
-
-          out = {"updated": datetime.now(timezone.utc).isoformat(), "players": {}}
-
-          for d in [today, tomorrow]:
-              slates = get_slates(d)
-              for slate in slates:
-                  game_type = (slate.get("game_type") or "").lower()
-                  if game_type not in ("classic", "showdown", "single_game"):
-                      continue
-                  slate_id = slate.get("id")
-                  print(f"Slate {slate_id} | {game_type} | {d}")
-
-                  proj = get(f"https://api.stat-api.com/api/v1/dfs/slates/{slate_id}/projections?limit=300")
-                  players = proj if isinstance(proj, list) else (proj.get("projections") or proj.get("player_stats") or [])
-
-                  contests_resp = get(f"https://api.stat-api.com/api/v1/dfs/contests?slate_id={slate_id}&limit=50")
-                  contest_list = contests_resp.get("contests") or []
-                  contest_list.sort(key=lambda c: c.get("prize_pool") or 0, reverse=True)
-
-                  ownership_map = {}
-                  for contest in contest_list:
-                      cid = contest.get("id")
-                      try:
-                          cproj = get(f"https://api.stat-api.com/api/v1/dfs/contests/{cid}/projections?limit=300")
-                          if cproj.get("projection_status") == "none_by_design":
-                              continue
-                          cplayers = cproj.get("projections") or []
-                          if not cplayers:
-                              continue
-
-                          op = (cproj.get("contest") or {}).get("operator") or ""
-                          site = site_code(op)
-                          if not site:
-                              continue
-
-                          ct = contest.get("contest_type")
-                          kind = "gpp" if ct == 0 else "cash" if ct == 1 else None
-                          if not kind:
-                              continue
-
-                          label = f"{kind}_{site}"
-
-                          for cp in cplayers:
-                              if not isinstance(cp, dict):
-                                  continue
-                              pl = cp.get("player") or {}
-                              name = (pl.get("name") or cp.get("name") or "").strip()
-                              if not name:
-                                  continue
-                              key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
-                              own_obj = cp.get("ownership") or {}
-                              if not isinstance(own_obj, dict):
-                                  continue
-
-                              own = to_pct(own_obj.get("ownership_pct") or own_obj.get("projected_ownership"))
-                              cpt = to_pct(own_obj.get("captain_ownership"))
-                              flex = to_pct(own_obj.get("flex_ownership"))
-
-                              if own > 0 or cpt > 0 or flex > 0:
-                                  ownership_map.setdefault(key_name, {})
-                                  ownership_map[key_name][label] = {
-                                      "own": own,
-                                      "cpt": cpt,
-                                      "flex": flex
-                                  }
-                      except Exception as e:
-                          print(f"Contest {cid} failed:", e)
-
-                  for p in players:
-                      if not isinstance(p, dict):
-                          continue
-                      pl = p.get("player") or {}
-                      name = (pl.get("name") or p.get("name") or "").strip()
-                      if not name:
-                          continue
-                      key_name = name.lower().replace(".", "").replace("'", "").replace("-", " ").strip()
-                      owns = ownership_map.get(key_name, {})
-
-                      entry = out["players"].setdefault(key_name, {
-                          "name": name,
-                          "team": pl.get("team") or "",
-                          "position": pl.get("position") or "",
-                          "opponent": pl.get("opponent") or "",
-                          "slate_date": d,
-                          "game_type": game_type,
-                      })
-
-                      opp = p.get("opportunity") or {}
-                      proj_block = p.get("projection") or {}
-                      breakdown = p.get("breakdown") or {}
-
-                      entry.update({
-                          "minutes": opp.get("minutes_mean") or entry.get("minutes") or 0,
-                          "minutes_p10": opp.get("minutes_p10") or entry.get("minutes_p10") or 0,
-                          "minutes_p90": opp.get("minutes_p90") or entry.get("minutes_p90") or 0,
-                          "play_probability": opp.get("play_probability") or entry.get("play_probability") or 0,
-                          "start_probability": opp.get("start_probability") or entry.get("start_probability") or 0,
-                          "fantasy_pts": proj_block.get("fantasy_pts") or entry.get("fantasy_pts") or 0,
-                          "floor": proj_block.get("floor") or entry.get("floor") or 0,
-                          "ceiling": proj_block.get("ceiling") or entry.get("ceiling") or 0,
-                          "salary": pl.get("salary") or entry.get("salary") or 0,
-                          "export_id": pl.get("operator_player_export_id") or entry.get("export_id") or "",
-                          "pts": breakdown.get("pts") or entry.get("pts") or 0,
-                          "reb": breakdown.get("reb") or entry.get("reb") or 0,
-                          "ast": breakdown.get("ast") or entry.get("ast") or 0,
-                          "stl": breakdown.get("stl") or entry.get("stl") or 0,
-                          "blk": breakdown.get("blk") or entry.get("blk") or 0,
-                          "tov": breakdown.get("tov") or entry.get("tov") or 0,
-                          "fg3m": breakdown.get("fg3m") or entry.get("fg3m") or 0,
-                          "dd_prob": breakdown.get("double_double_probability") or entry.get("dd_prob") or 0,
-                          "td_prob": breakdown.get("triple_double_probability") or entry.get("td_prob") or 0,
-                          "ownership_gpp_dk": better(owns.get("gpp_dk", {}).get("own", 0), entry.get("ownership_gpp_dk", 0)),
-                          "ownership_cash_dk": better(owns.get("cash_dk", {}).get("own", 0), entry.get("ownership_cash_dk", 0)),
-                          "ownership_gpp_fd": better(owns.get("gpp_fd", {}).get("own", 0), entry.get("ownership_gpp_fd", 0)),
-                          "ownership_cash_fd": better(owns.get("cash_fd", {}).get("own", 0), entry.get("ownership_cash_fd", 0)),
-                          "ownership_cpt_gpp_dk": better(owns.get("gpp_dk", {}).get("cpt", 0), entry.get("ownership_cpt_gpp_dk", 0)),
-                          "ownership_flex_gpp_dk": better(owns.get("gpp_dk", {}).get("flex", 0), entry.get("ownership_flex_gpp_dk", 0)),
-                          "ownership_cpt_cash_dk": better(owns.get("cash_dk", {}).get("cpt", 0), entry.get("ownership_cpt_cash_dk", 0)),
-                          "ownership_flex_cash_dk": better(owns.get("cash_dk", {}).get("flex", 0), entry.get("ownership_flex_cash_dk", 0)),
-                          "ownership_cpt_gpp_fd": better(owns.get("gpp_fd", {}).get("cpt", 0), entry.get("ownership_cpt_gpp_fd", 0)),
-                          "ownership_flex_gpp_fd": better(owns.get("gpp_fd", {}).get("flex", 0), entry.get("ownership_flex_gpp_fd", 0)),
-                          "ownership_cpt_cash_fd": better(owns.get("cash_fd", {}).get("cpt", 0), entry.get("ownership_cpt_cash_fd", 0)),
-                          "ownership_flex_cash_fd": better(owns.get("cash_fd", {}).get("flex", 0), entry.get("ownership_flex_cash_fd", 0)),
-                      })
-
-          if not out["players"]:
-              print("STAT-API returned no players. Keeping the existing stat_api_nba.json.")
-              exit(0)
-          with open("stat_api_nba.json.tmp", "w") as f:
-              json.dump(out, f, indent=2)
-          os.replace("stat_api_nba.json.tmp", "stat_api_nba.json")
-          print(f"Wrote {len(out['players'])} total players")
-          EOF
-
-      - name: Keep existing STAT-API file if the pull failed
+      - name: Keep existing projection files if the pull failed
         if: steps.statapi.outcome == 'failure'
         run: |
-          echo "::warning::STAT-API pull failed. Restoring the committed stat_api_nba.json."
-          rm -f stat_api_nba.json.tmp
-          git checkout HEAD -- stat_api_nba.json || true
+          echo "::warning::Projection pull failed. Restoring the committed projections_feed.json and stat_api_nba.json."
+          rm -f projections_feed.json.tmp stat_api_nba.json.tmp
+          git checkout HEAD -- projections_feed.json stat_api_nba.json || true
+
+      - name: DraftKings slate fallback from the projections feed
+        if: steps.dk.outcome == 'failure'
+        id: dkfallback
+        continue-on-error: true
+        run: python3 dk_slates_fallback.py
+
+      - name: Keep existing DraftKings files if the fallback failed
+        if: steps.dkfallback.outcome == 'failure'
+        run: |
+          rm -f drafttable.csv.tmp players.csv.tmp
+          git checkout HEAD -- drafttable.csv players.csv || true
+
+      - name: Schedule for back-to-back flags
+        id: schedule
+        continue-on-error: true
+        run: python3 fetch_schedule.py
 
       - name: Commit and push
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add drafttable.csv players.csv fanduel_nba_projections.json stat_api_nba.json || true
+          git add drafttable.csv players.csv fanduel_nba_projections.json stat_api_nba.json projections_feed.json nba_schedule.json || true
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0
@@ -247,10 +91,14 @@ jobs:
           git commit -m "nba slate refresh $(date -u +%F)" || true
           for i in 1 2 3 4 5; do
             git pull --rebase origin main || true
-            if [ -f stat_api_nba.json ] && grep -q '<<<<<<<' stat_api_nba.json; then
-              git checkout --ours stat_api_nba.json
-              git add stat_api_nba.json
-              git rebase --continue || true
+            for f in stat_api_nba.json projections_feed.json nba_schedule.json; do
+              if [ -f "$f" ] && grep -q '<<<<<<<' "$f"; then
+                git checkout --theirs "$f" || git checkout --ours "$f"
+                git add "$f"
+              fi
+            done
+            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              GIT_EDITOR=true git rebase --continue || true
             fi
             if git push origin HEAD:main; then
               exit 0

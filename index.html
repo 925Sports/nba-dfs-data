@@ -408,6 +408,18 @@ tr.swapped-row td.swap { color:var(--aqua); font-weight:600; }
 .min-green { color: #34d399; font-weight: 700; }
 .min-yellow { color: #fbbf24; font-weight: 700; }
 .min-red { color: #f87171; font-weight: 700; }
+.min-dot { display:inline-block; width:0.5rem; height:0.5rem; border-radius:50%; margin-right:0.3rem; vertical-align:middle; cursor:help; }
+.min-dot.min-blue { background:#60a5fa; }
+.min-dot.min-green { background:#34d399; }
+.min-dot.min-yellow { background:#fbbf24; }
+.min-dot.min-red { background:#f87171; }
+body.site-fd.fd-feed-ids:not(.fd-csv-open) #fdCsvWrap { display:none; }
+.fd-csv-link { background:none; border:0; padding:0; color:var(--accent, #60a5fa); text-decoration:underline; cursor:pointer; font:inherit; font-size:0.78rem; display:none; }
+body.site-fd.fd-feed-ids .fd-csv-link, body.site-fd.fd-csv-open .fd-csv-link { display:inline; }
+.status-note { margin:0 0 0.5rem; padding:0.45rem 0.6rem; border-radius:8px; border:1px solid var(--border); background:var(--card2); font-size:0.82rem; }
+.status-note b { margin-right:0.35rem; }
+.status-note.out { border-color:#f87171; }
+.status-note.q { border-color:#fbbf24; }
 td.own-col, th.own-col { text-align: center; }
 .own-toggle { display: flex; gap: 0.4rem; align-items: center; background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 0.25rem 0.5rem; font-size: 0.78rem; }
 .min-legend { display: flex; gap: 0.75rem; font-size: 0.72rem; color: var(--muted); margin: 0.3rem 0 0.6rem; }
@@ -574,6 +586,7 @@ body.site-fd #fdCsvWrap { display:flex; }
           <input type="file" id="fdCsvUpload" accept=".csv,text/csv">
         </label>
         <span class="note" id="siteNote">DraftKings salaries. FanDuel salaries load beside them for the gap view.</span>
+        <button type="button" class="fd-csv-link" id="fdCsvToggle">Use my own FanDuel CSV</button>
       </div>
       <select id="siteSelect" aria-label="Site" hidden>
         <option value="dk" selected>DraftKings</option>
@@ -2579,14 +2592,14 @@ const TEAM_FULL = {
   "Toronto Raptors": "TOR", "Utah Jazz": "UTA", "Washington Wizards": "WAS",
 };
 // ---------- Optimizer engine (Part 2): contest-aware objective, deep local search, constraint-aware set selection ----------
-// Floor / ceiling for a row. The STAT-API range is scaled to our projection so on/off moves and CPT/MVP multipliers carry through.
+// Floor / ceiling for a row. The live-feed range is scaled to our projection so on/off moves and CPT/MVP multipliers carry through.
 // Rows the feed does not cover get a model range that widens for low-minute roles.
 function playerRange(p) {
   const proj = (p && p.proj) || 0;
-  const ref = typeof statApiPlayers !== "undefined" ? statApiPlayers : null;
+  const ref = typeof liveFeedPlayers !== "undefined" ? liveFeedPlayers : null;
   if (p && p._rng && p._rng.proj === proj && p._rng.ref === ref) return p._rng;
   let sa = {};
-  try { sa = statApiRecord(p) || {}; } catch (e) { sa = {}; }
+  try { sa = liveFeedRecord(p) || {}; } catch (e) { sa = {}; }
   const fp = Number(sa.fantasy_pts) || 0;
   const f = Number(sa.floor) || 0;
   const c = Number(sa.ceiling) || 0;
@@ -3365,16 +3378,16 @@ function normalMinutes(p) {
     const games = logsFor(p.name).filter((g) => g.min > 0).slice(0, 20);
     if (games.length >= 2) return games.reduce((s, g) => s + g.min, 0) / games.length;
   }
-  const sa = Number(statApiValue(p, "minutes")) || 0;
+  const sa = Number(liveFeedValue(p, "minutes")) || 0;
   if (sa > 0) return sa;
   return p.minAvg || p.feedMinutes || p.minutes || 0;
 }
-// How much of an absence to apply. Out is all of it. Questionable uses the STAT-API
+// How much of an absence to apply. Out is all of it. Questionable uses the live-feed
 // chance he sits, scaled down, or a flat 30% when the feed has no value.
 function onOffAbsence(p) {
   if (isOutStatus(p.injury)) return { w: 1, label: "out" };
   if (isQStatus(p.injury)) {
-    const pp = Number(statApiValue(p, "play_probability")) || 0;
+    const pp = Number(liveFeedValue(p, "play_probability")) || 0;
     const miss = pp > 0 && pp <= 1 ? 1 - pp : 0.5;
     return { w: Math.min(0.6, 0.6 * miss), label: pp > 0 ? "questionable, " + Math.round(pp * 100) + "% to play" : "questionable" };
   }
@@ -3568,10 +3581,11 @@ function applyOnOff(lists) {
 // ---- Status what-if: Auto / Active / Out ----
 // A manual status override for testing a late call. Out counts him fully absent in on/off
 // and fades him from builds. Active counts him as playing (no absence weight on teammates)
-// and, when the feed zeroed him, restores a full projection from STAT-API, the game log,
+// and, when the feed zeroed him, restores a full projection from the live model, the game log,
 // or the sheet. Keyed by name and team so every site and slate copy follows it.
 const statusOverrides = new Map();
-const MIN_CONF_LABEL = { "min-blue": "Rising", "min-green": "Secure", "min-yellow": "Some risk", "min-red": "Volatile" };
+const MIN_CONF_LABEL = { "min-blue": "Locked in", "min-green": "Solid", "min-yellow": "Some variance", "min-red": "Volatile" };
+const MIN_CONF_LONG = { "min-blue": "High confidence", "min-green": "Solid", "min-yellow": "Moderate variance", "min-red": "Volatile, high risk" };
 function ovKey(p) { return onOffKey(p.name, p.team); }
 function ovMode(p) { return (p && statusOverrides.get(ovKey(p))) || "auto"; }
 function ovFeedStatus(p) {
@@ -3581,14 +3595,14 @@ function ovFeedStatus(p) {
 function ovCaptainMult(p) { return p.pos === "CPT" || p.pos === "MVP" ? 1.5 : 1; }
 function ovEstimate(p) {
   const mins = normalMinutes(p);
-  let fp = Number(statApiValue(p, "fantasy_pts")) || 0;
-  let src = "STAT-API";
+  let fp = Number(liveFeedValue(p, "fantasy_pts")) || 0;
+  let src = "925 Live Model";
   if (!(fp > 0) && logByName) {
     const games = (logsFor(p.name) || []).filter((g) => g.min > 0).slice(0, 10);
-    if (games.length >= 2) { fp = games.reduce((s, g) => s + g.fpts, 0) / games.length; src = "game log, last " + games.length; }
+    if (games.length >= 2) { fp = games.reduce((s, g) => s + g.fpts, 0) / games.length; src = "Last " + games.length + " avg"; }
   }
-  if (!(fp > 0) && (p.feedProj || 0) > 0) { fp = p.feedProj; src = "feed"; }
-  if (!(fp > 0) && (p.avgProj || 0) > 0) { fp = p.avgProj; src = "sheet average"; }
+  if (!(fp > 0) && (p.feedProj || 0) > 0) { fp = p.feedProj; src = "Slate projection"; }
+  if (!(fp > 0) && (p.avgProj || 0) > 0) { fp = p.avgProj; src = "Season average"; }
   return { fp: fp, mins: mins, src: src };
 }
 function ovUndo(p) {
@@ -3608,6 +3622,7 @@ function ovUndo(p) {
   p._ovExp = null;
   p._ovExpSet = "";
   p._ovRestored = "";
+  p._ovRestoredFp = 0;
 }
 function ovApplyRow(p, mode) {
   p._ovInjury = p.injury || "";
@@ -3631,6 +3646,7 @@ function ovApplyRow(p, mode) {
       p.phantom = false;
       p.ppm = p.minutes > 0 ? p.proj / p.minutes : 0;
       p._ovRestored = est.src;
+      p._ovRestoredFp = est.fp;
     }
   }
 }
@@ -3784,7 +3800,7 @@ function ovImpactHtml(p, limit) {
 function whatIfHtml(p) {
   const mode = ovMode(p);
   const feed = ovFeedStatus(p);
-  const pp = Number(statApiValue(p, "play_probability")) || 0;
+  const pp = Number(liveFeedValue(p, "play_probability")) || 0;
   let sub;
   if (mode === "out") sub = "Forced out. Teammates carry 100% of his with/without move and he is out of builds.";
   else if (mode === "active") sub = "Forced active. No absence move on teammates." + (p._ovRestored ? " Projection restored from " + p._ovRestored + "." : "");
@@ -3815,7 +3831,7 @@ function playSnapshot(p) {
   const mins = shownMinutes(p).proj || 0;
   const confCls = minConfidenceClass(p);
   const conf = MIN_CONF_LABEL[confCls] || "";
-  const sa = statApiRecord(p);
+  const sa = liveFeedRecord(p);
   const ceil = Number(sa.ceiling) || 0;
   const floor = Number(sa.floor) || 0;
   const p10 = Number(sa.minutes_p10) || 0;
@@ -3827,7 +3843,7 @@ function playSnapshot(p) {
   const dvpEdge = dvpAdj > 0 && base > 0 && dvpAdj > base * 0.5 && dvpAdj < base * 1.6 ? dvpAdj - base : 0;
   const rank = parseInt(String(p.dvpRank || "").replace(/[^\d]/g, ""), 10) || 0;
   const streak = logByName ? streakOf(p.name) : null;
-  const pp = Number(statApiValue(p, "play_probability")) || 0;
+  const pp = Number(liveFeedValue(p, "play_probability")) || 0;
   const mode = ovMode(p);
   const out = isOutStatus(p.injury);
   const q = isQStatus(p.injury);
@@ -3880,7 +3896,37 @@ function playSnapshot(p) {
   if ((p.onOffDelta || 0) <= -0.5) risk.push("On/off drag " + signedNum(p.onOffDelta) + " FP" + (drivers ? " from " + drivers : "") + ".");
   const spr = Number(p.spread) || 0;
   if (Math.abs(spr) >= 11) risk.push("Blowout risk: spread " + (spr > 0 ? "+" : "") + spr + ".");
-  return { grade, cls, take, why, risk, med, proj, val, r, mins, conf, confCls, ceil, floor, p10, p90, own, ownTag, dvpAdj, dvpEdge, rank, cash };
+  const usage = feedStatusInfo(p).usage;
+  if (!gone && usage >= 27) why.push("High usage: " + usage.toFixed(1) + "% of his team's plays while on the floor.");
+  return { grade, cls, take, why, risk, med, proj, val, r, mins, conf, confCls, ceil, floor, p10, p90, own, ownTag, dvpAdj, dvpEdge, rank, cash, usage };
+}
+// Status and zero-projection note from the live feed ("Projected 0: Out \u2014 Ankle").
+function feedStatusInfo(p) {
+  const status = liveFeedText(p, "status");
+  const reason = liveFeedText(p, "zero_reason");
+  const injury = liveFeedText(p, "injury");
+  const fp = Number(liveFeedValue(p, "fantasy_pts")) || 0;
+  const usage = Number(liveFeedValue(p, "usage_rate")) || 0;
+  return { status, reason, injury, fp, usage: usage > 0 && usage <= 1 ? usage * 100 : usage };
+}
+const ZERO_REASON_TEXT = { injury: "Injury", injured: "Injury", out: "Out", o: "Out", inactive: "Inactive", rotation: "Out of the rotation", not_in_rotation: "Out of the rotation", dnp: "Not in the rotation", depth: "Deep on the depth chart", suspended: "Suspended", rest: "Rest", g_league: "G League assignment", two_way: "Two-way assignment", q: "Questionable", gtd: "Game-time decision", d: "Doubtful" };
+function prettyReason(t) {
+  const k = String(t || "").toLowerCase().replace(/[\s-]+/g, "_");
+  if (ZERO_REASON_TEXT[k]) return ZERO_REASON_TEXT[k];
+  const words = String(t || "").replace(/_/g, " ").trim();
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : "";
+}
+function statusNoteHtml(p) {
+  const f = feedStatusInfo(p);
+  const status = f.status && !/^(active|healthy|available|none|probable)$/i.test(f.status) ? f.status : "";
+  if (!status && !f.reason) return "";
+  const outish = isOutStatus(status) || /^o$|out|inactive|injur|suspend/i.test(status + " " + (f.reason || ""));
+  const cls = outish ? "out" : isQStatus(status) ? "q" : "";
+  const parts = [];
+  [prettyReason(status), prettyReason(f.reason), f.injury].forEach((x) => { if (x && !parts.includes(x)) parts.push(x); });
+  const zero = f.fp <= 0 && !(p.proj > 0 && p._ovState === "active");
+  const text = (zero ? "<b>Projected 0:</b>" : "<b>Status:</b>") + esc(parts.join(" \u2014 "));
+  return '<div class="status-note ' + cls + '">' + text + '</div>';
 }
 function snapStat(k, v, sub, cls) {
   return '<div class="snap-stat"><div class="k">' + k + '</div><div class="v ' + (cls || "") + '">' + v + '</div><div class="s">' + (sub || "") + '</div></div>';
@@ -3895,10 +3941,10 @@ function overviewPane(p, mates) {
     snapStat(s.ownTag === "feed" ? "Own" : "Own est", Math.round(s.own) + "%", esc(s.ownTag) + " · " + (s.cash ? "Cash" : "GPP")),
     snapStat("Ceil / Floor", s.ceil > 0 ? s.ceil.toFixed(1) : "—", "floor " + (s.floor > 0 ? s.floor.toFixed(1) : "—")),
     snapStat("DVP Adj", s.dvpAdj > 0 ? s.dvpAdj.toFixed(1) : "—", (s.rank ? "#" + s.rank + " " : "") + (s.dvpEdge ? signedHtml(s.dvpEdge) + " vs base" : "")),
-  ].join("");
+  ].join("") + (s.usage > 0 ? snapStat("Usage", s.usage.toFixed(1) + "%", s.usage >= 28 ? "high usage" : s.usage >= 22 ? "solid usage" : "low usage") : "");
   const list = (arr, empty) => arr.length ? '<ul>' + arr.map((t) => '<li>' + esc(t) + '</li>').join("") + '</ul>' : '<p class="note" style="margin:0;">' + empty + '</p>';
   const mateRows = mates.map((m) => '<div class="lu-row"><span class="lu-pos">' + esc(posToken(m)) + '</span><span>' + nameBtn(m.name) + ' ' + ovTagHtml(m) + '</span><span class="lu-min">' + (m.minutes > 0 ? m.minutes.toFixed(0) + " min" : "") + '</span><span class="lu-min">' + m.proj.toFixed(1) + '</span></div>').join("") || '<div class="lu-empty">No other projected teammate.</div>';
-  return '<div class="snap-verdict ' + s.cls + '"><span class="grade-pill ' + s.cls + '">' + s.grade + '</span><div class="take">' + esc(s.take) + '</div><span class="snap-mode">' + (s.cash ? "Cash view" : "GPP view") + '</span></div>' +
+  return statusNoteHtml(p) + '<div class="snap-verdict ' + s.cls + '"><span class="grade-pill ' + s.cls + '">' + s.grade + '</span><div class="take">' + esc(s.take) + '</div><span class="snap-mode">' + (s.cash ? "Cash view" : "GPP view") + '</span></div>' +
     '<div class="snap-grid">' + strip + '</div>' +
     '<div class="snap-cols"><div class="snap-card good"><h4>Why to play</h4>' + list(s.why, "Nothing stands out.") + '</div>' +
     '<div class="snap-card risk"><h4>Risks / watch-outs</h4>' + list(s.risk, "No red flags in the numbers.") + '</div></div>' +
@@ -3912,27 +3958,35 @@ function projPane(p) {
   const onoff = onOffProjection(p);
   const before = (p._ooMult || 1) !== 1 ? ooBaseProj(p) : 0;
   const used = p.baseProj || p.proj || 0;
-  const saFp = Number(statApiValue(p, "fantasy_pts")) || 0;
+  const saFp = Number(liveFeedValue(p, "fantasy_pts")) || 0;
+  const restored = p._ovState === "active" && p._ovRestored ? p._ovRestored : "";
   const sources = [
-    { label: "Projection", v: used, note: "What the optimizer uses", cls: "main" },
+    { label: "Projection", v: used, note: restored ? "What the optimizer uses · Restored (" + restored + ")" : "What the optimizer uses", cls: "main" },
+    { label: "Restored", v: restored && p._ovRestoredFp > 0 ? p._ovRestoredFp : 0, note: "What-if Active: " + restored, cls: "ref", skip: true },
     { label: "Before on/off", v: before, note: "Without the teammate-absence move", cls: "ref", skip: true },
     { label: "Average", v: p.avgProj || 0, note: "His rate times minutes" },
     { label: "DVP Adj", v: p.dvpAdj || 0, note: "Adjusted for what this defense allows" },
     { label: "Total", v: p.totalProj || 0, note: "Sheet total projection" },
     { label: "Vs opp", v: onoff.vsOpp || 0, note: "His rate vs this opponent, times minutes" },
-    { label: "STAT-API", v: saFp, note: "Feed fantasy points, reference only", cls: "ref", skip: true },
+    { label: "925 Live Model", v: saFp, note: "Live model fantasy points, reference only", cls: "ref", skip: true },
   ].filter((x) => x.v > 0);
-  if (!sources.length) return '<p class="note">No projection sources for this player yet.</p>';
+  if (!sources.length) {
+    const est = typeof ovEstimate === "function" ? ovEstimate(p) : null;
+    if (est && est.fp > 0) sources.push({ label: "Restored", v: est.fp, note: "Restored (" + est.src + ") · flip the what-if to Active to use it", cls: "ref", skip: true });
+  }
+  if (!sources.length) return statusNoteHtml(p) + '<p class="note">No projection for this player yet.</p>';
   const blendSet = sources.filter((x) => !x.skip);
   const blend = blendSet.reduce((s, x) => s + x.v, 0) / Math.max(1, blendSet.length);
   const max = Math.max(...sources.map((x) => x.v), 1);
   const mins = shownMinutes(p).proj || 0;
   const confCls = minConfidenceClass(p);
-  const sa = statApiRecord(p);
+  const sa = liveFeedRecord(p);
   const ceil = Number(sa.ceiling) || 0;
   const floor = Number(sa.floor) || 0;
-  const p10 = Number(sa.minutes_p10) || 0;
-  const p90 = Number(sa.minutes_p90) || 0;
+  const mr = minutesRange(p);
+  const p10 = mr.p10;
+  const p90 = mr.p90;
+  const usage = feedStatusInfo(p).usage;
   const base = ooBaseProj(p) || used;
   const rank = parseInt(String(p.dvpRank || "").replace(/[^\d]/g, ""), 10) || 0;
   const delta = p.onOffDelta || 0;
@@ -3940,9 +3994,9 @@ function projPane(p) {
     snapStat("Projection", used > 0 ? used.toFixed(1) : "—", Math.abs(delta) >= 0.05 ? "on/off " + signedHtml(delta) : "no on/off move"),
     snapStat("Blend", blend.toFixed(1), signedHtml(blend - used) + " vs proj"),
     snapStat("Minutes", mins > 0 ? mins.toFixed(0) : "—", '<span class="' + confCls + '">' + (MIN_CONF_LABEL[confCls] || "") + '</span>' + (p10 > 0 || p90 > 0 ? " · " + Math.round(p10) + "–" + Math.round(p90) : "")),
-    snapStat("Floor / Ceil", (floor > 0 ? floor.toFixed(1) : "—") + " / " + (ceil > 0 ? ceil.toFixed(1) : "—"), ceil > 0 ? "STAT-API range" : "no feed range"),
+    snapStat("Floor / Ceil", (floor > 0 ? floor.toFixed(1) : "—") + " / " + (ceil > 0 ? ceil.toFixed(1) : "—"), ceil > 0 ? "live range" : "no live range"),
     snapStat("DVP Adj", p.dvpAdj > 0 ? p.dvpAdj.toFixed(1) : "—", (rank ? "#" + rank + " " : "") + (p.dvpAdj > 0 ? signedHtml(p.dvpAdj - base) + " vs base" : "")),
-  ].join("");
+  ].join("") + (usage > 0 ? snapStat("Usage", usage.toFixed(1) + "%", "share of team plays on the floor") : "");
   const rows = sources.map((x) => {
     const pct = Math.max(4, Math.round((x.v / max) * 100));
     const d = x.v - used;
@@ -3954,7 +4008,8 @@ function projPane(p) {
     range = '<div class="pj-sec">Outcome range</div><div class="pj-range"><i style="left:' + at.toFixed(1) + '%"></i></div><div class="pj-range-l"><span>Floor ' + floor.toFixed(1) + '</span><span>Proj ' + used.toFixed(1) + '</span><span>Ceiling ' + ceil.toFixed(1) + '</span></div>';
   }
   const ooLine = Math.abs(delta) >= 0.05 ? '<p class="note">On/off moved this projection ' + signedHtml(delta) + ' FP. ' + esc(p.onOffWhy || "") + '</p>' : "";
-  return '<div class="pj-kpis">' + kpis + '</div>' +
+  const restoredLine = restored ? '<p class="note">What-if Active: projection restored from ' + esc(restored) + ' because the feed had him at 0.</p>' : "";
+  return statusNoteHtml(p) + '<div class="pj-kpis">' + kpis + '</div>' + restoredLine +
     '<div class="pj-sec">Sources</div><div class="pj-list">' + rows + '</div>' +
     '<p class="note" style="margin-top:0;">Blend is the equal average of the sources without a gray bar (' + blendSet.map((x) => x.label).join(", ") + '). Δ is each source against the projection the optimizer uses.</p>' +
     range + ooLine;
@@ -4125,25 +4180,58 @@ function renderOnOff() {
   bindNames(table);
 }
 
+// Minutes confidence from the projected minutes range (10th to 90th percentile). With no
+// range in the feed, the spread of his recent game-log minutes stands in.
+// Blue = locked in, green = solid, yellow = moderate variance, red = volatile.
+function minutesRange(p) {
+  const sa = liveFeedRecord(p);
+  const mean = Number(sa.minutes) || shownMinutes(p).proj || (p && p.minutes) || 0;
+  let p10 = Number(sa.minutes_p10) || 0;
+  let p90 = Number(sa.minutes_p90) || 0;
+  let src = p10 > 0 || p90 > 0 ? "feed" : "";
+  if (!src && logByName && p && p.name) {
+    const mins = (logsFor(p.name) || []).filter((g) => g.min > 0).slice(0, 10).map((g) => g.min);
+    if (mins.length >= 4) {
+      const avg = mins.reduce((a, b) => a + b, 0) / mins.length;
+      const sd = Math.sqrt(mins.reduce((a, b) => a + (b - avg) * (b - avg), 0) / (mins.length - 1));
+      const c = mean || avg;
+      p10 = Math.max(0, c - 1.28 * sd);
+      p90 = Math.min(48, c + 1.28 * sd);
+      src = "log";
+    }
+  }
+  if (!src) { p10 = mean * 0.8; p90 = Math.min(48, mean * 1.2); src = "est"; }
+  return { mean, p10, p90, band: Math.max(0, p90 - p10), src };
+}
 function minConfidenceClass(p) {
-  const sa = statApiRecord(p);
-  const mean = +sa.minutes || p.minutes || 0;
-  const p10 = +sa.minutes_p10 || mean * 0.85;
-  const p90 = +sa.minutes_p90 || mean * 1.15;
-  const band = p90 - p10;
-  const recent = p.minAvg || mean;
-  if (mean > recent * 1.15 && band < 8) return "min-blue";
-  if (mean >= recent * 0.9 && band < 10) return "min-green";
-  if (band < 14) return "min-yellow";
+  const r = minutesRange(p);
+  if (!(r.mean > 0)) return "min-red";
+  if (r.src === "est") return r.mean >= 20 ? "min-yellow" : "min-red";
+  // The range is an 80% band, so it is read against the minutes it surrounds.
+  const rel = r.band / Math.max(r.mean, 1);
+  if (r.mean >= 26 && rel <= 0.36) return "min-blue";
+  if (rel <= 0.48) return "min-green";
+  if (rel <= 0.8) return "min-yellow";
   return "min-red";
+}
+function minConfTip(p) {
+  const r = minutesRange(p);
+  const cls = minConfidenceClass(p);
+  if (!(r.mean > 0)) return "No projected minutes";
+  return "Minutes range: " + Math.round(r.p10) + "\u2013" + Math.round(r.p90) + " (" + MIN_CONF_LONG[cls] + ")" + (r.src === "log" ? " \u00b7 from recent games" : r.src === "est" ? " \u00b7 estimated" : "");
+}
+function minDotHtml(p) {
+  const cls = minConfidenceClass(p);
+  const tip = esc(minConfTip(p));
+  return '<span class="min-dot ' + cls + '" data-tip="' + tip + '" title="' + tip + '" aria-label="' + esc(MIN_CONF_LONG[cls]) + '"></span>';
 }
 
 function getOwnership(p, site, type) {
-  return statApiValue(p, `ownership_${type}_${site}`);
+  return liveFeedValue(p, `ownership_${type}_${site}`);
 }
 
 function getPlayProb(p) {
-  return statApiValue(p, "play_probability");
+  return liveFeedValue(p, "play_probability");
 }
 
 function onOffProjection(p) {
@@ -4260,7 +4348,7 @@ async function loadOddsFallback() {
 }
 
 async function loadData() {
-  const statApiPromise = loadStatApi();
+  const liveFeedPromise = loadLiveFeed();
   const status = document.getElementById("status");
   loadDvpSheet();
   const onOffPromise = Promise.all([loadOnOff(), loadWithWithout()]);
@@ -4406,7 +4494,7 @@ async function loadData() {
     allRows.forEach((p) => {
       if (!p.ownFeed && !p._ownTouched && !p.phantom) p.own = estimateOwn(p);
     });
-    await statApiPromise;
+    await liveFeedPromise;
     await onOffPromise;
     rememberFeed();
     applyOnOff([allRows]);
@@ -4465,14 +4553,38 @@ function indexFanDuel(json) {
     });
   });
 }
+// FanDuel price for a builder row: an uploaded FanDuel CSV wins, then the live feed
+// (scoped to FanDuel, the game type, the date and the team), then the research file.
+// gt is "classic" or "showdown". Zero salaries never win over a real one.
+function fdPriceFor(p, gt) {
+  const rec = fdRecordFor(p.name);
+  if (rec && rec.fromCsv && rec.salary > 0) return { salary: rec.salary, exportId: rec.exportId || "", mvpSalary: 0, mvpExportId: "", src: "csv" };
+  const blk = liveFeedBlock(p, "fd", gt);
+  const feedSal = blk ? Math.round(Number(blk.salary) || 0) : 0;
+  const feedId = blk ? String(blk.export_id || "").trim() : "";
+  const mvpSal = blk && gt === "showdown" ? Math.round(Number(blk.cpt_salary) || 0) : 0;
+  const mvpId = blk && gt === "showdown" ? String(blk.cpt_export_id || "").trim() : "";
+  if (feedSal > 0) return { salary: feedSal, exportId: feedId || (rec && rec.exportId) || "", mvpSalary: mvpSal, mvpExportId: mvpId, src: feedId ? "feed" : "file" };
+  if (rec && rec.salary > 0) return { salary: rec.salary, exportId: feedId || rec.exportId || "", mvpSalary: 0, mvpExportId: mvpId, src: feedId ? "feed" : "file" };
+  if (mvpSal > 0) return { salary: Math.round(mvpSal / 1.5), exportId: feedId || mvpId, mvpSalary: mvpSal, mvpExportId: mvpId, src: "feed" };
+  return null;
+}
 function stampResearchSalaries(rows) {
   (rows || []).forEach((p) => {
     if (!p.dkSalary) p.dkSalary = p.salary;
-    const rec = fdRecordFor(p.name);
-    if (!rec) return;
-    if (!(p.fdFromCsv)) p.fdSalary = rec.salary;
-    if (rec.exportId) p.fdExportId = rec.exportId;
+    if (p.fdFromCsv) return;
+    const price = fdPriceFor(p, isShowdownRow(p) ? "showdown" : "classic");
+    if (!price) return;
+    p.fdSalary = price.salary;
+    if (price.exportId) p.fdExportId = price.exportId;
   });
+}
+let fdFeedIds = 0;
+function paintFdFeedState() {
+  const rows = (allRows || []).filter((p) => p.fdExportId && p.fdSrc === "feed");
+  fdFeedIds = rows.length;
+  const ready = siteIsFd() && !(fdCsv && fdCsv.players.length) && fdFeedIds > 0;
+  document.body.classList.toggle("fd-feed-ids", ready);
 }
 async function loadFanDuel() {
   try {
@@ -4488,8 +4600,11 @@ function dkSourceFor(name) {
   const withProj = classic.filter((p) => p.baseProj > 0);
   return withProj[0] || classic[0] || sourceRows.find((p) => samePlayer(p.name, name) && p.baseProj > 0) || null;
 }
-function withFdPrice(src, salary, exportId, pos) {
+function withFdPrice(src, salary, exportId, pos, price) {
   const row = { ...src };
+  row.fdSrc = price ? price.src : "csv";
+  row.fdMvpSalary = price && price.mvpSalary > 0 ? price.mvpSalary : 0;
+  row.fdMvpExportId = price && price.mvpExportId ? price.mvpExportId : "";
   row.dkSalary = src.dkSalary || src.salary;
   row.fdSalary = salary;
   row.salary = salary;
@@ -4510,8 +4625,11 @@ function fdShowdownBaseSalary(base) {
   if (sal > 0 && dkUtil > 0 && sal / dkUtil >= 1.45 && sal / dkUtil <= 1.55) return Math.round(sal / 1.5);
   return sal;
 }
+// When the live feed carries FanDuel's own MVP row, its salary and upload id are used as-is
+// (no scaling). Otherwise the MVP is priced at 1.5x the base salary.
 function showdownCopies(base) {
   const baseSalary = fdShowdownBaseSalary(base);
+  const mvpSalary = base.fdMvpSalary > 0 ? Math.round(base.fdMvpSalary) : Math.round(baseSalary * 1.5);
   return [
     ["MVP", 1.5],
     ["UTIL", 1],
@@ -4520,7 +4638,8 @@ function showdownCopies(base) {
     id: String(base.id) + "|" + pos,
     pos,
     proj: Math.round((base.baseProj || 0) * mult * 10) / 10,
-    salary: Math.round(baseSalary * mult),
+    salary: pos === "MVP" ? mvpSalary : baseSalary,
+    fdExportId: pos === "MVP" && base.fdMvpExportId ? base.fdMvpExportId : base.fdExportId,
   }));
 }
 function buildFanDuelRows() {
@@ -4587,21 +4706,23 @@ function buildFanDuelRows() {
   const out = [];
   const seenShow = new Set();
   sourceRows.forEach((p) => {
-    const rec = fdRecordFor(p.name);
-    if (!rec || !(rec.salary > 0)) return;
     const showdown = String(p.slate || "").startsWith("Showdown");
     if (showdown) {
       if (p.pos !== "UTIL") return;
       const key = p.slate + "|" + foldName(p.name);
       if (seenShow.has(key)) return;
+      const price = fdPriceFor(p, "showdown");
+      if (!price || !(price.salary > 0)) return;
       seenShow.add(key);
-      const base = withFdPrice(p, rec.salary, rec.exportId || "", "UTIL");
+      const base = withFdPrice(p, price.salary, price.exportId || "", "UTIL", price);
       base.slate = p.slate;
       showdownCopies(base).forEach((row) => out.push(row));
       return;
     }
     if (p.pos === "CPT" || p.pos === "UTIL") return;
-    const row = withFdPrice(p, rec.salary, rec.exportId || "", p.pos);
+    const price = fdPriceFor(p, "classic");
+    if (!price || !(price.salary > 0)) return;
+    const row = withFdPrice(p, price.salary, price.exportId || "", p.pos, price);
     row.slate = p.slate;
     out.push(row);
   });
@@ -4616,8 +4737,11 @@ function fdStatusText() {
     });
     return `FanDuel CSV loaded: ${fdCsv.players.length} players, ${matched} with a DraftKings projection. Export ids are ready.`;
   }
-  const matched = sourceRows.filter((p) => p.pos !== "CPT" && p.pos !== "UTIL" && fdRecordFor(p.name)).length;
-  return `FanDuel research salaries matched ${matched} DraftKings players. Upload the FanDuel player-list CSV before downloading lineups.`;
+  const rows = (allRows || []).filter((p) => !pricedCopy(p));
+  const withId = rows.filter((p) => p.fdExportId).length;
+  if (withId && withId >= rows.length * 0.6) return "FanDuel salaries and upload ids are loaded for " + withId + " of " + rows.length + " players. Lineups download ready for FanDuel. Upload your own FanDuel CSV only to override.";
+  const matched = sourceRows.filter((p) => p.pos !== "CPT" && p.pos !== "UTIL" && fdPriceFor(p, "classic")).length;
+  return "FanDuel salaries matched " + matched + " players" + (withId ? ", " + withId + " with upload ids" : "") + ". Upload the FanDuel player-list CSV for any player missing an id before downloading lineups.";
 }
 function paintShapeCopy() {
   if (typeof PRESETS === "undefined") return;
@@ -4666,7 +4790,7 @@ function paintSiteChrome() {
     if (btn) btn.textContent = "FD upload CSV";
     if (head) head.textContent = "FanDuel · 9 spots · $60,000";
     if (runNote) runNote.textContent = "FanDuel file is ID:Name. Classic columns are PG, SG, SF, PF, C, G/F, F/C, UTIL, UTIL. Showdown is MVP (1.5x points and salary), then five UTIL.";
-    if (upload) upload.textContent = "Upload the FanDuel player-list CSV so each name has an id like 136655-188414. The download uses ID:Name. A NumberFire id will be rejected.";
+    if (upload) upload.textContent = "FanDuel upload ids look like 136655-188414 and load with the slate. The download uses ID:Name. Upload the FanDuel player-list CSV to override them.";
     if (note) note.textContent = fdStatusText();
   } else {
     if (btn) btn.textContent = "DK upload CSV";
@@ -4695,6 +4819,7 @@ function applySite() {
   }
   if (siteIsFd()) allRows = buildFanDuelRows();
   else allRows = sourceRows.map((p) => ({ ...p, salary: p.dkSalary || p.salary }));
+  paintFdFeedState();
   paintSiteChrome();
   buildSlatePicker();
 }
@@ -5001,7 +5126,7 @@ function renderPool() {
       <td>${esc(p.pos)}</td>
       <td>${money(p.salary)}</td>
       <td><input type="number" class="proj" data-id="${p.id}" value="${p.proj.toFixed(1)}" step="0.1"></td>
-      <td class="mincol">${mins}${Math.abs(p.minBump || 0) >= 1 ? ` <span class="min-bump" style="color:${p.minBump > 0 ? "var(--good)" : "var(--bad)"}" data-tip="${esc(p.onOffWhy || "")}">${p.minBump > 0 ? "+" : "−"}${Math.round(Math.abs(p.minBump))}</span>` : ""}${Math.abs(p.onOffDelta || 0) >= 0.5 ? ` <span class="min-bump" style="color:${p.onOffDelta > 0 ? "var(--good)" : "var(--bad)"}" data-tip="${esc(p.onOffWhy || "")}">${p.onOffDelta > 0 ? "+" : "−"}${Math.abs(p.onOffDelta).toFixed(1)} FP</span>` : ""}</td>
+      <td class="mincol">${shown.proj > 0 ? minDotHtml(p) : ""}${mins}${Math.abs(p.minBump || 0) >= 1 ? ` <span class="min-bump" style="color:${p.minBump > 0 ? "var(--good)" : "var(--bad)"}" data-tip="${esc(p.onOffWhy || "")}">${p.minBump > 0 ? "+" : "−"}${Math.round(Math.abs(p.minBump))}</span>` : ""}${Math.abs(p.onOffDelta || 0) >= 0.5 ? ` <span class="min-bump" style="color:${p.onOffDelta > 0 ? "var(--good)" : "var(--bad)"}" data-tip="${esc(p.onOffWhy || "")}">${p.onOffDelta > 0 ? "+" : "−"}${Math.abs(p.onOffDelta).toFixed(1)} FP</span>` : ""}</td>
       <td class="${valueClass(val)}">${val.toFixed(2)}x</td>
       <td>${p.ou ? Number(p.ou).toFixed(1) : "—"}</td>
       <td>${sprTxt}</td>
@@ -5746,30 +5871,24 @@ function b2bBits(team, start) {
   if (front) return { icon: `<span class="b2b front" data-tip="Front end of a back-to-back. They play again tomorrow, so a starter can sit.">▶</span>`, note: "Front of B2B" };
   return { icon: "", note: "" };
 }
+const SCHEDULE_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/nba_schedule.json";
+let schedulePromise = null;
 function loadScheduleDays(days) {
   const need = [...new Set(days.filter((d) => d && !scheduleByDay.has(d) && !schedulePending.has(d)))];
   if (!need.length) return;
+  if (!schedulePromise) {
+    schedulePromise = fetch(cacheBust(SCHEDULE_URL)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((data) => {
+      const map = (data && data.days) || {};
+      Object.keys(map).forEach((d) => scheduleByDay.set(d, new Set((map[d] || []).map((t) => canonTeam(t)))));
+      return map;
+    });
+  }
   need.forEach((d) => schedulePending.add(d));
-  Promise.all(need.map(async (d) => {
-    try {
-      const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=${d.replace(/-/g, "")}`);
-      if (!r.ok) throw new Error("schedule");
-      const data = await r.json();
-      const set = new Set();
-      (data.events || []).forEach((ev) => {
-        const comp = (ev.competitions || [])[0] || {};
-        (comp.competitors || []).forEach((c) => {
-          const abbr = c.team && c.team.abbreviation;
-          if (abbr) set.add(canonTeam(abbr));
-        });
-      });
-      scheduleByDay.set(d, set);
-    } catch (e) {
-      scheduleByDay.set(d, null);
-    } finally {
+  schedulePromise.then(() => {
+    need.forEach((d) => {
+      if (!scheduleByDay.has(d)) scheduleByDay.set(d, null);
       schedulePending.delete(d);
-    }
-  })).then(() => {
+    });
     const gameTab = document.getElementById("tab-game");
     if (gameTab && gameTab.style.display !== "none") renderGamePreview();
   });
@@ -6657,7 +6776,8 @@ function gameLogPane(p, games, loading) {
   if (loading) return `<p class="note">Loading the game log…</p>`;
   if (!games.length) return `<p class="note">No game log for this name${logSpan ? " in " + logSpan : ""}.</p>`;
   const salary = p && p.salary > 0 ? p.salary : 0;
-  const rows = games.map((g) => {
+  const ordered = games.slice().sort((a, b) => (a.t || 0) - (b.t || 0));
+  const rows = ordered.map((g) => {
     const wl = g.wl === "W" ? "wl-w" : g.wl === "L" ? "wl-l" : "";
     const pm = g.pm > 0 ? "wl-w" : g.pm < 0 ? "wl-l" : "";
     const short = shortDate(g.date);
@@ -6690,7 +6810,7 @@ function gameLogPane(p, games, loading) {
   }).join("");
   const vsN = p && p.opp ? games.filter((g) => facedOpp(g.match, p.opp)).length : 0;
   return `
-    <p class="note" style="margin:0 0 0.4rem;">DraftKings scoring. ${games.length} games${logSpan ? " · " + logSpan : ""}.${p && p.opp ? ` ${vsN} against ${esc(p.opp)}, marked in the table.` : ""} FPTS color is that game at today's salary${salary ? " (" + money(salary) + ")" : ""}, because the log does not store that night's price. <span class="fp-key"><span class="fp-heat fp-7">7x</span><span class="fp-heat fp-5">5–6x</span><span class="fp-heat fp-4">4x</span><span class="fp-heat fp-3">under 4x</span></span></p>
+    <p class="note" style="margin:0 0 0.4rem;">DraftKings scoring. ${games.length} games${logSpan ? " · " + logSpan : ""}, oldest first so the latest game is at the bottom.${p && p.opp ? ` ${vsN} against ${esc(p.opp)}, marked in the table.` : ""} FPTS color is that game at today's salary${salary ? " (" + money(salary) + ")" : ""}, because the log does not store that night's price. <span class="fp-key"><span class="fp-heat fp-7">7x</span><span class="fp-heat fp-5">5–6x</span><span class="fp-heat fp-4">4x</span><span class="fp-heat fp-3">under 4x</span></span></p>
     <div class="log-wrap"><table>
       <thead><tr>
         <th>Date</th><th>FPTS</th><th>Matchup</th><th>Score</th><th>W/L</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>Blk</th><th>Stl</th><th>PF</th><th>TO</th><th>FGM-FGA</th><th>FG%</th><th>3PM-3PA</th><th>3P%</th><th>FTM-FTA</th><th>FT%</th><th>+/-</th>
@@ -7075,9 +7195,9 @@ function renderLeverage() {
   const cls = levClassify(rows, a);
   const feedN = rows.filter((x) => x.feed).length;
   const src = feedN && feedN >= rows.length * 0.6
-    ? "Ownership: STAT-API feed (" + (cash ? "cash" : "GPP") + ", " + (siteIsFd() ? "FanDuel" : "DraftKings") + ") on " + feedN + " of " + rows.length + " players; the rest are model estimates (italic)."
-    : feedN ? "Ownership: STAT-API feed on " + feedN + " of " + rows.length + " players; the rest are model estimates (italic)."
-      : "Ownership: model estimate for this slate (no live STAT-API ownership yet). Treat leverage as directional.";
+    ? "Ownership: live feed (" + (cash ? "cash" : "GPP") + ", " + (siteIsFd() ? "FanDuel" : "DraftKings") + ") on " + feedN + " of " + rows.length + " players; the rest are model estimates (italic)."
+    : feedN ? "Ownership: live feed on " + feedN + " of " + rows.length + " players; the rest are model estimates (italic)."
+      : "Ownership: model estimate for this slate (no live ownership yet). Treat leverage as directional.";
   const note = document.getElementById("levNote");
   if (note) {
     note.textContent = src + (cash
@@ -7090,7 +7210,7 @@ function renderLeverage() {
   if (levHead) levHead.innerHTML = "<tr><th></th><th>Name</th><th>Pos</th><th>Sal</th><th>Proj</th><th>" + (cash ? "Floor" : "Ceil") + "</th><th>Min</th><th>Own</th><th>Opt%</th><th>Lev</th></tr>";
   const chalkHead = document.querySelector("#chalkTable thead");
   if (chalkHead) chalkHead.innerHTML = "<tr><th></th><th>Name</th><th>Own</th><th>Opt%</th><th>Value</th><th>Call</th></tr>";
-  const ownCell = (x) => '<span class="' + (x.ownSrc === "est" ? "ownin own-est" : "") + '" title="' + (x.ownSrc === "feed" ? "STAT-API feed" : x.ownSrc === "manual" ? "Manual edit" : "Model estimate") + '">' + x.own.toFixed(1) + "%</span>" + (a.isShowdown && x.capOwn ? '<div class="cs-sub">' + (siteIsFd() ? "MVP " : "CPT ") + x.capOwn.toFixed(1) + "%</div>" : "");
+  const ownCell = (x) => '<span class="' + (x.ownSrc === "est" ? "ownin own-est" : "") + '" title="' + (x.ownSrc === "feed" ? "Live feed" : x.ownSrc === "manual" ? "Manual edit" : "Model estimate") + '">' + x.own.toFixed(1) + "%</span>" + (a.isShowdown && x.capOwn ? '<div class="cs-sub">' + (siteIsFd() ? "MVP " : "CPT ") + x.capOwn.toFixed(1) + "%</div>" : "");
   const levBody = document.querySelector("#levTable tbody");
   const chalkBody = document.querySelector("#chalkTable tbody");
   if (!levBody || !chalkBody) return;
@@ -7879,7 +7999,7 @@ function downloadCsv(list) {
   });
   if (missing.length) {
     status.textContent = siteIsFd()
-      ? `Not downloaded. ${[...new Set(missing)].slice(0, 5).join(", ")} ${missing.length === 1 ? "has" : "have"} no FanDuel export id. Upload the FanDuel player-list CSV first. NumberFire ids are not accepted.`
+      ? `Not downloaded. ${[...new Set(missing)].slice(0, 5).join(", ")} ${missing.length === 1 ? "has" : "have"} no FanDuel upload id yet. Upload the FanDuel player-list CSV for this contest, then download again.`
       : `Not downloaded. ${[...new Set(missing)].slice(0, 5).join(", ")} ${missing.length === 1 ? "has" : "have"} no DraftKings lineup id. Refresh this page and run it again. Do not upload a file whose numbers are 5 or 6 digits.`;
     return;
   }
@@ -7987,7 +8107,7 @@ function pivotTone(cur, p) {
 const VAR_ARCH = {
   core: { label: "Core optimal", tip: "Highest projection the swap can reach." },
   lev: { label: "Leverage pivot", tip: "Lower-owned pivots that keep projection close." },
-  ceil: { label: "Ceiling upside", tip: "Highest ceiling (STAT-API range when available)." },
+  ceil: { label: "Ceiling upside", tip: "Highest ceiling (live range when available)." },
   floor: { label: "Cash safe", tip: "Highest floor with secure minutes." },
   value: { label: "Balanced value", tip: "Holds projection while saving salary." },
 };
@@ -9032,64 +9152,117 @@ function runSimulation() {
 }
 
 
-const STAT_API_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/stat_api_nba.json";
-let statApiPlayers = {};
-let statApiUpdated = "";
+const LIVE_FEED_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/projections_feed.json";
+let liveFeedPlayers = {};
+let liveFeedUpdated = "";
+let liveFeedMeta = { schema: 0, slates: [], slateById: new Map() };
 
 function normalizeName(name) {
   return String(name || "").toLowerCase().replace(/[.'\u2019]/g, "").replace(/-/g, " ").replace(/\s+/g, " ").trim();
 }
-function statApiBaseKey(name) {
+function liveFeedBaseKey(name) {
   return normalizeName(name).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/\b(jr|sr|ii|iii|iv|v)\b/g, " ").replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
 }
-let statApiIndex = new Map();
-function buildStatApiIndex() {
-  statApiIndex = new Map();
-  Object.entries(statApiPlayers || {}).forEach(([key, entry]) => {
+let liveFeedIndex = new Map();
+function buildLiveFeedIndex() {
+  liveFeedIndex = new Map();
+  Object.entries(liveFeedPlayers || {}).forEach(([key, entry]) => {
     if (!entry || typeof entry !== "object") return;
-    [statApiBaseKey(key), statApiBaseKey(entry.name)].forEach((base) => {
+    const keys = [entry.base, liveFeedBaseKey(entry.name)];
+    if (!entry.base) keys.push(liveFeedBaseKey(key));
+    keys.forEach((base) => {
       if (!base) return;
-      if (!statApiIndex.has(base)) statApiIndex.set(base, []);
-      const list = statApiIndex.get(base);
+      if (!liveFeedIndex.has(base)) liveFeedIndex.set(base, []);
+      const list = liveFeedIndex.get(base);
       if (!list.includes(entry)) list.push(entry);
     });
   });
 }
-function statApiRowDate(p) {
+function liveFeedRowDate(p) {
   const m = String((p && p.start) || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-  return m ? `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}` : "";
+  return m ? m[3] + "-" + m[1].padStart(2, "0") + "-" + m[2].padStart(2, "0") : "";
 }
-// Every STAT-API record for a player: the exact key plus suffix and accent variants
-// (DK and FD records are often split across "Name" / "Name Jr" or "Jokic" / "Jokić").
-// Records for another team or another slate date are dropped so a stale feed never applies.
-function statApiEntries(p) {
+// Every live-feed record for a player: suffix and accent variants join ("Name" / "Name Jr",
+// "Jokic" / "Jokić"). Records for another team or another slate date are dropped so a stale
+// or next-day record never applies. A row with no date uses the earliest feed date only.
+function liveFeedEntries(p) {
   const name = typeof p === "string" ? p : (p && p.name);
   if (!name) return [];
   const out = [];
-  const exact = statApiPlayers[normalizeName(name)];
+  const exact = liveFeedPlayers[normalizeName(name)];
   if (exact) out.push(exact);
-  (statApiIndex.get(statApiBaseKey(name)) || []).forEach((e) => { if (!out.includes(e)) out.push(e); });
-  if (typeof p === "string") return out;
-  const team = canonTeam(p.team || "");
-  const date = statApiRowDate(p);
-  return out.filter((e) => {
+  (liveFeedIndex.get(liveFeedBaseKey(name)) || []).forEach((e) => { if (!out.includes(e)) out.push(e); });
+  const team = typeof p === "string" ? "" : canonTeam(p.team || "");
+  const date = typeof p === "string" ? "" : liveFeedRowDate(p);
+  let list = out.filter((e) => {
     if (team && e.team && canonTeam(e.team) !== team) return false;
     if (date && e.slate_date && e.slate_date !== date) return false;
     return true;
   });
+  if (!date && list.length > 1) {
+    const first = list.map((e) => e.slate_date || "").sort()[0];
+    list = list.filter((e) => (e.slate_date || "") === first);
+  }
+  return list;
 }
-function statApiValue(p, field) {
+function liveFeedValue(p, field) {
   let best = 0;
-  statApiEntries(p).forEach((e) => {
+  liveFeedEntries(p).forEach((e) => {
     const v = Number(e[field]);
     if (Number.isFinite(v) && v > best) best = v;
   });
   return best;
 }
-function statApiRecord(p) {
-  const list = statApiEntries(p);
+function liveFeedRecord(p) {
+  const list = liveFeedEntries(p);
   return list.find((e) => Number(e.minutes) > 0) || list[0] || {};
+}
+function liveFeedText(p, field) {
+  const hit = liveFeedEntries(p).find((e) => e && e[field] !== undefined && e[field] !== null && String(e[field]).trim() !== "");
+  return hit ? String(hit[field]).trim() : "";
+}
+function isShowdownRow(p) {
+  return pricedCopy(p) || String((p && p.slate) || "").startsWith("Showdown");
+}
+// The feed slate that matches a builder slate: same site, game type and date, then the
+// same number of games and lock time. Falls back to the feed's main slate for that day.
+const liveFeedSlateCache = new Map();
+function easternClock(iso) {
+  try {
+    return new Date(iso).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).replace(/\s/g, "").toUpperCase();
+  } catch (e) { return ""; }
+}
+function liveFeedSlateFor(p, site, gt) {
+  const role = String((p && p.slate) || "");
+  const date = liveFeedRowDate(p);
+  const ck = site + "|" + gt + "|" + role + "|" + date;
+  if (liveFeedSlateCache.has(ck)) return liveFeedSlateCache.get(ck);
+  let found = "";
+  const cands = (liveFeedMeta.slates || []).filter((sl) => sl.site === site && sl.game_type === gt && (!date || sl.date === date));
+  if (cands.length && gt === "classic") {
+    const gm = role.match(/,\s*(\d+)\s+Games?/i);
+    const n = gm ? parseInt(gm[1], 10) : 0;
+    const tm = role.match(/(\d{1,2}:\d{2}[AP]M)/i);
+    const clock = tm ? tm[1].toUpperCase() : "";
+    const byCount = n ? cands.filter((sl) => Number(sl.game_count) === n) : [];
+    const byClock = byCount.filter((sl) => clock && easternClock(sl.start_time) === clock);
+    const pick = byClock[0] || (byCount.length === 1 ? byCount[0] : null) || byCount.find((sl) => sl.main) || null;
+    found = pick ? String(pick.id) : "";
+  }
+  liveFeedSlateCache.set(ck, found);
+  return found;
+}
+// Site + game type block for a row ({salary, export_id, own_gpp, ...}), scoped to the slate.
+function liveFeedBlock(p, site, gt) {
+  const sid = liveFeedSlateFor(p, site, gt);
+  for (const e of liveFeedEntries(p)) {
+    const slates = e.slates || {};
+    if (sid && slates[sid]) return slates[sid];
+    const blk = e[site] && e[site][gt];
+    if (blk && typeof blk === "object") return blk;
+  }
+  return null;
 }
 function feedOwnKey(p) {
   const site = siteIsFd() ? "fd" : "dk";
@@ -9097,22 +9270,36 @@ function feedOwnKey(p) {
   const pos = String(p.pos || "");
   const captain = pos === "CPT" || pos === "MVP" || pos === "STAR" || pos === "PRO";
   const showdown = captain || String(p.slate || "").startsWith("Showdown");
-  if (!showdown) return `ownership_${mode}_${site}`;
-  return `ownership_${captain ? "cpt" : "flex"}_${mode}_${site}`;
+  if (!showdown) return "ownership_" + mode + "_" + site;
+  return "ownership_" + (captain ? "cpt" : "flex") + "_" + mode + "_" + site;
+}
+// Ownership for the row's own site, contest type, game type, date and slate. Classic rows
+// never read showdown ownership and the reverse.
+function liveFeedOwn(p) {
+  const site = siteIsFd() ? "fd" : "dk";
+  const mode = contestMode === "cash" ? "cash" : "gpp";
+  const showdown = isShowdownRow(p);
+  if (liveFeedMeta.schema >= 2) {
+    const blk = liveFeedBlock(p, site, showdown ? "showdown" : "classic");
+    if (!blk) return 0;
+    const k = showdown ? "own_" + (pricedCopy(p) ? "cpt" : "flex") + "_" + mode : "own_" + mode;
+    return Number(blk[k]) || 0;
+  }
+  return liveFeedValue(p, feedOwnKey(p));
 }
 function ownSourceLabel(p) {
   if (p.ownSource === "manual") return "Manual edit";
-  if (p.ownSource === "feed") return "STAT-API feed";
+  if (p.ownSource === "feed") return "Live feed";
   return "Model estimate";
 }
-// Puts STAT-API ownership on each row for the current site (DK/FD) and contest (Cash/GPP).
+// Puts live-feed ownership on each row for the current site (DK/FD) and contest (Cash/GPP).
 // Manual edits are kept. Rows with no feed value (missing or 0) fall back to the model estimate.
 function applyFeedOwnership(list) {
   const rows = list || pool;
   let hits = 0;
   rows.forEach((p) => {
     if (p._ownTouched) return;
-    const v = statApiValue(p, feedOwnKey(p));
+    const v = liveFeedOwn(p);
     if (v > 0) {
       if (!p.ownFeed && p.ownModel === undefined) p.ownModel = p.own;
       p.own = Math.round(v * 10) / 10;
@@ -9133,21 +9320,25 @@ function refreshOwnershipViews() {
     try { if (typeof fn === "function") fn(); } catch (e) {}
   });
 }
-async function loadStatApi() {
+async function loadLiveFeed() {
   try {
-    const sep = STAT_API_URL.includes("?") ? "&" : "?";
-    const r = await fetch(`${STAT_API_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
+    const sep = LIVE_FEED_URL.includes("?") ? "&" : "?";
+    const r = await fetch(LIVE_FEED_URL + sep + "t=" + Date.now(), { cache: "no-store" });
     if (!r.ok) throw new Error(String(r.status));
     const json = await r.json();
-    statApiPlayers = (json && json.players) || {};
-    statApiUpdated = (json && json.updated) || "";
-    console.log("STAT-API players loaded:", Object.keys(statApiPlayers).length, statApiUpdated);
+    liveFeedPlayers = (json && json.players) || {};
+    liveFeedUpdated = (json && json.updated) || "";
+    const slates = Array.isArray(json && json.slates) ? json.slates : [];
+    liveFeedMeta = { schema: Number(json && json.schema) || 1, slates, slateById: new Map(slates.map((sl) => [String(sl.id), sl])) };
+    console.log("Live feed loaded:", Object.keys(liveFeedPlayers).length, liveFeedUpdated);
   } catch (e) {
-    console.warn("STAT-API load failed (non-blocking):", e);
-    statApiPlayers = {};
-    statApiUpdated = "";
+    console.warn("Live feed load failed (non-blocking):", e);
+    liveFeedPlayers = {};
+    liveFeedUpdated = "";
+    liveFeedMeta = { schema: 0, slates: [], slateById: new Map() };
   }
-  buildStatApiIndex();
+  liveFeedSlateCache.clear();
+  buildLiveFeedIndex();
   if (pool.length) {
     modelOwnership(pool);
     refreshOwnershipViews();
@@ -9261,6 +9452,12 @@ document.getElementById("siteSelect").onchange = () => {
   lineups = [];
   applySite();
 };
+document.getElementById("fdCsvToggle").addEventListener("click", () => {
+  const open = !document.body.classList.contains("fd-csv-open");
+  document.body.classList.toggle("fd-csv-open", open);
+  const t = document.getElementById("fdCsvToggle");
+  if (t) t.textContent = open ? "Hide FanDuel CSV upload" : "Use my own FanDuel CSV";
+});
 document.getElementById("fdCsvUpload").addEventListener("change", (e) => {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
@@ -9273,6 +9470,7 @@ document.getElementById("fdCsvUpload").addEventListener("change", (e) => {
       return;
     }
     fdCsv = parsed;
+    document.body.classList.remove("fd-feed-ids");
     parsed.players.forEach((p) => {
       const key = foldName(p.name);
       const prev = fdByName.get(key) || {};

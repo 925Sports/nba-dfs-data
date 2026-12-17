@@ -703,6 +703,141 @@ label:has(> #slateSelect) { position:absolute; width:1px; height:1px; overflow:h
   .snap-imp > :nth-child(4) { display:none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition:none !important; animation:none !important; } }
+
+/* ===================== 925 polish pass: depth, popup, pool cues, motion and toasts ===================== */
+:root {
+  --canvas:#070b16; --surface:#141b2f; --surface-2:#0f1526;
+  --edge-hi:inset 0 1px 0 rgba(255,255,255,.05);
+  --elev:inset 0 1px 0 rgba(255,255,255,.05), 0 1px 2px rgba(0,0,0,.35), 0 14px 36px rgba(0,0,0,.28);
+  --elev-hover:rgba(71,198,200,.42);
+  --cta-glow:0 6px 18px rgba(45,212,170,.32), 0 0 0 1px rgba(94,234,212,.18);
+  --cta-glow-hi:0 10px 26px rgba(45,212,170,.45), 0 0 0 1px rgba(94,234,212,.32);
+}
+[data-theme="light"] {
+  --canvas:#e6f3f3; --surface:#ffffff; --surface-2:#f4fbfb;
+  --edge-hi:inset 0 1px 0 rgba(255,255,255,.9);
+  --elev:0 1px 2px rgba(12,38,39,.06), 0 10px 28px rgba(12,38,39,.07);
+  --elev-hover:rgba(35,115,116,.45);
+}
+body { background-color:var(--canvas); }
+:root:not([data-theme="light"]) body { background-image:radial-gradient(1100px 560px at 8% -12%, rgba(71,198,200,.10), transparent 60%), radial-gradient(900px 520px at 100% -4%, rgba(35,115,116,.12), transparent 55%); }
+[data-theme="light"] body { background-color:var(--canvas); background-image:radial-gradient(1000px 480px at 10% -10%, rgba(71,198,200,.10), transparent 60%); }
+.card, .sitebar, .stack-card, .var-card, .metric, .run-card { box-shadow:var(--elev); }
+.card { background:linear-gradient(180deg, rgba(255,255,255,.022), transparent 38%), var(--surface); transition:border-color .18s ease, box-shadow .18s ease; }
+.card:hover { border-color:var(--elev-hover); }
+[data-theme="light"] .card { background:var(--surface); }
+.sitebar, .metric, .stack-card, .var-card { background-color:var(--surface-2); }
+.metric, .dk-kpi, .snap-stat { box-shadow:var(--edge-hi); }
+.brand-mark { position:relative; box-shadow:0 0 0 1px rgba(126,231,228,.35), 0 0 18px rgba(71,198,200,.45), 0 6px 18px rgba(71,198,200,.25); }
+.brand-mark::after { content:""; position:absolute; inset:-8px; border-radius:18px; background:radial-gradient(circle, rgba(71,198,200,.38), transparent 70%); z-index:-1; pointer-events:none; }
+/* button hierarchy */
+button.primary { background:linear-gradient(135deg, #5ff0c8 0%, #34d8ad 50%, #1fb894 100%); color:#03231b; border:none; font-weight:750; box-shadow:var(--cta-glow), inset 0 1px 0 rgba(255,255,255,.38); transition:transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+button.primary:hover:not(:disabled) { filter:brightness(1.05); transform:translateY(-1px); box-shadow:var(--cta-glow-hi), inset 0 1px 0 rgba(255,255,255,.38); }
+button.primary:active:not(:disabled) { transform:translateY(0) scale(.985); box-shadow:0 3px 10px rgba(45,212,170,.3); }
+button.primary:disabled { box-shadow:none; }
+[data-theme="light"] button.primary { background:linear-gradient(135deg, #2fb79c, #1f8f80); color:#fff; box-shadow:0 6px 16px rgba(31,143,128,.28); }
+button.secondary { background:rgba(255,255,255,.025); border:1px solid var(--border); color:var(--text); transition:background .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease; }
+button.secondary:hover:not(:disabled) { background:rgba(71,198,200,.10); border-color:rgba(71,198,200,.6); }
+button.secondary:active:not(:disabled) { transform:scale(.985); }
+[data-theme="light"] button.secondary { background:#fff; color:#0C2627; border-color:var(--border); box-shadow:0 1px 2px rgba(12,38,39,.05); }
+[data-theme="light"] button.secondary:hover:not(:disabled) { background:#eaf7f7; border-color:rgba(35,115,116,.5); }
+/* tabular numbers */
+td, th, input[type="number"], .metric b, .dk-strip b, .dk-kpi .v, .snap-stat .v, .dk-salary, .site-fact b, .snap-imp, .lu-row, .review, .global-max input { font-variant-numeric:tabular-nums; font-feature-settings:"tnum" 1; }
+
+/* ---- Player Popup ---- */
+.drawer { transition:transform .2s ease, opacity .2s ease; }
+.drawer::after { content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg, var(--team, var(--aqua)), var(--team2, var(--aqua)) 50%, var(--team, var(--aqua))); z-index:3; pointer-events:none; }
+.drawer::before { content:""; position:absolute; top:0; left:0; right:0; height:120px; background:linear-gradient(180deg, color-mix(in srgb, var(--team, #47C6C8) 26%, transparent), transparent); pointer-events:none; z-index:0; }
+.drawer-head, .drawer-body { position:relative; z-index:1; }
+.drawer-head { background:radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--team, #47C6C8) 30%, transparent), transparent 46%), linear-gradient(180deg, #14213f, var(--card) 80%); }
+[data-theme="light"] .drawer-head { background:linear-gradient(180deg, color-mix(in srgb, var(--team, #47C6C8) 16%, #fff), var(--card)); }
+.drawer-head img.dk-shot { box-shadow:0 0 0 2px color-mix(in srgb, var(--team, #47C6C8) 70%, transparent), 0 6px 18px rgba(0,0,0,.35); }
+.team-pill { display:inline-flex; align-items:center; gap:0.3rem; padding:0.04rem 0.5rem 0.04rem 0.38rem; border-radius:999px; font-weight:750; font-size:0.76rem; letter-spacing:0.02em; color:#fff; background:color-mix(in srgb, var(--team, #47C6C8) 55%, #0b1020); border:1px solid color-mix(in srgb, var(--team, #47C6C8) 80%, #fff 10%); box-shadow:0 0 10px color-mix(in srgb, var(--team, #47C6C8) 35%, transparent); }
+.team-pill::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--team2, #fff); box-shadow:0 0 0 1px rgba(255,255,255,.35); }
+[data-theme="light"] .team-pill { color:#fff; }
+.dk-meta .pos-txt { font-weight:650; }
+.tag-well { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; border-radius:999px; border:1px solid var(--tc-bd, #e6c200); background:var(--tc-bg, rgba(230,194,0,.12)); color:var(--tc-fg, #f8e7a0); font-weight:800; letter-spacing:0.01em; box-shadow:0 0 14px var(--tc-glow, transparent); transition:filter .18s ease, box-shadow .18s ease, transform .18s ease; }
+.tag-well::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor; box-shadow:0 0 8px currentColor; flex:none; }
+.tag-well:hover { filter:brightness(1.08); transform:translateY(-1px); }
+.tag-well.edited { background:var(--tc-bg, rgba(230,194,0,.14)); outline:1px dashed currentColor; outline-offset:2px; }
+.tag-well.tw-lock { --tc-bg:rgba(62,224,180,.18); --tc-bd:rgba(62,224,180,.7); --tc-fg:#6ee7c8; --tc-glow:rgba(62,224,180,.25); }
+.tag-well.tw-core { --tc-bg:rgba(245,158,11,.18); --tc-bd:rgba(251,191,36,.7); --tc-fg:#fcd34d; --tc-glow:rgba(245,158,11,.25); }
+.tag-well.tw-high { --tc-bg:rgba(16,185,129,.18); --tc-bd:rgba(52,211,153,.7); --tc-fg:#6ee7b7; --tc-glow:rgba(16,185,129,.22); }
+.tag-well.tw-mid { --tc-bg:rgba(71,198,200,.16); --tc-bd:rgba(71,198,200,.65); --tc-fg:#7fe3e5; --tc-glow:rgba(71,198,200,.2); }
+.tag-well.tw-low { --tc-bg:rgba(59,130,246,.16); --tc-bd:rgba(147,197,253,.6); --tc-fg:#93c5fd; --tc-glow:rgba(59,130,246,.2); }
+.tag-well.tw-limit { --tc-bg:rgba(249,115,22,.16); --tc-bd:rgba(251,146,60,.65); --tc-fg:#fdba74; --tc-glow:rgba(249,115,22,.2); }
+.tag-well.tw-fade { --tc-bg:rgba(239,68,68,.16); --tc-bd:rgba(248,113,113,.65); --tc-fg:#fca5a5; --tc-glow:rgba(239,68,68,.22); }
+[data-theme="light"] .tag-well.tw-lock { --tc-bg:#d9f7ee; --tc-bd:#0f766e; --tc-fg:#0f766e; --tc-glow:transparent; }
+[data-theme="light"] .tag-well.tw-core { --tc-bg:#fef3c7; --tc-bd:#b45309; --tc-fg:#92400e; --tc-glow:transparent; }
+[data-theme="light"] .tag-well.tw-high { --tc-bg:#d1fae5; --tc-bd:#047857; --tc-fg:#065f46; --tc-glow:transparent; }
+[data-theme="light"] .tag-well.tw-mid { --tc-bg:#d9f3f3; --tc-bd:#0f766e; --tc-fg:#0f5f60; --tc-glow:transparent; }
+[data-theme="light"] .tag-well.tw-low { --tc-bg:#dbeafe; --tc-bd:#1d4ed8; --tc-fg:#1e40af; --tc-glow:transparent; }
+[data-theme="light"] .tag-well.tw-limit { --tc-bg:#ffedd5; --tc-bd:#c2410c; --tc-fg:#9a3412; --tc-glow:transparent; }
+[data-theme="light"] .tag-well.tw-fade { --tc-bg:#fee2e2; --tc-bd:#b91c1c; --tc-fg:#991b1b; --tc-glow:transparent; }
+.dk-tabs button { transition:color .18s ease, border-color .18s ease, background .18s ease; }
+.dk-tabs button:hover { color:var(--text); }
+#drawerPane { animation:pane-in .18s ease both; }
+@keyframes pane-in { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+.snap-verdict .grade-pill { box-shadow:0 2px 10px rgba(0,0,0,.18); }
+.snap-card { padding:0.7rem 0.85rem 0.75rem; box-shadow:var(--edge-hi); }
+.snap-card.good { border-top:3px solid var(--good); background:linear-gradient(180deg, rgba(0,210,170,.07), transparent 60%), var(--card2); }
+.snap-card.risk { border-top:3px solid #f59e0b; background:linear-gradient(180deg, rgba(245,158,11,.07), transparent 60%), var(--card2); }
+.snap-card h4 { display:flex; align-items:center; gap:0.4rem; margin:0 0 0.45rem; font-weight:800; }
+.snap-card h4::before { content:""; width:8px; height:8px; border-radius:3px; background:currentColor; opacity:.85; }
+.snap-card ul { padding-left:0; list-style:none; gap:0.34rem; }
+.snap-card li { position:relative; padding-left:1.05rem; }
+.snap-card li::before { position:absolute; left:0; top:0; font-weight:800; line-height:1.38; }
+.snap-card.good li::before { content:"✓"; color:var(--good); font-size:0.74rem; }
+.snap-card.risk li::before { content:"!"; color:#fbbf24; font-size:0.78rem; width:0.7rem; text-align:center; }
+[data-theme="light"] .snap-card.risk li::before { color:#b45309; }
+
+/* ---- Player Pool cues ---- */
+.team-dot { display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--team, var(--aqua)); box-shadow:0 0 0 1.5px color-mix(in srgb, var(--team2, #fff) 70%, transparent), 0 0 6px color-mix(in srgb, var(--team, #47C6C8) 55%, transparent); margin-right:0.32rem; vertical-align:1px; flex:none; }
+.psub .vs-txt { opacity:.7; margin:0 0.1rem; }
+.pool-dvp { display:inline-flex; align-items:center; margin-left:0.3rem; padding:0 0.36rem; border-radius:999px; font-size:0.62rem; font-weight:800; line-height:1.45; letter-spacing:0.01em; border:1px solid transparent; vertical-align:1px; font-variant-numeric:tabular-nums; }
+.pool-dvp.soft { background:rgba(16,185,129,.16); color:#6ee7b7; border-color:rgba(52,211,153,.45); }
+.pool-dvp.mid { background:rgba(148,163,184,.12); color:#b6c2d6; border-color:rgba(148,163,184,.32); }
+.pool-dvp.tough { background:rgba(239,68,68,.15); color:#fca5a5; border-color:rgba(248,113,113,.45); }
+[data-theme="light"] .pool-dvp.soft { background:#d1fae5; color:#065f46; border-color:#6ee7b7; }
+[data-theme="light"] .pool-dvp.mid { background:#eef2f6; color:#475569; border-color:#cbd5e1; }
+[data-theme="light"] .pool-dvp.tough { background:#fee2e2; color:#991b1b; border-color:#fca5a5; }
+td.val-cell { min-width:64px; }
+.val-bar { display:block; width:46px; height:3px; margin-top:3px; border-radius:99px; background:rgba(148,163,184,.18); overflow:hidden; }
+.val-bar i { display:block; height:100%; border-radius:99px; background:currentColor; opacity:.75; transition:width .2s ease; }
+[data-theme="light"] .val-bar { background:rgba(12,38,39,.10); }
+.exp-sel { border-radius:999px; padding-left:0.55rem; transition:background .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease; }
+.exp-sel:hover { border-color:rgba(71,198,200,.55); }
+.exp-sel.exp-lock { color:#6ee7c8; border-color:#34d399; background:rgba(16,185,129,.18); box-shadow:0 0 0 1px rgba(52,211,153,.35), 0 0 14px rgba(52,211,153,.35); font-weight:750; }
+.exp-sel.exp-fade { color:#fca5a5; border-color:#f87171; background:rgba(239,68,68,.16); box-shadow:0 0 0 1px rgba(248,113,113,.35), 0 0 14px rgba(239,68,68,.32); font-weight:750; }
+[data-theme="light"] .exp-sel.exp-lock { color:#065f46; background:#d1fae5; border-color:#10b981; box-shadow:0 0 0 1px rgba(16,185,129,.35), 0 0 10px rgba(16,185,129,.25); }
+[data-theme="light"] .exp-sel.exp-fade { color:#991b1b; background:#fee2e2; border-color:#ef4444; box-shadow:0 0 0 1px rgba(239,68,68,.3), 0 0 10px rgba(239,68,68,.22); }
+.acts .act { border-radius:999px; transition:background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.acts .act:hover { transform:translateY(-1px); }
+.acts .act[data-act="lock"].on { color:#6ee7c8; border-color:#34d399; background:rgba(16,185,129,.2); box-shadow:0 0 0 1px rgba(52,211,153,.35), 0 0 12px rgba(52,211,153,.35); }
+.acts .act[data-act="fade"].on { color:#fca5a5; border-color:#f87171; background:rgba(239,68,68,.18); box-shadow:0 0 0 1px rgba(248,113,113,.35), 0 0 12px rgba(239,68,68,.32); }
+[data-theme="light"] .acts .act[data-act="lock"].on { color:#065f46; background:#d1fae5; }
+[data-theme="light"] .acts .act[data-act="fade"].on { color:#991b1b; background:#fee2e2; }
+
+/* ---- motion ---- */
+.tab, .card-header, .preset, .pchip, .slate-choice, .drawer-back { transition:background .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease, opacity .18s ease; }
+.card-header .chev { transition:transform .2s ease; }
+.tab:active { transform:scale(.97); }
+
+/* ---- toast ---- */
+#toastHost { position:fixed; right:18px; bottom:18px; z-index:5000; display:flex; flex-direction:column; gap:0.45rem; align-items:flex-end; pointer-events:none; max-width:min(380px, calc(100vw - 24px)); }
+.toast { pointer-events:auto; display:flex; align-items:center; gap:0.55rem; padding:0.62rem 0.9rem; border-radius:12px; background:rgba(18,25,43,.96); color:var(--text); border:1px solid rgba(71,198,200,.45); box-shadow:0 14px 36px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); font-size:0.82rem; font-weight:650; opacity:0; transform:translateY(10px) scale(.98); transition:opacity .2s ease, transform .2s ease; font-variant-numeric:tabular-nums; }
+.toast.show { opacity:1; transform:none; }
+.toast::before { content:"✓"; display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:linear-gradient(135deg, #5ff0c8, #1fb894); color:#03231b; font-size:0.72rem; font-weight:900; flex:none; }
+.toast.warn::before { content:"!"; background:linear-gradient(135deg, #fcd34d, #f59e0b); color:#3b2603; }
+[data-theme="light"] .toast { background:#fff; color:#0C2627; border-color:rgba(35,115,116,.4); box-shadow:0 12px 30px rgba(12,38,39,.16); }
+@media (max-width:768px) {
+  #toastHost { right:12px; left:12px; bottom:calc(14px + env(safe-area-inset-bottom)); align-items:center; max-width:none; }
+  .toast { max-width:100%; }
+  /* right-edge fade hint on the swipeable tab bar; hidden once scrolled to the end */
+  .topbar { position:sticky; }
+  .tabs { -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image:linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
+  .tabs.tabs-end { -webkit-mask-image:none; mask-image:none; }
+}
 </style>
 </head>
 <body>
@@ -732,7 +867,7 @@ label:has(> #slateSelect) { position:absolute; width:1px; height:1px; overflow:h
   </div>
   <button id="themeBtn" class="secondary" type="button">Dark</button>
 </div>
-<div class="tabs">
+<div class="tabs-shell"><div class="tabs">
   <button class="tab active" type="button" data-tab="builder">Builder</button>
   <button class="tab" type="button" data-tab="cheatsheet">Cheat Sheet</button>
   <button class="tab" type="button" data-tab="slate">Slate Preview</button>
@@ -742,7 +877,7 @@ label:has(> #slateSelect) { position:absolute; width:1px; height:1px; overflow:h
   <button class="tab" type="button" data-tab="stacks">Stacks Lab</button>
   <button class="tab" type="button" data-tab="leverage">Ownership Leverage</button>
   <button class="tab" type="button" data-tab="variations">Lineup Variations</button>
-</div>
+</div></div>
 </div>
 <div id="status" class="status-line">Loading player pool…</div>
 <div id="actFlash"></div>
@@ -3873,7 +4008,7 @@ function resetStatusOverrides() {
   const n = statusOverrides.size;
   statusOverrides.clear();
   ovRefresh();
-  if (n) flash("Status what-ifs cleared. Back to the feed.");
+  if (n) { flash("Status what-ifs cleared. Back to the feed."); toast(`Cleared ${n} status what-if${n === 1 ? "" : "s"}`); }
 }
 function ovRefresh() {
   applyOnOff();
@@ -3986,7 +4121,7 @@ function ovImpactHtml(p, limit) {
   if (!pack.rows.length) {
     return '<div class="lu-label">' + title + '</div><p class="note">' + (pack.short ? "His normal minutes are under 14, so his absence does not move teammates." : "No with/without sample moves a teammate for him.") + '</p>';
   }
-  const rows = pack.rows.slice(0, limit).map((h) => '<div class="snap-imp"><span>' + nameBtn(h.name) + '</span><span>' + signedHtml(h.fp) + ' FP</span><span>' + (Math.abs(h.min || 0) >= 0.5 ? signedHtml(h.min, 1) + ' min' : '<span class="cs-sub">0 min</span>') + '</span><span class="cs-sub">' + (pack.live ? h.base0.toFixed(1) + ' → ' + h.newBase.toFixed(1) : "") + '</span></div>').join("");
+  const rows = pack.rows.slice(0, limit).map((h) => '<div class="snap-imp"><span>' + nameBtn(h.name) + '</span><span>' + signedHtml(h.fp) + ' FP</span><span>' + (Math.abs(h.min || 0) >= 0.5 ? signedHtml(h.min, 1) + ' min' : '') + '</span><span class="cs-sub">' + (pack.live ? h.base0.toFixed(1) + ' → ' + h.newBase.toFixed(1) : "") + '</span></div>').join("");
   const hint = pack.live ? "" : '<p class="note" style="margin:0.2rem 0 0;">Flip the what-if to Out to apply this to the pool.</p>';
   return '<div class="lu-label">' + title + '</div><div class="snap-imp-list">' + rows + '</div>' + hint;
 }
@@ -5349,7 +5484,7 @@ function renderPool() {
         ${p.image ? `<img class="avatar" alt="" src="${esc(p.image)}" onerror="this.remove()">` : ""}
         <div class="player-meta">
           <div class="pname">${nameBtn(p.name)} ${poolStatusHtml(p)} ${p.starter === "Yes" ? '<span class="tag s" data-tip="Tagged as a starter in the feed.">S</span>' : ""} ${p.fav ? '<span class="tag s" data-tip="On the favorite.">FAV</span>' : ""} ${p.phantom ? `<span class="tag check" data-tip="${esc(playTag(p).why)}">No log</span>` : ""} ${["Extreme Core", "Core Play", "Limit"].includes(playTag(p).role) ? tagPills(p) : ""}</div>
-          <div class="psub-row"><span class="psub">${esc(p.team)} vs ${esc(p.opp)}</span>
+          <div class="psub-row"><span class="psub">${teamDotHtml(p.team)}${esc(p.team)} <span class="vs-txt">vs</span> ${esc(p.opp)}${poolDvpPill(p)}</span>
           <select class="exp-sel exp-${p.exp || "play"}" data-id="${p.id}" data-tip="${expHint[p.exp || "play"]}" title="${expHint[p.exp || "play"]}">
             ${["play", "lock", "core", "high", "mid", "low", "limit", "fade"].map((key) =>
               `<option value="${key}" ${(p.exp || "play") === key ? "selected" : ""}>${expLabels[key]}</option>`
@@ -5361,7 +5496,7 @@ function renderPool() {
       <td>${money(p.salary)}</td>
       <td><input type="number" class="proj" data-id="${p.id}" value="${p.proj.toFixed(1)}" step="0.1"></td>
       <td class="mincol">${shown.proj > 0 ? minDotHtml(p) : ""}${mins}${Math.abs(p.minBump || 0) >= 1 ? ` <span class="min-bump" style="color:${p.minBump > 0 ? "var(--good)" : "var(--bad)"}" data-tip="${esc(p.onOffWhy || "")}">${p.minBump > 0 ? "+" : "−"}${Math.round(Math.abs(p.minBump))}</span>` : ""}${Math.abs(p.onOffDelta || 0) >= 0.5 ? ` <span class="min-bump" style="color:${p.onOffDelta > 0 ? "var(--good)" : "var(--bad)"}" data-tip="${esc(p.onOffWhy || "")}">${p.onOffDelta > 0 ? "+" : "−"}${Math.abs(p.onOffDelta).toFixed(1)} FP</span>` : ""}</td>
-      <td class="${valueClass(val)}">${val.toFixed(2)}x</td>
+      <td class="val-cell ${valueClass(val)}">${val.toFixed(2)}x${valueBarHtml(val)}</td>
       <td>${p.ou ? Number(p.ou).toFixed(1) : "—"}</td>
       <td>${sprTxt}</td>
       <td><input type="number" class="ownin${ownFromFeed && p.ownSource !== "feed" && p.ownSource !== "manual" ? " own-est" : ""}" data-id="${p.id}" value="${Math.round(p.own)}" min="0" max="100" title="${ownSourceLabel(p)}"></td>
@@ -5649,7 +5784,9 @@ function applyPlayerAction(name, act) {
 }
 function actButtons(name) {
   const n = esc(name);
-  return `<button type="button" class="secondary act" data-act="lock" data-name="${n}">Lock</button><button type="button" class="secondary act" data-act="core" data-name="${n}">Core</button><button type="button" class="secondary act" data-act="limit" data-name="${n}">Limit</button><button type="button" class="secondary act" data-act="fade" data-name="${n}">Fade</button>`;
+  const row = primaryRow(name);
+  const ex = row ? (row.exp || "play") : "play";
+  return `<button type="button" class="secondary act${ex === "lock" ? " on" : ""}" data-act="lock" data-name="${n}" aria-pressed="${ex === "lock"}">Lock</button><button type="button" class="secondary act" data-act="core" data-name="${n}">Core</button><button type="button" class="secondary act" data-act="limit" data-name="${n}">Limit</button><button type="button" class="secondary act${ex === "fade" ? " on" : ""}" data-act="fade" data-name="${n}" aria-pressed="${ex === "fade"}" title="Fade / exclude from builds">Fade</button>`;
 }
 function bindActs(root) {
   root.querySelectorAll(".act").forEach((btn) => {
@@ -6972,10 +7109,10 @@ function openPlayer(name) {
 
 function renderPlayerCard(p) {
   const metaEl = document.getElementById("drawerMeta");
-  if (metaEl) metaEl.innerHTML = esc(p.team) + " · " + esc(primaryPos(p)) + " " + ovTagHtml(p) + " " + (p.starter === "Yes" ? '<span class="tag s">S</span>' : "");
+  paintDrawerTeam(p);
+  if (metaEl) metaEl.innerHTML = teamPillHtml(p) + ' <span class="pos-txt">' + esc(primaryPos(p)) + "</span> " + ovTagHtml(p) + " " + (p.starter === "Yes" ? '<span class="tag s">S</span>' : "");
   const games = logsFor(p.name);
   const loading = games == null;
-  const kpi = (k, v) => `<div class="dk-kpi"><div class="v">${v}</div><div class="k">${k}</div></div>`;
   const avgOr = (list, key, fallback) => {
     if (list && list.length) return splitAvg(list, key).toFixed(1);
     return fallback ? Number(fallback).toFixed(1) : "—";
@@ -6993,12 +7130,6 @@ function renderPlayerCard(p) {
       <div><b>${avgOr(games, "ast", p.ast)}</b><span>APG</span></div>
       <div><b>${avgOr(games, "stl", p.stl)}</b><span>STL</span></div>
       <div><b>${fppg}</b><span>FPPG</span></div>
-    </div>
-    <div class="dk-kpis">
-      ${kpi("Proj", p.proj.toFixed(1))}
-      ${kpi("Value", valueOf(p).toFixed(2) + "x")}
-      ${kpi(ownFromFeed ? "Own" : "Own est", Math.round(p.own) + "%")}
-      ${kpi("Min", p.minutes > 0 ? p.minutes.toFixed(0) : "—")}
     </div>
     <div class="dk-tabs">
       <button type="button" data-dtab="ov" class="${drawerTab === "ov" ? "on" : ""}">Overview</button>
@@ -7208,6 +7339,8 @@ function paintDrawerTag(p) {
   btn.dataset.name = p.name;
   btn.title = t.why || "Click to change the tag";
   btn.classList.toggle("edited", !!p.tagOverride);
+  btn.classList.remove("tw-lock", "tw-core", "tw-high", "tw-mid", "tw-low", "tw-limit", "tw-fade");
+  btn.classList.add("tw-" + tagTier(t.role));
   if (!menu) return;
   menu.classList.remove("show");
   menu.innerHTML = TAG_MENU.map((opt) =>
@@ -7752,6 +7885,7 @@ function runOptimizer() {
       status.textContent = notes[0] || "No legal lineup fit these rules.";
       setRunProgress(notes[0] || "No legal lineup fit these rules.", 100);
       hideRunPopup();
+      toast(notes[0] || "No legal lineup fit these rules.", "warn");
       return;
     }
     const avg = lineups.reduce((s, lu) => s + lu.proj, 0) / lineups.length;
@@ -7778,6 +7912,8 @@ function runOptimizer() {
     status.textContent = `Generated ${lineups.length} lineups. Avg ${avg.toFixed(1)} FP · ${money(Math.round(avgLeft))} left.${idNote}${tail}`;
     setRunProgress(`Done · ${lineups.length} lineups · ${avg.toFixed(1)} avg FP`, 100);
     hideRunPopup();
+    const topScore = Math.max(...lineups.map((lu) => lu.proj || 0));
+    toast(`Built ${lineups.length} lineup${lineups.length === 1 ? "" : "s"} · Top score ${topScore.toFixed(1)}`);
   };
   afterPaint(() => {
     const pass1 = generateLineups(usable, settings, activeStacks, activeGroups);
@@ -8332,6 +8468,7 @@ function downloadCsv(list) {
   const site = siteIsFd() ? "fanduel" : "draftkings";
   a.download = isShowdown ? `${site}_showdown_lineups.csv` : `${site}_classic_lineups.csv`;
   a.click();
+  toast(`Exported ${rows.length} lineup${rows.length === 1 ? "" : "s"} to CSV`);
   if (!Array.isArray(list)) renderLineups();
   status.textContent = siteIsFd()
     ? `Downloaded. First cell is ${exportCell(rows[0].slots[keys[0]])}. Upload that file into the FanDuel contest for this slate.`
@@ -8908,6 +9045,7 @@ document.getElementById("showLocked").onclick = () => {
 document.getElementById("resetExp").onclick = () => {
   pool.forEach((p) => applyExp(p, isOutStatus(p.injury) ? "fade" : "play"));
   renderPool();
+  toast("Player settings reset for this slate");
 };
 function bulkMax(n) {
   visiblePool().forEach((p) => {
@@ -8916,6 +9054,7 @@ function bulkMax(n) {
     if ((p.minExp || 0) > p.maxExp) p.minExp = p.maxExp;
   });
   renderPool();
+  toast(`Max exposure capped at ${n}% for the visible pool`);
 }
 document.getElementById("bulk25").onclick = () => bulkMax(25);
 document.getElementById("bulk40").onclick = () => bulkMax(40);
@@ -8933,6 +9072,7 @@ document.getElementById("coreValues").onclick = () => {
     n += 1;
   });
   renderPool();
+  toast(`Core set on the top ${n} value plays`);
 };
 function sheetExp(p) {
   const t = playTag(p);
@@ -8959,6 +9099,7 @@ document.getElementById("applyTags").onclick = () => {
   document.getElementById("optStatus").textContent = bits.length
     ? `Cheat sheet tags applied. ${bits.join(", ")}. Locks were left alone.`
     : "Cheat sheet tags applied. Locks were left alone.";
+  toast(bits.length ? `Sheet tags applied · ${bits.join(", ")}` : "Sheet tags applied");
 };
 ["minMinutes", "minFp", "ouCut", "totalLean"].forEach((id) => {
   const el = document.getElementById(id);
@@ -9840,6 +9981,97 @@ document.getElementById("fdCsvUpload").addEventListener("change", (e) => {
 });
 loadData();
 
+
+// ---- Polish helpers: team colors, pool cues, toasts, tab fade hint ----
+const TEAM_COLORS = {
+  ATL: ["#E03A3E", "#C1D32F"], BOS: ["#007A33", "#BA9653"], BKN: ["#000000", "#FFFFFF"], CHA: ["#1D1160", "#00788C"],
+  CHI: ["#CE1141", "#000000"], CLE: ["#860038", "#FDBB30"], DAL: ["#00538C", "#B8C4CA"], DEN: ["#0E2240", "#FEC524"],
+  DET: ["#C8102E", "#1D42BA"], GSW: ["#1D428A", "#FFC72C"], HOU: ["#CE1141", "#C4CED4"], IND: ["#002D62", "#FDBB30"],
+  LAC: ["#C8102E", "#1D428A"], LAL: ["#552583", "#FDB927"], MEM: ["#5D76A9", "#12173F"], MIA: ["#98002E", "#F9A01B"],
+  MIL: ["#00471B", "#EEE1C6"], MIN: ["#0C2340", "#236192"], NOP: ["#0C2340", "#C8102E"], NYK: ["#006BB6", "#F58426"],
+  OKC: ["#007AC1", "#EF3B24"], ORL: ["#0077C0", "#C4CED4"], PHI: ["#006BB6", "#ED174C"], PHX: ["#1D1160", "#E56020"],
+  POR: ["#E03A3E", "#000000"], SAC: ["#5A2D81", "#63727A"], SAS: ["#000000", "#C4CED4"], TOR: ["#CE1141", "#000000"],
+  UTA: ["#002B5C", "#F9A01B"], WAS: ["#002B5C", "#E31837"],
+};
+function teamColors(team) {
+  const key = typeof canonTeam === "function" ? canonTeam(team) : String(team || "").toUpperCase();
+  return TEAM_COLORS[key] || TEAM_COLORS[String(team || "").toUpperCase()] || ["#47C6C8", "#FFFFFF"];
+}
+function teamVars(team) {
+  const c = teamColors(team);
+  return "--team:" + c[0] + ";--team2:" + c[1];
+}
+function teamDotHtml(team) {
+  return '<i class="team-dot" style="' + teamVars(team) + '" aria-hidden="true"></i>';
+}
+function teamPillHtml(p) {
+  return '<span class="team-pill" style="' + teamVars(p.team) + '">' + esc(p.team) + "</span>";
+}
+function paintDrawerTeam(p) {
+  const d = document.getElementById("playerDrawer");
+  if (!d) return;
+  const c = teamColors(p.team);
+  d.style.setProperty("--team", c[0]);
+  d.style.setProperty("--team2", c[1]);
+}
+function tagTier(role) {
+  const r = String(role || "").toLowerCase();
+  if (r.includes("lock")) return "lock";
+  if (r.includes("core")) return "core";
+  if (r.includes("high")) return "high";
+  if (r.includes("low")) return "low";
+  if (r.includes("limit")) return "limit";
+  if (r.includes("fade")) return "fade";
+  return "mid";
+}
+function poolDvpPill(p) {
+  let rank = 0, of = 30;
+  try { const d = playerDvp(p); rank = d.rank || 0; of = d.of || 30; } catch (e) { rank = 0; }
+  if (!rank) return "";
+  const cls = rank <= 10 ? "soft" : rank >= 21 ? "tough" : "mid";
+  const word = cls === "soft" ? "soft matchup" : cls === "tough" ? "tough matchup" : "neutral matchup";
+  return '<span class="pool-dvp ' + cls + '" data-tip="' + esc(p.opp) + ' DVP #' + rank + ' of ' + of + ' vs ' + esc(dvpSlotOf(p)) + ' · ' + word + '. #1 allows the most.">#' + rank + "</span>";
+}
+function valueBarHtml(val) {
+  if (!(val > 0)) return "";
+  const pct = Math.max(4, Math.min(100, ((val - 3.5) / 4) * 100));
+  return '<span class="val-bar" aria-hidden="true"><i style="width:' + pct.toFixed(0) + '%"></i></span>';
+}
+let toastSeq = 0;
+function toast(msg, kind) {
+  if (!msg) return;
+  let host = document.getElementById("toastHost");
+  if (!host) {
+    host = document.createElement("div");
+    host.id = "toastHost";
+    host.setAttribute("role", "status");
+    host.setAttribute("aria-live", "polite");
+    document.body.appendChild(host);
+  }
+  while (host.children.length >= 3) host.firstChild.remove();
+  const el = document.createElement("div");
+  el.className = "toast" + (kind === "warn" ? " warn" : "");
+  el.textContent = msg;
+  host.appendChild(el);
+  el.dataset.toast = String(++toastSeq);
+  requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => {
+    el.classList.remove("show");
+    setTimeout(() => el.remove(), 220);
+  }, 2800);
+}
+(function tabFadeHint() {
+  const tabs = document.querySelector(".tabs");
+  if (!tabs) return;
+  const upd = () => {
+    const max = tabs.scrollWidth - tabs.clientWidth;
+    tabs.classList.toggle("tabs-end", max <= 2 || tabs.scrollLeft >= max - 3);
+  };
+  tabs.addEventListener("scroll", upd, { passive: true });
+  window.addEventListener("resize", upd);
+  if (window.ResizeObserver) new ResizeObserver(upd).observe(tabs);
+  upd();
+})();
 </script>
 
 <script>

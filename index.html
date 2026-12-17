@@ -838,6 +838,58 @@ td.val-cell { min-width:64px; }
   .tabs { -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 40px), transparent); mask-image:linear-gradient(90deg, #000 calc(100% - 40px), transparent); }
   .tabs.tabs-end { -webkit-mask-image:none; mask-image:none; }
 }
+
+/* ---- On/Off: combined by team ---- */
+.ooc-layout { display:inline-flex; border:1px solid var(--border); border-radius:999px; padding:3px; gap:2px; background:var(--card2); margin:0 0 0.6rem; }
+.ooc-layout button { background:transparent; border:none; border-radius:999px; padding:0.32rem 0.9rem; font-size:0.78rem; font-weight:750; color:var(--muted); cursor:pointer; transition:background .18s ease, color .18s ease, box-shadow .18s ease; }
+.ooc-layout button.on { background:linear-gradient(135deg, #5ff0c8, #1fb894); color:#03231b; box-shadow:0 2px 10px rgba(31,184,148,.35); }
+.ooc-card { border:1px solid var(--border); border-radius:14px; background:var(--card2); margin:0 0 0.8rem; overflow:hidden; box-shadow:var(--edge-hi, none); font-variant-numeric:tabular-nums; }
+.ooc-head { padding:0.7rem 0.85rem 0.6rem; border-left:4px solid var(--team, var(--aqua)); border-bottom:1px solid var(--border); background:linear-gradient(90deg, color-mix(in srgb, var(--team, #47C6C8) 14%, transparent), transparent 70%); }
+.ooc-title { display:flex; align-items:center; flex-wrap:wrap; gap:0.35rem; font-size:0.98rem; line-height:1.35; }
+.ooc-title b { font-weight:850; letter-spacing:0.02em; }
+.ooc-sep { color:var(--muted); }
+.ooc-outlbl { color:#fca5a5; font-weight:800; }
+.ooc-names { font-weight:750; }
+.ooc-count { margin-left:0.25rem; font-size:0.64rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; padding:0.08rem 0.5rem; border-radius:999px; background:rgba(239,68,68,.15); color:#fca5a5; border:1px solid rgba(248,113,113,.4); }
+.ooc-q, .ooc-bench { margin-top:0.35rem; font-size:0.74rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:0.3rem; align-items:center; }
+.ooc-qlbl { font-weight:800; color:#fcd34d; }
+.ooc-qpill { display:inline-flex; align-items:center; gap:0.2rem; padding:0.04rem 0.45rem; border-radius:999px; background:rgba(251,191,36,.12); border:1px solid rgba(251,191,36,.35); color:var(--text); }
+.ooc-switches { display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.5rem; }
+.ooc-out { display:inline-flex; align-items:center; gap:0.15rem; padding:0.14rem 0.45rem; border-radius:999px; background:var(--card, rgba(255,255,255,.03)); border:1px solid var(--border); font-size:0.76rem; }
+.ooc-wrap { margin:0; }
+.ooc-table td, .ooc-table th { white-space:nowrap; }
+.ooc-player .ooc-sub { display:block; font-size:0.66rem; color:var(--muted); margin-top:1px; }
+.ooc-num { font-variant-numeric:tabular-nums; }
+.ooc-arrow { color:var(--muted); }
+.ooc-badge { display:inline-block; font-size:0.64rem; font-weight:800; padding:0.08rem 0.48rem; border-radius:999px; border:1px solid transparent; white-space:nowrap; }
+.ooc-badge.combo { background:rgba(124,58,237,.18); color:#c4b5fd; border-color:rgba(167,139,250,.5); }
+.ooc-badge.blend { background:rgba(71,198,200,.14); color:#7fe3e4; border-color:rgba(71,198,200,.4); }
+.ooc-badge.none { background:rgba(148,163,184,.12); color:var(--muted); border-color:rgba(148,163,184,.3); }
+.ooc-chips { white-space:normal !important; min-width:180px; }
+.ooc-chip { display:inline-block; margin:1px 3px 1px 0; padding:0.04rem 0.42rem; border-radius:999px; font-size:0.66rem; font-weight:700; border:1px solid var(--border); background:rgba(148,163,184,.08); }
+.ooc-chip.up { color:#6ee7b7; border-color:rgba(52,211,153,.35); }
+.ooc-chip.down { color:#fca5a5; border-color:rgba(248,113,113,.35); }
+.ooc-chip.q { color:#fcd34d; border-color:rgba(251,191,36,.35); }
+.ooc-drawer { border-top:1px solid var(--border); }
+.ooc-dtoggle { width:100%; text-align:left; background:transparent; border:none; color:var(--muted); font-size:0.76rem; font-weight:750; padding:0.5rem 0.85rem; cursor:pointer; }
+.ooc-dtoggle:hover { color:var(--text); }
+.ooc-dtoggle .chev { display:inline-block; width:1em; }
+.ooc-dbody { padding:0 0.4rem 0.5rem; }
+[data-theme="light"] .ooc-outlbl { color:#b91c1c; }
+[data-theme="light"] .ooc-count { background:#fee2e2; color:#991b1b; border-color:#fca5a5; }
+[data-theme="light"] .ooc-qlbl { color:#b45309; }
+[data-theme="light"] .ooc-badge.combo { background:#ede9fe; color:#5b21b6; border-color:#c4b5fd; }
+[data-theme="light"] .ooc-badge.blend { background:#e0f7f7; color:#0f5f60; border-color:#7fd4d5; }
+[data-theme="light"] .ooc-chip.up { color:#047857; }
+[data-theme="light"] .ooc-chip.down { color:#b91c1c; }
+[data-theme="light"] .ooc-chip.q { color:#b45309; }
+@media (max-width:640px) {
+  .ooc-layout { display:flex; width:100%; }
+  .ooc-layout button { flex:1; padding:0.45rem 0.5rem; }
+  .ooc-head { padding:0.6rem 0.65rem; }
+  .ooc-title { font-size:0.9rem; }
+  .ooc-out { font-size:0.72rem; }
+}
 </style>
 </head>
 <body>
@@ -1272,6 +1324,10 @@ td.val-cell { min-width:64px; }
     <div class="log-wrap dvp-wrap"><table id="dvpTable"></table></div>
   </div></div></div>
   <div id="tab-onoff" style="display:none;"><div class="card"><div class="card-header">On / Off court</div><div class="card-body">
+    <div class="ooc-layout" id="onoffLayout" role="group" aria-label="On/off layout">
+      <button type="button" data-oolayout="combined" class="on" aria-pressed="true">Combined by team</button>
+      <button type="button" data-oolayout="individual" aria-pressed="false">Individual players</button>
+    </div>
     <div class="note" style="margin-bottom:0.45rem;">Each row is a teammate's per-game line this season in games the absent player played versus missed. If out Δ is that change shrunk by sample size and by the share his season average already spent without him. Green is up, red is down. Applied is what his projection carries now.</div>
     <div class="row" style="align-items:center; margin-bottom:0.5rem;">
       <label>Team <select id="onoffTeam"><option value="">All teams</option></select></label>
@@ -1293,7 +1349,8 @@ td.val-cell { min-width:64px; }
     </div>
     <div class="ov-banner" data-ovbanner></div>
     <div id="onoffStatusNote" class="note" style="margin-bottom:0.45rem;"></div>
-    <div class="log-wrap"><table id="onoffTable"></table></div>
+    <div id="onoffCombined"></div>
+    <div class="log-wrap" id="onoffTableWrap"><table id="onoffTable"></table></div>
   </div></div></div>
   <div id="tab-stacks" style="display:none;"><div class="card"><div class="card-header">Stacks lab</div><div class="card-body">
     <div class="note" id="stackBlurb" style="margin-bottom:0.5rem;">Point guard plus one or two teammates. Two or three from a team is the build. A five-man stack is not the edge. Bring-back stays off until you require it. A name opens the player card.</div>
@@ -3768,17 +3825,62 @@ function onOffWhyText(mate, parts, base0, newBase, min0, minDelta, guardFp) {
     return who + ": under two games without him, so the bench-stint rate is used, " + off.toFixed(2) + " FP/min with him sitting vs " + on.toFixed(2) + " with him on (" + Math.round(x.link.minOff) + " min). " + signedNum(applied) + " FP, shrunk hard";
   });
   let text = bits.join(". ") + ".";
+  if (arguments.length > 7 && arguments[7]) {
+    const c = arguments[7];
+    text = "Combo log: " + c.n + " games with all of them out (" + c.withoutFp.toFixed(1) + " FP) vs " + c.withN + " with all playing (" + c.withFp.toFixed(1) + " FP). " + text;
+  }
   if (Math.abs(guardFp || 0) >= 0.1) text += " " + signedNum(-guardFp) + " FP held back because the projection already sits that way against his season average.";
   if (Math.abs(minDelta) >= 0.5) text += " Minutes " + min0.toFixed(0) + " → " + (min0 + minDelta).toFixed(0) + ".";
   text += " Projection " + base0.toFixed(1) + " → " + newBase.toFixed(1) + " (" + signedNum(newBase - base0) + ").";
   return text;
 }
+// Combined game-log split: games the teammate played where every listed OUT player was
+// absent from that team's box score, against games where every one of them played.
+// Shrunk by n / (n + 4) and by the share of those games that had them all playing, the
+// same way the single-player splits are. Null when there are fewer than two such games.
+function ooComboSplit(mate, team, outs, base0) {
+  const idx = typeof ooLogIndex === "function" ? ooLogIndex() : null;
+  if (!idx || !outs || outs.length < 2) return null;
+  const t = canonTeam(team);
+  const dates = idx.teamDates.get(t);
+  const mine = ooPlayedMap(mate.name, t);
+  if (!dates || !mine) return null;
+  const maps = [];
+  for (const o of outs) {
+    const m = ooPlayedMap(o.name, t);
+    if (!m || !m.size) return null;
+    maps.push(m);
+  }
+  const allOut = [];
+  const allIn = [];
+  const notAllOut = [];
+  dates.forEach((d) => {
+    const g = mine.get(d);
+    if (!g) return;
+    const absent = maps.filter((m) => !m.has(d)).length;
+    if (absent === maps.length) allOut.push(g);
+    else {
+      notAllOut.push(g);
+      if (absent === 0) allIn.push(g);
+    }
+  });
+  const withG = allIn.length ? allIn : notAllOut;
+  if (allOut.length < 2 || !withG.length) return null;
+  const avg = (list, k) => list.reduce((s, g) => s + (g[k] || 0), 0) / list.length;
+  const shrink = allOut.length / (allOut.length + 4);
+  const share = withG.length / (withG.length + allOut.length);
+  const fp = (avg(allOut, "fpts") - avg(withG, "fpts")) * shrink * share;
+  const min = (avg(allOut, "min") - avg(withG, "min")) * shrink * share;
+  return { k: outs.length, n: allOut.length, withN: withG.length, withoutFp: avg(allOut, "fpts"), withFp: avg(withG, "fpts"), withoutMin: avg(allOut, "min"), withMin: avg(withG, "min"), fp, min, share };
+}
 // Plan the on/off move for every teammate of an out or questionable player.
 // Moves can go up or down. Several absences are dampened, the total is capped, and the
 // part the projection already shows against the season average is held back.
-function buildOnOffPlan(rows) {
+function buildOnOffPlan(rows, opts) {
   const plan = new Map();
-  if (!onOffEnabled() || (!wwRows.length && !onOffRows.length)) return plan;
+  const force = !!(opts && opts.force);
+  const useCombo = !opts || opts.combo !== false;
+  if ((!force && !onOffEnabled()) || (!wwRows.length && !onOffRows.length)) return plan;
   const byKey = new Map();
   (rows || []).forEach((p) => {
     if (!p || !p.name) return;
@@ -3815,15 +3917,33 @@ function buildOnOffPlan(rows) {
         if (!eff) return;
         parts.push({ star: s.p.name, label: s.label, w: s.w, mins: s.mins, source: eff.source, row: eff.row, link: eff.link, share: eff.share, fp: eff.fp, min: eff.min, fpW: eff.fp * s.w, minW: eff.min * s.w });
       });
-      if (!parts.length) return;
       parts.sort((a, b) => Math.abs(b.fpW) - Math.abs(a.fpW));
+      parts.forEach((x, i) => { x.damp = 1 / (1 + 0.45 * i); });
+      if (!parts.length && !useCombo) return;
       let fp = 0;
       let min = 0;
-      parts.forEach((x, i) => {
-        x.damp = 1 / (1 + 0.45 * i);
+      parts.forEach((x) => {
         fp += x.fpW * x.damp;
         min += x.minW * x.damp;
       });
+      // Two or more fully-out teammates: when the game log has games this teammate played
+      // with all of them out together, use that combined split instead of adding the
+      // single-player splits. Questionable teammates still add on top, damped.
+      let combo = null;
+      if (useCombo) {
+        const outStars = stars.filter((s) => s.p !== mate && s.w >= 0.999);
+        if (outStars.length >= 2) combo = ooComboSplit(mate, canonTeam(mate.team), outStars.map((s) => s.p), base0);
+      }
+      if (combo) {
+        fp = combo.fp;
+        min = combo.min;
+        parts.filter((x) => x.w < 0.999).forEach((x, j) => {
+          const d = 1 / (1 + 0.45 * (j + 1));
+          fp += x.fpW * d;
+          min += x.minW * d;
+        });
+      }
+      if (!parts.length && !combo) return;
       let guardFp = 0;
       const baseRow = wwBaseFor(mate);
       if (baseRow && baseRow.baseFp > 0) {
@@ -3842,8 +3962,8 @@ function buildOnOffPlan(rows) {
       if (Math.abs(fp) < 0.3 && Math.abs(min) < 0.5) return;
       const newBase = Math.max(0, base0 + fp);
       plan.set(onOffKey(mate.name, mate.team), {
-        name: mate.name, team: canonTeam(mate.team), mult: newBase / base0, fp, min, base0, newBase, min0, parts, guardFp,
-        why: onOffWhyText(mate, parts, base0, newBase, min0, min, guardFp),
+        name: mate.name, team: canonTeam(mate.team), mult: newBase / base0, fp, min, base0, newBase, min0, parts, guardFp, combo,
+        why: onOffWhyText(mate, parts, base0, newBase, min0, min, guardFp, combo),
       });
     });
   });
@@ -4461,6 +4581,15 @@ function renderOnOff() {
   const team = canonTeam(sel?.value || "");
   const mode = statusSel?.value || "out";
   const view = viewSel?.value || "rates";
+  const layoutHost = document.getElementById("onoffLayout");
+  if (layoutHost && !layoutHost.dataset.wired) {
+    layoutHost.dataset.wired = "1";
+    layoutHost.querySelectorAll("[data-oolayout]").forEach((b) => {
+      b.onclick = () => { onOffLayout = b.dataset.oolayout === "individual" ? "individual" : "combined"; renderOnOff(); };
+    });
+  }
+  ooApplyLayout();
+  if (onOffLayout === "combined") renderOnOffCombined();
   const pairs = onOffPairs(team, mode);
   const note = document.getElementById("onoffStatusNote");
   if (note) {
@@ -4509,6 +4638,270 @@ function renderOnOff() {
       }).join("") + '</tbody>';
   }
   bindNames(table);
+}
+
+
+// ---- On/Off tab: combined by team ----
+// Groups every effectively-OUT player on a team (feed status plus Status What-If A / IN / OUT)
+// and shows each active teammate's combined move with all of them off the court together.
+// The combined numbers come straight from buildOnOffPlan, the same plan the Player Pool
+// applies when "Adjust for teammates out (on/off)" is checked, so the two always agree.
+let onOffLayout = "combined";
+const onOffOpenDrawers = new Set();
+let ooPlanCache = { sig: "", combo: null, base: null };
+function ooPlanSig() {
+  return [allRows.length, sourceRows.length, wwRows.length, onOffRows.length, logByName ? logByName.size : -1,
+    [...statusOverrides.entries()].map((e) => e.join(":")).sort().join(","),
+    allRows.map((p) => p.injury || "").join("|"), onOffEnabled() ? 1 : 0].join("#");
+}
+function ooPlans() {
+  const sig = ooPlanSig();
+  if (ooPlanCache.sig !== sig) {
+    const rows = sourceRows.length ? sourceRows : allRows;
+    ooPlanCache = { sig, combo: buildOnOffPlan(rows, { force: true, combo: true }), base: buildOnOffPlan(rows, { force: true, combo: false }) };
+  }
+  return ooPlanCache;
+}
+function ooSeasonStart() { return Date.UTC(2026, 7, 1); }
+let ooIdxCache = { src: null, idx: null };
+function ooLogIndex() {
+  if (!logByName || !logByName.size) return null;
+  if (ooIdxCache.src === logByName) return ooIdxCache.idx;
+  const start = ooSeasonStart();
+  const teamDates = new Map();
+  const played = new Map();
+  logByName.forEach((games) => {
+    games.forEach((g) => {
+      if (g.t < start || !(g.min > 0)) return;
+      const team = canonTeam(g.team);
+      if (!team) return;
+      if (!teamDates.has(team)) teamDates.set(team, new Set());
+      teamDates.get(team).add(g.t);
+      const k = foldName(g.player) + "|" + team;
+      if (!played.has(k)) played.set(k, new Map());
+      played.get(k).set(g.t, g);
+    });
+  });
+  ooIdxCache = { src: logByName, idx: { teamDates, played } };
+  return ooIdxCache.idx;
+}
+function ooPlayedMap(name, team) {
+  const idx = ooLogIndex();
+  if (!idx) return null;
+  const t = canonTeam(team);
+  const k = foldName(name) + "|" + t;
+  if (idx.played.has(k)) return idx.played.get(k);
+  for (const [key, m] of idx.played) {
+    const [nm, tm] = key.split("|");
+    if (tm === t && samePlayer(nm, name)) return m;
+  }
+  return null;
+}
+// Unique slate players by name + team, preferring the non-captain copy.
+function ooUniqueRows() {
+  const byKey = new Map();
+  const src = allRows.length ? allRows : sourceRows;
+  src.forEach((p) => {
+    if (!p || !p.name) return;
+    const key = onOffKey(p.name, p.team);
+    const prev = byKey.get(key);
+    if (!prev || (OO_CAPTAIN.has(prev.pos) && !OO_CAPTAIN.has(p.pos))) byKey.set(key, p);
+  });
+  return [...byKey.values()];
+}
+function ooTeamGroups(teamFilter) {
+  const slateTeams = new Set(pool.map((p) => canonTeam(p.team)));
+  const slateOnly = document.getElementById("onoffSlate")?.checked !== false;
+  const rows = ooUniqueRows();
+  const teams = new Map();
+  rows.forEach((p) => {
+    const t = canonTeam(p.team);
+    if (!t) return;
+    if (teamFilter && t !== teamFilter) return;
+    if (slateOnly && slateTeams.size && !slateTeams.has(t)) return;
+    if (!teams.has(t)) teams.set(t, { team: t, players: [], out: [], benchOut: [], q: [] });
+    teams.get(t).players.push(p);
+  });
+  const effectCache = new Map();
+  const hasEffect = (star, players) => {
+    const k = onOffKey(star.name, star.team);
+    if (effectCache.has(k)) return effectCache.get(k);
+    const hit = players.some((m) => m !== star && !isOutStatus(m.injury) && !m.phantom && ooBaseProj(m) > 0 && onOffEffect(star, m, ooBaseProj(m)));
+    effectCache.set(k, hit);
+    return hit;
+  };
+  teams.forEach((g) => {
+    g.players.forEach((p) => {
+      if (isOutStatus(p.injury)) {
+        const rotation = normalMinutes(p) >= 14 || ovMode(p) === "out" || hasEffect(p, g.players);
+        (rotation ? g.out : g.benchOut).push(p);
+      } else if (isQStatus(p.injury)) {
+        g.q.push(p);
+      }
+    });
+    g.out.sort((a, b) => normalMinutes(b) - normalMinutes(a));
+    g.q.sort((a, b) => normalMinutes(b) - normalMinutes(a));
+  });
+  return [...teams.values()].filter((g) => g.out.length).sort((a, b) => b.out.length - a.out.length || a.team.localeCompare(b.team));
+}
+function ooComboSplitInfo(mate, team, outs) {
+  const idx = ooLogIndex();
+  if (!idx || outs.length < 2) return null;
+  const dates = idx.teamDates.get(canonTeam(team));
+  const mine = ooPlayedMap(mate.name, team);
+  if (!dates || !mine) return null;
+  const maps = outs.map((o) => ooPlayedMap(o.name, team) || new Map());
+  let nAll = 0, nNone = 0;
+  dates.forEach((t) => {
+    if (!mine.has(t)) return;
+    const absent = maps.filter((m) => !m.has(t)).length;
+    if (absent === maps.length) nAll += 1;
+    else if (absent === 0) nNone += 1;
+  });
+  return { nAll, nNone };
+}
+function ooFmt(n) { return (Number(n) || 0).toFixed(1); }
+function ooPosSalary(p) {
+  const pos = p.pos && !OO_CAPTAIN.has(p.pos) ? p.pos : (p.positions || p.pos || "");
+  return esc(pos) + (p.salary ? " · $" + Number(p.salary).toLocaleString("en-US") : "");
+}
+function ooOutChipHtml(p) {
+  return '<span class="ooc-out">' + teamDotHtml(p.team) + nameBtn(p.name) + ' ' + (ovStatusByName(p.name, p.team) || injuryTag(p.injury)) + '</span>';
+}
+function ooIndividualHtml(team, stars) {
+  const names = new Set(stars.map((s) => s.name));
+  const pairs = onOffPairs(team, "both").filter((r) => names.has(r.star));
+  if (!pairs.length) return '<div class="note">No single-player with/without sample for these players yet.</div>';
+  const arrow = (a, b, d) => (a > 0 || b > 0) ? a.toFixed(d) + " → " + b.toFixed(d) : "—";
+  return '<div class="log-wrap"><table class="ooc-ind"><thead><tr><th>Out</th><th>Teammate</th><th title="Games he played with and without the absent player">GP with / without</th><th>Min</th><th>DK FP</th><th title="After shrinkage by sample size and the share already in his season average. Before the questionable weight.">If out Δ</th><th title="What his projection carries right now from this absence">Applied</th><th>Proj</th></tr></thead><tbody>' +
+    pairs.slice(0, 200).map((r) => {
+      const src = r.source === "stints" ? ' <span class="cs-sub" data-tip="Under two games without him. Uses the bench-stint rate, shrunk hard.">stints</span>' : "";
+      return '<tr><td>' + nameBtn(r.star) + ' ' + injuryTag(r.starStatus) + '</td><td>' + nameBtn(r.mate) + src + '</td><td>' + r.withGp + ' / ' + r.withoutGp + '</td><td>' + arrow(r.withMin, r.withoutMin, 0) + '</td><td>' + arrow(r.withFp, r.withoutFp, 1) + '</td><td>' + signedHtml(r.lift) + '</td><td>' + signedHtml(r.applied) + '</td><td>' + r.proj.toFixed(1) + '</td></tr>';
+    }).join("") + '</tbody></table></div>';
+}
+function ooTeamCardHtml(g, plans) {
+  const team = g.team;
+  const outNames = g.out.map((p) => p.name);
+  const multi = g.out.length >= 2;
+  const colors = teamColors(team);
+  const head = '<div class="ooc-head" style="--team:' + colors[0] + ';">' +
+    '<div class="ooc-title">' + teamDotHtml(team) + '<b>' + esc(team) + '</b><span class="ooc-sep">·</span><span class="ooc-outlbl">Out:</span> <span class="ooc-names">' + outNames.map(esc).join(", ") + '</span>' +
+    '<span class="ooc-count">' + g.out.length + ' out</span></div>' +
+    (g.q.length ? '<div class="ooc-q"><span class="ooc-qlbl">Questionable:</span> ' + g.q.map((p) => '<span class="ooc-qpill">' + nameBtn(p.name) + ' ' + injuryTag(p.injury) + '</span>').join(" ") + '</div>' : "") +
+    (g.benchOut.length ? '<div class="ooc-bench" data-tip="Listed out, but they average under 14 minutes and have no with/without sample, so they are left out of the combination, the same way the projection treats them.">Also listed out (bench): ' + g.benchOut.map((p) => esc(p.name)).join(", ") + '</div>' : "") +
+    '<div class="ooc-switches">' + g.out.concat(g.q).map(ooOutChipHtml).join("") + '</div>' +
+    '</div>';
+  const outKeys = new Set(g.out.map((p) => onOffKey(p.name, p.team)));
+  const mates = g.players.filter((m) => !isOutStatus(m.injury) && !m.phantom && ooBaseProj(m) > 0)
+    .sort((a, b) => ooBaseProj(b) - ooBaseProj(a));
+  const rowsHtml = [];
+  let hiddenBench = 0;
+  mates.forEach((m) => {
+    const key = onOffKey(m.name, m.team);
+    if (!plans.combo.get(key) && ooBaseProj(m) < 5) { hiddenBench += 1; return; }
+    const hit = plans.combo.get(key) || null;
+    const baseHit = plans.base.get(key) || null;
+    const parts = hit ? hit.parts : [];
+    const outParts = parts.filter((x) => x.w >= 0.999);
+    const qParts = parts.filter((x) => x.w < 0.999);
+    const base0 = ooBaseProj(m);
+    const combo = hit ? hit.combo : null;
+    let outFp = 0, outMin = 0;
+    if (combo) { outFp = combo.fp; outMin = combo.min; }
+    else outParts.forEach((x) => { outFp += x.fpW * x.damp; outMin += x.minW * x.damp; });
+    // Contributor chips: each OUT player's share. With a combo split, the single-player
+    // shares are scaled so they add up to the combo move.
+    let chips = [];
+    if (combo) {
+      const raw = outParts.map((x) => ({ star: x.star, v: x.fpW * x.damp }));
+      const sum = raw.reduce((s, x) => s + x.v, 0);
+      chips = Math.abs(sum) > 0.05 ? raw.map((x) => ({ star: x.star, v: x.v * combo.fp / sum })) : raw;
+      g.out.forEach((o) => { if (!chips.some((c) => c.star === o.name)) chips.push({ star: o.name, v: 0 }); });
+    } else {
+      chips = outParts.map((x) => ({ star: x.star, v: x.fpW * x.damp }));
+    }
+    const totalFp = hit ? hit.newBase - hit.base0 : 0;
+    const totalMin = hit ? hit.min : 0;
+    // Scale the pre-guard pieces so the OUT move and the chips line up with the final move.
+    const preTotal = combo ? combo.fp + qParts.reduce((s, x, j) => s + x.fpW / (1 + 0.45 * (j + 1)), 0) : parts.reduce((s, x) => s + x.fpW * x.damp, 0);
+    const scale = hit && Math.abs(preTotal) > 0.05 ? totalFp / preTotal : 1;
+    outFp *= scale;
+    chips = chips.map((c) => ({ star: c.star, v: c.v * scale }));
+    const qChips = qParts.map((x, j) => ({ star: x.star, v: x.fpW * (combo ? 1 / (1 + 0.45 * (j + 1)) : x.damp) * scale }));
+    const newProj = base0 + totalFp;
+    const applied = onOffEnabled() ? (m.onOffDelta || 0) : 0;
+    const split = multi ? ooComboSplitInfo(m, team, g.out) : null;
+    let badge;
+    if (combo) badge = '<span class="ooc-badge combo" data-tip="' + (combo.k === g.out.length ? "Games he played with all " + combo.k + " out together: " : "Games he played with the " + combo.k + " rotation OUT players out together: ") + combo.n + '. All of them playing: ' + combo.withN + '. Without ' + combo.withoutFp.toFixed(1) + ' FP vs with ' + combo.withFp.toFixed(1) + ' FP, shrunk by ' + combo.n + '/(' + combo.n + '+4).">Combo log · ' + combo.n + 'g</span>';
+    else if (!outParts.length && !qParts.length) {
+      const probe = ooComboSplitInfo(m, team, g.out);
+      const had = g.out.some((o) => onOffEffect(o, m, base0));
+      badge = had || (probe && probe.nAll >= 2) ? '<span class="ooc-badge none" data-tip="There is a split, but the combined move lands under the 0.3 FP / 0.5 min minimum, so his projection does not move.">No move</span>' : '<span class="ooc-badge none">No sample</span>';
+    }
+    else badge = '<span class="ooc-badge blend" data-tip="' + esc(multi ? "Under two games with all of them out together" + (split ? " (" + split.nAll + " so far)" : "") + ", so the single-player splits are combined with diminishing returns (each next absence counts less) and capped." : "Single-player with/without split, shrunk by sample size.") + '">' + (multi ? "Blended splits" : "Single split") + '</span>';
+    const chipHtml = chips.filter((c) => Math.abs(c.v) >= 0.05).sort((a, b) => Math.abs(b.v) - Math.abs(a.v))
+      .map((c) => '<span class="ooc-chip ' + (c.v > 0 ? "up" : "down") + '">' + signedNum(c.v) + ' from ' + esc(c.star) + '</span>').join("") +
+      qChips.filter((x) => Math.abs(x.v) >= 0.05).map((x) => '<span class="ooc-chip q" data-tip="Questionable teammate, weighted by his chance to sit.">' + signedNum(x.v) + ' from ' + esc(x.star) + ' (Q)</span>').join("");
+    const guardTip = hit ? hit.why : "";
+    const differs = baseHit && Math.abs((baseHit.fp || 0) - totalFp) >= 0.1;
+    rowsHtml.push('<tr>' +
+      '<td class="ooc-player">' + nameBtn(m.name) + '<span class="ooc-sub">' + ooPosSalary(m) + '</span></td>' +
+      '<td class="ooc-num">' + ooFmt(base0) + ' <span class="ooc-arrow">→</span> <b>' + ooFmt(newProj) + '</b></td>' +
+      '<td class="ooc-num" data-tip="' + esc(guardTip) + '">' + signedHtml(totalFp) + (qParts.length && Math.abs(totalFp - outFp) >= 0.05 ? ' <span class="cs-sub" data-tip="Move from the OUT players alone, before questionable teammates.">out ' + signedNum(outFp) + '</span>' : "") + (onOffEnabled() ? "" : ' <span class="cs-sub" data-tip="The Builder on/off checkbox is off, so this is not applied to projections.">not applied</span>') + '</td>' +
+      '<td class="ooc-num">' + (Math.abs(outMin) >= 0.5 ? signedHtml(outMin) : '<span style="color:var(--muted)">—</span>') + '</td>' +
+      '<td>' + badge + (differs ? ' <span class="cs-sub" data-tip="Single-player combination without the combo split: ' + signedNum(baseHit.fp) + ' FP.">blend ' + signedNum(baseHit.fp) + '</span>' : "") + '</td>' +
+      '<td class="ooc-chips">' + (chipHtml || '<span style="color:var(--muted)">—</span>') + '</td>' +
+      '</tr>');
+    void applied; void outKeys;
+  });
+  const table = rowsHtml.length
+    ? '<div class="log-wrap ooc-wrap"><table class="ooc-table"><thead><tr><th>Player</th><th>Base → Combined</th><th title="Combined change with every OUT player on this team off the court together">FP Δ</th><th>Min Δ</th><th>Method</th><th>Where it comes from</th></tr></thead><tbody>' + rowsHtml.join("") + '</tbody></table></div>'
+    : '<div class="note">No active teammate with a projection on this team.</div>';
+  const dkey = team;
+  const open = onOffOpenDrawers.has(dkey);
+  const drawer = multi
+    ? '<div class="ooc-drawer"><button type="button" class="ooc-dtoggle" data-oodrawer="' + esc(dkey) + '" aria-expanded="' + open + '"><span class="chev">' + (open ? "▾" : "▸") + '</span> Individual breakdowns (' + g.out.length + ')</button>' +
+      (open ? '<div class="ooc-dbody">' + ooIndividualHtml(team, g.out) + '</div>' : "") + '</div>'
+    : "";
+  return '<section class="ooc-card" data-team="' + esc(team) + '">' + head + table + drawer + '</section>';
+}
+function renderOnOffCombined() {
+  const host = document.getElementById("onoffCombined");
+  if (!host) return;
+  if (!logByName) ensureLogs().then(() => { const t = document.getElementById("tab-onoff"); if (logByName && logByName.size && t && t.style.display !== "none") renderOnOff(); });
+  const team = canonTeam(document.getElementById("onoffTeam")?.value || "");
+  const groups = ooTeamGroups(team);
+  if (!groups.length) {
+    host.innerHTML = '<div class="note">No out player on this filter right now. Set a player to OUT with the status what-if to test a combination.</div>';
+    return;
+  }
+  const plans = ooPlans();
+  host.innerHTML = groups.map((g) => ooTeamCardHtml(g, plans)).join("");
+  bindNames(host);
+  bindOverrides(host);
+  host.querySelectorAll("[data-oodrawer]").forEach((btn) => {
+    btn.onclick = () => {
+      const k = btn.dataset.oodrawer;
+      if (onOffOpenDrawers.has(k)) onOffOpenDrawers.delete(k); else onOffOpenDrawers.add(k);
+      renderOnOffCombined();
+    };
+  });
+}
+function ooApplyLayout() {
+  const combined = onOffLayout === "combined";
+  const host = document.getElementById("onoffCombined");
+  const wrap = document.getElementById("onoffTableWrap");
+  if (host) host.style.display = combined ? "" : "none";
+  if (wrap) wrap.style.display = combined ? "none" : "";
+  document.querySelectorAll("#onoffLayout [data-oolayout]").forEach((b) => {
+    const on = b.dataset.oolayout === onOffLayout;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", on);
+  });
+  const st = document.getElementById("onoffStatus")?.closest("label");
+  const vw = document.getElementById("onoffView")?.closest("label");
+  if (st) st.style.display = combined ? "none" : "";
+  if (vw) vw.style.display = combined ? "none" : "";
 }
 
 // Minutes confidence from the projected minutes range (10th to 90th percentile). With no

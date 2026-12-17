@@ -440,6 +440,73 @@ body.site-fd #fdCsvWrap { display:flex; }
   .site-switch { width:100%; }
 }
 
+
+.ov-seg { display:inline-flex; border:1px solid var(--border); border-radius:999px; overflow:hidden; vertical-align:middle; margin-left:0.25rem; background:var(--card2); }
+.ov-seg button { background:transparent; border:none; border-radius:0; padding:0.06rem 0.4rem; font-size:0.6rem; font-weight:800; letter-spacing:0.04em; color:var(--muted); line-height:1.45; }
+.ov-seg button + button { border-left:1px solid var(--border); }
+.ov-seg button:hover { color:var(--text); }
+.ov-seg button.on[data-ov="auto"] { background:#1f2a44; color:var(--text); }
+.ov-seg button.on[data-ov="active"] { background:#065f46; color:#a7f3d0; }
+.ov-seg button.on[data-ov="out"] { background:#7f1d1d; color:#fecaca; }
+.ov-seg.big button { padding:0.3rem 0.8rem; font-size:0.74rem; }
+.tag.wi { background:#4c1d95; color:#ddd6fe; }
+.ov-banner { display:none; align-items:center; gap:0.45rem; flex-wrap:wrap; background:rgba(124,58,237,0.14); border:1px solid rgba(167,139,250,0.45); color:#ddd6fe; border-radius:10px; padding:0.4rem 0.7rem; font-size:0.78rem; margin:0.35rem 0; }
+.ov-banner.show { display:flex; }
+.ov-banner button { padding:0.16rem 0.65rem; font-size:0.72rem; margin-left:auto; }
+.ov-chip { border-radius:999px; padding:0.04rem 0.45rem; font-size:0.7rem; font-weight:700; }
+.ov-chip.out { background:#7f1d1d; color:#fecaca; }
+.ov-chip.active { background:#065f46; color:#a7f3d0; }
+.ov-whatif { display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap; background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:0.5rem 0.7rem; margin:0 0 0.7rem; }
+.ov-whatif .lbl { font-size:0.64rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--aqua); font-weight:800; }
+.ov-whatif .sub { flex:1 1 200px; font-size:0.72rem; color:var(--muted); line-height:1.35; }
+.snap-verdict { display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap; border:1px solid var(--border); border-radius:12px; padding:0.65rem 0.8rem; margin:0 0 0.7rem; background:linear-gradient(90deg, rgba(71,198,200,0.12), rgba(16,22,40,0)); }
+.snap-verdict.core, .snap-verdict.strong { background:linear-gradient(90deg, rgba(0,210,170,0.16), rgba(16,22,40,0)); }
+.snap-verdict.lev { background:linear-gradient(90deg, rgba(124,58,237,0.16), rgba(16,22,40,0)); }
+.snap-verdict.thin { background:linear-gradient(90deg, rgba(251,191,36,0.13), rgba(16,22,40,0)); }
+.snap-verdict.fade { background:linear-gradient(90deg, rgba(239,68,68,0.16), rgba(16,22,40,0)); }
+.snap-verdict .take { flex:1 1 220px; font-size:0.86rem; line-height:1.42; }
+.snap-mode { font-size:0.6rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); font-weight:700; }
+.grade-pill { display:inline-block; font-weight:800; font-size:0.78rem; letter-spacing:0.02em; padding:0.28rem 0.75rem; border-radius:999px; white-space:nowrap; }
+.grade-pill.core { background:#3ee0b4; color:#06221c; }
+.grade-pill.strong { background:rgba(0,210,170,0.2); color:#5eead4; border:1px solid rgba(0,210,170,0.55); }
+.grade-pill.solid { background:#1e3a5f; color:#93c5fd; }
+.grade-pill.lev { background:#4c1d95; color:#ddd6fe; }
+.grade-pill.thin { background:#3d3420; color:#fde68a; }
+.grade-pill.fade { background:#7f1d1d; color:#fecaca; }
+.snap-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:0.4rem; margin:0 0 0.75rem; }
+.pj-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(104px,1fr)); gap:0.4rem; margin:0 0 0.8rem; }
+.snap-stat { background:#151c2e; border:1px solid #2a3350; border-radius:10px; padding:0.45rem 0.6rem; min-width:0; }
+.snap-stat .k { font-size:0.58rem; letter-spacing:0.07em; text-transform:uppercase; color:#8b93a7; font-weight:700; }
+.snap-stat .v { font-size:1.08rem; font-weight:800; line-height:1.25; }
+.snap-stat .s { font-size:0.66rem; color:var(--muted); line-height:1.3; }
+[data-theme="light"] .snap-stat { background:#f4fbfb; border-color:var(--border); }
+.snap-cols { display:grid; grid-template-columns:1fr 1fr; gap:0.55rem; margin-bottom:0.75rem; }
+@media (max-width:640px) { .snap-cols { grid-template-columns:1fr; } }
+.snap-card { background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:0.6rem 0.75rem; }
+.snap-card.good { border-top:3px solid var(--good); }
+.snap-card.risk { border-top:3px solid #f59e0b; }
+.snap-card h4 { margin:0 0 0.35rem; font-size:0.66rem; letter-spacing:0.08em; text-transform:uppercase; }
+.snap-card.good h4 { color:var(--good); }
+.snap-card.risk h4 { color:#fbbf24; }
+.snap-card ul { margin:0; padding-left:1rem; display:flex; flex-direction:column; gap:0.28rem; font-size:0.8rem; line-height:1.38; }
+.snap-imp-list { display:flex; flex-direction:column; margin-bottom:0.55rem; }
+.snap-imp { display:grid; grid-template-columns:minmax(0,1.6fr) 0.8fr 0.8fr 1fr; gap:0.4rem; align-items:center; font-size:0.8rem; padding:0.24rem 0.1rem; border-bottom:1px solid var(--border); }
+.pj-sec { font-size:0.64rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--aqua); font-weight:800; margin:0.2rem 0 0.35rem; }
+.pj-list { display:flex; flex-direction:column; background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:0.2rem 0.7rem; margin-bottom:0.55rem; }
+.pj-row { display:grid; grid-template-columns:minmax(118px,1.3fr) 2fr 50px 58px; gap:0.6rem; align-items:center; padding:0.42rem 0; border-bottom:1px solid rgba(42,51,80,0.6); font-size:0.8rem; }
+.pj-row:last-child { border-bottom:none; }
+.pj-l b { display:block; font-weight:700; }
+.pj-l small { display:block; color:var(--muted); font-size:0.63rem; line-height:1.2; }
+.pj-bar { height:8px; background:rgba(255,255,255,0.06); border-radius:999px; overflow:hidden; }
+.pj-bar i { display:block; height:100%; background:var(--aqua); border-radius:999px; }
+.pj-row.main .pj-bar i { background:var(--accent); }
+.pj-row.main .pj-v { color:var(--accent); }
+.pj-row.ref .pj-bar i { background:#64748b; }
+.pj-v { text-align:right; font-weight:800; }
+.pj-d { text-align:right; font-size:0.72rem; }
+.pj-range { position:relative; height:10px; background:linear-gradient(90deg, rgba(239,68,68,0.4), rgba(251,191,36,0.4), rgba(0,210,170,0.5)); border-radius:999px; margin:0.35rem 0.2rem 0.25rem; }
+.pj-range i { position:absolute; top:-3px; width:4px; height:16px; background:#fff; border-radius:2px; transform:translateX(-50%); box-shadow:0 0 0 2px rgba(11,16,32,0.7); }
+.pj-range-l { display:flex; justify-content:space-between; font-size:0.66rem; color:var(--muted); margin-bottom:0.65rem; }
 </style>
 </head>
 <body>
@@ -687,6 +754,7 @@ body.site-fd #fdCsvWrap { display:flex; }
         <div class="row" style="margin:0.15rem 0 0.4rem;">
           <label>Search<input type="text" id="search" placeholder="name or team" style="width:200px;"></label>
         </div>
+        <div class="ov-banner" data-ovbanner></div>
         <div class="corebar" id="coreBar"></div>
         <div class="pool-wrap"><table id="poolTable"><thead><tr>
           <th data-psort="name">Player</th><th data-psort="pos">Pos</th><th data-psort="salary" id="poolSalaryHead">DK salary</th><th data-psort="proj">Proj</th><th data-psort="min">Proj min</th><th data-psort="value">Value</th><th data-psort="ou">O/U</th><th data-psort="spread">Spr</th><th data-psort="own">Own est</th><th>Min %</th><th>Max %</th>
@@ -891,6 +959,7 @@ body.site-fd #fdCsvWrap { display:flex; }
         </select>
       </label>
     </div>
+    <div class="ov-banner" data-ovbanner></div>
     <div id="onoffStatusNote" class="note" style="margin-bottom:0.45rem;"></div>
     <div class="log-wrap"><table id="onoffTable"></table></div>
   </div></div></div>
@@ -3193,6 +3262,7 @@ function onOffLists() {
 }
 function applyOnOff(lists) {
   const targets = lists || onOffLists();
+  applyStatusOverrides(targets);
   const touched = new Set();
   targets.forEach((l) => l.forEach((p) => { if (p.projTouched) touched.add(p.name); }));
   targets.forEach((l) => l.forEach((p) => { if (!touched.has(p.name)) ooRestore(p); }));
@@ -3211,6 +3281,401 @@ function applyOnOff(lists) {
   }));
   if (pool.length) modelOwnership(pool);
   return plan;
+}
+
+// ---- Status what-if: Auto / Active / Out ----
+// A manual status override for testing a late call. Out counts him fully absent in on/off
+// and fades him from builds. Active counts him as playing (no absence weight on teammates)
+// and, when the feed zeroed him, restores a full projection from STAT-API, the game log,
+// or the sheet. Keyed by name and team so every site and slate copy follows it.
+const statusOverrides = new Map();
+const MIN_CONF_LABEL = { "min-blue": "Rising", "min-green": "Secure", "min-yellow": "Some risk", "min-red": "Volatile" };
+function ovKey(p) { return onOffKey(p.name, p.team); }
+function ovMode(p) { return (p && statusOverrides.get(ovKey(p))) || "auto"; }
+function ovFeedStatus(p) {
+  if (!p) return "";
+  return p._ovState ? (p._ovInjury || "") : (p.injury || "");
+}
+function ovCaptainMult(p) { return p.pos === "CPT" || p.pos === "MVP" ? 1.5 : 1; }
+function ovEstimate(p) {
+  const mins = normalMinutes(p);
+  let fp = Number(statApiValue(p, "fantasy_pts")) || 0;
+  let src = "STAT-API";
+  if (!(fp > 0) && logByName) {
+    const games = (logsFor(p.name) || []).filter((g) => g.min > 0).slice(0, 10);
+    if (games.length >= 2) { fp = games.reduce((s, g) => s + g.fpts, 0) / games.length; src = "game log, last " + games.length; }
+  }
+  if (!(fp > 0) && (p.feedProj || 0) > 0) { fp = p.feedProj; src = "feed"; }
+  if (!(fp > 0) && (p.avgProj || 0) > 0) { fp = p.avgProj; src = "sheet average"; }
+  return { fp: fp, mins: mins, src: src };
+}
+function ovUndo(p) {
+  if (!p._ovState) return;
+  p.injury = p._ovInjury || "";
+  if (p._ovSaved && !p.projTouched) {
+    p.baseProj = p._ovSaved.baseProj;
+    p.proj = p._ovSaved.proj;
+    p.minutes = p._ovSaved.minutes;
+    p.phantom = p._ovSaved.phantom;
+    p.ppm = p.minutes > 0 ? p.proj / p.minutes : 0;
+  }
+  if (p._ovExpSet && p.exp === p._ovExpSet && p._ovExp) Object.assign(p, p._ovExp);
+  p._ovState = "";
+  p._ovInjury = "";
+  p._ovSaved = null;
+  p._ovExp = null;
+  p._ovExpSet = "";
+  p._ovRestored = "";
+}
+function ovApplyRow(p, mode) {
+  p._ovInjury = p.injury || "";
+  p._ovState = mode;
+  p._ovExp = { exp: p.exp, use: p.use, weight: p.weight, minExp: p.minExp, maxExp: p.maxExp, tagOverride: p.tagOverride };
+  p._ovExpSet = "";
+  if (mode === "out") {
+    p.injury = "OUT";
+    if (p.exp !== "fade") { applyExp(p, "fade", true); p._ovExpSet = "fade"; }
+    return;
+  }
+  p.injury = "";
+  if (p.exp === "fade" && isOutStatus(p._ovInjury)) { applyExp(p, "play", true); p._ovExpSet = "play"; }
+  if (!((p.baseProj || 0) > 0) && !p.projTouched) {
+    const est = ovEstimate(p);
+    if (est.fp > 0) {
+      p._ovSaved = { baseProj: p.baseProj || 0, proj: p.proj || 0, minutes: p.minutes || 0, phantom: !!p.phantom };
+      p.baseProj = est.fp;
+      p.proj = est.fp * ovCaptainMult(p);
+      if (est.mins > 0) p.minutes = Math.round(est.mins * 10) / 10;
+      p.phantom = false;
+      p.ppm = p.minutes > 0 ? p.proj / p.minutes : 0;
+      p._ovRestored = est.src;
+    }
+  }
+}
+// Brings every row in line with the override map. Rows that change are taken back to
+// their on/off baseline first; applyOnOff plans again right after.
+function applyStatusOverrides(lists) {
+  const targets = lists || onOffLists();
+  targets.forEach((l) => l.forEach((p) => {
+    if (!p || !p.name) return;
+    const want = statusOverrides.get(ovKey(p)) || "";
+    if ((p._ovState || "") === want) return;
+    if (!p.projTouched) ooRestore(p);
+    ovUndo(p);
+    if (want) ovApplyRow(p, want);
+  }));
+}
+function setStatusOverride(name, team, mode) {
+  const key = onOffKey(name, team);
+  const prev = statusOverrides.get(key) || "auto";
+  if (mode === "active" || mode === "out") statusOverrides.set(key, mode);
+  else statusOverrides.delete(key);
+  const next = statusOverrides.get(key) || "auto";
+  ovRefresh();
+  if (prev !== next) {
+    flash(next === "out" ? name + " set to Out (what-if). Teammates carry his full absence and he is out of builds."
+      : next === "active" ? name + " set to Active (what-if). No absence move on teammates."
+        : name + " is back on the feed status.");
+  }
+}
+function resetStatusOverrides() {
+  const n = statusOverrides.size;
+  statusOverrides.clear();
+  ovRefresh();
+  if (n) flash("Status what-ifs cleared. Back to the feed.");
+}
+function ovRefresh() {
+  applyOnOff();
+  refreshBoards();
+  renderOverrideBanner();
+  const onoffTab = document.getElementById("tab-onoff");
+  if (onoffTab && onoffTab.style.display !== "none") renderOnOff();
+  const drawer = document.getElementById("playerDrawer");
+  const title = document.getElementById("drawerTitle");
+  const name = title ? title.textContent : "";
+  if (drawer && drawer.classList.contains("open") && name && primaryRow(name)) renderPlayerCard(primaryRow(name));
+}
+function ovTagHtml(p) {
+  const mode = ovMode(p);
+  if (mode === "auto") return injuryTag(p.injury);
+  const feed = ovFeedStatus(p) || "active";
+  return '<span class="tag wi" data-tip="What-if override. Feed status: ' + esc(feed) + '.">' + (mode === "out" ? "OUT·WI" : "IN·WI") + '</span>';
+}
+function ovSegHtml(p, big) {
+  const m = ovMode(p);
+  const feed = ovFeedStatus(p);
+  const b = (k, label, tip) => '<button type="button" data-ov="' + k + '" class="' + (m === k ? "on" : "") + '" title="' + esc(tip) + '" aria-pressed="' + (m === k) + '">' + label + '</button>';
+  return '<span class="ov-seg' + (big ? " big" : "") + '" data-ovname="' + esc(p.name) + '" data-ovteam="' + esc(p.team) + '" role="group" aria-label="Status what-if">' +
+    b("auto", big ? "Auto" : "A", "Auto: use the feed status" + (feed ? " (" + feed + ")" : " (active)")) +
+    b("active", big ? "Active" : "IN", "Active: force playing. 0% out weight on teammates.") +
+    b("out", big ? "Out" : "OUT", "Out: force out. 100% on/off move on teammates, removed from builds.") + '</span>';
+}
+// Pool name cell: questionable, doubtful, out, or overridden players get the one-click control.
+function poolStatusHtml(p) {
+  const feed = ovFeedStatus(p);
+  if (ovMode(p) === "auto" && !isQStatus(feed) && !isOutStatus(feed)) return injuryTag(p.injury);
+  return ovTagHtml(p) + ovSegHtml(p, false);
+}
+function ovStatusByName(name, team) {
+  const row = allRows.find((p) => p.name === name && (!team || canonTeam(p.team) === canonTeam(team)));
+  return row ? ovTagHtml(row) + ovSegHtml(row, false) : "";
+}
+function bindOverrides(root) {
+  if (!root) return;
+  root.querySelectorAll(".ov-seg").forEach((seg) => {
+    seg.querySelectorAll("[data-ov]").forEach((btn) => {
+      btn.onclick = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setStatusOverride(seg.dataset.ovname, seg.dataset.ovteam, btn.dataset.ov);
+      };
+    });
+  });
+  root.querySelectorAll("[data-ovreset]").forEach((btn) => {
+    btn.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      resetStatusOverrides();
+    };
+  });
+}
+function renderOverrideBanner() {
+  const list = [...statusOverrides.entries()];
+  document.querySelectorAll("[data-ovbanner]").forEach((el) => {
+    if (!list.length) {
+      el.classList.remove("show");
+      el.innerHTML = "";
+      return;
+    }
+    const names = list.map(([key, mode]) => {
+      const row = allRows.find((p) => ovKey(p) === key);
+      const nm = row ? row.name : key.split("|")[0];
+      return '<span class="ov-chip ' + mode + '">' + esc(nm) + ' · ' + (mode === "out" ? "Out" : "Active") + '</span>';
+    }).join(" ");
+    el.innerHTML = '<b>' + list.length + ' status override' + (list.length === 1 ? "" : "s") + ' active</b> ' + names + ' <button type="button" class="secondary" data-ovreset>Reset</button>';
+    el.classList.add("show");
+    bindOverrides(el);
+  });
+}
+// Teammates this player moves right now (his share of each teammate's on/off move).
+function ovTeammateShift(p) {
+  const out = [];
+  const team = canonTeam(p.team);
+  lastOnOffPlan.forEach((hit) => {
+    if (hit.team !== team) return;
+    const part = hit.parts.find((x) => samePlayer(x.star, p.name));
+    if (!part) return;
+    out.push({ name: hit.name, fp: part.fpW * part.damp, min: part.minW * part.damp, base0: hit.base0, newBase: hit.newBase });
+  });
+  return out.sort((a, b) => Math.abs(b.fp) - Math.abs(a.fp));
+}
+function ovImpactRows(p) {
+  const live = ovTeammateShift(p);
+  if (live.length) return { live: true, rows: live };
+  if (normalMinutes(p) < 14) return { live: false, rows: [], short: true };
+  const team = canonTeam(p.team);
+  const rows = [];
+  const seen = new Set();
+  pool.forEach((m) => {
+    if (pricedCopy(m) || m.phantom || seen.has(m.name) || samePlayer(m.name, p.name) || canonTeam(m.team) !== team || isOutStatus(m.injury)) return;
+    seen.add(m.name);
+    const base0 = ooBaseProj(m);
+    if (!(base0 > 0)) return;
+    const eff = onOffEffect(p, m, base0);
+    if (eff && (Math.abs(eff.fp) >= 0.3 || Math.abs(eff.min || 0) >= 0.5)) rows.push({ name: m.name, fp: eff.fp, min: eff.min || 0 });
+  });
+  return { live: false, rows: rows.sort((a, b) => Math.abs(b.fp) - Math.abs(a.fp)) };
+}
+function ovImpactHtml(p, limit) {
+  const pack = ovImpactRows(p);
+  const mode = ovMode(p);
+  const title = pack.live
+    ? (mode === "out" ? "Teammates moving with him forced out" : "Teammates moving from his absence")
+    : "If he sits (full weight, not applied)";
+  if (!pack.rows.length) {
+    return '<div class="lu-label">' + title + '</div><p class="note">' + (pack.short ? "His normal minutes are under 14, so his absence does not move teammates." : "No with/without sample moves a teammate for him.") + '</p>';
+  }
+  const rows = pack.rows.slice(0, limit).map((h) => '<div class="snap-imp"><span>' + nameBtn(h.name) + '</span><span>' + signedHtml(h.fp) + ' FP</span><span>' + (Math.abs(h.min || 0) >= 0.5 ? signedHtml(h.min, 1) + ' min' : '<span class="cs-sub">0 min</span>') + '</span><span class="cs-sub">' + (pack.live ? h.base0.toFixed(1) + ' → ' + h.newBase.toFixed(1) : "") + '</span></div>').join("");
+  const hint = pack.live ? "" : '<p class="note" style="margin:0.2rem 0 0;">Flip the what-if to Out to apply this to the pool.</p>';
+  return '<div class="lu-label">' + title + '</div><div class="snap-imp-list">' + rows + '</div>' + hint;
+}
+function whatIfHtml(p) {
+  const mode = ovMode(p);
+  const feed = ovFeedStatus(p);
+  const pp = Number(statApiValue(p, "play_probability")) || 0;
+  let sub;
+  if (mode === "out") sub = "Forced out. Teammates carry 100% of his with/without move and he is out of builds.";
+  else if (mode === "active") sub = "Forced active. No absence move on teammates." + (p._ovRestored ? " Projection restored from " + p._ovRestored + "." : "");
+  else sub = "Feed: " + (feed || "Active") + (pp > 0 && pp < 1 ? " · " + Math.round(pp * 100) + "% to play" : "") + ".";
+  const shift = ovTeammateShift(p);
+  if (shift.length) sub += " Moving " + shift.length + " teammate" + (shift.length === 1 ? "" : "s") + ": " + shift.slice(0, 3).map((h) => h.name + " " + signedNum(h.fp)).join(", ") + ".";
+  return '<div class="ov-whatif"><span class="lbl">Status what-if</span>' + ovSegHtml(p, true) + '<span class="sub">' + esc(sub) + '</span></div>';
+}
+
+// ---- Player snapshot (Overview tab) ----
+function slateMedians() {
+  const seen = new Set();
+  const rows = pool.filter((x) => {
+    if (pricedCopy(x) || x.phantom || !(x.proj > 0) || !(x.salary > 0) || isOutStatus(x.injury) || seen.has(x.name)) return false;
+    seen.add(x.name);
+    return true;
+  });
+  const vals = rows.map(valueOf).sort((a, b) => a - b);
+  const projs = rows.map((x) => x.proj).sort((a, b) => a - b);
+  const mid = (a) => a.length ? (a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2) : 0;
+  return { val: mid(vals), proj: mid(projs), projs: projs, n: rows.length };
+}
+function playSnapshot(p) {
+  const med = slateMedians();
+  const proj = p.proj || 0;
+  const val = valueOf(p);
+  const r = med.val > 0 ? val / med.val : 1;
+  const mins = shownMinutes(p).proj || 0;
+  const confCls = minConfidenceClass(p);
+  const conf = MIN_CONF_LABEL[confCls] || "";
+  const sa = statApiRecord(p);
+  const ceil = Number(sa.ceiling) || 0;
+  const floor = Number(sa.floor) || 0;
+  const p10 = Number(sa.minutes_p10) || 0;
+  const p90 = Number(sa.minutes_p90) || 0;
+  const own = p.own || 0;
+  const ownTag = p.ownSource === "feed" ? "feed" : p.ownSource === "manual" ? "manual" : "est";
+  const base = ooBaseProj(p) || p.baseProj || 0;
+  const dvpAdj = p.dvpAdj || 0;
+  const dvpEdge = dvpAdj > 0 && base > 0 && dvpAdj > base * 0.5 && dvpAdj < base * 1.6 ? dvpAdj - base : 0;
+  const rank = parseInt(String(p.dvpRank || "").replace(/[^\d]/g, ""), 10) || 0;
+  const streak = logByName ? streakOf(p.name) : null;
+  const pp = Number(statApiValue(p, "play_probability")) || 0;
+  const mode = ovMode(p);
+  const out = isOutStatus(p.injury);
+  const q = isQStatus(p.injury);
+  const cash = contestMode === "cash";
+  const pct = med.projs.length ? med.projs.filter((x) => x < proj).length / med.projs.length : 0;
+  const ceilX = proj > 0 && ceil > 0 ? ceil / proj : 0;
+  const vsMed = Math.round((r - 1) * 100);
+  const vsTxt = (vsMed >= 0 ? "+" : "") + vsMed + "% vs the slate median " + med.val.toFixed(2) + "x";
+  let grade;
+  let cls;
+  let take;
+  if (mode === "out") { grade = "Fade"; cls = "fade"; take = "What-if Out: he is out of builds and his minutes go to teammates."; }
+  else if (out) { grade = "Fade"; cls = "fade"; take = "Ruled " + (p.injury || "out").toLowerCase() + " in the feed. Flip the what-if to Active to test a return."; }
+  else if (proj <= 0) { grade = "Fade"; cls = "fade"; take = "No trusted projection on this slate yet."; }
+  else if (pct >= 0.88 && r >= 1.02 && mins >= 28) { grade = "Core"; cls = "core"; take = "Top-" + Math.max(1, Math.round((1 - pct) * 100)) + "% projection with " + Math.round(mins) + " minutes and " + val.toFixed(2) + "x value. Build around him."; }
+  else if (r >= 1.18 && mins >= 22) { grade = "Strong Play"; cls = "strong"; take = "Clear value edge: " + val.toFixed(2) + "x, " + vsTxt + "."; }
+  else if (!cash && own > 0 && own <= 9 && mins >= 20 && (ceilX >= 1.4 || r >= 1)) { grade = "Leverage Pivot"; cls = "lev"; take = "Only " + Math.round(own) + "% owned" + (ceil > 0 ? " with a " + ceil.toFixed(1) + " ceiling" : "") + ". A tournament pivot off the chalk."; }
+  else if (r >= 1) { grade = "Solid Value"; cls = "solid"; take = "Pays off his salary at about slate rate (" + val.toFixed(2) + "x). Good filler, not a must."; }
+  else if (r >= 0.85 && mins >= 18) { grade = "Thin"; cls = "thin"; take = "Below-median value (" + val.toFixed(2) + "x vs " + med.val.toFixed(2) + "x). Needs a reason: a stack, a ceiling spot, or late news."; }
+  else { grade = "Fade"; cls = "fade"; take = "Value " + val.toFixed(2) + "x trails the slate median " + med.val.toFixed(2) + "x" + (mins > 0 && mins < 18 ? " on thin minutes" : "") + "."; }
+  if (q && mode === "auto" && cls !== "fade") take += " Questionable" + (pp > 0 && pp < 1 ? ", " + Math.round(pp * 100) + "% to play" : "") + ". Flip the what-if to see both sides.";
+  if (mode === "active" && cls !== "fade") take += " (What-if Active.)";
+  const drivers = (p.onOffParts || []).slice(0, 3).map((x) => x.star + " " + x.label).join(", ");
+  const why = [];
+  const risk = [];
+  if (proj > 0 && r >= 1.08) why.push("Value " + val.toFixed(2) + "x, " + vsTxt + ".");
+  if (mins >= 28 && (confCls === "min-green" || confCls === "min-blue")) why.push("Secure role: " + Math.round(mins) + " projected minutes (" + conf.toLowerCase() + ").");
+  else if (mins >= 30) why.push("Big minutes: " + Math.round(mins) + " projected.");
+  if (p.starter === "Yes") why.push("Projected starter.");
+  if (ceilX >= 1.35) why.push("Ceiling " + ceil.toFixed(1) + " is " + ceilX.toFixed(2) + "x his projection" + (cash ? "." : ": real tournament upside."));
+  const gone = mode === "out" || out || proj <= 0;
+  if (gone) why.length = 0;
+  if (!gone && (dvpEdge >= 1.5 || (rank > 0 && rank <= 8))) why.push("Good matchup: DVP Adj " + (dvpAdj ? dvpAdj.toFixed(1) : "—") + (dvpEdge ? " (" + signedNum(dvpEdge) + " vs base)" : "") + (rank ? ", rank #" + rank : "") + ".");
+  if (!gone && !cash && own > 0 && own <= 10 && r >= 0.95 && proj > 0) why.push("Leverage: " + Math.round(own) + "% owned (" + ownTag + ") at a fair price.");
+  if (cash && own >= 25 && r >= 1) why.push("Cash chalk: " + Math.round(own) + "% owned (" + ownTag + "). Fading him in cash is the risk.");
+  if (!gone && streak && streak.label === "Hot") why.push("Hot: last 3 games " + streak.l3.toFixed(1) + " DK vs " + streak.avg.toFixed(1) + " season.");
+  if ((p.onOffDelta || 0) >= 0.5) why.push("On/off bump " + signedNum(p.onOffDelta) + " FP" + (drivers ? " from " + drivers : "") + ".");
+  if (gone) why.push(mode === "out" ? "Forced out for this what-if. Flip to Auto or Active to see his play case." : "Flip the what-if to Active to see his play case with a restored projection.");
+  if (mode === "active") why.push("What-if Active: counted as playing, no absence weight." + (p._ovRestored ? " Projection from " + p._ovRestored + "." : ""));
+  if (mode === "out") risk.push("What-if Out: removed from builds.");
+  else if (out) risk.push("Ruled " + (p.injury || "out") + " in the feed.");
+  else if (q) risk.push("Questionable" + (pp > 0 && pp < 1 ? ", " + Math.round(pp * 100) + "% to play" : "") + ". The call could flip late.");
+  if (proj > 0 && r < 0.95) risk.push("Value " + val.toFixed(2) + "x is below the slate median " + med.val.toFixed(2) + "x.");
+  if (mins > 0 && mins < 20) risk.push("Thin minutes: " + Math.round(mins) + " projected.");
+  if (confCls === "min-red" || confCls === "min-yellow") risk.push("Minutes " + conf.toLowerCase() + (p10 > 0 || p90 > 0 ? ": " + Math.round(p10) + "–" + Math.round(p90) + " range" : "") + ".");
+  if (dvpEdge <= -1.5 || rank >= 23) risk.push("Tough matchup: DVP Adj " + (dvpAdj ? dvpAdj.toFixed(1) : "—") + (dvpEdge ? " (" + signedNum(dvpEdge) + " vs base)" : "") + (rank ? ", rank #" + rank : "") + ".");
+  if (!cash && own >= 25) risk.push("Chalky for tournaments: " + Math.round(own) + "% owned (" + ownTag + "). You have to beat the field elsewhere.");
+  if (cash && floor > 0 && proj > 0 && floor < proj * 0.5) risk.push("Low floor for cash: " + floor.toFixed(1) + ".");
+  if (streak && streak.label === "Cold") risk.push("Cold: last 3 games " + streak.l3.toFixed(1) + " DK vs " + streak.avg.toFixed(1) + " season.");
+  if ((p.onOffDelta || 0) <= -0.5) risk.push("On/off drag " + signedNum(p.onOffDelta) + " FP" + (drivers ? " from " + drivers : "") + ".");
+  const spr = Number(p.spread) || 0;
+  if (Math.abs(spr) >= 11) risk.push("Blowout risk: spread " + (spr > 0 ? "+" : "") + spr + ".");
+  return { grade, cls, take, why, risk, med, proj, val, r, mins, conf, confCls, ceil, floor, p10, p90, own, ownTag, dvpAdj, dvpEdge, rank, cash };
+}
+function snapStat(k, v, sub, cls) {
+  return '<div class="snap-stat"><div class="k">' + k + '</div><div class="v ' + (cls || "") + '">' + v + '</div><div class="s">' + (sub || "") + '</div></div>';
+}
+function overviewPane(p, mates) {
+  const s = playSnapshot(p);
+  const vsMed = Math.round((s.r - 1) * 100);
+  const strip = [
+    snapStat("Proj", s.proj > 0 ? s.proj.toFixed(1) : "—", Math.abs(p.onOffDelta || 0) >= 0.05 ? "on/off " + signedHtml(p.onOffDelta) : "median " + s.med.proj.toFixed(1)),
+    snapStat("Value", s.val > 0 ? s.val.toFixed(2) + "x" : "—", s.val > 0 ? signedHtml(vsMed, 0) + "% vs median" : ""),
+    snapStat("Minutes", s.mins > 0 ? Math.round(s.mins) : "—", s.conf ? '<span class="' + s.confCls + '">' + s.conf + '</span>' : ""),
+    snapStat(s.ownTag === "feed" ? "Own" : "Own est", Math.round(s.own) + "%", esc(s.ownTag) + " · " + (s.cash ? "Cash" : "GPP")),
+    snapStat("Ceil / Floor", s.ceil > 0 ? s.ceil.toFixed(1) : "—", "floor " + (s.floor > 0 ? s.floor.toFixed(1) : "—")),
+    snapStat("DVP Adj", s.dvpAdj > 0 ? s.dvpAdj.toFixed(1) : "—", (s.rank ? "#" + s.rank + " " : "") + (s.dvpEdge ? signedHtml(s.dvpEdge) + " vs base" : "")),
+  ].join("");
+  const list = (arr, empty) => arr.length ? '<ul>' + arr.map((t) => '<li>' + esc(t) + '</li>').join("") + '</ul>' : '<p class="note" style="margin:0;">' + empty + '</p>';
+  const mateRows = mates.map((m) => '<div class="lu-row"><span class="lu-pos">' + esc(posToken(m)) + '</span><span>' + nameBtn(m.name) + ' ' + ovTagHtml(m) + '</span><span class="lu-min">' + (m.minutes > 0 ? m.minutes.toFixed(0) + " min" : "") + '</span><span class="lu-min">' + m.proj.toFixed(1) + '</span></div>').join("") || '<div class="lu-empty">No other projected teammate.</div>';
+  return '<div class="snap-verdict ' + s.cls + '"><span class="grade-pill ' + s.cls + '">' + s.grade + '</span><div class="take">' + esc(s.take) + '</div><span class="snap-mode">' + (s.cash ? "Cash view" : "GPP view") + '</span></div>' +
+    '<div class="snap-grid">' + strip + '</div>' +
+    '<div class="snap-cols"><div class="snap-card good"><h4>Why to play</h4>' + list(s.why, "Nothing stands out.") + '</div>' +
+    '<div class="snap-card risk"><h4>Risks / watch-outs</h4>' + list(s.risk, "No red flags in the numbers.") + '</div></div>' +
+    ovImpactHtml(p, 5) +
+    '<div class="lu-label">Teammates</div>' + mateRows +
+    '<p class="note">Grades compare his value to the median of this slate and read minutes, ceiling, DVP Adj, ownership for the contest type, the recent log, and on/off. Value is points per $1k.</p>';
+}
+
+// ---- Projection tab ----
+function projPane(p) {
+  const onoff = onOffProjection(p);
+  const before = (p._ooMult || 1) !== 1 ? ooBaseProj(p) : 0;
+  const used = p.baseProj || p.proj || 0;
+  const saFp = Number(statApiValue(p, "fantasy_pts")) || 0;
+  const sources = [
+    { label: "Projection", v: used, note: "What the optimizer uses", cls: "main" },
+    { label: "Before on/off", v: before, note: "Without the teammate-absence move", cls: "ref", skip: true },
+    { label: "Average", v: p.avgProj || 0, note: "His rate times minutes" },
+    { label: "DVP Adj", v: p.dvpAdj || 0, note: "Adjusted for what this defense allows" },
+    { label: "Total", v: p.totalProj || 0, note: "Sheet total projection" },
+    { label: "Vs opp", v: onoff.vsOpp || 0, note: "His rate vs this opponent, times minutes" },
+    { label: "STAT-API", v: saFp, note: "Feed fantasy points, reference only", cls: "ref", skip: true },
+  ].filter((x) => x.v > 0);
+  if (!sources.length) return '<p class="note">No projection sources for this player yet.</p>';
+  const blendSet = sources.filter((x) => !x.skip);
+  const blend = blendSet.reduce((s, x) => s + x.v, 0) / Math.max(1, blendSet.length);
+  const max = Math.max(...sources.map((x) => x.v), 1);
+  const mins = shownMinutes(p).proj || 0;
+  const confCls = minConfidenceClass(p);
+  const sa = statApiRecord(p);
+  const ceil = Number(sa.ceiling) || 0;
+  const floor = Number(sa.floor) || 0;
+  const p10 = Number(sa.minutes_p10) || 0;
+  const p90 = Number(sa.minutes_p90) || 0;
+  const base = ooBaseProj(p) || used;
+  const rank = parseInt(String(p.dvpRank || "").replace(/[^\d]/g, ""), 10) || 0;
+  const delta = p.onOffDelta || 0;
+  const kpis = [
+    snapStat("Projection", used > 0 ? used.toFixed(1) : "—", Math.abs(delta) >= 0.05 ? "on/off " + signedHtml(delta) : "no on/off move"),
+    snapStat("Blend", blend.toFixed(1), signedHtml(blend - used) + " vs proj"),
+    snapStat("Minutes", mins > 0 ? mins.toFixed(0) : "—", '<span class="' + confCls + '">' + (MIN_CONF_LABEL[confCls] || "") + '</span>' + (p10 > 0 || p90 > 0 ? " · " + Math.round(p10) + "–" + Math.round(p90) : "")),
+    snapStat("Floor / Ceil", (floor > 0 ? floor.toFixed(1) : "—") + " / " + (ceil > 0 ? ceil.toFixed(1) : "—"), ceil > 0 ? "STAT-API range" : "no feed range"),
+    snapStat("DVP Adj", p.dvpAdj > 0 ? p.dvpAdj.toFixed(1) : "—", (rank ? "#" + rank + " " : "") + (p.dvpAdj > 0 ? signedHtml(p.dvpAdj - base) + " vs base" : "")),
+  ].join("");
+  const rows = sources.map((x) => {
+    const pct = Math.max(4, Math.round((x.v / max) * 100));
+    const d = x.v - used;
+    return '<div class="pj-row ' + (x.cls || "") + '"><span class="pj-l"><b>' + x.label + '</b><small>' + x.note + '</small></span><span class="pj-bar"><i style="width:' + pct + '%"></i></span><span class="pj-v">' + x.v.toFixed(1) + '</span><span class="pj-d">' + (x.cls === "main" ? '<span class="cs-sub">used</span>' : signedHtml(d)) + '</span></div>';
+  }).join("");
+  let range = "";
+  if (ceil > 0 && ceil > floor) {
+    const at = Math.max(0, Math.min(100, ((used - floor) / (ceil - floor)) * 100));
+    range = '<div class="pj-sec">Outcome range</div><div class="pj-range"><i style="left:' + at.toFixed(1) + '%"></i></div><div class="pj-range-l"><span>Floor ' + floor.toFixed(1) + '</span><span>Proj ' + used.toFixed(1) + '</span><span>Ceiling ' + ceil.toFixed(1) + '</span></div>';
+  }
+  const ooLine = Math.abs(delta) >= 0.05 ? '<p class="note">On/off moved this projection ' + signedHtml(delta) + ' FP. ' + esc(p.onOffWhy || "") + '</p>' : "";
+  return '<div class="pj-kpis">' + kpis + '</div>' +
+    '<div class="pj-sec">Sources</div><div class="pj-list">' + rows + '</div>' +
+    '<p class="note" style="margin-top:0;">Blend is the equal average of the sources without a gray bar (' + blendSet.map((x) => x.label).join(", ") + '). Δ is each source against the projection the optimizer uses.</p>' +
+    range + ooLine;
 }
 // Rows for the On/Off tab and Game Preview: one per (absent player, teammate).
 // lift is the full effect if he sits; applied is what the projection carries now.
@@ -3232,9 +3697,9 @@ function onOffPairs(teamFilter, mode) {
     if (slateOnly && !slateTeams.has(team)) return;
     const out = isOutStatus(star.injury);
     const q = isQStatus(star.injury);
-    if (statusMode === "out" && !out) return;
-    if (statusMode === "q" && !q) return;
-    if (statusMode === "both" && !out && !q) return;
+    if (statusMode === "out" && !out && !star._ovState) return;
+    if (statusMode === "q" && !q && !star._ovState) return;
+    if (statusMode === "both" && !out && !q && !star._ovState) return;
     const absence = onOffAbsence(star);
     rows.forEach((mate) => {
       if (mate === star || canonTeam(mate.team) !== team || isOutStatus(mate.injury) || mate.phantom) return;
@@ -3336,7 +3801,7 @@ function renderOnOff() {
     pairs.forEach((r) => {
       if (seen.has(r.star)) return;
       seen.add(r.star);
-      bits.push(esc(r.star) + " " + injuryTag(r.starStatus));
+      bits.push(esc(r.star) + " " + (ovStatusByName(r.star, r.team) || injuryTag(r.starStatus)));
     });
     const off = onOffEnabled() ? "" : " The Builder checkbox is off, so nothing is applied to projections right now.";
     if (!bits.length) {
@@ -3349,6 +3814,8 @@ function renderOnOff() {
       note.innerHTML = "Driving this view: " + bits.join(" · ") + "." + off;
     }
   }
+  if (note) bindOverrides(note);
+  renderOverrideBanner();
   const table = document.getElementById("onoffTable");
   if (!table) return;
   if (!pairs.length) {
@@ -3397,34 +3864,6 @@ function getPlayProb(p) {
   return statApiValue(p, "play_probability");
 }
 
-function projPane(p) {
-  const onoff = onOffProjection(p);
-  const before = (p._ooMult || 1) !== 1 ? ooBaseProj(p) : 0;
-  const sources = [
-    ["Projection", p.baseProj || p.proj || 0],
-    ["Before on/off", before],
-    ["Average", p.avgProj || 0],
-    ["DVP", p.dvpProj || 0],
-    ["DVP Adj", p.dvpAdj || 0],
-    ["Total", p.totalProj || 0],
-    ["Vs opp", onoff.vsOpp || 0],
-  ].filter(([, v]) => v > 0);
-  if (!sources.length) return '<p class="note">No projection sources for this player yet.</p>';
-  const max = Math.max(...sources.map(([, v]) => v), 1);
-  const bars = sources.map(([label, v]) => {
-    const pct = Math.max(6, Math.round((v / max) * 100));
-    return '<div style="flex:1; min-width:52px; display:flex; flex-direction:column; align-items:center; gap:0.25rem;">' +
-      '<div style="font-size:0.72rem; font-variant-numeric:tabular-nums;">' + v.toFixed(1) + '</div>' +
-      '<div style="width:100%; max-width:48px; height:120px; background:var(--card2); border-radius:4px; display:flex; align-items:flex-end; overflow:hidden;">' +
-      '<div style="width:100%; height:' + pct + '%; background:var(--aqua); border-radius:4px 4px 0 0;"></div></div>' +
-      '<div style="font-size:0.68rem; color:var(--muted); text-align:center; line-height:1.15;">' + label + '</div></div>';
-  }).join("");
-  const blend = sources.filter(([label]) => label !== "Before on/off").reduce((s, [, v]) => s + v, 0) / Math.max(1, sources.filter(([label]) => label !== "Before on/off").length);
-  const ooLine = Math.abs(p.onOffDelta || 0) >= 0.05 ? '<p class="note">On/off moved this projection ' + signedHtml(p.onOffDelta) + ' FP. ' + esc(p.onOffWhy || "") + '</p>' : "";
-  return '<p class="note">Projection is the number the optimizer uses. Before on/off is that number without the teammate-absence move. Average is his rate times minutes. Vs opp is his rate in prior games against this opponent, times those minutes.</p>' +
-    '<div style="display:flex; gap:0.4rem; align-items:flex-end; margin:0.6rem 0 0.4rem;">' + bars + '</div>' + ooLine +
-    '<p class="note">Equal blend of the bars above: <b>' + blend.toFixed(1) + '</b></p>';
-}
 function onOffProjection(p) {
   const shown = shownMinutes(p);
   const mins = shown.proj || 0;
@@ -3469,7 +3908,7 @@ function onOffCard(p) {
     ? '<p class="note" style="margin:0 0 0.45rem;">Applied now: ' + signedHtml(delta) + ' FP, ' + signedHtml(p.minBump || 0, 1) + ' min. ' + esc(p.onOffWhy || "") + '</p>'
     : '<p class="note" style="margin:0 0 0.45rem;">' + (onOffEnabled() ? "No teammate absence moves this projection right now." : "The Builder on/off checkbox is off.") + '</p>';
   const filter = '<div class="row" style="margin-bottom:0.4rem;"><label>Show <select id="cardOnOffMode"><option value="all"' + (mode === "all" ? " selected" : "") + '>All teammates</option><option value="out"' + (mode === "out" ? " selected" : "") + '>Confirmed out</option><option value="q"' + (mode === "q" ? " selected" : "") + '>Questionable</option></select></label></div>';
-  if (!hits.length) return head + filter + '<p class="note">No with/without sample for this filter yet.</p>';
+  if (!hits.length) return head + filter + ovImpactHtml(p, 8) + '<p class="note">No with/without sample for this filter yet.</p>';
   const arrow = (a, b, d) => (a > 0 || b > 0) ? a.toFixed(d) + " → " + b.toFixed(d) : "—";
   const rows = hits.map((h) => {
     const r = h.row;
@@ -3477,7 +3916,7 @@ function onOffCard(p) {
     return '<tr><td>' + nameBtn(h.star) + ' ' + injuryTag(h.status) + src + '</td><td>' + (r ? r.withGp + " / " + r.withoutGp : "—") + '</td><td>' + (r ? arrow(r.withMin, r.withoutMin, 0) : "—") + '</td><td>' + (r ? arrow(r.withFp, r.withoutFp, 1) : "—") + '</td><td>' + (r ? arrow(r.withUsg, r.withoutUsg, 1) : "—") + '</td><td>' + (h.eff ? signedHtml(h.lift) : "—") + '</td><td>' + signedHtml(h.applied) + '</td></tr>';
   }).join("");
   const note = "With → without is " + esc(p.name) + "'s per-game line in games that teammate played and missed this season. If out Δ is shrunk by the sample and by the share of games his season average already spent without him. It can be negative: some players lose value when a teammate sits.";
-  return head + filter + '<p class="note">' + note + '</p><table><thead><tr><th>Teammate</th><th>GP with / without</th><th>Min</th><th>DK FP</th><th>Usage/40</th><th>If out Δ</th><th>Applied</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  return head + filter + ovImpactHtml(p, 8) + '<p class="note">' + note + '</p><table><thead><tr><th>Teammate</th><th>GP with / without</th><th>Min</th><th>DK FP</th><th>Usage/40</th><th>If out Δ</th><th>Applied</th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
 function parseOddsDate(text) {
@@ -4216,7 +4655,7 @@ function fillGameSelect() {
 function visiblePool() {
   const q = document.getElementById("search").value.toLowerCase();
   const rows = pool.filter((p) => {
-    if (document.getElementById("excludeOut").checked && isOutStatus(p.injury) && p.use !== "lock") return false;
+    if (document.getElementById("excludeOut").checked && isOutStatus(p.injury) && p.use !== "lock" && !p._ovState) return false;
     if (!document.getElementById("includeQ").checked && isQStatus(p.injury) && p.use !== "lock") return false;
     if (hideZero && p.proj <= 0) return false;
     if (belowBand(p)) return false;
@@ -4268,7 +4707,7 @@ function renderPool() {
       <td class="player-cell"><div class="who">
         ${p.image ? `<img class="avatar" alt="" src="${esc(p.image)}" onerror="this.remove()">` : ""}
         <div class="player-meta">
-          <div class="pname">${nameBtn(p.name)} ${injuryTag(p.injury)} ${p.starter === "Yes" ? '<span class="tag s" data-tip="Tagged as a starter in the feed.">S</span>' : ""} ${p.fav ? '<span class="tag s" data-tip="On the favorite.">FAV</span>' : ""} ${p.phantom ? `<span class="tag check" data-tip="${esc(playTag(p).why)}">No log</span>` : ""} ${["Extreme Core", "Core Play", "Limit"].includes(playTag(p).role) ? tagPills(p) : ""}</div>
+          <div class="pname">${nameBtn(p.name)} ${poolStatusHtml(p)} ${p.starter === "Yes" ? '<span class="tag s" data-tip="Tagged as a starter in the feed.">S</span>' : ""} ${p.fav ? '<span class="tag s" data-tip="On the favorite.">FAV</span>' : ""} ${p.phantom ? `<span class="tag check" data-tip="${esc(playTag(p).why)}">No log</span>` : ""} ${["Extreme Core", "Core Play", "Limit"].includes(playTag(p).role) ? tagPills(p) : ""}</div>
           <div class="psub-row"><span class="psub">${esc(p.team)} vs ${esc(p.opp)}</span>
           <select class="exp-sel exp-${p.exp || "play"}" data-id="${p.id}" data-tip="${expHint[p.exp || "play"]}" title="${expHint[p.exp || "play"]}">
             ${["play", "lock", "core", "high", "mid", "low", "limit", "fade"].map((key) =>
@@ -4354,6 +4793,8 @@ function renderPool() {
     renderPool();
   });
   bindNames(tbody);
+  bindOverrides(tbody);
+  renderOverrideBanner();
 }
 
 function renderPoolFilters() {
@@ -5809,6 +6250,8 @@ function openPlayer(name) {
 }
 
 function renderPlayerCard(p) {
+  const metaEl = document.getElementById("drawerMeta");
+  if (metaEl) metaEl.innerHTML = esc(p.team) + " · " + esc(primaryPos(p)) + " " + ovTagHtml(p) + " " + (p.starter === "Yes" ? '<span class="tag s">S</span>' : "");
   const games = logsFor(p.name);
   const loading = games == null;
   const kpi = (k, v) => `<div class="dk-kpi"><div class="v">${v}</div><div class="k">${k}</div></div>`;
@@ -5821,6 +6264,8 @@ function renderPlayerCard(p) {
   const mates = uniqueProjected().filter((x) => x.team === p.team && x.name !== p.name).slice(0, 8);
   const opp = uniqueProjected().filter((x) => x.team === p.opp).slice(0, 8);
   document.getElementById("drawerBody").innerHTML = `
+    <div class="ov-banner" data-ovbanner></div>
+    ${whatIfHtml(p)}
     <div class="dk-strip">
       <div><b>${avgOr(games, "pts", p.pts)}</b><span>PPG</span></div>
       <div><b>${avgOr(games, "reb", p.reb)}</b><span>RPG</span></div>
@@ -5856,6 +6301,8 @@ function renderPlayerCard(p) {
   });
   bindNames(body);
   bindActs(body);
+  bindOverrides(body);
+  renderOverrideBanner();
   paintDrawerTag(p);
   body.querySelectorAll(".act").forEach((btn) => {
     btn.onclick = () => {
@@ -5873,12 +6320,7 @@ function drawerPane(p, games, loading, mates, opp, exp) {
   if (drawerTab === "splits") return splitsPane(p, games, loading);
   if (drawerTab === "mu") return matchupPane(p, games, opp);
   if (drawerTab === "news") return newsPane(p);
-  const mateRows = mates.map((m) => `<div class="lu-row"><span class="lu-pos">${esc(posToken(m))}</span><span>${nameBtn(m.name)} ${injuryTag(m.injury)}</span><span class="lu-min">${m.minutes > 0 ? m.minutes.toFixed(0) + " min" : ""}</span><span class="lu-min">${m.proj.toFixed(1)}</span></div>`).join("") || `<div class="lu-empty">No other projected teammate.</div>`;
-  return `
-    <p class="note">${p.fav ? "Favorite. " : ""}${Math.abs(p.minBump || 0) >= 1 ? "" : (p.minutes > 0 ? "Minutes are the recent average in the feed, not a confirmed role. " : "")}FPPG is DraftKings scoring from the game log. The gold box is the sheet tag. Click it to change how this player is used.</p>
-    <div class="lu-label">Teammates</div>
-    ${mateRows}
-  `;
+  return overviewPane(p, mates);
 }
 function newsPane(p) {
   const games = logsFor(p.name);
@@ -6007,7 +6449,7 @@ function matchupPane(p, games, oppPlayers) {
       ${`<div class="dk-kpi"><div class="v">${p.ou ? Number(p.ou).toFixed(1) : "—"}</div><div class="k">O/U</div></div>`}
       ${`<div class="dk-kpi"><div class="v">${sprTxt}</div><div class="k">Spread</div></div>`}
       ${`<div class="dk-kpi"><div class="v">${p.dvpRank || "—"}</div><div class="k">DVP rank</div></div>`}
-      ${`<div class="dk-kpi"><div class="v">${p.dvpProj ? p.dvpProj.toFixed(1) : "—"}</div><div class="k">DVP proj</div></div>`}
+      ${`<div class="dk-kpi"><div class="v">${p.dvpAdj ? p.dvpAdj.toFixed(1) : "—"}</div><div class="k">DVP Adj</div></div>`}
     </div>
     <p class="note">${p.fav ? esc(p.team) + " is the favorite. " : ""}${p.oppPm ? "Opponent plus-minus in the feed is " + p.oppPm.toFixed(1) + ". " : ""}${(() => { const s = streakOf(p.name); return s ? `Last 3 games ${s.l3.toFixed(1)} DK vs log average ${s.avg.toFixed(1)} (${s.label}). ` : ""; })()}DVP rank ${esc(p.dvpRank || "—")} is from the slate file. It is blank when the feed did not include it.</p>
     <div class="lu-label">Last games vs ${esc(p.opp || "opponent")}</div>

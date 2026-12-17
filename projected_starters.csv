@@ -1,9 +1,14 @@
 Team,Position,Player Name,Source
 ATL,C,Onyeka Okongwu,STAT-API
+ATL,SG,Nickeil Alexander-Walker,STAT-API
 ATL,PG,Kingston Flemings,STAT-API
-ATL,SG,Dyson Daniels,STAT-API
-ATL,PF,Nickeil Alexander-Walker,STAT-API
-ATL,SF,Luguentz Dort,STAT-API
+ATL,SF,Dyson Daniels,STAT-API
+ATL,PF,Luguentz Dort,STAT-API
+BKN,SG,Trey Murphy III,STAT-API
+BKN,PF,Julius Randle,STAT-API
+BKN,PG,Mikel Brown Jr.,STAT-API
+BKN,C,Day'Ron Sharpe,STAT-API
+BKN,SF,Danny Wolf,STAT-API
 CHA,SG,Grayson Allen,STAT-API
 CHA,SF,Brandon Miller,STAT-API
 CHA,C,Moussa Diabate,STAT-API
@@ -14,10 +19,10 @@ DAL,C,Daniel Gafford,STAT-API
 DAL,PF,Morez Johnson,STAT-API
 DAL,SF,Zaccharie Risacher,STAT-API
 DAL,SG,Caleb Martin,STAT-API
-DEN,PG,Jamal Murray,STAT-API
 DEN,C,Nikola Jokic,STAT-API
-DEN,SF,Christian Braun,STAT-API
-DEN,PF,Cameron Johnson,STAT-API
+DEN,PG,Jamal Murray,STAT-API
+DEN,SF,Cameron Johnson,STAT-API
+DEN,PF,Christian Braun,STAT-API
 DEN,SG,Julian Strawther,STAT-API
 HOU,SG,Amen Thompson,STAT-API
 HOU,PF,Alperen Sengun,STAT-API
@@ -30,30 +35,35 @@ IND,SG,Aaron Nesmith,STAT-API
 IND,C,Ivica Zubac,STAT-API
 IND,SF,Braden Smith,STAT-API
 LAL,SG,Austin Reaves,STAT-API
-LAL,PG,Luka Doncic,STAT-API
 LAL,C,Walker Kessler,STAT-API
 LAL,SF,Matisse Thybulle,STAT-API
 LAL,PF,Jake LaRavia,STAT-API
+LAL,PG,Luka Doncic,STAT-API
 MEM,SG,Cedric Coward,STAT-API
 MEM,PG,Cam Spencer,STAT-API
 MEM,PF,Kris Murray,STAT-API
 MEM,SF,Jaylen Wells,STAT-API
 MEM,C,Zach Edey,STAT-API
 MIN,C,Rudy Gobert,STAT-API
-MIN,SF,Jonathan Kuminga,STAT-API
 MIN,PG,LaMelo Ball,STAT-API
 MIN,SG,Ayo Dosunmu,STAT-API
-MIN,PF,Jaden McDaniels,STAT-API
+MIN,SF,Jaden McDaniels,STAT-API
+MIN,PF,Jonathan Kuminga,STAT-API
 NYK,SG,Josh Hart,STAT-API
 NYK,C,Karl-Anthony Towns,STAT-API
 NYK,PG,Jalen Brunson,STAT-API
 NYK,PF,OG Anunoby,STAT-API
 NYK,SF,Mikal Bridges,STAT-API
+OKC,PF,Aday Mara,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,STAT-API
 OKC,SG,Jared McCain,STAT-API
 OKC,SF,Ajay Mitchell,STAT-API
-OKC,PF,Aday Mara,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
+ORL,PF,Wendell Carter Jr.,STAT-API
+ORL,SG,Desmond Bane,STAT-API
+ORL,SF,Tristan da Silva,STAT-API
+ORL,PG,Jalen Suggs,STAT-API
+ORL,C,Goga Bitadze,STAT-API
 PHI,PF,LeBron James,STAT-API
 PHI,C,Joel Embiid,STAT-API
 PHI,PG,Tyrese Maxey,STAT-API

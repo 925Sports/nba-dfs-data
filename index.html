@@ -984,22 +984,26 @@ body.site-fd #fdCsvWrap { display:flex; }
     <div id="stacksList"></div>
   </div></div></div>
   <div id="tab-leverage" style="display:none;"><div class="card"><div class="card-header">Ownership leverage</div><div class="card-body">
-    <div class="note" id="levNote" style="margin-bottom:0.5rem;">Own is a model for this slate, not a contest field. Leverage is projection minus 1.2 times that estimate. Value uses the salary of the site you have selected.</div>
+    <div class="note" id="levNote" style="margin-bottom:0.5rem;">Ownership leverage compares how often a player makes the optimal lineup with how often the field plays him.</div>
     <div class="row" style="margin-bottom:0.55rem;">
       <label>Position<select id="levPos"><option value="ALL">All</option><option>PG</option><option>SG</option><option>SF</option><option>PF</option><option>C</option></select></label>
-      <label>Min proj<input type="number" id="levMin" value="18" step="0.5"></label>
+      <label>Min proj<input type="number" id="levMin" value="12" step="0.5"></label>
+      <label>Min minutes<input type="number" id="levMinutes" value="18" step="1" data-tip="Hides low-minute bench players so the leverage list is only playable pivots."></label>
     </div>
     <div class="lev-grid">
       <div>
-        <div class="subhead">Leverage</div>
-        <div class="lab-wrap"><table id="levTable"><thead><tr><th></th><th>Name</th><th>Pos</th><th>Team</th><th>Proj</th><th>Own</th><th>Value</th><th>Lev</th></tr></thead><tbody></tbody></table></div>
+        <div class="subhead">High-leverage plays</div>
+        <div class="lab-wrap"><table id="levTable"><thead><tr><th></th><th>Name</th><th>Pos</th><th>Sal</th><th>Proj</th><th>Ceil</th><th>Min</th><th>Own</th><th>Opt%</th><th>Lev</th></tr></thead><tbody></tbody></table></div>
       </div>
       <div>
-        <div class="subhead">Field guess</div>
-        <div class="note" id="chalkNote" style="margin-bottom:0.35rem;">Sorted by the ownership estimate.</div>
-        <div class="lab-wrap"><table id="chalkTable"><thead><tr><th></th><th>Name</th><th>Own</th><th>Value</th><th>Tag</th></tr></thead><tbody></tbody></table></div>
+        <div class="subhead">Chalk: good vs risky</div>
+        <div class="note" id="chalkNote" style="margin-bottom:0.35rem;">Sorted by ownership.</div>
+        <div class="lab-wrap"><table id="chalkTable"><thead><tr><th></th><th>Name</th><th>Own</th><th>Opt%</th><th>Value</th><th>Call</th></tr></thead><tbody></tbody></table></div>
       </div>
     </div>
+    <div class="subhead">Salary-tier pivots off the chalk</div>
+    <div class="note" style="margin-bottom:0.35rem;">Same position, salary within about $1,000, far lower ownership, and a comparable ceiling (floor in cash).</div>
+    <div class="lab-wrap"><table id="levPivotTable"><thead><tr><th>Chalk</th><th></th><th>Pivot</th><th>Sal</th><th>Proj</th><th>Range</th><th>Own</th><th>Opt%</th></tr></thead><tbody></tbody></table></div>
   </div></div></div>
   <div id="tab-variations" style="display:none;"><div class="card"><div class="card-header">Lineup variations</div><div class="card-body">
     <div class="note" id="varBlurb" style="margin-bottom:0.5rem;">Load a lineup. On DraftKings, G, F, and UTIL start checked for late swap. Build variations ranks the best projection swaps first.</div>
@@ -1122,7 +1126,15 @@ function posTokens(pos) {
     .filter(Boolean);
 }
 
+// Slot eligibility is pure on (pos, slot); the solver asks millions of times, so it is memoized.
+const _eligMemo = new Map();
 function isEligible(pos, slot) {
+  const k = pos + "|" + slot;
+  let hit = _eligMemo.get(k);
+  if (hit === undefined) { hit = isEligibleRaw(pos, slot); _eligMemo.set(k, hit); }
+  return hit;
+}
+function isEligibleRaw(pos, slot) {
   const t = new Set(posTokens(pos));
   if (slot === "UTIL" || /^U\d+$/.test(slot)) return true;
   if (slot === "G") return t.has("PG") || t.has("SG") || t.has("G");
@@ -1130,7 +1142,14 @@ function isEligible(pos, slot) {
   return t.has(slot);
 }
 
+const _fdSlotMemo = new Map();
 function fdSlotOk(pos, slot) {
+  const k = pos + "|" + slot;
+  let hit = _fdSlotMemo.get(k);
+  if (hit === undefined) { hit = fdSlotOkRaw(pos, slot); _fdSlotMemo.set(k, hit); }
+  return hit;
+}
+function fdSlotOkRaw(pos, slot) {
   const t = new Set(posTokens(pos));
   if (slot === "U1" || slot === "U2" || slot === "UTIL") return true;
   const guard = t.has("PG") || t.has("SG") || t.has("G");
@@ -1357,11 +1376,9 @@ function groupNudge(p, roster, groups) {
 function armScores(players, settings, used, num) {
   const r = (settings.randomness || 0) / 100;
   const lev = (settings.leverage || 0) / 100;
-  const ceil = (settings.ceiling || 0) / 100;
   for (const p of players) {
-    let proj = p.proj + envNudge(p, settings);
+    let proj = p.proj + envNudge(p, settings) + contestTilt(p, settings);
     proj *= 1 - lev * Math.min((p.own || 0) / 40, 1);
-    if (ceil > 0 && (p.baseProj || 0) > 38) proj *= 1 + ceil * 0.3;
     if (r > 0) proj *= 1 + (Math.random() * 2 - 1) * r;
     const boost = (EXP_BANDS[p.exp] || EXP_BANDS.play).boost;
     const want = Math.ceil(((p.minExp || 0) / 100) * num);
@@ -2339,7 +2356,9 @@ function generateLineups(pool, settings, stacks = [], groups = []) {
         if (banThin && p.use !== "lock" && (p.proj || 0) < 15) return false;
         return true;
       });
-      armScores(active, settings, used, expNum);
+      // Lineup 1 starts from a deterministic (no-noise) build so the top lineup is the true best; later lineups randomize.
+      const detSeed = lineups.length === 0 && attempt < 3 && !(settings._seed || []).length;
+      armScores(active, detSeed ? { ...settings, randomness: 0 } : settings, used, expNum);
       const locks = pool.filter((p) => p.use === "lock");
       const lockNames = new Set(locks.map((p) => p.name));
       if (lockNames.size < locks.length) {
@@ -2406,6 +2425,13 @@ function generateLineups(pool, settings, stacks = [], groups = []) {
       roster = improveRoster(roster, active, runSettings, gUse, pinned);
       roster = rebalancePunts(roster, active, runSettings, gUse, pinned);
       roster = raiseProjection(roster, active, runSettings, gUse, pinned);
+      // Deep 1-for-1 / 2-for-2 search with free re-seating; also repairs a missed salary floor or min-unique.
+      roster = deepPolish(roster, active, runSettings, gUse, pinned, {
+        floor: settings.minSalary,
+        prevSets,
+        minUnique: relaxUniqueFlag ? Math.max(0, settings.minUnique - 1) : settings.minUnique,
+        budgetMs: attempt < 3 ? (settings.isShowdown ? 35 : 60) : (settings.isShowdown ? 3 : 8),
+      });
       const sal = salaryOf(roster);
       if (sal > salaryCap()) {
         lastReason = "Lineup went over $50,000.";
@@ -2552,6 +2578,251 @@ const TEAM_FULL = {
   "Portland Trail Blazers": "POR", "Sacramento Kings": "SAC", "San Antonio Spurs": "SAS",
   "Toronto Raptors": "TOR", "Utah Jazz": "UTA", "Washington Wizards": "WAS",
 };
+// ---------- Optimizer engine (Part 2): contest-aware objective, deep local search, constraint-aware set selection ----------
+// Floor / ceiling for a row. The STAT-API range is scaled to our projection so on/off moves and CPT/MVP multipliers carry through.
+// Rows the feed does not cover get a model range that widens for low-minute roles.
+function playerRange(p) {
+  const proj = (p && p.proj) || 0;
+  const ref = typeof statApiPlayers !== "undefined" ? statApiPlayers : null;
+  if (p && p._rng && p._rng.proj === proj && p._rng.ref === ref) return p._rng;
+  let sa = {};
+  try { sa = statApiRecord(p) || {}; } catch (e) { sa = {}; }
+  const fp = Number(sa.fantasy_pts) || 0;
+  const f = Number(sa.floor) || 0;
+  const c = Number(sa.ceiling) || 0;
+  let floor;
+  let ceil;
+  let src = "model";
+  if (fp > 0 && c > fp && f >= 0 && f < fp) {
+    floor = proj * (f / fp);
+    ceil = proj * (c / fp);
+    src = "feed";
+  } else {
+    const mins = (p && p.minutes) || 0;
+    const spread = mins >= 30 ? 0.26 : mins >= 22 ? 0.32 : 0.42;
+    floor = proj * (1 - spread);
+    ceil = proj * (1 + spread + 0.04);
+  }
+  const out = { proj, floor, ceil, src, ref };
+  if (p) p._rng = out;
+  return out;
+}
+function contestIsCash(settings) {
+  const s = (settings && settings.shape) || "";
+  return contestMode === "cash" || s === "cash" || s === "chalk" || s === "sd_cash";
+}
+// Contest tilt in fantasy points. Cash leans to a high floor (safe minutes), GPP to ceiling. Capped so projection still leads.
+function contestTilt(p, settings) {
+  const proj = (p && p.proj) || 0;
+  if (proj <= 0) return 0;
+  const r = playerRange(p);
+  if (contestIsCash(settings)) {
+    return proj * Math.max(-0.07, Math.min(0.07, (r.floor / proj - 0.72) * 0.45));
+  }
+  const w = (Number(settings && settings.ceiling) || 0) / 100;
+  if (w <= 0) return 0;
+  return proj * Math.max(-0.08, Math.min(0.1, (r.ceil / proj - 1.3) * w * 1.6));
+}
+
+// Seat a full player set into slots with bipartite matching (augmenting paths). Unlike the backtracking
+// assignSlots it stays fast when the set is infeasible, which the local search hits constantly.
+function seatPlayers(players, isShowdown) {
+  const slots = slotsFor(isShowdown);
+  if (players.length !== slots.length) return null;
+  if (isShowdown) {
+    const key = slots[0];
+    const caps = players.filter((p) => canPlay(p, key, true));
+    if (caps.length !== 1) return null;
+    const rest = players.filter((p) => p !== caps[0]);
+    const out = { [key]: caps[0] };
+    for (let i = 0; i < rest.length; i++) {
+      if (!canPlay(rest[i], slots[i + 1], true)) return null;
+      out[slots[i + 1]] = rest[i];
+    }
+    return out;
+  }
+  const opts = players.map((p) => slots.filter((s) => canPlay(p, s, false)).sort((a, b) => slotPref(a) - slotPref(b)));
+  const owner = {};
+  const tryP = (i, seen) => {
+    for (const s of opts[i]) {
+      if (seen.has(s)) continue;
+      seen.add(s);
+      if (owner[s] === undefined || tryP(owner[s], seen)) { owner[s] = i; return true; }
+    }
+    return false;
+  };
+  for (let i = 0; i < players.length; i++) if (!opts[i].length || !tryP(i, new Set())) return null;
+  const out = {};
+  slots.forEach((s) => { out[s] = players[owner[s]]; });
+  return out;
+}
+
+// Slot-free local search. Players are re-seated with assignSlots after every move, so a G can come in for an
+// SF (the SF moves to F/UTIL) and a showdown captain can trade places with a UTIL (2-for-2 captain swap).
+// Order of goals: 1) legal (cap, team cap, slots, groups, build rules), 2) salary floor and min-unique repair, 3) objective.
+function deepPolish(roster, cands, settings, groups, pinned, opts = {}) {
+  const t0 = performance.now();
+  const isShowdown = !!settings.isShowdown;
+  const budget = opts.budgetMs || (isShowdown ? 40 : 60);
+  const cap = salaryCap();
+  const floor = Math.max(0, Number(opts.floor != null ? opts.floor : settings.minSalary) || 0);
+  const teamCap = settings.teamCap || 8;
+  const prevSets = opts.prevSets || [];
+  const minUnique = opts.minUnique || 0;
+  const lam = opts.lambda != null ? opts.lambda : 0.6;
+  const val = opts.valFn || ((p) => (p.proj || 0) + lam * (((p.score != null ? p.score : p.proj) || 0) - (p.proj || 0)));
+  const thinOk = opts.thinOk != null ? opts.thinOk : (isShowdown || settings.shape === "stars" || settings.shape === "open" || settings.shape === "balanced");
+  const start = Object.values(roster).filter(Boolean);
+  if (start.length !== slotsFor(isShowdown).length) return roster;
+  const groupsBad0 = groups && groups.length ? groupsState(roster, groups).length : 0;
+  const issue0 = constructionIssue(roster, settings);
+  const tc0 = teamCounts(roster);
+  const vcache = new Map();
+  const v = (p) => {
+    let x = vcache.get(p);
+    if (x === undefined) { x = val(p); vcache.set(p, x); }
+    return x;
+  };
+  const seen = new Set();
+  const usable = cands.filter((p) => {
+    if (!p || p.use === "fade" || p.exp === "fade") return false;
+    if ((p.proj || 0) <= 0 && p.use !== "lock") return false;
+    if (!thinOk && p.use !== "lock" && (p.proj || 0) < 15) return false;
+    if (opts.allowed && !opts.allowed(p)) return false;
+    const k = p.name + "|" + p.pos + "|" + p.salary;
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  const byVal = usable.slice().sort((a, b) => v(b) - v(a));
+  const topSet = new Set(byVal.slice(0, isShowdown ? 36 : 64));
+  usable.slice().sort((a, b) => b.salary - a.salary).slice(0, 16).forEach((p) => topSet.add(p));
+  const top = [...topSet].sort((a, b) => v(b) - v(a));
+  const top2 = top.slice(0, isShowdown ? 30 : 44);
+  const evalSet = (players) => {
+    let sal = 0;
+    const names = new Set();
+    const tc = {};
+    for (const p of players) {
+      if (names.has(p.name)) return null;
+      names.add(p.name);
+      sal += p.salary;
+      tc[p.team] = (tc[p.team] || 0) + 1;
+    }
+    if (sal > cap) return null;
+    for (const t in tc) if (tc[t] > Math.max(teamCap, tc0[t] || 0)) return null;
+    const r = seatPlayers(players, isShowdown);
+    if (!r) return null;
+    if (groups && groups.length && groupsState(r, groups).length > groupsBad0) return null;
+    if (!issue0 && constructionIssue(r, settings)) return null;
+    let viol = sal < floor ? floor - sal : 0;
+    if (prevSets.length && uniqueOk(r, prevSets, minUnique)) viol += 100000;
+    let obj = 0;
+    for (const p of players) obj += v(p);
+    return { roster: r, players, viol, obj, sal };
+  };
+  const better = (a, b) => a.viol < b.viol || (a.viol === b.viol && a.obj > b.obj + 0.05);
+  let cur = evalSet(start);
+  if (!cur) return roster;
+  const startCur = cur;
+  let checks = 0;
+  const timeUp = () => (++checks & 31) === 0 && performance.now() - t0 > budget;
+  let stop = false;
+  for (let pass = 0; pass < 14 && !stop; pass++) {
+    const players = cur.players;
+    const names = new Set(players.map((p) => p.name));
+    const free = players.filter((p) => p.use !== "lock" && !(pinned && pinned.has(p.name)));
+    let best = null;
+    for (const out of free) {
+      const rest = players.filter((p) => p !== out);
+      const restSal = cur.sal - out.salary;
+      for (const inn of top) {
+        if (inn === out) continue;
+        if (!cur.viol && v(inn) <= v(out) + 0.05) break;
+        if (names.has(inn.name) && inn.name !== out.name) continue;
+        if (restSal + inn.salary > cap) continue;
+        const t = evalSet([...rest, inn]);
+        if (t && better(t, best || cur)) best = t;
+        if (timeUp()) { stop = true; break; }
+      }
+      if (stop) break;
+    }
+    if (!best && !stop) {
+      for (let i = 0; i < free.length && !stop; i++) {
+        for (let j = i + 1; j < free.length && !stop; j++) {
+          const a = free[i];
+          const b = free[j];
+          const rest = players.filter((p) => p !== a && p !== b);
+          const restNames = new Set(rest.map((p) => p.name));
+          const room = cap - (cur.sal - a.salary - b.salary);
+          const outVal = v(a) + v(b);
+          for (let x = 0; x < top2.length && !stop; x++) {
+            const p1 = top2[x];
+            const need = outVal + (best ? best.obj - cur.obj : 0) + 0.05;
+            if (!cur.viol && v(p1) + v(top2[0]) <= need) break;
+            if (restNames.has(p1.name) || p1.salary > room) continue;
+            for (let y = x + 1; y < top2.length; y++) {
+              const p2 = top2[y];
+              if (!cur.viol && v(p1) + v(p2) <= need) break;
+              if (p2.name === p1.name || restNames.has(p2.name)) continue;
+              if (p1.salary + p2.salary > room) continue;
+              const t = evalSet([...rest, p1, p2]);
+              if (t && better(t, best || cur)) best = t;
+              if (timeUp()) { stop = true; break; }
+            }
+          }
+        }
+      }
+    }
+    if (!best) break;
+    cur = best;
+  }
+  if (cur === startCur) return roster;
+  return cur.roster;
+}
+
+// Pick the final set from every pass. Exposure caps and min-unique are checked against the whole set
+// (the passes only saw their own seeds), then relaxed one notch only if the strict set cannot reach the count.
+function selectLineupSet(list, settings, num) {
+  const seen = new Set();
+  const ranked = [];
+  list.slice().sort((a, b) => b.proj - a.proj).forEach((lu) => {
+    const key = lu.players.map((p) => p.name).sort().join("|");
+    if (seen.has(key)) return;
+    seen.add(key);
+    ranked.push(lu);
+  });
+  const chosen = [];
+  const sets = [];
+  const used = new Map();
+  const uniq0 = Math.max(0, Number(settings.minUnique) || 0);
+  const tiers = [[0, uniq0], [0, Math.max(0, uniq0 - 1)], [1, Math.max(0, uniq0 - 1)]];
+  let relaxed = 0;
+  tiers.forEach(([slack, uniq], ti) => {
+    if (chosen.length >= num) return;
+    for (const lu of ranked) {
+      if (chosen.length >= num) break;
+      if (chosen.includes(lu)) continue;
+      const bad = lu.players.some((p) => p.use !== "lock" && (used.get(p.name) || 0) + 1 > maxUses(p, num, settings.globalMax) + slack);
+      if (bad) continue;
+      const names = lu.players.map((p) => p.name);
+      const clash = sets.some((s) => {
+        let ov = 0;
+        for (const n of names) if (s.has(n)) ov++;
+        return names.length - ov < Math.max(1, uniq);
+      });
+      if (clash) continue;
+      chosen.push(lu);
+      sets.push(new Set(names));
+      names.forEach((n) => used.set(n, (used.get(n) || 0) + 1));
+      if (ti > 0) relaxed++;
+    }
+  });
+  chosen.sort((a, b) => b.proj - a.proj);
+  chosen.relaxed = relaxed;
+  return chosen;
+}
+
 function cacheBust(url) {
   return url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
 }
@@ -2622,7 +2893,18 @@ function rememberPos(name, pos, team) {
 function foldName(s) {
   return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
 }
+const _namePartsMemo = new Map();
 function nameParts(s) {
+  const key = String(s || "");
+  let hit = _namePartsMemo.get(key);
+  if (!hit) {
+    hit = namePartsRaw(key);
+    if (_namePartsMemo.size > 20000) _namePartsMemo.clear();
+    _namePartsMemo.set(key, hit);
+  }
+  return hit;
+}
+function namePartsRaw(s) {
   const raw = String(s || "").replace(/\b(jr|sr|ii|iii|iv|v)\b/ig, " ");
   const bits = raw.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z]+/).filter(Boolean);
   if (!bits.length) return { first: "", last: "", full: "" };
@@ -6643,54 +6925,193 @@ function renderStacks() {
   });
 }
 
+// ---------- Ownership leverage (Part 2) ----------
+// Optimal share: how often a player lands in the best lineup when every projection is redrawn from its
+// floor/ceiling range (seeded, so it is stable). Leverage = optimal share minus projected ownership, in points,
+// which cannot blow up on a 0.5%-owned bench player the way a ratio does.
+let levCache = null;
+function levSlateKey() {
+  const slate = (document.getElementById("slateSelect") && document.getElementById("slateSelect").value) || "";
+  let h = 0;
+  pool.forEach((p) => { h = (h * 31 + Math.round((p.proj || 0) * 10) + (p.use === "fade" ? 7 : p.use === "lock" ? 13 : 0)) % 1000000007; });
+  return [currentSite, contestMode, slate, pool.length, h].join("|");
+}
+function levRandom(seed) {
+  let s = seed >>> 0;
+  const u = () => { s = (s * 1664525 + 1013904223) >>> 0; return (s + 0.5) / 4294967296; };
+  return () => Math.sqrt(-2 * Math.log(u())) * Math.cos(2 * Math.PI * u());
+}
+function levSimulate(isShowdown, sims) {
+  const cash = contestMode === "cash";
+  const cands = pool.filter((p) => (p.proj || 0) > 0 && !p.phantom && p.use !== "fade" && passesInjury(p));
+  const counts = new Map();
+  const capCounts = new Map();
+  if (cands.length < slotsFor(isShowdown).length + 2) return { counts, capCounts, sims: 0 };
+  const settings = { isShowdown, teamCap: isShowdown ? 5 : (siteIsFd() ? 4 : 8), minSalary: 0, maxLeft: 0, shape: "open", gameStack: "", gameMin: 0, sdSplit: "any", cptMate: 0 };
+  const gauss = levRandom(20261216 + cands.length);
+  const spread = cash ? 0.6 : 1;
+  const draw = new Map();
+  const names = [...new Set(cands.map((p) => p.name))];
+  const sdOf = (p) => { const r = playerRange(p); return Math.max(0.5, (r.ceil - r.floor) / 2.56) * spread; };
+  // Greedy value start, then the same local search the optimizer uses.
+  const minSal = Math.min(...cands.map((p) => p.salary || 0));
+  const startVal = (p) => (p.proj || 0) / Math.max(1, p.salary / 1000);
+  let start = null;
+  const greedy = () => {
+    const slots = slotsFor(isShowdown);
+    const sorted = cands.slice().sort((a, b) => startVal(b) - startVal(a));
+    const roster = {};
+    const used = new Set();
+    let sal = 0;
+    for (const s of slots) {
+      const left = slots.length - Object.keys(roster).length - 1;
+      const p = sorted.find((x) => !used.has(x.name) && canPlay(x, s, isShowdown) && sal + x.salary + left * minSal <= salaryCap());
+      if (!p) return null;
+      roster[s] = p; used.add(p.name); sal += p.salary;
+    }
+    return roster;
+  };
+  start = greedy();
+  if (!start) return { counts, capCounts, sims: 0 };
+  let done = 0;
+  for (let i = 0; i < sims; i++) {
+    names.forEach((n) => draw.set(n, gauss()));
+    const valFn = (p) => Math.max(0, (p.proj || 0) + draw.get(p.name) * sdOf(p));
+    const best = deepPolish(start, cands, settings, [], null, { valFn, thinOk: true, budgetMs: isShowdown ? 10 : 14 });
+    Object.entries(best).forEach(([slot, p]) => {
+      counts.set(p.name, (counts.get(p.name) || 0) + 1);
+      if (isShowdown && slot === slotsFor(true)[0]) capCounts.set(p.name, (capCounts.get(p.name) || 0) + 1);
+    });
+    start = best;
+    done++;
+  }
+  return { counts, capCounts, sims: done };
+}
+function levAnalysis() {
+  const key = levSlateKey();
+  if (levCache && levCache.key === key) return levCache;
+  const slate = (document.getElementById("slateSelect") && document.getElementById("slateSelect").value) || "";
+  const isShowdown = slate.startsWith("Showdown");
+  const t0 = performance.now();
+  const sim = levSimulate(isShowdown, isShowdown ? 70 : 60);
+  const byName = new Map();
+  pool.forEach((p) => {
+    if (!p.name) return;
+    if (!byName.has(p.name)) byName.set(p.name, []);
+    byName.get(p.name).push(p);
+  });
+  const rows = [];
+  byName.forEach((list, name) => {
+    const capRow = isShowdown ? list.find((p) => pricedCopy(p)) : null;
+    const main = list.find((p) => !pricedCopy(p)) || list[0];
+    if (!main || (main.proj || 0) <= 0 || main.phantom) return;
+    const r = playerRange(main);
+    const own = (main.own || 0) + (capRow ? capRow.own || 0 : 0);
+    const opt = sim.sims ? (100 * (sim.counts.get(name) || 0)) / sim.sims : 0;
+    const capOpt = sim.sims && isShowdown ? (100 * (sim.capCounts.get(name) || 0)) / sim.sims : 0;
+    const feed = main.ownSource === "feed" || !!main.ownFeed;
+    rows.push({
+      p: main, name, team: main.team, pos: rosterPos(main), salary: main.salary, proj: main.proj || 0,
+      floor: r.floor, ceil: r.ceil, rangeSrc: r.src, minutes: main.minutes || 0, own, capOwn: capRow ? capRow.own || 0 : 0,
+      feed, ownSrc: main.ownSource === "manual" ? "manual" : feed ? "feed" : "est",
+      opt, capOpt, lev: opt - own, val: valueOf(main), conf: minConfidenceClass(main), injury: main.injury || "",
+      out: isOutStatus(main.injury), q: typeof isQStatus === "function" ? isQStatus(main.injury) : /^(Q|GTD|D)/i.test(main.injury || ""),
+    });
+  });
+  const vals = rows.filter((x) => x.minutes >= 20 && x.val > 0).map((x) => x.val).sort((a, b) => a - b);
+  const medVal = vals.length ? vals[Math.floor(vals.length / 2)] : 0;
+  levCache = { key, rows, sims: sim.sims, isShowdown, medVal, ms: Math.round(performance.now() - t0) };
+  return levCache;
+}
 function leverageRows() {
   const pos = document.getElementById("levPos") ? document.getElementById("levPos").value : "ALL";
   const minProj = document.getElementById("levMin") ? parseFloat(document.getElementById("levMin").value) || 0 : 0;
-  const seen = new Set();
-  return pool.filter((p) => {
-    if (p.proj <= 0 || !sheetPlayer(p)) return false;
-    if (isOutStatus(p.injury)) return false;
-    if (seen.has(p.name)) return false;
-    seen.add(p.name);
-    if (p.proj < minProj) return false;
-    const real = rosterPos(p);
-    if (pos !== "ALL" && !isEligible(real, pos) && real !== pos) return false;
+  const minMin = document.getElementById("levMinutes") ? parseFloat(document.getElementById("levMinutes").value) || 0 : 18;
+  const a = levAnalysis();
+  return a.rows.filter((x) => {
+    if (x.out || (sheetPlayer && !sheetPlayer(x.p))) return false;
+    if (x.proj < minProj || x.minutes < minMin) return false;
+    if (pos !== "ALL" && !isEligible(x.pos, pos) && x.pos !== pos) return false;
     return true;
-  }).map((p) => ({ ...p, lev: p.proj - (p.own || 0) * 1.2, val: valueOf(p) }));
+  });
+}
+function levClassify(rows, a) {
+  const cash = contestMode === "cash";
+  const owns = rows.map((x) => x.own).sort((m, n) => n - m);
+  const chalkLine = Math.max(cash ? 18 : 15, owns[Math.min(owns.length - 1, 9)] || 0);
+  const chalk = rows.filter((x) => x.own >= chalkLine).sort((m, n) => n.own - m.own).slice(0, 12).map((x) => {
+    const flags = [];
+    if (a.medVal && x.val < a.medVal * 0.92) flags.push("weak value " + x.val.toFixed(2) + "x");
+    if (!cash && x.proj > 0 && x.ceil / x.proj < 1.22) flags.push("low ceiling");
+    if (cash && x.proj > 0 && x.floor / x.proj < 0.66) flags.push("thin floor");
+    if (x.conf === "min-red" || x.conf === "min-yellow") flags.push(x.conf === "min-red" ? "volatile minutes" : "minutes risk");
+    if (x.q) flags.push("questionable tag");
+    if (a.sims && x.opt < x.own * 0.6) flags.push("optimal " + Math.round(x.opt) + "% vs " + Math.round(x.own) + "% owned");
+    const serious = flags.filter((f) => !/^optimal/.test(f) || !cash).length;
+    const good = cash ? serious <= 1 && !flags.includes("thin floor") && !flags.includes("volatile minutes") : serious === 0 || (serious === 1 && x.opt >= x.own);
+    return { ...x, flags, good };
+  });
+  const lev = rows.filter((x) => (cash ? x.opt >= 8 : x.lev >= 3 && x.own <= 22))
+    .map((x) => ({ ...x, score: cash ? x.opt + (x.floor / Math.max(1, x.salary / 1000)) * 2 : x.lev + Math.max(0, x.ceil - x.proj) * 0.15 }))
+    .sort((m, n) => n.score - m.score).slice(0, 15);
+  const tol = siteIsFd() ? 1200 : 1000;
+  const pivots = [];
+  chalk.slice(0, 8).forEach((c) => {
+    const ct = new Set(posTokens(c.pos));
+    rows.filter((x) => x.name !== c.name && Math.abs(x.salary - c.salary) <= tol && posTokens(x.pos).some((t) => ct.has(t)) &&
+      x.own <= c.own - 8 && x.own <= c.own * 0.6 && (cash ? x.floor >= c.floor * 0.9 : x.ceil >= c.ceil * 0.9))
+      .sort((m, n) => (cash ? n.floor - m.floor : (n.opt + n.ceil * 0.5) - (m.opt + m.ceil * 0.5)))
+      .slice(0, 2)
+      .forEach((x) => pivots.push({ chalk: c, alt: x }));
+  });
+  return { chalk, lev, pivots, chalkLine };
 }
 function renderLeverage() {
+  const tab = document.getElementById("tab-leverage");
+  if (tab && tab.style && tab.style.display === "none" && !renderLeverage.force) { levCache = levCache && levCache.key === levSlateKey() ? levCache : null; return; }
+  const cash = contestMode === "cash";
+  const a = levAnalysis();
+  const rows = leverageRows();
+  const cls = levClassify(rows, a);
+  const feedN = rows.filter((x) => x.feed).length;
+  const src = feedN && feedN >= rows.length * 0.6
+    ? "Ownership: STAT-API feed (" + (cash ? "cash" : "GPP") + ", " + (siteIsFd() ? "FanDuel" : "DraftKings") + ") on " + feedN + " of " + rows.length + " players; the rest are model estimates (italic)."
+    : feedN ? "Ownership: STAT-API feed on " + feedN + " of " + rows.length + " players; the rest are model estimates (italic)."
+      : "Ownership: model estimate for this slate (no live STAT-API ownership yet). Treat leverage as directional.";
   const note = document.getElementById("levNote");
   if (note) {
-    note.textContent = ownFromFeed
-      ? "Ownership is coming from the feed. Leverage is projection minus 1.2 times that number. A trap is popular and under 4.5x."
-      : "Ownership is a model for this slate, not a live contest. Starters with minutes in the higher total get more of it, and the percentages add up to a full lineup. A real field would be needed before a popular low-value name can be called a trap.";
+    note.textContent = src + (cash
+      ? " Cash view: Opt% is how often a player makes the best lineup when outcomes are drawn tight around the floor. Safe core ranks floor and optimal rate."
+      : " GPP view: Opt% is how often a player makes the best lineup across " + a.sims + " simulated outcomes (floor-to-ceiling). Lev = Opt% minus Own%.");
   }
   const chalkNote = document.getElementById("chalkNote");
-  if (chalkNote) {
-    chalkNote.textContent = ownFromFeed
-      ? "Chalk is the highest ownership. A trap is popular and priced under 4.5x. Limit is for a name you do not want at that rate."
-      : "Highest modeled ownership. Starters in the higher total sit at the top. This is not a live field. Limit keeps that name in a few builds only.";
-  }
-  const rows = leverageRows();
-  const lev = rows.filter((p) => (ownFromFeed ? p.own <= 22 : true)).sort((a, b) => b.lev - a.lev).slice(0, 18);
-  const chalk = rows.slice().sort((a, b) => b.own - a.own).slice(0, 10);
-  const traps = ownFromFeed ? rows.filter((p) => p.own >= 16 && p.val < 4.5).sort((a, b) => b.own - a.own).slice(0, 8) : [];
-  const chalkRows = [];
-  const chalkSeen = new Set();
-  chalk.forEach((p) => { chalkSeen.add(p.name); chalkRows.push({ ...p, tag: ownFromFeed ? "Chalk" : "Chase" }); });
-  traps.forEach((p) => { if (!chalkSeen.has(p.name)) chalkRows.push({ ...p, tag: "Trap" }); });
+  if (chalkNote) chalkNote.textContent = "Chalk is " + Math.round(cls.chalkLine) + "%+ owned. " + (cash ? "Good chalk has a solid floor and secure minutes; risky chalk is the popular play that can fail you." : "Good chalk earns its ownership in the sims; risky chalk is popular with weak value, ceiling, or minutes.");
+  const levHead = document.querySelector("#levTable thead");
+  if (levHead) levHead.innerHTML = "<tr><th></th><th>Name</th><th>Pos</th><th>Sal</th><th>Proj</th><th>" + (cash ? "Floor" : "Ceil") + "</th><th>Min</th><th>Own</th><th>Opt%</th><th>Lev</th></tr>";
+  const chalkHead = document.querySelector("#chalkTable thead");
+  if (chalkHead) chalkHead.innerHTML = "<tr><th></th><th>Name</th><th>Own</th><th>Opt%</th><th>Value</th><th>Call</th></tr>";
+  const ownCell = (x) => '<span class="' + (x.ownSrc === "est" ? "ownin own-est" : "") + '" title="' + (x.ownSrc === "feed" ? "STAT-API feed" : x.ownSrc === "manual" ? "Manual edit" : "Model estimate") + '">' + x.own.toFixed(1) + "%</span>" + (a.isShowdown && x.capOwn ? '<div class="cs-sub">' + (siteIsFd() ? "MVP " : "CPT ") + x.capOwn.toFixed(1) + "%</div>" : "");
   const levBody = document.querySelector("#levTable tbody");
   const chalkBody = document.querySelector("#chalkTable tbody");
   if (!levBody || !chalkBody) return;
-  levBody.innerHTML = lev.map((p) =>
-    `<tr><td class="acts">${actButtons(p.name)}</td><td>${nameBtn(p.name)} ${injuryTag(p.injury)}</td><td>${esc(rosterPos(p))}</td><td>${esc(p.team)}</td><td>${p.proj.toFixed(1)}</td><td>${Math.round(p.own)}</td><td class="${valueClass(p.val)}">${p.val.toFixed(2)}x</td><td class="${p.lev > 12 ? "high-value" : ""}">${p.lev.toFixed(1)}</td></tr>`
-  ).join("") || `<tr><td colspan="8" class="note">Nobody clears that projection.</td></tr>`;
-  chalkBody.innerHTML = chalkRows.map((p) =>
-    `<tr><td class="acts"><button type="button" class="secondary act" data-act="limit" data-name="${esc(p.name)}">Limit</button></td><td>${esc(p.name)}</td><td>${Math.round(p.own)}</td><td class="${valueClass(p.val)}">${p.val.toFixed(2)}x</td><td>${p.tag}</td></tr>`
-  ).join("") || `<tr><td colspan="5" class="note">No chalk in this filter.</td></tr>`;
+  levBody.innerHTML = cls.lev.map((x) =>
+    '<tr><td class="acts">' + actButtons(x.name) + "</td><td>" + nameBtn(x.name) + " " + injuryTag(x.injury) + '<div class="cs-sub">' + esc(x.team) + "</div></td><td>" + esc(x.pos) + "</td><td>" + money(x.salary) + "</td><td>" + x.proj.toFixed(1) + "</td><td>" + (cash ? x.floor : x.ceil).toFixed(1) + '</td><td class="' + x.conf + '">' + Math.round(x.minutes) + "</td><td>" + ownCell(x) + "</td><td>" + x.opt.toFixed(0) + (a.isShowdown && x.capOpt ? '<div class="cs-sub">' + (siteIsFd() ? "MVP " : "CPT ") + x.capOpt.toFixed(0) + "</div>" : "") + '</td><td class="' + (x.lev >= 8 ? "high-value" : x.lev < 0 ? "low-value" : "") + '">' + (x.lev >= 0 ? "+" : "") + x.lev.toFixed(1) + "</td></tr>"
+  ).join("") || '<tr><td colspan="10" class="note">No playable leverage at these filters.</td></tr>';
+  chalkBody.innerHTML = cls.chalk.map((x) =>
+    '<tr><td class="acts"><button type="button" class="secondary act" data-act="limit" data-name="' + esc(x.name) + '">Limit</button></td><td>' + nameBtn(x.name) + " " + injuryTag(x.injury) + "</td><td>" + ownCell(x) + "</td><td>" + x.opt.toFixed(0) + '</td><td class="' + valueClass(x.val) + '">' + x.val.toFixed(2) + "x</td><td><b class=\"" + (x.good ? "high-value" : "low-value") + "\">" + (x.good ? "Good chalk" : "Risky chalk") + "</b>" + (x.flags.length ? '<div class="cs-sub">' + esc(x.flags.join(" · ")) + "</div>" : "") + "</td></tr>"
+  ).join("") || '<tr><td colspan="6" class="note">No chalk in this filter.</td></tr>';
+  const pivBody = document.querySelector("#levPivotTable tbody");
+  if (pivBody) {
+    pivBody.innerHTML = cls.pivots.map(({ chalk: c, alt: x }) =>
+      "<tr><td>" + nameBtn(c.name) + '<div class="cs-sub">' + money(c.salary) + " · " + c.own.toFixed(0) + "% · " + (cash ? "floor " + c.floor.toFixed(1) : "ceil " + c.ceil.toFixed(1)) + '</div></td><td class="acts">' + actButtons(x.name) + "</td><td>" + nameBtn(x.name) + " " + injuryTag(x.injury) + '<div class="cs-sub">' + esc(x.pos) + " · " + esc(x.team) + "</div></td><td>" + money(x.salary) + '<div class="cs-sub">' + (x.salary - c.salary >= 0 ? "+" : "") + money(x.salary - c.salary).replace("$-", "-$") + "</div></td><td>" + x.proj.toFixed(1) + "</td><td>" + (cash ? x.floor : x.ceil).toFixed(1) + "</td><td>" + ownCell(x) + '<div class="cs-sub high-value">' + (x.own - c.own).toFixed(0) + "</div></td><td>" + x.opt.toFixed(0) + "</td></tr>"
+    ).join("") || '<tr><td colspan="8" class="note">No same-tier pivot clears the ownership and ' + (cash ? "floor" : "ceiling") + " bar.</td></tr>";
+    bindActs(pivBody);
+    bindNames(pivBody);
+  }
   bindActs(levBody);
   bindNames(levBody);
   bindActs(chalkBody);
+  bindNames(chalkBody);
 }
 
 function ouMedianOf(list) {
@@ -6759,36 +7180,50 @@ function packBuilt(roster, isShowdown) {
   };
 }
 function polishSet(list, pool, settings, groups) {
+  const cap = salaryCap();
+  const maxLeft = Number(settings.maxLeft) || 0;
+  const floor = Math.max(Number(settings.minSalary) || 0, maxLeft > 0 ? cap - maxLeft : 0);
+  const num = Math.max(list.length, Number(settings.num) || list.length);
   const used = new Map();
   list.forEach((lu) => lu.players.forEach((p) => used.set(p.name, (used.get(p.name) || 0) + 1)));
-  const keys = new Set(list.map((lu) => lu.players.map((p) => p.name).sort().join("|")));
+  const keyOf = (lu) => lu.players.map((p) => p.name).sort().join("|");
+  const keys = new Set(list.map(keyOf));
+  const tiltSum = (lu) => lu.players.reduce((s, p) => s + (p.proj || 0) + contestTilt(p, settings), 0);
+  const big = list.length > 40;
   let lifted = 0;
-  const out = list.map((lu) => {
-    const oldKey = lu.players.map((p) => p.name).sort().join("|");
+  const out = list.slice();
+  for (let i = 0; i < out.length; i++) {
+    const lu = out[i];
+    const oldKey = keyOf(lu);
     lu.players.forEach((p) => used.set(p.name, Math.max(0, (used.get(p.name) || 1) - 1)));
+    const restore = () => lu.players.forEach((p) => used.set(p.name, (used.get(p.name) || 0) + 1));
+    const inLu = new Set(lu.players.map((p) => p.name));
     const pinned = new Set(lu.players.filter((p) => p.use === "lock").map((p) => p.name));
-    const run = { ...settings, used };
-    let roster = improveRoster({ ...lu.slots }, pool, run, groups, pinned);
-    roster = raiseProjection(roster, pool, run, groups, pinned);
-    roster = fitSalary(roster, pool, run, groups, pinned);
+    const prevSets = out.filter((_, j) => j !== i).map((x) => ({ key: keyOf(x), names: new Set(x.players.map((p) => p.name)) }));
+    const run = { ...settings, used, num };
+    const roster = deepPolish({ ...lu.slots }, pool, run, groups, pinned, {
+      floor,
+      prevSets,
+      minUnique: Number(settings.minUnique) || 0,
+      valFn: (p) => (p.proj || 0) + contestTilt(p, settings),
+      allowed: (p) => inLu.has(p.name) || !overExp(p, used, num, settings.globalMax, 0),
+      budgetMs: big ? 22 : 45,
+    });
     if (!settings.isShowdown) parkLatest(roster);
     const next = packBuilt(roster, settings.isShowdown);
-    const restore = () => lu.players.forEach((p) => used.set(p.name, (used.get(p.name) || 0) + 1));
-    if (!next || next.salary > salaryCap() || next.proj < lu.proj - 0.05 || lineupLegal(next, settings.isShowdown)) {
-      restore();
-      return lu;
-    }
-    const key = next.players.map((p) => p.name).sort().join("|");
-    if (key !== oldKey && keys.has(key)) {
-      restore();
-      return lu;
-    }
+    if (!next || next.salary > cap || lineupLegal(next, settings.isShowdown)) { restore(); continue; }
+    const gainObj = tiltSum(next) - tiltSum(lu);
+    const okMove = next.proj >= lu.proj - 0.05 || (gainObj > 0.3 && next.proj >= lu.proj - 1);
+    const fixedFloor = lu.salary < floor && next.salary >= floor;
+    if (!okMove && !fixedFloor) { restore(); continue; }
+    const key = keyOf(next);
+    if (key !== oldKey && keys.has(key)) { restore(); continue; }
     keys.delete(oldKey);
     keys.add(key);
     next.players.forEach((p) => used.set(p.name, (used.get(p.name) || 0) + 1));
     if (next.proj > lu.proj + 0.2) lifted++;
-    return next;
-  });
+    out[i] = next;
+  }
   out.lifted = lifted;
   return out;
 }
@@ -6926,19 +7361,21 @@ function runOptimizer() {
       setRunProgress(`Pass 3 of 3 · ${keep.length} kept, filling the rest`, 74);
       afterPaint(() => {
         const pass3 = generateLineups(usable, { ...settings, num: settings.num, _seed: keep.slice(0, 4), randomness: Math.min(50, (settings.randomness || 0) + 10) }, activeStacks, activeGroups);
-        const finalMerged = [...keep, ...pass3.lineups];
-        const finalSeen = new Set();
-        const finalUnique = [];
-        finalMerged.sort((a, b) => b.proj - a.proj).forEach((lu) => {
-          const key = lu.players.map((p) => p.name).sort().join("|");
-          if (finalSeen.has(key)) return;
-          finalSeen.add(key);
-          finalUnique.push(lu);
-        });
+        // Every pass feeds one pool; the final set is re-checked for exposure caps and min-unique across all of it.
+        let finalUnique = selectLineupSet([...pass1.lineups, ...pass2.lineups, ...pass3.lineups], settings, settings.num);
+        let refill = null;
+        if (finalUnique.length < settings.num) {
+          // Short after the strict check: build the missing lineups against the kept set's exposure and uniqueness.
+          refill = generateLineups(usable, { ...settings, num: settings.num - finalUnique.length, _exposureNum: settings.num, _seed: finalUnique }, activeStacks, activeGroups);
+          const relaxed = finalUnique.relaxed;
+          finalUnique = [...finalUnique, ...refill.lineups].sort((a, b) => b.proj - a.proj);
+          finalUnique.relaxed = relaxed;
+        }
         setRunProgress("Polishing the weakest spots", 88);
         afterPaint(() => {
           const polished = polishSet(finalUnique.slice(0, settings.num), usable, settings, activeGroups);
-          const notes = [...pass1.notes, ...pass2.notes, ...pass3.notes];
+          const notes = [...pass1.notes, ...pass2.notes, ...pass3.notes, ...(refill ? refill.notes : [])];
+          if (finalUnique.relaxed) notes.push(finalUnique.relaxed + " lineup" + (finalUnique.relaxed === 1 ? "" : "s") + " needed one notch of exposure or uniqueness slack to finish the set.");
           if (polished.lifted) notes.push(`Polish raised ${polished.lifted} lineup${polished.lifted === 1 ? "" : "s"}.`);
           finish(polished, notes);
         });
@@ -7544,13 +7981,163 @@ function pivotTone(cur, p) {
   return "";
 }
 
+// ---------- Lineup variations (Part 2) ----------
+// Archetypes: each one is a different objective for the spots being swapped. The search is a beam over the
+// checked spots (every subset of the requested size), so each archetype returns its true best swaps, not random picks.
+const VAR_ARCH = {
+  core: { label: "Core optimal", tip: "Highest projection the swap can reach." },
+  lev: { label: "Leverage pivot", tip: "Lower-owned pivots that keep projection close." },
+  ceil: { label: "Ceiling upside", tip: "Highest ceiling (STAT-API range when available)." },
+  floor: { label: "Cash safe", tip: "Highest floor with secure minutes." },
+  value: { label: "Balanced value", tip: "Holds projection while saving salary." },
+};
+function varObjective(kind, p) {
+  const proj = p.proj || 0;
+  if (kind === "lev") return proj - 0.24 * (p.own || 0);
+  if (kind === "ceil") return playerRange(p).ceil;
+  if (kind === "floor") return playerRange(p).floor + 0.35 * proj;
+  if (kind === "value") return proj - (siteIsFd() ? 0.0013 : 0.0016) * p.salary;
+  return proj;
+}
+function varSubsets(arr, k, limit) {
+  const out = [];
+  const rec = (start, pick) => {
+    if (out.length >= limit * 4) return;
+    if (pick.length === k) { out.push(pick.slice()); return; }
+    for (let i = start; i < arr.length; i++) { pick.push(arr[i]); rec(i + 1, pick); pick.pop(); }
+  };
+  rec(0, []);
+  if (out.length <= limit) return out;
+  return out.sort(() => Math.random() - 0.5).slice(0, limit);
+}
+// Pure engine so it can be tested: returns { vars, rejected, locked }.
+function buildVariations(base, opt) {
+  const keys = opt.keys;
+  const isShowdown = !!opt.isShowdown;
+  const settings = opt.settings;
+  const strict = opt.strict !== false;
+  const cap = salaryCap();
+  const floor = strict ? Math.max(Number(settings.minSalary) || 0, (Number(settings.maxLeft) || 0) > 0 ? cap - Number(settings.maxLeft) : 0) : 0;
+  const locked = opt.marked.filter((k) => base[k] && base[k].use === "lock");
+  const marked = opt.marked.filter((k) => !(base[k] && base[k].use === "lock"));
+  const rejected = { cap: 0, floor: 0, team: 0, rules: 0, drop: 0 };
+  if (!marked.length) return { vars: [], rejected, locked };
+  const swaps = Math.max(1, Math.min(marked.length, opt.swaps || 1));
+  const kinds = opt.kinds || (contestIsCash(settings) ? ["core", "floor", "value", "lev"] : ["core", "lev", "ceil", "value"]);
+  const basePlayers = keys.map((k) => base[k]);
+  const baseProj = basePlayers.reduce((s, p) => s + (p.proj || 0), 0);
+  const baseOwn = basePlayers.reduce((s, p) => s + (p.own || 0), 0);
+  const baseSig = basePlayers.map((p) => p.name).sort().join("|");
+  const maxDrop = opt.maxDrop != null ? opt.maxDrop : (isShowdown ? 9 : 10);
+  const groupsNow = opt.groups || [];
+  const groups0 = groupsNow.length ? groupsState(base, groupsNow).length : 0;
+  const issue0 = constructionIssue(base, settings);
+  const eligible = opt.pool.filter((p) => {
+    if (!p || p.phantom || (p.proj || 0) <= 0) return false;
+    if (p.use === "fade" || p.exp === "fade" || !(Number(p.maxExp ?? 100) > 0)) return false;
+    if (opt.passes && !opt.passes(p)) return false;
+    return true;
+  });
+  const subsets = varSubsets(marked, swaps, opt.maxSubsets || 36);
+  const found = new Map();
+  for (const sub of subsets) {
+    const fixed = keys.filter((k) => !sub.includes(k)).map((k) => base[k]);
+    const fixedNames = new Set(fixed.map((p) => p.name));
+    const fixedSal = fixed.reduce((s, p) => s + p.salary, 0);
+    for (const kind of kinds) {
+      const lists = sub.map((slot) => {
+        const cur = base[slot];
+        const pivots = opt.pivots && opt.pivots[slot];
+        return eligible.filter((p) => {
+          if (fixedNames.has(p.name) || p.name === cur.name) return false;
+          if (!canPlay(p, slot, isShowdown)) return false;
+          if (opt.pivotOnly && pivots && pivots.size) return pivots.has(p.id);
+          return Math.abs(p.salary - cur.salary) <= opt.tol;
+        }).sort((a, b) => varObjective(kind, b) - varObjective(kind, a)).slice(0, 14);
+      });
+      if (lists.some((l) => !l.length)) continue;
+      let beam = [{ picks: [], sal: fixedSal, obj: 0, names: new Set() }];
+      for (let si = 0; si < sub.length; si++) {
+        const next = [];
+        const left = sub.length - si - 1;
+        for (const st of beam) {
+          for (const p of lists[si]) {
+            if (st.names.has(p.name)) continue;
+            const sal = st.sal + p.salary;
+            if (sal > cap) continue;
+            if (left === 0 && strict && sal < floor) continue;
+            const names = new Set(st.names);
+            names.add(p.name);
+            next.push({ picks: [...st.picks, p], sal, obj: st.obj + varObjective(kind, p), names });
+          }
+        }
+        next.sort((a, b) => b.obj - a.obj);
+        beam = next.slice(0, 40);
+      }
+      let kept = 0;
+      for (const st of beam) {
+        if (kept >= 6) break;
+        const roster = {};
+        keys.forEach((k) => { roster[k] = base[k]; });
+        sub.forEach((slot, i) => { roster[slot] = st.picks[i]; });
+        const players = keys.map((k) => roster[k]);
+        const sig = players.map((p) => p.name).sort().join("|");
+        if (sig === baseSig) continue;
+        if (strict && Object.values(teamCounts(roster)).some((n) => n > settings.teamCap)) { rejected.team += 1; continue; }
+        if (strict && groupsNow.length && groupsState(roster, groupsNow).length > groups0) { rejected.rules += 1; continue; }
+        if (strict && !issue0 && constructionIssue(roster, settings)) { rejected.rules += 1; continue; }
+        const salary = players.reduce((s, p) => s + p.salary, 0);
+        if (lineupLegal({ slots: roster, players, salary }, isShowdown)) { rejected.rules += 1; continue; }
+        const proj = players.reduce((s, p) => s + (p.proj || 0), 0);
+        if (proj < baseProj - maxDrop - (kind === "lev" || kind === "ceil" ? 2 : 0)) { rejected.drop += 1; continue; }
+        kept += 1;
+        const prev = found.get(sig);
+        const score = st.obj;
+        if (prev && prev.kinds.has(kind)) continue;
+        if (prev) { prev.kinds.add(kind); prev.rank[kind] = score; continue; }
+        const own = players.reduce((s, p) => s + (p.own || 0), 0);
+        const ceil = players.reduce((s, p) => s + playerRange(p).ceil, 0);
+        found.set(sig, { slots: roster, players, proj, salary, own, ceil, sig, changed: new Set(sub.filter((k) => roster[k] !== base[k])), from: base, kinds: new Set([kind]), rank: { [kind]: score }, dProj: proj - baseProj, dOwn: own - baseOwn });
+      }
+    }
+  }
+  const all = [...found.values()];
+  const count = opt.count;
+  const chosen = [];
+  const inUse = new Map();
+  const maxShare = Math.max(2, Math.ceil(count * 0.45));
+  const queues = kinds.map((kind) => all.filter((v) => v.kinds.has(kind)).sort((a, b) => b.rank[kind] - a.rank[kind]));
+  const take = (v, kind, relax) => {
+    if (chosen.includes(v)) return false;
+    const incoming = v.players.filter((p) => !basePlayers.includes(p));
+    if (!relax && incoming.some((p) => (inUse.get(p.name) || 0) >= maxShare)) return false;
+    if (!relax && chosen.some((c) => c.changed.size === v.changed.size && [...v.changed].every((k) => c.slots[k] === v.slots[k]))) return false;
+    v.arch = kind;
+    chosen.push(v);
+    incoming.forEach((p) => inUse.set(p.name, (inUse.get(p.name) || 0) + 1));
+    return true;
+  };
+  for (const relax of [false, true]) {
+    let progress = true;
+    while (chosen.length < count && progress) {
+      progress = false;
+      queues.forEach((q, qi) => {
+        if (chosen.length >= count) return;
+        const v = q.find((x) => !chosen.includes(x) && take(x, kinds[qi], relax));
+        if (v) progress = true;
+      });
+    }
+  }
+  return { vars: chosen, rejected, locked, baseProj };
+}
+
 function renderVariations() {
   const status = document.getElementById("varStatus");
   const keys = handKeys();
   const isShowdown = keys[0] === "CPT" || keys[0] === "MVP";
   const filled = keys.map((k) => handRoster[k]).filter(Boolean);
   if (filled.length !== keys.length) {
-    status.textContent = `The lineup has ${filled.length} of ${keys.length} spots. Fill it, check Swap on the spots to change, then build.`;
+    status.textContent = "The lineup has " + filled.length + " of " + keys.length + " spots. Fill it, check Swap on the spots to change, then build.";
     document.getElementById("varList").innerHTML = "";
     lastVars = [];
     return;
@@ -7564,69 +8151,40 @@ function renderVariations() {
   const count = Math.max(1, Math.min(80, parseInt(document.getElementById("varCount").value, 10) || 12));
   const strict = document.getElementById("varRules").value !== "cap";
   const settings = currentSettings();
-  const baseBySlot = {};
-  keys.forEach((k) => { baseBySlot[k] = handRoster[k]; });
+  const base = {};
+  keys.forEach((k) => { base[k] = handRoster[k]; });
   const tol = Math.max(0, parseInt(document.getElementById("varTol").value, 10) || 2000);
   const pivotOnly = document.getElementById("pivotOnly").checked;
-  const vars = [];
-  const rejected = { cap: 0, floor: 0, team: 0, same: 0, zero: 0 };
-  let tries = 0;
-  while (vars.length < count && tries < count * 16) {
-    tries += 1;
-    const roster = {};
-    keys.forEach((k) => { roster[k] = handRoster[k]; });
-    const order = marked.slice().sort(() => Math.random() - 0.5).slice(0, swaps);
-    const changed = new Set();
-    order.forEach((slot) => {
-      const names = new Set(Object.values(roster).map((p) => p && p.name));
-      const cur = roster[slot];
-      const pivots = handPivots[slot] || new Set();
-      let opts = pool.filter((p) => {
-        if (!passesInjury(p) || p.use === "fade" || p.proj <= 0 || p.phantom || names.has(p.name) || p.name === cur.name) return false;
-        if (!canPlay(p, slot, isShowdown)) return false;
-        if (pivotOnly && pivots.size) return pivots.has(p.id);
-        return Math.abs(p.salary - cur.salary) <= tol;
-      });
-      opts.sort((a, b) => b.proj - a.proj);
-      if (!(pivotOnly && pivots.size) && opts.length > 10) opts = opts.slice(0, 10);
-      if (!opts.length) return;
-      roster[slot] = opts[Math.floor(Math.random() * opts.length)];
-      changed.add(slot);
-    });
-    const players = keys.map((k) => roster[k]);
-    if (players.some((p) => !p || p.proj <= 0)) { rejected.zero += 1; continue; }
-    if (new Set(players.map((p) => p.name)).size !== players.length) { rejected.same += 1; continue; }
-    if (!players.some((p) => !baseNames.has(p.name))) { rejected.same += 1; continue; }
-    const salary = players.reduce((sum, p) => sum + p.salary, 0);
-    if (salary > salaryCap()) { rejected.cap += 1; continue; }
-    if (strict && salary < settings.minSalary) { rejected.floor += 1; continue; }
-    if (strict && Object.values(teamCounts(roster)).some((n) => n > settings.teamCap)) { rejected.team += 1; continue; }
-    const legalWhy = lineupLegal({ slots: roster, players, salary }, isShowdown);
-    if (legalWhy) { rejected.zero += 1; continue; }
-    const sig = players.map((p) => p.name).sort().join("|");
-    if (vars.some((v) => v.sig === sig)) { rejected.same += 1; continue; }
-    vars.push({ slots: roster, players, proj: players.reduce((s, p) => s + p.proj, 0), salary, own: players.reduce((s, p) => s + (p.own || 0), 0), changed, sig, from: baseBySlot });
-  }
+  const res = buildVariations(base, {
+    keys, isShowdown, settings, strict, marked, swaps, count, tol, pivotOnly,
+    pivots: handPivots, pool, groups: packGroups(groups), passes: passesInjury,
+  });
+  const vars = res.vars;
   lastVars = vars;
   document.getElementById("varBoard").innerHTML = "";
-  const head = keys.map((k) => `<th>${slotLabel(k)}</th>`).join("");
+  const head = keys.map((k) => "<th>" + slotLabel(k) + "</th>").join("");
   const body = vars.map((lu, i) => {
     const cells = keys.map((k) => {
       const p = lu.slots[k];
       const swap = lu.changed.has(k);
       const was = lu.from[k];
-      return `<td class="${swap ? "swapped" : ""}">${p ? nameBtn(p.name) : "—"}${swap && was ? `<div class="cs-sub">was ${esc(was.name)}</div>` : ""}</td>`;
+      return '<td class="' + (swap ? "swapped" : "") + '">' + (p ? nameBtn(p.name) : "—") + (swap && was ? '<div class="cs-sub">was ' + esc(was.name) + "</div>" : "") + "</td>";
     }).join("");
-    return `<tr><td>${i + 1}</td>${cells}<td>${money(lu.salary)}</td><td><b>${lu.proj.toFixed(1)}</b></td><td>${Math.round(lu.own)}%</td><td>${money(salaryCap() - lu.salary)}</td></tr>`;
+    const arch = VAR_ARCH[lu.arch] || VAR_ARCH.core;
+    const dp = lu.dProj;
+    const dpTxt = (dp >= 0 ? "+" : "") + dp.toFixed(1);
+    return "<tr><td>" + (i + 1) + '</td><td><span class="pill" title="' + esc(arch.tip) + '">' + esc(arch.label) + "</span></td>" + cells + "<td>" + money(lu.salary) + "</td><td><b>" + lu.proj.toFixed(1) + '</b><div class="cs-sub ' + (dp >= 0 ? "high-value" : "low-value") + '">' + dpTxt + "</div></td><td>" + Math.round(lu.own) + '%<div class="cs-sub">' + (lu.dOwn >= 0 ? "+" : "") + Math.round(lu.dOwn) + "</div></td><td>" + lu.ceil.toFixed(0) + "</td><td>" + money(salaryCap() - lu.salary) + "</td></tr>";
   }).join("");
   document.getElementById("varList").innerHTML = vars.length
-    ? `<div class="lab-wrap"><table class="var-table"><thead><tr><th>#</th>${head}<th>Salary</th><th>FP</th><th>Own</th><th>Left</th></tr></thead><tbody>${body}</tbody></table></div>`
+    ? '<div class="lab-wrap"><table class="var-table"><thead><tr><th>#</th><th>Type</th>' + head + "<th>Salary</th><th>FP</th><th>Own</th><th>Ceil</th><th>Left</th></tr></thead><tbody>" + body + "</tbody></table></div>"
     : "";
   bindNames(document.getElementById("varList"));
-  const drops = Object.entries(rejected).filter(([, n]) => n > 0).map(([k, n]) => `${n} ${k}`).join(", ");
+  const drops = Object.entries(res.rejected).filter(([, n]) => n > 0).map(([k, n]) => n + " " + k).join(", ");
+  const lockNote = res.locked.length ? " Locked spots stay: " + res.locked.map((k) => base[k].name).join(", ") + "." : "";
+  const mix = Object.keys(VAR_ARCH).map((k) => [k, vars.filter((v) => v.arch === k).length]).filter(([, n]) => n).map(([k, n]) => n + " " + VAR_ARCH[k].label.toLowerCase()).join(", ");
   status.textContent = vars.length
-    ? `${vars.length} variations. Highlighted spots are the ones that changed. A name opens the player card.${drops ? " Rejected: " + drops + "." : ""}`
-    : `No legal variation. ${drops || "Those spots had no different player inside the tolerance, or no pivot was checked."}`;
+    ? vars.length + " variations (" + mix + "). Highlighted spots changed; FP shows the change vs the base." + lockNote + (drops ? " Skipped: " + drops + "." : "")
+    : "No legal variation. " + (drops || "Those spots had no different player inside the tolerance, or no pivot was checked.") + lockNote;
 }
 
 function handKeys() {
@@ -7847,6 +8405,7 @@ document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
   if (t.dataset.tab === "variations") renderHand();
   if (t.dataset.tab === "dvp") { renderDvp(); ensureLogs().then(() => renderDvp()); }
   if (t.dataset.tab === "onoff") renderOnOff();
+  if (t.dataset.tab === "leverage") renderLeverage();
 });
 function refreshDvp() {
   dvpCache = null;
@@ -7890,6 +8449,7 @@ document.addEventListener("keydown", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePlayer(); });
 document.getElementById("levPos").onchange = renderLeverage;
 document.getElementById("levMin").oninput = renderLeverage;
+document.getElementById("levMinutes").oninput = renderLeverage;
 document.querySelectorAll("#csTable th[data-sort]").forEach((th) => th.onclick = () => {
   const k = th.dataset.sort;
   if (csSort.key === k) csSort.dir *= -1;

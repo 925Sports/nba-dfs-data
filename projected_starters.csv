@@ -9,21 +9,36 @@ BKN,PF,Julius Randle,STAT-API
 BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
 BKN,SF,Danny Wolf,STAT-API
+BOS,PG,Derrick White,STAT-API
+BOS,SF,Jayson Tatum,STAT-API
+BOS,PF,Paul George,STAT-API
+BOS,C,Neemias Queta,STAT-API
+BOS,SG,Jordan Walsh,STAT-API
 CHA,SG,Grayson Allen,STAT-API
 CHA,C,Moussa Diabate,STAT-API
 CHA,PF,Naz Reid,STAT-API
 CHA,SF,Brandon Miller,STAT-API
 CHA,PG,Dennis Schroder,STAT-API
+CLE,SG,Donovan Mitchell,STAT-API
+CLE,SF,Sam Merrill,STAT-API
+CLE,PG,James Harden,STAT-API
+CLE,C,Jarrett Allen,STAT-API
+CLE,PF,Evan Mobley,STAT-API
 DAL,PG,Cooper Flagg,STAT-API
-DAL,C,Daniel Gafford,STAT-API
-DAL,PF,Morez Johnson,STAT-API
 DAL,SF,Zaccharie Risacher,STAT-API
+DAL,C,Daniel Gafford,STAT-API
 DAL,SG,Caleb Martin,STAT-API
+DAL,PF,Max Christie,STAT-API
 DEN,C,Nikola Jokic,STAT-API
 DEN,PG,Jamal Murray,STAT-API
 DEN,SF,Cameron Johnson,STAT-API
 DEN,PF,Christian Braun,STAT-API
 DEN,SG,Julian Strawther,STAT-API
+DET,PG,Daniss Jenkins,STAT-API
+DET,PF,Ausar Thompson,STAT-API
+DET,SG,Duncan Robinson,STAT-API
+DET,SF,John Collins,STAT-API
+DET,C,Jalen Duren,STAT-API
 HOU,SG,Amen Thompson,STAT-API
 HOU,PF,Alperen Sengun,STAT-API
 HOU,C,Jabari Smith Jr.,STAT-API
@@ -32,8 +47,8 @@ HOU,PG,Fred VanVleet,STAT-API
 IND,PG,Andrew Nembhard,STAT-API
 IND,PF,Pascal Siakam,STAT-API
 IND,SG,Aaron Nesmith,STAT-API
-IND,SF,Kelly Oubre Jr.,STAT-API
 IND,C,Ivica Zubac,STAT-API
+IND,SF,Braden Smith,STAT-API
 LAC,SG,Brandon Ingram,STAT-API
 LAC,PG,Darius Garland,STAT-API
 LAC,SF,Max Strus,STAT-API
@@ -84,6 +99,11 @@ POR,PG,Ja Morant,STAT-API
 POR,SG,Deni Avdija,STAT-API
 POR,C,Donovan Clingan,STAT-API
 POR,PF,Jayson Kent,STAT-API
+UTA,PG,Keyonte George,STAT-API
+UTA,SF,Ace Bailey,STAT-API
+UTA,PF,Lauri Markkanen,STAT-API
+UTA,SG,Svi Mykhailiuk,STAT-API
+UTA,C,Jusuf Nurkic,STAT-API
 WAS,SG,Kyshawn George,STAT-API
 WAS,SF,AJ Dybantsa,STAT-API
 WAS,PG,Trae Young,STAT-API

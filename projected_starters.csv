@@ -10,15 +10,15 @@ BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
 BKN,SF,Danny Wolf,STAT-API
 CHA,SG,Grayson Allen,STAT-API
-CHA,SF,Brandon Miller,STAT-API
 CHA,C,Moussa Diabate,STAT-API
 CHA,PF,Naz Reid,STAT-API
+CHA,SF,Brandon Miller,STAT-API
 CHA,PG,Dennis Schroder,STAT-API
 DAL,PG,Cooper Flagg,STAT-API
 DAL,C,Daniel Gafford,STAT-API
 DAL,PF,Morez Johnson,STAT-API
-DAL,SF,Zaccharie Risacher,STAT-API
 DAL,SG,Caleb Martin,STAT-API
+DAL,SF,Zaccharie Risacher,STAT-API
 DEN,C,Nikola Jokic,STAT-API
 DEN,PG,Jamal Murray,STAT-API
 DEN,SF,Cameron Johnson,STAT-API
@@ -32,8 +32,8 @@ HOU,PG,Fred VanVleet,STAT-API
 IND,PG,Andrew Nembhard,STAT-API
 IND,PF,Pascal Siakam,STAT-API
 IND,SG,Aaron Nesmith,STAT-API
+IND,SF,Kelly Oubre Jr.,STAT-API
 IND,C,Ivica Zubac,STAT-API
-IND,SF,Braden Smith,STAT-API
 LAL,SG,Austin Reaves,STAT-API
 LAL,C,Walker Kessler,STAT-API
 LAL,SF,Matisse Thybulle,STAT-API
@@ -54,10 +54,10 @@ NYK,C,Karl-Anthony Towns,STAT-API
 NYK,PG,Jalen Brunson,STAT-API
 NYK,PF,OG Anunoby,STAT-API
 NYK,SF,Mikal Bridges,STAT-API
-OKC,PF,Aday Mara,STAT-API
-OKC,PG,Shai Gilgeous-Alexander,STAT-API
-OKC,SG,Jared McCain,STAT-API
 OKC,SF,Ajay Mitchell,STAT-API
+OKC,SG,Jared McCain,STAT-API
+OKC,PG,Shai Gilgeous-Alexander,STAT-API
+OKC,PF,Aday Mara,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
 ORL,PF,Wendell Carter Jr.,STAT-API
 ORL,SG,Desmond Bane,STAT-API
@@ -66,8 +66,8 @@ ORL,PG,Jalen Suggs,STAT-API
 ORL,C,Goga Bitadze,STAT-API
 PHI,PF,LeBron James,STAT-API
 PHI,C,Joel Embiid,STAT-API
-PHI,PG,Tyrese Maxey,STAT-API
 PHI,SG,VJ Edgecombe,STAT-API
+PHI,PG,Tyrese Maxey,STAT-API
 PHI,SF,Jaylen Brown,STAT-API
 POR,SG,Deni Avdija,STAT-API
 POR,C,Donovan Clingan,STAT-API

@@ -1364,6 +1364,7 @@ td.val-cell { min-width:64px; }
         <div class="row" style="margin-top:0.45rem;">
           <label>Start from a generated lineup<select id="varBase" style="min-width:170px;"></select></label>
           <button id="varLoad" class="secondary" type="button">Load top build</button>
+          <button id="varChalk" class="secondary" type="button" data-tip="Load the most popular legal lineup: the highest total projected ownership under the cap.">Load chalk build</button>
           <button id="varClear" class="secondary" type="button">Clear</button>
           <button id="varRandom" class="secondary" type="button">Random fill</button>
         </div>
@@ -8593,7 +8594,10 @@ function buildVariations(base, opt) {
   const settings = opt.settings;
   const strict = opt.strict !== false;
   const cap = salaryCap();
-  const floor = strict ? Math.max(Number(settings.minSalary) || 0, (Number(settings.maxLeft) || 0) > 0 ? cap - Number(settings.maxLeft) : 0) : 0;
+  let floor = strict ? Math.max(Number(settings.minSalary) || 0, (Number(settings.maxLeft) || 0) > 0 ? cap - Number(settings.maxLeft) : 0) : 0;
+  // A base that already sits under the spend floor (a chalk build, a hand-built lineup) can still vary:
+  // only hold variations to the floor when the base itself meets it.
+  if (floor > 0 && keys.reduce((s, k) => s + ((base[k] && base[k].salary) || 0), 0) < floor) floor = 0;
   const locked = opt.marked.filter((k) => base[k] && base[k].use === "lock");
   const marked = opt.marked.filter((k) => !(base[k] && base[k].use === "lock"));
   const rejected = { cap: 0, floor: 0, team: 0, rules: 0, drop: 0 };
@@ -8763,8 +8767,11 @@ function renderVariations() {
     : "No legal variation. " + (drops || "Those spots had no different player inside the tolerance, or no pivot was checked.") + lockNote;
 }
 
+// Lineup Variations display order. DraftKings Classic reads PG, SG, SF, PF, C, G, F, UTIL (the upload order);
+// FanDuel Classic and both showdowns keep their natural slot order (CPT / MVP first, then UTIL).
 function handKeys() {
-  return slotsFor((document.getElementById("slateSelect").value || "").startsWith("Showdown"));
+  const isShowdown = (document.getElementById("slateSelect").value || "").startsWith("Showdown");
+  return uploadKeys(isShowdown).slice();
 }
 function varCandidates(isShowdown) {
   const seen = new Set();
@@ -9318,17 +9325,131 @@ document.getElementById("varClear").onclick = () => {
   pivotSlot = "";
   renderHand();
 };
-document.getElementById("varLoad").onclick = () => {
-  const top = topLineupIndex();
+// Exact best-lineup search for Lineup Variations (slot-mask DP over salary in $100 steps).
+// scoreFn(p) is the value maximized; ties fall through to the higher projection.
+function bestHandLineup(scoreFn) {
+  const keys = handKeys();
+  const isShowdown = keys[0] === "CPT" || keys[0] === "MVP";
+  const n = keys.length;
+  const full = (1 << n) - 1;
+  const cap = salaryCap();
+  const unit = 100;
+  const capU = Math.floor(cap / unit);
+  const locks = pool.filter((p) => p.use === "lock");
+  const lockNames = new Set(locks.map((p) => p.name));
+  if (lockNames.size !== locks.length) return null;
+  const cands = varCandidates(isShowdown).filter((p) => {
+    if (!(p.salary > 0) || p.phantom) return false;
+    if (lockNames.has(p.name)) return p.use === "lock";
+    if (p.use === "fade" || p.exp === "fade" || !(Number(p.maxExp ?? 100) > 0)) return false;
+    if (!passesInjury(p) || belowBand(p)) return false;
+    return true;
+  });
+  // One decision per player name: skip, or take one of his rows (CPT/UTIL copies on showdown) into one open slot.
+  const byName = new Map();
+  cands.forEach((p) => { if (!byName.has(p.name)) byName.set(p.name, []); byName.get(p.name).push(p); });
+  for (const nm of lockNames) if (!byName.has(nm)) return null;
+  const groups = [...byName.entries()];
+  const size = 1 << n;
+  const W = capU + 1;
+  // Each state keeps its own back-pointer node, so reconstruction never depends on a later layer's arrays.
+  let score = new Float64Array(size * W).fill(-Infinity);
+  let proj = new Float64Array(size * W);
+  let node = new Array(size * W).fill(null);
+  score[0] = 0;
+  groups.forEach(([name, rows]) => {
+    const must = lockNames.has(name);
+    const ns = must ? new Float64Array(size * W).fill(-Infinity) : score.slice();
+    const np = must ? new Float64Array(size * W) : proj.slice();
+    const nn = must ? new Array(size * W).fill(null) : node.slice();
+    for (let m = 0; m < size; m++) {
+      for (let su = 0; su <= capU; su++) {
+        const idx = m * W + su;
+        const base = score[idx];
+        if (base === -Infinity) continue;
+        for (const p of rows) {
+          const cost = Math.ceil(p.salary / unit);
+          if (su + cost > capU) continue;
+          for (let s = 0; s < n; s++) {
+            if (m & (1 << s)) continue;
+            if (!canPlay(p, keys[s], isShowdown)) continue;
+            const j = (m | (1 << s)) * W + su + cost;
+            const sc = base + scoreFn(p);
+            const pj = proj[idx] + (p.proj || 0);
+            if (sc > ns[j] + 1e-9 || (Math.abs(sc - ns[j]) <= 1e-9 && pj > np[j])) {
+              ns[j] = sc; np[j] = pj; nn[j] = { slot: keys[s], p, prev: node[idx] };
+            }
+          }
+        }
+      }
+    }
+    score = ns; proj = np; node = nn;
+  });
+  let best = -1;
+  for (let su = 0; su <= capU; su++) {
+    const idx = full * W + su;
+    if (score[idx] === -Infinity) continue;
+    if (best < 0 || score[idx] > score[best] + 1e-9 || (Math.abs(score[idx] - score[best]) <= 1e-9 && proj[idx] > proj[best])) best = idx;
+  }
+  if (best < 0) return null;
+  const slots = {};
+  for (let nd = node[best]; nd; nd = nd.prev) slots[nd.slot] = nd.p;
+  if (keys.some((k) => !slots[k])) return null;
+  if (!isShowdown && !siteIsFd()) parkLatest(slots);
+  const players = keys.map((k) => slots[k]);
+  const lu = { slots, players, salary: players.reduce((s, p) => s + p.salary, 0), proj: players.reduce((s, p) => s + (p.proj || 0), 0), own: players.reduce((s, p) => s + (p.own || 0), 0) };
+  if (lineupLegal(lu, isShowdown)) return null;
+  return lu;
+}
+function handOwnTotal() {
+  return Object.values(handRoster).filter(Boolean).reduce((s, p) => s + (p.own || 0), 0);
+}
+function handTotals() {
+  const ps = Object.values(handRoster).filter(Boolean);
+  return { proj: ps.reduce((s, p) => s + (p.proj || 0), 0), salary: ps.reduce((s, p) => s + (p.salary || 0), 0), own: ps.reduce((s, p) => s + (p.own || 0), 0) };
+}
+function refreshVarsAfterLoad() {
+  if (lastVars.length) renderVariations();
+}
+function loadTopBuild() {
   const sel = document.getElementById("varBase");
-  if (top < 0) {
-    document.getElementById("varStatus").textContent = "Run the optimizer first, then load a lineup into the builder.";
+  const top = topLineupIndex();
+  let base = null;
+  let src = "";
+  if (top >= 0 && lineups[top] && lineups[top].slots) {
+    base = lineups[top];
+    src = "lineup " + (top + 1);
+    if (sel) sel.value = String(top);
+  } else {
+    base = bestHandLineup((p) => p.proj || 0);
+    src = "optimal";
+  }
+  if (!base) {
+    document.getElementById("varStatus").textContent = "No legal lineup fits this slate right now.";
+    toast("No legal lineup fits this slate right now.", "warn");
     return;
   }
-  sel.value = String(top);
-  const base = lineups[top];
-  loadHandFromLineup(base, `Loaded the top build, lineup ${top + 1}, ${base.proj.toFixed(1)} FP. Check Swap on the spots you want changed.`);
-};
+  loadHandFromLineup(base, src === "optimal"
+    ? `Loaded the top build, ${base.proj.toFixed(1)} FP. Check Swap on the spots you want changed.`
+    : `Loaded the top build, ${src}, ${base.proj.toFixed(1)} FP. Check Swap on the spots you want changed.`);
+  refreshVarsAfterLoad();
+  const t = handTotals();
+  toast(`Loaded top build · ${t.proj.toFixed(1)} FP · ${money(t.salary)}`);
+}
+function loadChalkBuild() {
+  const base = bestHandLineup((p) => (Number(p.own) || 0) + (p.proj || 0) * 0.001);
+  if (!base) {
+    document.getElementById("varStatus").textContent = "No legal chalk lineup fits this slate right now.";
+    toast("No legal chalk lineup fits this slate right now.", "warn");
+    return;
+  }
+  loadHandFromLineup(base, `Loaded the chalk build, ${Math.round(base.own)}% total own, ${base.proj.toFixed(1)} FP. Check Swap on the spots you want changed.`);
+  refreshVarsAfterLoad();
+  const t = handTotals();
+  toast(`Loaded chalk build · ${Math.round(t.own)}% total own · ${t.proj.toFixed(1)} FP`);
+}
+document.getElementById("varLoad").onclick = loadTopBuild;
+document.getElementById("varChalk").onclick = loadChalkBuild;
 document.getElementById("varBase").onchange = () => {
   const base = lineups[parseInt(document.getElementById("varBase").value, 10)];
   if (base) loadHandFromLineup(base, `Loaded lineup ${parseInt(document.getElementById("varBase").value, 10) + 1}, ${base.proj.toFixed(1)} FP.`);

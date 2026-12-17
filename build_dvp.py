@@ -2,7 +2,9 @@
 """Build nba_dvp.csv from the game log.
 
 Reads nba_game_log.csv, tags each player with a primary position from
-Basketball Reference, and writes what every defense has allowed.
+Basketball Reference (falling back to players.csv, projections_feed.json and
+nba_stats.csv when that page is blocked or rate-limited), and writes what
+every defense has allowed.
 
 Positions:
   PG, SG, SF, PF, C     the player's primary spot
@@ -14,11 +16,13 @@ Positions:
 
 Windows:
   season                every 2026-27 game in the log
-  l10                   that defense's last 10 games
+  l10                   that defense's last 10 team games (by date, across
+                        every position), not the last 10 games a spot appeared
 
 Averages in the tool are per team game, not per player. A row's GP is how
-many games that defense faced the spot. The other columns are season totals,
-and the page divides by GP.
+many team games in the window that defense faced the spot, APP is how many
+player games went into it. The other columns are window totals, and the page
+divides by GP.
 
 Usage:
   python build_dvp.py
@@ -26,6 +30,8 @@ Usage:
 """
 import argparse
 import csv
+import json
+import sys
 import re
 import unicodedata
 import urllib.request
@@ -138,18 +144,62 @@ def positions_from_reference():
     return found
 
 
-def positions_from_players(path, found):
+def first_primary(raw):
+    for part in re.split(r"[/,\s]+", (raw or "").upper()):
+        part = part.strip()
+        if part in PRIMARY:
+            return part
+        if part == "G":
+            return "SG"
+        if part == "F":
+            return "PF"
+    return ""
+
+
+def positions_from_csv(path, found, name_keys=("Player Name", "Player"), pos_keys=("Position",)):
     file = Path(path)
     if not file.exists():
-        return
-    with file.open(newline="", encoding="utf-8") as handle:
-        for row in csv.DictReader(handle):
-            raw = (row.get("Position") or "").upper().split("/")[0].strip()
-            if raw not in PRIMARY:
-                continue
-            key = fold(row.get("Player Name") or "")
-            if key and key not in found:
-                found[key] = raw
+        return 0
+    added = 0
+    try:
+        with file.open(newline="", encoding="utf-8") as handle:
+            for row in csv.DictReader(handle):
+                name = next((row.get(k) for k in name_keys if row.get(k)), "")
+                raw = next((row.get(k) for k in pos_keys if row.get(k)), "")
+                pos = first_primary(raw)
+                key = fold(name)
+                if key and pos and key not in found:
+                    found[key] = pos
+                    added += 1
+    except (OSError, csv.Error, UnicodeDecodeError) as exc:
+        print(f"Could not read positions from {path}: {exc}")
+    return added
+
+
+def positions_from_players(path, found):
+    return positions_from_csv(path, found)
+
+
+def positions_from_feed(path, found):
+    file = Path(path)
+    if not file.exists():
+        return 0
+    try:
+        data = json.loads(file.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        print(f"Could not read positions from {path}: {exc}")
+        return 0
+    added = 0
+    players = data.get("players") if isinstance(data, dict) else None
+    for entry in (players or {}).values():
+        if not isinstance(entry, dict):
+            continue
+        pos = first_primary(entry.get("position"))
+        key = fold(entry.get("name") or "")
+        if key and pos and key not in found:
+            found[key] = pos
+            added += 1
+    return added
 
 
 def blank():
@@ -185,12 +235,22 @@ def main():
     parser.add_argument("--log", default="nba_game_log.csv")
     parser.add_argument("--players", default="players.csv")
     parser.add_argument("--out", default="nba_dvp.csv")
+    parser.add_argument("--feed", default="projections_feed.json")
+    parser.add_argument("--stats", default="nba_stats.csv")
     args = parser.parse_args()
-    pos_map = positions_from_reference()
-    positions_from_players(args.players, pos_map)
-    print(f"Positions for {len(pos_map)} players.")
+    try:
+        pos_map = positions_from_reference()
+        print(f"Reference positions: {len(pos_map)}.")
+    except Exception as exc:  # blocked, rate-limited, timeout, layout change
+        print(f"Reference positions unavailable ({exc.__class__.__name__}: {exc}). Using local fallbacks.")
+        pos_map = {}
+    extra = positions_from_players(args.players, pos_map)
+    extra += positions_from_feed(args.feed, pos_map)
+    extra += positions_from_csv(args.stats, pos_map)
+    print(f"Positions for {len(pos_map)} players ({extra} from local fallbacks).")
     if len(pos_map) < 150:
-        raise SystemExit("Position list is too short. Basketball Reference did not come through.")
+        print("Position list is too short to build DVP. Keeping the existing file.")
+        sys.exit(0)
 
     games = defaultdict(blank)
     team_dates = defaultdict(set)
@@ -221,13 +281,20 @@ def main():
     for (defense, slot, played), stats in games.items():
         by_slot[(defense, slot)].append((played, stats))
 
+    # The defense's own last 10 team games, by date, across every position.
+    last10 = {team: set(sorted(dates)[-10:]) for team, dates in team_dates.items()}
+
     rows = []
     for (defense, slot), samples in sorted(by_slot.items()):
         samples.sort(key=lambda item: item[0])
-        windows = {"season": samples, "l10": samples[-10:]}
+        recent = last10.get(defense, set())
+        windows = {"season": samples, "l10": [item for item in samples if item[0] in recent]}
         for window, picked in windows.items():
+            if not picked:
+                continue
             total = blank()
             for _, stats in picked:
+                total["APP"] += stats["APP"]
                 for key in STAT_KEYS:
                     total[key] += stats[key]
             out = {

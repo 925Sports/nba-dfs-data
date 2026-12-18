@@ -29,7 +29,7 @@ def norm(name):
     s = unicodedata.normalize("NFKD", str(name or ""))
     s = s.encode("ascii", "ignore").decode()
     s = s.lower().replace(".", " ").replace("'", "").replace("-", " ")
-    s = re.sub(r"\b(jr|sr|ii|iii|iv)\b", " ", s)
+    s = re.sub(r"\b(jr|sr|ii|iii|iv|v)\b", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 

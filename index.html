@@ -3905,7 +3905,22 @@ function rememberPos(name, pos, team) {
   if (!posByName.has(key)) posByName.set(key, first);
   posBook.push({ name, pos: first, team: canonTeam(team || "") });
 }
+// Canonical player-name key shared by every name lookup (game logs, on/off, with/without,
+// FanDuel prices, positions). Accents, periods, apostrophes and hyphens are ignored, and a
+// trailing generational suffix is dropped, so "Terrence Shannon Jr." and "Terrence Shannon"
+// (and "Jr", "III", "II" ...) land on the same key. Known first-name spelling variants are
+// joined through NAME_KEY_ALIASES.
+const NAME_KEY_ALIASES = { alexandresarr: "alexsarr" };
 function foldName(s) {
+  const words = String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[.'\u2019\u02bc`]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+  while (words.length > 1 && /^(jr|sr|ii|iii|iv|v)$/.test(words[words.length - 1])) words.pop();
+  const key = words.join("").replace(/[^a-z]/g, "");
+  return NAME_KEY_ALIASES[key] || key;
+}
+// Key that keeps the suffix, used only to tell apart two different players who would
+// otherwise share a suffix-free key.
+function foldNameFull(s) {
   return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
 }
 const _namePartsMemo = new Map();
@@ -4241,10 +4256,18 @@ function indexOnOff(rows) {
     onOffByStar.get(key).push(row);
   });
 }
-function rowsForStar(name) {
+// When one suffix-free key covers two different players, keep only the rows on this team.
+function splitBySuffixTeam(list, nameOf, team) {
+  const t = canonTeam(team || "");
+  if (!t || !list || list.length < 2) return list;
+  if (new Set(list.map((r) => foldNameFull(nameOf(r)))).size < 2) return list;
+  const same = list.filter((r) => canonTeam(r.team) === t);
+  return same.length ? same : list;
+}
+function rowsForStar(name, team) {
   const key = foldName(name);
   if (!key) return [];
-  if (onOffByStar.has(key)) return onOffByStar.get(key);
+  if (onOffByStar.has(key)) return splitBySuffixTeam(onOffByStar.get(key), (r) => r.player, team);
   for (const [k, list] of onOffByStar) {
     if (samePlayer(k, key)) return list;
   }
@@ -4345,7 +4368,7 @@ function wwRowsForAbsent(name, team) {
       if (rows.length && samePlayer(rows[0].absent, name)) { list = rows; break; }
     }
   }
-  return (list || []).filter((r) => !t || r.team === t);
+  return splitBySuffixTeam(list || [], (r) => r.absent, team).filter((r) => !t || r.team === t);
 }
 function wwFor(star, mate) {
   return wwRowsForAbsent(star.name, star.team).find((r) => samePlayer(r.mate, mate.name)) || null;
@@ -4386,7 +4409,7 @@ function normalMinutes(p) {
   const rows = wwRowsForAbsent(p.name, p.team);
   if (rows.length && rows[0].absentMin > 0) return rows[0].absentMin;
   if (logByName) {
-    const games = logsFor(p.name).filter((g) => g.min > 0).slice(0, 20);
+    const games = logsFor(p.name, p.team).filter((g) => g.min > 0).slice(0, 20);
     if (games.length >= 2) return games.reduce((s, g) => s + g.min, 0) / games.length;
   }
   const sa = Number(liveFeedValue(p, "minutes")) || 0;
@@ -4672,7 +4695,7 @@ function ovEstimate(p) {
   let fp = Number(liveFeedValue(p, "fantasy_pts")) || 0;
   let src = "925 Live Model";
   if (!(fp > 0) && logByName) {
-    const games = (logsFor(p.name) || []).filter((g) => g.min > 0).slice(0, 10);
+    const games = (logsFor(p.name, p.team) || []).filter((g) => g.min > 0).slice(0, 10);
     if (games.length >= 2) { fp = games.reduce((s, g) => s + g.fpts, 0) / games.length; src = "Last " + games.length + " avg"; }
   }
   if (!(fp > 0) && (p.feedProj || 0) > 0) { fp = p.feedProj; src = "Slate projection"; }
@@ -5539,7 +5562,7 @@ function minutesRange(p) {
   let p90 = Number(sa.minutes_p90) || 0;
   let src = p10 > 0 || p90 > 0 ? "feed" : "";
   if (!src && logByName && p && p.name) {
-    const mins = (logsFor(p.name) || []).filter((g) => g.min > 0).slice(0, 10).map((g) => g.min);
+    const mins = (logsFor(p.name, p.team) || []).filter((g) => g.min > 0).slice(0, 10).map((g) => g.min);
     if (mins.length >= 4) {
       const avg = mins.reduce((a, b) => a + b, 0) / mins.length;
       const sd = Math.sqrt(mins.reduce((a, b) => a + (b - avg) * (b - avg), 0) / (mins.length - 1));
@@ -5588,7 +5611,7 @@ function onOffProjection(p) {
   const mins = shown.proj || 0;
   if (!mins) return {};
   let vsOpp = 0;
-  const games = logsFor(p.name);
+  const games = logsFor(p.name, p.team);
   if (Array.isArray(games) && p.opp) {
     const prior = games.filter((g) => g.min > 0 && (g.opp || "").toUpperCase() === canonTeam(p.opp));
     if (prior.length) {
@@ -7600,7 +7623,21 @@ let logTeamDays = new Map();
 let logPromise = null;
 let logSpan = "";
 
+// Canonical player-name key shared by every name lookup (game logs, on/off, with/without,
+// FanDuel prices, positions). Accents, periods, apostrophes and hyphens are ignored, and a
+// trailing generational suffix is dropped, so "Terrence Shannon Jr." and "Terrence Shannon"
+// (and "Jr", "III", "II" ...) land on the same key. Known first-name spelling variants are
+// joined through NAME_KEY_ALIASES.
 function foldName(s) {
+  const words = String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[.'\u2019\u02bc`]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+  while (words.length > 1 && /^(jr|sr|ii|iii|iv|v)$/.test(words[words.length - 1])) words.pop();
+  const key = words.join("").replace(/[^a-z]/g, "");
+  return NAME_KEY_ALIASES[key] || key;
+}
+// Key that keeps the suffix, used only to tell apart two different players who would
+// otherwise share a suffix-free key.
+function foldNameFull(s) {
   return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z]/g, "");
 }
 function numLog(v) {
@@ -7680,7 +7717,24 @@ function ensureLogs() {
       if (!minT || t < minT) minT = t;
       if (t > maxT) maxT = t;
     });
-    map.forEach((list) => list.sort((a, b) => b.t - a.t));
+    // Suffix tie-break: if two different players share one suffix-free key (for example a
+    // "Gary Payton" and a "Gary Payton II"), keep each one's games apart by team so neither
+    // borrows the other's log. A single player who changed teams is untouched.
+    const idsByKey = new Map();
+    map.forEach((list, key) => {
+      list.sort((a, b) => b.t - a.t);
+      const ids = new Set(list.map((g) => foldNameFull(g.player)));
+      if (ids.size > 1) idsByKey.set(key, ids);
+    });
+    logSplitKeys = idsByKey;
+    logByKeyTeam = new Map();
+    idsByKey.forEach((ids, key) => {
+      map.get(key).forEach((g) => {
+        const tk = key + "|" + canonTeam(g.team || "");
+        if (!logByKeyTeam.has(tk)) logByKeyTeam.set(tk, []);
+        logByKeyTeam.get(tk).push(g);
+      });
+    });
     const fmt = (t) => {
       const d = new Date(t);
       return `${d.getUTCMonth() + 1}/${d.getUTCDate()}/${d.getUTCFullYear()}`;
@@ -7702,9 +7756,15 @@ function ensureLogs() {
   });
   return logPromise;
 }
-function allLogs(name) {
+let logSplitKeys = new Map();
+let logByKeyTeam = new Map();
+function allLogs(name, team) {
   if (!logByName) return [];
   const key = foldName(name);
+  if (team && logSplitKeys.has(key)) {
+    const split = logByKeyTeam.get(key + "|" + canonTeam(team));
+    if (split && split.length) return split;
+  }
   let games = logByName.get(key);
   if (!games) {
     for (const [k, list] of logByName) {
@@ -7747,7 +7807,7 @@ function fillMinutesFromLogs() {
   let filled = 0;
   allRows.forEach((p) => {
     if ((p.minutes || 0) > 0 || (p.projMin || 0) > 0) return;
-    const games = logsFor(p.name).filter((g) => g.min > 0).slice(0, 8);
+    const games = logsFor(p.name, p.team).filter((g) => g.min > 0).slice(0, 8);
     if (!games.length) return;
     const avg = games.reduce((s, g) => s + g.min, 0) / games.length;
     if (!(avg > 0)) return;
@@ -7769,8 +7829,8 @@ function fillMinutesFromLogs() {
     if (poolTab && poolTab.style.display !== "none") renderPool();
   }
 }
-function logsFor(name) {
-  const games = allLogs(name);
+function logsFor(name, team) {
+  const games = allLogs(name, team);
   if (!games.length) return [];
   const seasonStart = Date.UTC(2026, 9, 1);
   const current = games.filter((g) => g.t >= seasonStart);
@@ -8321,7 +8381,7 @@ function renderPlayerCard(p) {
   paintDrawerTeam(p);
   paintPopupSalary(p);
   if (metaEl) metaEl.innerHTML = teamPillHtml(p) + ' <span class="pos-txt">' + esc(primaryPos(p)) + "</span> " + ovTagHtml(p) + " " + (p.starter === "Yes" ? '<span class="tag s">S</span>' : "");
-  const games = logsFor(p.name);
+  const games = logsFor(p.name, p.team);
   const loading = games == null;
   const avgOr = (list, key, fallback) => {
     if (list && list.length) return splitAvg(list, key).toFixed(1);
@@ -8551,7 +8611,7 @@ function drawerPane(p, games, loading, mates, opp, exp) {
   return overviewPane(p, mates);
 }
 function newsPane(p) {
-  const games = logsFor(p.name);
+  const games = logsFor(p.name, p.team);
   const recent = Array.isArray(games) ? games.slice(0, 4) : [];
   const blurbs = recent.map((g) => {
     const bits = [shortDate(g.date), `${Math.round(g.min)} min`, `${Math.round(g.pts)} pts`];

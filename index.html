@@ -1139,6 +1139,46 @@ td.val-cell { min-width:64px; }
   .status-strip #status { display:flex; }
   .status-strip #status::before { margin-top:.34rem; }
 }
+/* Player Popup: salary + projected ownership, headshot avatar, Ownership tab */
+.dk-salary .dk-own { font-size:0.86rem; font-weight:700; color:var(--muted); margin-left:0.3rem; letter-spacing:0; }
+.dk-salary .dk-own b { color:var(--text); font-weight:800; }
+.drawer-head img.dk-shot { border-radius:50%; object-fit:cover; object-position:50% 8%; background:radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--team, #47C6C8) 55%, #1f2a44), #141a2c 78%); }
+.drawer-head img.dk-shot.shot-fallback { object-fit:contain; object-position:50% 100%; padding:6px 4px 0; }
+img.avatar { object-position:50% 8%; background:radial-gradient(circle at 50% 35%, #2a3a5e, #1a2238 80%); }
+img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
+[data-theme="light"] .drawer-head img.dk-shot { background:radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--team, #47C6C8) 35%, #fff), #dfeeee 80%); }
+[data-theme="light"] img.avatar { background:radial-gradient(circle at 50% 35%, #d9ecec, #c5dede 80%); }
+.own-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.4rem; margin:0 0 0.8rem; }
+.own-sec { border:1px solid var(--border); border-radius:12px; background:var(--card2); padding:0.6rem 0.75rem 0.5rem; margin:0 0 0.65rem; }
+.own-sec.other { border-style:dashed; }
+.own-sec-h { display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.3rem; }
+.own-sec-h .pj-sec { margin:0; }
+.own-sec-h .own-sal { font-size:0.72rem; color:var(--muted); font-weight:700; }
+.own-row { display:grid; grid-template-columns:minmax(112px,1.25fr) 2fr 56px auto; gap:0.55rem; align-items:center; padding:0.42rem 0; border-top:1px solid color-mix(in srgb, var(--border) 60%, transparent); font-size:0.8rem; }
+.own-row .pj-l b { display:block; font-weight:700; }
+.own-row .pj-l small { display:block; color:var(--muted); font-size:0.63rem; line-height:1.2; }
+.own-row .pj-bar { height:8px; }
+.own-row .own-v { font-weight:800; text-align:right; font-variant-numeric:tabular-nums; }
+.own-row.active .own-v { color:var(--accent); }
+.own-row .pj-bar i.cash { background:#f59e0b; }
+.own-row .pj-bar i.other { background:#8b93a7; }
+.own-badge { display:inline-block; min-width:1px; font-size:0.6rem; font-weight:800; letter-spacing:0.05em; text-transform:uppercase; padding:0.08rem 0.42rem; border-radius:999px; border:1px solid transparent; color:var(--muted); white-space:nowrap; }
+.own-badge.chalk { color:#f87171; border-color:rgba(248,113,113,0.55); background:rgba(248,113,113,0.12); }
+.own-badge.high { color:#fbbf24; border-color:rgba(251,191,36,0.5); background:rgba(251,191,36,0.1); }
+.own-badge.mid { color:var(--aqua); border-color:color-mix(in srgb, var(--aqua) 50%, transparent); background:color-mix(in srgb, var(--aqua) 10%, transparent); }
+.own-badge.low { color:#60a5fa; border-color:rgba(96,165,250,0.5); background:rgba(96,165,250,0.1); }
+.own-badge.contrarian { color:var(--accent); border-color:color-mix(in srgb, var(--accent) 50%, transparent); background:color-mix(in srgb, var(--accent) 10%, transparent); }
+.own-badge.active { color:#06221c; background:var(--accent); border-color:var(--accent); }
+[data-theme="light"] .own-badge.chalk { color:#b91c1c; }
+[data-theme="light"] .own-badge.high { color:#b45309; }
+[data-theme="light"] .own-badge.low { color:#1d4ed8; }
+[data-theme="light"] .own-badge.active { color:#fff; }
+.own-delta { font-size:0.72rem; color:var(--muted); margin:0.3rem 0 0.1rem; }
+.own-delta b { color:var(--text); }
+@media (max-width:480px) {
+  .own-row { grid-template-columns:minmax(92px,1.2fr) 1.4fr 50px auto; gap:0.4rem; }
+  .own-strip { gap:0.3rem; }
+}
 </style>
 </head>
 <body>
@@ -5427,6 +5467,7 @@ async function loadData() {
         ppm: minutes > 0 ? proj / minutes : 0,
         start: r["Game Start Time"] || "",
         image: d["Player Image"] || r["Player Image"] || s["Player Image"] || "",
+        headshot: s["Headshot URL"] || d["Headshot URL"] || r["Headshot URL"] || "",
         dkId: dkIdFromImage(d["Player Image"] || r["Player Image"] || s["Player Image"] || ""),
         injury,
         starter: s.Starter === "Yes" || (fh && Number(fe.start_probability) >= 0.7) ? "Yes" : "",
@@ -6167,7 +6208,7 @@ function renderPool() {
     const hot = priceCheck(p);
     return `<tr class="${risky ? "risky" : ""} ${hot ? "hot-price" : ""} ${p.exp === "fade" ? "faded" : ""} ${p.exp === "limit" ? "limited" : ""}">
       <td class="player-cell"><div class="who">
-        ${p.image ? `<img class="avatar" alt="" src="${esc(p.image)}" onerror="this.remove()">` : ""}
+        ${headshotImgHtml(p, "avatar")}
         <div class="player-meta">
           <div class="pname">${nameBtn(p.name)} ${poolStatusHtml(p)} ${p.starter === "Yes" ? '<span class="tag s" data-tip="Tagged as a starter in the feed.">S</span>' : ""} ${p.fav ? '<span class="tag s" data-tip="On the favorite.">FAV</span>' : ""} ${p.phantom ? `<span class="tag check" data-tip="${esc(playTag(p).why)}">No log</span>` : ""} ${["Extreme Core", "Core Play", "Limit"].includes(playTag(p).role) ? tagPills(p) : ""}</div>
           <div class="psub-row"><span class="psub">${teamDotHtml(p.team)}${esc(p.team)} <span class="vs-txt">vs</span> ${esc(p.opp)}${poolDvpPill(p)}</span>
@@ -7850,6 +7891,77 @@ function splitRow(label, list) {
   return `<tr><td>${esc(label)}</td><td>${list.length}</td><td>${cell("min", 1)}</td><td>${cell("pts", 1)}</td><td>${cell("reb", 1)}</td><td>${cell("ast", 1)}</td><td>${cell("stl", 1)}</td><td>${cell("blk", 1)}</td><td>${cell("tov", 1)}</td><td><b>${cell("fpts", 1)}</b></td></tr>`;
 }
 
+// Player headshots: official NBA headshot by player, with the suit-and-tie silhouette as fallback.
+const SUIT_FALLBACK_SRC = "data:image/svg+xml,%3Csvg%20xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%20120%20120'%3E%3Cdefs%3E%3ClinearGradient%20id='b'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%232a3a5e'%2F%3E%3Cstop%20offset='1'%20stop-color='%2317203a'%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id='s'%20x1='0'%20y1='0'%20x2='0'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%233b4663'%2F%3E%3Cstop%20offset='1'%20stop-color='%23232c45'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width='120'%20height='120'%20fill='url%28%23b%29'%2F%3E%3Ccircle%20cx='60'%20cy='45'%20r='21'%20fill='%23c9d1e3'%2F%3E%3Cpath%20d='M50%2060h20v12l-10%209-10-9z'%20fill='%23b9c2d8'%2F%3E%3Cpath%20d='M18%20120c1-24%2015-38%2036-43l6%208%206-8c21%205%2035%2019%2036%2043z'%20fill='url%28%23s%29'%2F%3E%3Cpath%20d='M54%2077l6%208%206-8%205%204-11%2039-11-39z'%20fill='%23f1f4fa'%2F%3E%3Cpath%20d='M57.5%2084h5l1.6%205-4.1%204-4.1-4z'%20fill='%2347C6C8'%2F%3E%3Cpath%20d='M58.2%2092h3.6l2.4%2022-4.2%206-4.2-6z'%20fill='%233aa9ad'%2F%3E%3Cpath%20d='M54%2077l-9%205%208%2015%207-12z'%20fill='%232c3654'%2F%3E%3Cpath%20d='M66%2077l9%205-8%2015-7-12z'%20fill='%232c3654'%2F%3E%3C%2Fsvg%3E";
+const NBA_HEADSHOT_IDS = (() => {
+  const m = new Map();
+  "aaron gordon:203932;aaron harrison:1626151;aaron henry:1630565;aaron holiday:1628988;aaron jackson:1628935;aaron nesmith:1630174;aaron wiggins:1630598;abdel nader:1627846;ace bailey:1642846;adam flagler:1641745;adam mokoka:1629690;adama bal:1642380;adama sanogo:1641766;aday mara:1643530;ade murkey:1630278;adem bona:1641737;admiral schofield:1629678;adou thiero:1642876;ahmad caver:1629958;aj dybantsa:1643407;aj green:1631260;aj griffin:1631100;aj hammons:1627773;aj johnson:1642358;aj lawson:1630639;ajay mitchell:1642349;ak okereke:1643758;al horford:201143;alan williams:1626210;alec peters:1628409;aleem ford:1630758;aleksej pokusevski:1630197;alen smailagic:1629346;alex antetokounmpo:1630828;alex caruso:1627936;alex ducas:1642505;alex fudge:1641788;alex karaban:1642284;alex morales:1631457;alex poythress:1627816;alex reese:1642024;alex sarr:1642259;alex stepheson:1627293;alexandre sarr:1642259;alfonzo mckinnie:1628035;alijah martin:1642918;alize johnson:1628993;allen graves:1643512;allonzo trier:1629019;alondes williams:1631214;alperen sengun:1630578;alpha diallo:1643813;amari bailey:1641735;amari williams:1642873;amen thompson:1641708;amida brimah:1628578;amile jefferson:1628518;amir coffey:1629599;andersson garcia:1643158;andre drummond:203083;andre jackson:1641748;andrew funk:1641847;andrew harrison:1626150;andrew nembhard:1629614;andrew white:1628510;andrew wiggins:203952;anfernee simons:1629014;angel delgado:1629116;ante zizic:1627790;anthony black:1641710;anthony brown:1626148;anthony davis:203076;anthony edwards:1630162;anthony gill:1630264;anthony lamb:1630237;anton watson:1641817;antonio blakeney:1628469;antonio reeves:1641810;antonius cleveland:1628499;anzejs pasecniks:1628394;ariel hukporti:1630574;armel traore:1642422;armoni brooks:1629717;arnoldas kulboka:1629083;arthur kaluma:1641751;asa newell:1642854;ashton hagans:1630204;ausar thompson:1641709;austin reaves:1630559;axel toupane:1626253;ayo dosunmu:1630245;baba miller:1642394;bam adebayo:1628389;baylor scheierman:1631248;ben bentil:1627791;ben moore:1628500;ben saraf:1642879;ben sheppard:1641767;ben simmons:1627732;bennedict mathurin:1631097;bennett stirtz:1642892;bez mbeng:1643016;bilal coulibaly:1641731;billy garrett:1628656;bj johnson:1629168;blake hinson:1642396;blake wesley:1631104;boban marjanovic:1626246;bobby portis:1626171;bobi klintman:1641752;bogdan bogdanovic:203992;bogoljub markovic:1642881;bol bol:1629626;bones hyland:1630538;bonzie colson:1629045;braden smith:1643552;bradley beal:203078;branden carlson:1642382;branden dawson:1626183;brandin podziemski:1641764;brandon boston:1630527;brandon clarke:1629634;brandon goodwin:1629164;brandon ingram:1627742;brandon miller:1641706;brandon sampson:1629102;brandon williams:1630314;braxton key:1630296;brayden burries:1643415;brian bowen:1628968;briante weber:1627362;brice johnson:1627744;brice sensabaugh:1641729;brodric thomas:1630271;bronny james:1642355;brook lopez:201572;brooks barnhizer:1642964;bruce brown:1628971;bruce thornton:1643570;bruno fernando:1628981;bryce dejean jones:1626214;bryce hopkins:1643624;bryce mcgowens:1631121;bryn forbes:1627854;bub carrington:1642267;buddy boeheim:1631205;buddy hield:1627741;cade cunningham:1630595;caleb homesley:1630258;caleb houstan:1631216;caleb love:1631126;caleb martin:1628997;caleb swanigan:1628403;caleb wilson:1643410;cam christie:1642353;cam reddish:1629629;cam reynolds:1629244;cam spencer:1642285;cam thomas:1630560;cam whitmore:1641715;cameron boozer:1643409;cameron carr:1643418;cameron johnson:1629661;cameron mcgriff:1630787;cameron oliver:1628419;cameron payne:1626166;caris levert:1627747;carlik jones:1630637;carsen edwards:1629035;carson cooper:1643721;carter bryant:1642868;cason wallace:1641717;cassius stanley:1630199;cassius winston:1630216;cat barber:1627760;cedi osman:1626224;cedric coward:1642907;chance comanche:1628435;chandler hutchison:1628990;chaney johnson:1643052;charles bassey:1629646;charles cooke:1628429;charlie brown:1629718;chasson randle:1626184;chaundee brown:1630602;chaz lanier:1642404;cheick diallo:1627767;chet holmgren:1631096;chima moneke:1631320;chimezie metu:1629002;chinanu onuaku:1627778;chris boucher:1628449;chris cenac:1643416;chris chiozza:1629185;chris clemons:1629598;chris duarte:1630537;chris livingston:1641753;chris manon:1643024;chris mccullough:1626191;chris silva:1629735;chris youngblood:1642959;christian anderson:1643515;christian braun:1631128;christian koloko:1631132;christian wood:1626174;chucky hepburn:1642935;chuma okeke:1629643;cj elleby:1629604;cj huntley:1643047;cj mccollum:203468;cliff alexander:1626146;clint capela:203991;coby white:1629632;cody martin:1628998;cody williams:1642262;colby jones:1641732;cole anthony:1630175;cole swider:1631306;colin castleton:1630658;collin gillespie:1631221;collin murray boyles:1642867;collin sexton:1629012;cooper flagg:1642843;corey kispert:1630557;cormac ryan:1642504;coty clarke:1626262;craig porter:1641854;craig sword:1628591;cristiano felicio:1626245;cui cui:1642385;curtis jones:1642938;daeqwon plowden:1631342;dailyn swain:1643517;dairis bertans:1629541;daishen nix:1630227;dakari johnson:1626177;dakota mathias:1629751;dalano banton:1630625;dalen terry:1631207;dalton knecht:1642261;damian jones:1627745;damian lillard:203081;damion baugh:1641878;damion lee:1627814;damyean dotson:1628422;dangelo russell:1626156;daniel gafford:1629655;daniel hamilton:1627772;daniel ochefu:1627849;daniel oturu:1630187;daniel theis:1628464;daniss jenkins:1642450;danny wolf:1642874;danuel house:1627863;daquan jeffries:1629610;dariq whitehead:1641727;darius acuff:1643411;darius bazley:1629647;darius brown:1642468;darius days:1630620;darius garland:1629636;daron holmes:1641747;darrun hilliard:1626199;darryn peterson:1643408;daryl macon:1629133;david duke:1630561;david johnson:1630525;david jones garcia:1642357;david nwaba:1628021;david roddy:1631223;davion mitchell:1630558;davon reed:1628432;dayron sharpe:1630549;deaaron fox:1628368;dean wade:1629731;deandre ayton:1629028;deandre bembry:1627761;deandre hunter:1629631;deandre jordan:201599;deanthony melton:1629001;deividas sirvydis:1629686;dejon jarreau:1630610;dejounte murray:1627749;delon wright:1626153;demar derozan:201942;demetrius jackson:1627743;deng adel:1629061;deni avdija:1630166;dennis schroder:203471;dennis smith:1628372;denzel valentine:1627756;deonte burton:1629126;dereck lively:1641726;dereon seabron:1631220;derik queen:1642852;derrick jones:1627884;derrick walton:1628476;derrick white:1628401;desmond bane:1630217;devaughn akoon purcell:1629152;devin booker:1626164;devin cannady:1629962;devin carter:1642269;devin robinson:1628421;devin vassell:1630170;devon dotson:1629653;devon hall:1628985;devontae cacok:1629719;devonte graham:1628984;dewan hernandez:1629608;dexter dennis:1641926;deyonta davis:1627738;diamond stone:1627754;didi louzada:1629712;dillon brooks:1628415;dillon jones:1641794;dillon mitchell:1641759;dj carton:1630618;dj stewart:1630597;dj wilson:1628391;dmoi hodge:1641793;dmytro skapintsev:1631376;domantas sabonis:1627734;dominick barlow:1631230;donovan clingan:1642270;donovan mitchell:1628378;donovan williams:1631495;donta hall:1629743;donte divincenzo:1628978;donte grantham:1629055;dorian finney smith:1627827;dragan bender:1627733;drake powell:1642962;draymond green:203110;drew eubanks:1629234;drew peterson:1641809;drew timme:1631166;dru smith:1630696;duane washington:1630613;duje dukan:1626251;duncan robinson:1629130;duop reath:1641871;dusty hannahs:1628605;dwayne bacon:1628407;dylan cardwell:1642928;dylan harper:1642844;dylan windler:1629685;dyson daniels:1630700;dzanan musa:1629058;ebuka okorie:1643536;edmond sumner:1628410;egor demin:1642856;ej liddell:1630604;elie okobo:1629059;elijah bryant:1629091;elijah harkless:1641989;elijah hughes:1630190;emanuel miller:1641801;emanuel sharp:1643567;emanuel terry:1629150;emmanuel mudiay:1626144;emoni bates:1641734;enrique freeman:1642402;eric mika:1628450;eric paschall:1629672;erik mccree:1628571;ernest udeh:1643640;ethan thompson:1630679;eugene omoruyi:1630647;evan mobley:1630596;facundo campazzo:1630267;felix okpara:1643590;feron hunt:1630624;filip petrusev:1630196;frank jackson:1628402;frank kaminsky:1626163;frank mason:1628412;frank ntilikina:1628373;franz wagner:1630532;fred vanvleet:1627832;freddie gillespie:1630273;furkan korkmaz:1627788;gabe vincent:1629216;gabe york:1628221;gabriel deck:1630466;gabriel lundberg:1630994;garrison mathews:1629726;gary clark:1629109;gary payton:1627780;gary trent:1629018;george king:1628994;georges niang:1627777;georgios kalaitzakis:1630686;georgios papagiannis:1627834;gg jackson:1641713;gian clavell:1628492;giannis antetokounmpo:203507;goga bitadze:1629048;gradey dick:1641711;graham ike:1643633;grant nelson:1641761;grant riller:1630203;grant williams:1629684;grayson allen:1628960;greg brown:1630535;guerschon yabusele:1627824;gui santos:1630611;hamidou diallo:1628977;hannes steinbach:1643419;harrison barnes:203084;harrison ingram:1631127;harry giles:1628385;hassani gravett:1629755;hayden gray:1643060;haywood highsmith:1629312;henri drell:1630929;henri veesaar:1643539;henry ellenson:1627740;herbert jones:1630529;hugo gonzalez:1642864;hunter dickinson:1630621;hunter sallis:1642282;hunter tyson:1641816;ibou badji:1630641;ignas brazdeikis:1629649;ike anigbogu:1628387;immanuel quickley:1630193;isaac bonga:1629067;isaac humphries:1629353;isaac jones:1642403;isaac okoro:1630171;isaiah briscoe:1628515;isaiah collier:1642268;isaiah crawford:1642384;isaiah evans:1642912;isaiah hartenstein:1628392;isaiah hicks:1628439;isaiah jackson:1630543;isaiah joe:1630198;isaiah livers:1630587;isaiah mobley:1630600;isaiah roby:1629676;isaiah stevens:1641815;isaiah stewart:1630191;isaiah taylor:1627819;isaiah todd:1630225;isaiah whitehead:1627785;isaiah wong:1631209;ish wainright:1630688;ivan rabb:1628397;ivica zubac:1627826;izaiah brockington:1631167;izaiyah nelson:1643593;ja morant:1629630;jabari bird:1628444;jabari smith:1631095;jabari walker:1631133;jack mcveigh:1629098;jack white:1631298;jackson rowe:1642050;jacob evans:1628980;jacob gilyard:1631367;jacob pullen:1626643;jacob toppin:1631210;jacob wiley:1628451;jaden akins:1643022;jaden bradley:1643558;jaden hardy:1630702;jaden ivey:1631093;jaden mcdaniels:1630183;jaden springer:1630531;jaesean tate:1630256;jahlil okafor:1626143;jahmai mashack:1642942;jahmir young:1642443;jahmius ramsey:1630186;jahmyl telfort:1643141;jaime echenique:1630693;jaime jaquez:1631170;jake laravia:1631222;jake layman:1627774;jakob poeltl:1627751;jakobe walter:1642266;jakobi gillespie:1643551;jalen bridges:1641779;jalen brunson:1628973;jalen crutcher:1630622;jalen duren:1631105;jalen green:1630224;jalen harris:1630223;jalen hood schifino:1641720;jalen johnson:1630552;jalen jones:1627883;jalen lecque:1629665;jalen mcdaniels:1629667;jalen pickett:1629618;jalen slawson:1641771;jalen smith:1630188;jalen suggs:1630591;jalen williams:1631114;jalen wilson:1630592;jamal cain:1631288;jamal murray:1627750;jamal shead:1642347;jamaree bouyea:1631123;jameel warney:1627866;jamel artis:1628503;james bouknight:1630547;james harden:201935;james webb:1627821;james wiseman:1630164;jamir watkins:1642364;jamison battle:1642419;jamorko pickett:1630691;jaquori mclaughlin:1630605;jarace walker:1641716;jared butler:1630215;jared harper:1629607;jared mccain:1642272;jared rhoden:1631197;jared terrell:1629123;jarell martin:1626185;jaren jackson:1628991;jaron blossomgame:1628417;jaron pierre:1643555;jarred vanderbilt:1629020;jarrell brantley:1629714;jarrett allen:1628386;jarrett culver:1629633;jarrod uthoff:1627784;jarron cumberland:1629600;jase richardson:1642859;jason preston:1630554;javin delaurier:1629602;javon freeman liberty:1631241;javon small:1642914;javonte cooke:1631451;javonte green:1629750;javonte smart:1630606;jawun evans:1628393;jaxson hayes:1629637;jay huff:1630643;jay scrubb:1630206;jayden quaintance:1643519;jaylen adams:1629121;jaylen brown:1627759;jaylen clark:1641740;jaylen hoard:1629658;jaylen martin:1641798;jaylen morris:1628537;jaylen nowell:1629669;jaylen sims:1631301;jaylen wells:1642377;jaylin galloway:1641945;jaylin sellers:1643637;jaylin williams:1631119;jaylon tyson:1642281;jaysean paige:1629873;jayson kent:1643257;jayson tatum:1628369;jazian gortman:1641789;jd davison:1631120;jeff dowtin:1630288;jemerrio jones:1629203;jerami grant:203924;jeremiah fears:1642847;jeremiah martin:1629725;jeremiah robinson earl:1630526;jeremy sochan:1631110;jerian grant:1626170;jericho sims:1630579;jermaine samuels:1631257;jerome robinson:1629010;jesse edwards:1642399;jett howard:1641724;jevon carter:1628975;jimmy butler:202710;jj obrien:1626266;joan beringer:1642866;jock landale:1629111;joe chealey:1629147;joe wieskamp:1630580;joe young:1626202;joel ayayi:1630555;joel bolomboy:1627762;joel embiid:203954;john butler:1631219;john collins:1628381;john konchar:1629723;john poulakidas:1642967;john tonje:1642910;johnathan motley:1628405;johnathan williams:1629140;johni broome:1641780;johnny davis:1631098;johnny furphy:1642277;johnny juzang:1630548;jon teske:1630257;jonah bolden:1628413;jonathan gibson:1626780;jonathan isaac:1628371;jonathan kuminga:1630228;jonathan mogbo:1642367;jontay porter:1629007;jordan bell:1628395;jordan bone:1629648;jordan clarkson:203903;jordan ford:1630259;jordan goodwin:1630692;jordan hall:1631160;jordan hawkins:1641722;jordan loyd:1628070;jordan mclaughlin:1629162;jordan mickey:1626175;jordan miller:1641757;jordan nwora:1629670;jordan poole:1629673;jordan schakel:1630648;jordan sibert:1626296;jordan walsh:1641775;jose alvarado:1630631;josh christopher:1630528;josh dix:1643717;josh giddey:1630581;josh gray:1627982;josh green:1630182;josh hall:1630221;josh hart:1628404;josh jackson:1628367;josh minott:1631169;josh oduro:1642490;josh okogie:1629006;josh reaves:1629729;josh richardson:1626196;joshua jefferson:1643538;joshua primo:1630563;jp macura:1629122;jrue holiday:201950;jt thor:1630550;juan toscano anderson:1629308;juancho hernangomez:1627823;jules bernard:1631262;julian champagnie:1630577;julian phillips:1641763;julian reese:1642882;julian strawther:1631124;julian washburn:1627395;julius randle:203944;justin anderson:1626147;justin champagnie:1630551;justin edwards:1642348;justin jackson:1628382;justin james:1629713;justin lewis:1631171;justin minaya:1631303;justin patton:1628383;justin robinson:1629620;justin wright foreman:1629625;justise winslow:1626159;jusuf nurkic:203994;juwan morgan:1629752;kadary richmond:1642955;kadeem allen:1628443;kai jones:1630539;kaiser gates:1629232;kam jones:1642880;karim lopez:1643510;karim mane:1630211;karl anthony towns:1626157;karlo matkovic:1631255;kasparas jakucionis:1642857;kawhi leonard:202695;kay felder:1627770;keaton wagler:1643413;keaton wallace:1630811;keegan murray:1631099;keifer sykes:1626208;keion brooks:1631232;keita bates diop:1628966;kelan martin:1629103;keldon johnson:1629640;kelel ware:1642276;keljin blevins:1629833;kelly oubre:1626162;kendall brown:1631112;kendrick nunn:1629134;kennedy chandler:1631113;kenneth lofton:1631254;kenny wooten:1629624;kenrich williams:1629026;kentavious caldwell pope:203484;keon ellis:1631165;keon johnson:1630553;keshad johnson:1642352;keshon gilbert:1642933;kessler edwards:1630556;kevin durant:201142;kevin hervey:1628987;kevin huerter:1628989;kevin knox:1628995;kevin mccullar:1641755;kevin pangos:1630698;kevin porter:1629645;kevon harris:1630284;kevon looney:1626172;keyontae johnson:1641749;keyonte george:1641718;khalifa diop:1631215;khaman maluach:1642863;khris middleton:203114;khyri thomas:1629017;killian hayes:1630165;killian tillie:1629681;kingston flemings:1643412;kira lewis:1630184;kj martin:1630231;kj simpson:1642354;klay thompson:202691;koa peat:1643520;kobe brown:1641738;kobe bufkin:1641723;kobe sanders:1642920;kobi simmons:1628424;koby brea:1642886;kon knueppel:1642851;kostas antetokounmpo:1628961;kris dunn:1627739;kris murray:1631200;kristaps porzingis:204001;ky bowman:1629065;kylan boswell:1643573;kyle alexander:1629734;kyle anderson:203937;kyle collinsworth:1627858;kyle filipowski:1642271;kyle guy:1629657;kyle kuzma:1628398;kyle wiltjer:1627787;kylor kelley:1630283;kyrie irving:202681;kyshawn george:1642273;kz okpala:1629644;labaron philon:1642889;lachlan olbrich:1642950;lamar stevens:1630205;lamelo ball:1630163;landry shamet:1629013;larry nance:1626204;lauri markkanen:1628374;lawson lovering:1643133;leaky black:1641778;leandro bolmaro:1630195;lebron james:2544;leonard miller:1631159;lester quinones:1631311;liam mcneeley:1642862;liam robbins:1641857;lindell wigginton:1629623;lindy waters:1630322;lj cryer:1643018;london perrantes:1628506;lonnie walker:1629022;lonzo ball:1628366;louis king:1629663;luca vildoza:1630492;lucas williamson:1631351;luguentz dort:1629652;luis montero:1626242;luka doncic:1629029;luka garza:1630568;luka samanic:1629677;luke kennard:1628379;luke kornet:1628436;luke travers:1631247;mac mcclung:1630644;malachi flynn:1630201;malachi richardson:1627781;malachi smith:1641869;malaki branham:1631103;malcolm brogdon:1627763;malcolm cazalon:1630608;malcolm delaney:1627098;malcolm hill:1630792;malcolm miller:1626259;malevy leons:1642502;malik beasley:1627736;malik dia:1643738;malik fitts:1630238;malik monk:1628370;malik newman:1629005;malik williams:1642013;maliq brown:1643576;mamadi diakite:1629603;mangok mathiang:1628493;maozinha pereira:1641970;marcelo huertas:1626273;marcus bagley:1630542;marcus derrickson:1629094;marcus garrett:1630585;marcus georges hunt:1627875;marcus paige:1627779;marcus sasser:1631204;marcus smart:203935;marial shayok:1629621;mario hezonja:1626209;marjon beauchamp:1630699;mark sears:1641813;mark williams:1631109;markelle fultz:1628365;marko guduric:1629741;marko simonovic:1630250;markquis nowell:1641806;markus howard:1630210;marques bolden:1629716;marquese chriss:1627737;marshall plumlee:1627850;marvin bagley:1628963;mason jones:1630222;matas buzelis:1641824;matisse thybulle:1629680;matt costello:1627856;matt hurt:1630562;matt mooney:1629760;matt ryan:1630346;matt thomas:1629744;matt williams:1628475;maurice ndour:1626254;max christie:1631108;max shulga:1642917;max strus:1629622;maxi kleber:1628467;maxime raynaud:1642875;maxwell lewis:1641721;mckinley wright:1630593;meleek thomas:1643509;melvin frazier:1628982;mfiondu kabengele:1629662;micah peavy:1642877;micah potter:1630695;michael ajayi:1642369;michael foster:1630701;michael frazier:1626187;michael gbinije:1627771;michael porter:1629008;mikal bridges:1628969;mike conley:201144;mike james:1628455;mike tobey:1627861;mikel brown:1643414;miles bridges:1628970;miles kelly:1642939;miles mcbride:1630540;miles norris:1641936;milos teodosic:1628462;milton doyle:1628495;mindaugas kuzminskas:1627851;mitchell creek:1628249;mitchell robinson:1629011;miye oni:1629671;mj walker:1630640;mo bamba:1628964;mohamed diawara:1642885;monte morris:1628420;montrezl harrell:1626149;morez johnson:1643516;moritz wagner:1629021;moses brown:1629650;moses moody:1630541;moses wright:1630589;mouhamadou gueye:1631338;mouhamed gueye:1631243;moussa cisse:1630619;moussa diabate:1631217;mychal mulder:1628539;myke henry:1627988;myles powell:1629619;myles turner:1626167;myron gardner:1642066;naeqwan tomlin:1641772;naji marshall:1630230;nassir little:1629642;nate ament:1643417;nate bittle:1642927;nate darling:1630268;nate hinton:1630207;nate williams:1631466;nathan knight:1630233;nathan mensah:1641877;naz mitrou long:1628513;naz reid:1629675;neemias queta:1629674;nfaly dante:1642368;nic claxton:1629651;nick martinelli:1643568;nick richards:1630208;nick smith:1641733;nickeil alexander walker:1629638;nico mannion:1630185;nicolas brussino:1627852;nicolas laprovittola:1627879;nicolo melli:1629740;nigel hayes davis:1628502;nigel williams goss:1628430;nikola jokic:203999;nikola jovic:1631107;nikola topic:1642260;nikola vucevic:202696;nique clifford:1642363;noa essengue:1642855;noah clowney:1641730;noah penda:1642869;nolan traore:1642849;norchad omier:1641807;norman powell:1626181;obi toppin:1630167;ochai agbaji:1630534;og anunoby:1628384;okaro white:1627855;olivier maxence prosper:1641765;olivier sarr:1630846;omari spellman:1629016;omer yurtseven:1630209;onuralp bitim:1641931;onyeka okongwu:1630168;orlando robinson:1631115;oscar tshiebwe:1631131;oshae brissett:1629052;oso ighodaro:1642345;otega oweh:1642923;ousmane dieng:1631172;pacome dadiet:1642359;paolo banchero:1631094;paris bass:1628238;pascal siakam:1627783;pat connaughton:1626192;pat spencer:1630311;patricio garino:1627868;patrick baldwin:1631116;patrick mccaw:1627775;patrick williams:1630172;paul george:202331;paul reed:1630194;paul watson:1628778;paul zipser:1627835;payton pritchard:1630202;payton sandfort:1642362;pelle larsson:1641796;pete nance:1631250;petr cornelie:1627822;peyton watson:1631212;phillip wheeler:1630762;pj dozier:1628408;pj hall:1641790;pj washington:1629023;precious achiuwa:1630173;quadir copeland:1643595;quentin grimes:1629656;quenton jackson:1631245;quincy olivari:1642439;quinn cook:1626188;quinndary weatherspoon:1629683;quinten post:1642366;raiquan gray:1630564;rakeem christmas:1626176;rashad vaughn:1626173;rasheer fleming:1642853;rawle alkins:1628959;ray spalding:1629034;rayan rupert:1641712;rayj dennis:1642484;rayjon tucker:1629730;reece beekman:1641736;reed sheppard:1642263;reggie perry:1629617;richaun holmes:1626158;ricky council:1641741;riley minix:1642434;rj barrett:1629628;rj hampton:1630181;rj hunter:1626154;rob dillingham:1642265;rob edwards:1630306;robert franks:1629606;robert williams:1629057;robert woodard:1630218;rocco zikarsky:1642911;rodions kurucs:1629066;rodney purvis:1628681;romeo langford:1629641;ron baker:1627758;ron harper:1631199;ronald holland:1641842;rondae hollis jefferson:1626178;royce oneale:1626220;ruben nembhard:1630612;rudy gobert:203497;rui hachimura:1629060;ryan arcidiacono:1627853;ryan broekhoff:1629151;ryan conwell:1643553;ryan dunn:1642346;ryan kalkbrenner:1641750;ryan nembhard:1642948;ryan rollins:1631157;saben lee:1630240;saddiq bey:1630180;salah mejri:1626257;sam dekker:1626155;sam hauser:1630573;sam merrill:1630241;sandro mamukelashvili:1630572;santi aldama:1630583;sasha vezenkov:1628426;scoot henderson:1630703;scottie barnes:1630567;scottie lewis:1630575;scotty pippen:1630590;sean mcdermott:1630253;sean pedulla:1642951;sekou doumbouya:1629635;semi ojeleye:1628400;sergio de larrea:1643547;seth lundy:1641754;shaedon sharpe:1631101;shai gilgeous alexander:1628983;shake milton:1629003;shamorie ponds:1629044;shaq buchanan:1629783;shaquille harrison:1627885;sharife cooper:1630536;shawn long:1627848;sheldon mac:1627815;sidy cissoko:1631321;simone fontecchio:1631323;sindarius thornwell:1628414;sion james:1642883;skal labissiere:1627746;skylar mays:1630219;spencer jones:1642461;stanley johnson:1626169;stanley umude:1630649;stanton kidd:1629742;stephen curry:201939;stephen zimmerman:1627757;stephon castle:1642264;sterling brown:1628425;steven adams:203500;svi mykhailiuk:1629004;tacko fall:1629605;taelon peter:1643007;tahjere mccall:1628769;talen horton tucker:1629659;taran armstrong:1642379;tari eason:1631106;tarik biberovic:1641844;tarik phillip:1629341;tariq owens:1629745;tarris reed:1643542;taurean prince:1627752;taylor hendricks:1641707;taze moore:1631386;terance mann:1629611;terence davis:1629056;terquavion smith:1631173;terrance ferguson:1628390;terrence shannon:1630545;terry rozier:1626179;terry taylor:1630678;theo maledon:1630177;theo pinson:1629033;thomas bryant:1628418;thomas sorber:1642850;thomas welsh:1629118;thon maker:1627748;tidjane salaun:1642275;tim hardaway:203501;tim quarterman:1627817;timmy allen:1641851;timothe luwawu cabarrot:1627789;tj leaf:1628388;tj mcconnell:204456;tobe awaka:1643591;tobi lawal:1643588;tobias harris:202699;toby okani:1643253;tolu smith:1642449;tony bradley:1628396;torrey craig:1628470;tosan evbuomwan:1641787;toumani camara:1641739;trae young:1629027;trayce jackson davis:1631218;trayvon palmer:1629309;tre donaldson:1643621;tre johnson:1642848;tre jones:1630200;tre mann:1630544;tremont waters:1629682;trendon watford:1630570;trent forrest:1630235;trentyn flowers:1642280;trevelin queen:1630243;treveon graham:1626203;trevon bluiett:1629129;trevon brazile:1642350;trevon duval:1628979;trevon scott:1630286;trevor hudgins:1631309;trevor keels:1631211;trey alexander:1641725;trey jemison:1641998;trey lyles:1626168;trey murphy:1630530;tristan da silva:1641783;tristan enaruna:1642400;tristan vukcevic:1641774;tristen newton:1641803;troy brown:1628972;troy caupain:1628505;troy williams:1627786;ty jerome:1629660;ty shon alexander:1630234;tyler bey:1630189;tyler bilodeau:1643548;tyler burton:1631174;tyler cavanaugh:1628463;tyler cook:1629076;tyler davis:1629093;tyler dorsey:1628416;tyler hall:1629788;tyler herro:1629639;tyler kolek:1642278;tyler lydon:1628399;tyler nickel:1643589;tyler smith:1641890;tyler ulis:1627755;tyrell terry:1630179;tyrese haliburton:1630169;tyrese martin:1631213;tyrese maxey:1630178;tyrese proctor:1642878;tyrone wallace:1627820;tyson etienne:1630623;tyty washington:1631102;tyus jones:1626145;udoka azubuike:1628962;ugonna onyenso:1642391;ulrich chomche:1642279;usman garuba:1630586;vernon carey:1630176;vic law:1629724;victor wembanyama:1641705;vince williams:1631246;vincent edwards:1629053;vincent hunter:1626205;vincent poirier:1629738;vit krejci:1630249;vj edgecombe:1642845;vladislav goldin:1642884;vlatko cancar:1628427;wade baldwin:1627735;walker kessler:1631117;walt lemon:1627215;walter clayton:1642383;wayne selden:1627782;wendell carter:1628976;wendell moore:1631111;wenyen gabriel:1629117;wes iwundu:1628411;will magnay:1630266;will richard:1642954;will riley:1642860;william howard:1629739;willie cauley stein:1626161;willy hernangomez:1626195;xavier cooks:1641645;xavier moon:1629875;xavier rathan mayes:1628504;xavier sneed:1630270;xavier tillman:1630214;yang hansen:1642905;yanic konan niederhauser:1642949;yante maten:1628999;yaxel lendeborg:1642865;yogi ferrell:1627812;yuki kawamura:1642530;yuri collins:1641879;yuta watanabe:1629139;yves missi:1642274;yves pons:1630582;zaccharie risacher:1642258;zach collins:1628380;zach edey:1641744;zach lavine:203897;zach lofton:1629155;zach norvell:1629668;zavier simpson:1630285;zeke nnaji:1630192;zhaire smith:1629015;zhou qi:1627753;ziaire williams:1630533;zion williamson:1629627;zuby ejiofor:1643544;zylan cheatham:1629597;zyon pullin:1642389".split(";").forEach((kv) => { const i = kv.lastIndexOf(":"); if (i > 0) m.set(kv.slice(0, i), kv.slice(i + 1)); });
+  return m;
+})();
+function nbaHeadshotId(name) {
+  return NBA_HEADSHOT_IDS.get(liveFeedBaseKey(name)) || "";
+}
+function usableSheetHeadshot(url) {
+  const u = String(url || "").trim();
+  if (!/^https?:\/\//i.test(u)) return "";
+  if (/businessman|placeholder|default/i.test(u)) return "";
+  return u;
+}
+// Ordered sources: sheet Headshot URL (when it holds a real photo), official NBA headshot, suit-and-tie fallback.
+function headshotSources(p) {
+  const out = [];
+  const sheet = usableSheetHeadshot(p && p.headshot);
+  if (sheet) out.push(sheet);
+  const id = nbaHeadshotId(p && p.name);
+  // Official NBA headshot, then the suit-and-tie fallback.
+  if (id) out.push("https://cdn.nba.com/headshots/nba/latest/260x190/" + id + ".png");
+  out.push(SUIT_FALLBACK_SRC);
+  return out;
+}
+function applyHeadshot(img, p) {
+  if (!img) return;
+  const srcs = headshotSources(p);
+  img.dataset.hsStep = "0";
+  img.classList.toggle("shot-fallback", srcs[0] === SUIT_FALLBACK_SRC);
+  img.onerror = () => {
+    const step = (parseInt(img.dataset.hsStep, 10) || 0) + 1;
+    img.dataset.hsStep = String(step);
+    if (step < srcs.length) {
+      img.classList.toggle("shot-fallback", srcs[step] === SUIT_FALLBACK_SRC);
+      img.src = srcs[step];
+    } else {
+      img.onerror = null;
+    }
+  };
+  img.src = srcs[0];
+}
+function headshotImgHtml(p, cls) {
+  const srcs = headshotSources(p);
+  return '<img class="' + cls + (srcs[0] === SUIT_FALLBACK_SRC ? " shot-fallback" : "") + '" alt="" loading="lazy" data-hs-step="0" data-hs-name="' + esc(p && p.name || "") + '" data-hs-sheet="' + esc(usableSheetHeadshot(p && p.headshot)) + '" src="' + esc(srcs[0]) + '">';
+}
+// Image error events do not bubble; catch them in the capture phase and step to the next headshot source.
+document.addEventListener("error", (ev) => {
+  const img = ev.target;
+  if (!img || img.tagName !== "IMG" || !img.classList.contains("avatar") || !img.hasAttribute("data-hs-name")) return;
+  const srcs = headshotSources({ name: img.dataset.hsName || "", headshot: img.dataset.hsSheet || "" });
+  const step = (parseInt(img.dataset.hsStep, 10) || 0) + 1;
+  img.dataset.hsStep = String(step);
+  if (step < srcs.length) {
+    img.classList.toggle("shot-fallback", srcs[step] === SUIT_FALLBACK_SRC);
+    img.src = srcs[step];
+  }
+}, true);
+function popupOwnershipText(p) {
+  const v = p ? p.own : null;
+  if (v === null || v === undefined || v === "" || !Number.isFinite(Number(v))) return "";
+  const mode = contestMode === "cash" ? "Cash" : "GPP";
+  return ' <span class="dk-own" title="Projected ownership · ' + (siteIsFd() ? "FanDuel" : "DraftKings") + " " + mode + '">(<b>' + Number(v).toFixed(1) + "%</b>)</span>";
+}
+function paintPopupSalary(p) {
+  const el = document.getElementById("drawerSalary");
+  if (el && p) el.innerHTML = esc(money(p.salary)) + popupOwnershipText(p);
+}
+
 function openPlayer(name) {
   const p = primaryRow(name);
   const drawer = document.getElementById("playerDrawer");
@@ -7860,14 +7972,13 @@ function openPlayer(name) {
   const when = tipTime(p.start);
   const where = p.game || (p.opp ? `${p.team} vs ${p.opp}` : "");
   document.getElementById("drawerSub").textContent = [where, when].filter(Boolean).join(" · ");
-  document.getElementById("drawerSalary").textContent = money(p.salary);
+  paintPopupSalary(p);
   const shot = document.getElementById("drawerShot");
-  if (p.image) {
+  if (shot) {
     shot.hidden = false;
-    shot.src = p.image;
     shot.alt = p.name;
-    shot.onerror = () => { shot.hidden = true; };
-  } else shot.hidden = true;
+    applyHeadshot(shot, p);
+  }
   drawerTab = "log";
   renderPlayerCard(p);
   back.classList.add("show");
@@ -7883,6 +7994,7 @@ function openPlayer(name) {
 function renderPlayerCard(p) {
   const metaEl = document.getElementById("drawerMeta");
   paintDrawerTeam(p);
+  paintPopupSalary(p);
   if (metaEl) metaEl.innerHTML = teamPillHtml(p) + ' <span class="pos-txt">' + esc(primaryPos(p)) + "</span> " + ovTagHtml(p) + " " + (p.starter === "Yes" ? '<span class="tag s">S</span>' : "");
   const games = logsFor(p.name);
   const loading = games == null;
@@ -7907,6 +8019,7 @@ function renderPlayerCard(p) {
     <div class="dk-tabs">
       <button type="button" data-dtab="ov" class="${drawerTab === "ov" ? "on" : ""}">Overview</button>
       <button type="button" data-dtab="proj" class="${drawerTab === "proj" ? "on" : ""}">Projections</button>
+      <button type="button" data-dtab="own" class="${drawerTab === "own" ? "on" : ""}">Ownership</button>
       <button type="button" data-dtab="onoff" class="${drawerTab === "onoff" ? "on" : ""}">On/Off</button>
       <button type="button" data-dtab="log" class="${drawerTab === "log" ? "on" : ""}">Game Log</button>
       <button type="button" data-dtab="splits" class="${drawerTab === "splits" ? "on" : ""}">Splits</button>
@@ -7938,8 +8051,172 @@ function renderPlayerCard(p) {
   });
 }
 
+function ownFeedNum(v) {
+  if (v === null || v === undefined || v === "") return null;
+  const n = Number(String(v).replace(/%/g, ""));
+  return Number.isFinite(n) ? n : null;
+}
+function ownTier(v) {
+  if (v === null) return { key: "", label: "—" };
+  if (v >= 25) return { key: "chalk", label: "Chalk" };
+  if (v >= 15) return { key: "high", label: "High" };
+  if (v >= 8) return { key: "mid", label: "Mid" };
+  if (v >= 3) return { key: "low", label: "Low" };
+  return { key: "contrarian", label: "Contrarian" };
+}
+function ownPctTxt(v) { return v === null ? "—" : v.toFixed(1) + "%"; }
+function ownSigned(d) { return (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + "%"; }
+function ownBarRow(label, note, v, kind, active) {
+  const tier = ownTier(v);
+  const w = v === null ? 0 : Math.max(0, Math.min(100, v));
+  const badge = active ? '<span class="own-badge active">Active</span>' : (v !== null ? '<span class="own-badge ' + tier.key + '">' + tier.label + '</span>' : '<span class="own-badge">—</span>');
+  return '<div class="own-row' + (active ? " active" : "") + '"><span class="pj-l"><b>' + label + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</span><span class="pj-bar"><i class="' + kind + '" style="width:' + w.toFixed(1) + '%"></i></span><span class="own-v">' + ownPctTxt(v) + '</span>' + badge + '</div>';
+}
+function ownClassicVals(blk, rec, site) {
+  let g = blk ? ownFeedNum(blk.own_gpp) : null;
+  let c = blk ? ownFeedNum(blk.own_cash) : null;
+  if (g === null && rec) g = ownFeedNum(rec["ownership_gpp_" + site]);
+  if (c === null && rec) c = ownFeedNum(rec["ownership_cash_" + site]);
+  const sal = blk ? ownFeedNum(blk.salary) : null;
+  return { gpp: g, cash: c, salary: sal !== null && sal > 0 ? sal : (rec ? ownFeedNum(rec[site + "_salary"]) : null) };
+}
+function ownShowdownVals(blk, rec, site) {
+  const pick = (k) => {
+    let v = blk ? ownFeedNum(blk[k]) : null;
+    if (v === null && rec) v = ownFeedNum(rec["ownership_" + k.replace(/^own_/, "") + "_" + site]);
+    return v;
+  };
+  const sal = blk ? ownFeedNum(blk.salary) : null;
+  const csal = blk ? ownFeedNum(blk.cpt_salary) : null;
+  return {
+    cptGpp: pick("own_cpt_gpp"), flexGpp: pick("own_flex_gpp"), cptCash: pick("own_cpt_cash"), flexCash: pick("own_flex_cash"),
+    salary: sal !== null && sal > 0 ? sal : null, cptSalary: csal !== null && csal > 0 ? csal : null,
+  };
+}
+function ownSlateRank(p) {
+  const seenRank = new Set();
+  const list = pool.filter((x) => {
+    if ((x.proj || 0) <= 0 || pricedCopy(x) || seenRank.has(x.name)) return false;
+    seenRank.add(x.name);
+    return true;
+  }).filter((x) => x.own !== null && x.own !== undefined && x.own !== "" && Number.isFinite(Number(x.own)));
+  if (!list.length) return null;
+  if (p.own === null || p.own === undefined || p.own === "" || !Number.isFinite(Number(p.own))) return null;
+  const mine = Number(p.own);
+  const vals = list.map((x) => Number(x.own) || 0);
+  const rank = 1 + vals.filter((v) => v > mine + 1e-9).length;
+  const lower = vals.filter((v) => v < mine - 1e-9).length;
+  return { rank, of: vals.length, pct: vals.length > 1 ? Math.round(100 * lower / (vals.length - 1)) : 100 };
+}
+function ownLevRow(p) {
+  try {
+    if (!levCache || levCache.key !== levSlateKey() || !levCache.sims) {
+      // Run the same cached leverage sims the Ownership Leverage tab uses (first open only).
+      const prevForce = renderLeverage.force;
+      renderLeverage.force = true;
+      try { renderLeverage(); } finally { renderLeverage.force = prevForce; }
+    }
+    if (!levCache || levCache.key !== levSlateKey() || !levCache.sims) return null;
+    return levCache.rows.find((x) => x.name === p.name) || null;
+  } catch (e) { return null; }
+}
+function ownershipPane(p) {
+  const fd = siteIsFd();
+  const site = fd ? "fd" : "dk";
+  const other = fd ? "dk" : "fd";
+  const siteName = fd ? "FanDuel" : "DraftKings";
+  const otherName = fd ? "DraftKings" : "FanDuel";
+  const cash = contestMode === "cash";
+  const slate = (document.getElementById("slateSelect") && document.getElementById("slateSelect").value) || String(p.slate || "");
+  const showdown = String(slate).startsWith("Showdown") || isShowdownRow(p);
+  const capLbl = fd ? "MVP" : "CPT";
+  const otherCapLbl = fd ? "CPT" : "MVP";
+  const rec = liveFeedRecord(p) || {};
+  const rows = rowsNamed(p.name);
+  const capRow = rows.find((x) => pricedCopy(x)) || null;
+  // Showdown: use the UTIL row (FanDuel's primary row is the MVP copy).
+  const base = rows.find((x) => !pricedCopy(x)) || primaryRow(p.name) || p;
+
+  const activeOwn = (base.own !== null && base.own !== undefined && base.own !== "" && Number.isFinite(Number(base.own))) ? Number(base.own) : null;
+  const rk = ownSlateRank(base);
+  const lev = ownLevRow(base);
+  let levTxt = "—", levSub = "Open Ownership Leverage to run sims";
+  if (lev) {
+    levTxt = ownSigned(lev.opt - lev.own);
+    levSub = "Opt " + lev.opt.toFixed(1) + "% vs Own " + lev.own.toFixed(1) + "%";
+  }
+  const ord = (n) => { const t = n % 100; const sfx = (t >= 11 && t <= 13) ? "th" : ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th"); return n + sfx; };
+  const strip = '<div class="own-strip">' +
+    snapStat("Active own", activeOwn === null ? "—" : activeOwn.toFixed(1) + "%", siteName + " " + (cash ? "Cash" : "GPP") + (showdown ? " · UTIL" : "") + (base.ownSource === "manual" ? " · manual" : base.ownFeed ? "" : " · est")) +
+    snapStat("Slate rank", rk ? "#" + rk.rank + ' <small style="font-size:0.7rem;color:var(--muted)">of ' + rk.of + "</small>" : "—", rk ? ord(rk.pct) + " percentile by own" : "no ownership yet") +
+    snapStat("Leverage edge", levTxt, levSub) +
+    "</div>";
+
+  let cur = "";
+  if (!showdown) {
+    const v = ownClassicVals(liveFeedBlock(p, site, "classic"), rec, site);
+    cur += ownBarRow(siteName + " GPP", "Tournament ownership", v.gpp, "gpp", !cash);
+    cur += ownBarRow(siteName + " Cash", "Cash / double-up ownership", v.cash, "cash", cash);
+    if (v.gpp !== null && v.cash !== null) {
+      const d = v.cash - v.gpp;
+      cur += '<div class="own-delta">Cash vs GPP: <b>' + ownSigned(d) + "</b> " + (Math.abs(d) < 0.05 ? "same in Cash" : d > 0 ? "higher in Cash" : "lower in Cash") + "</div>";
+    } else {
+      cur += '<div class="own-delta">Cash vs GPP: —</div>';
+    }
+    cur = '<div class="own-sec"><div class="own-sec-h"><div class="pj-sec">' + siteName + ' · Classic</div><span class="own-sal">' + (v.salary ? money(v.salary) : money(base.salary)) + "</span></div>" + cur + "</div>";
+  } else {
+    const v = ownShowdownVals(liveFeedBlock(p, site, "showdown"), rec, site);
+    cur += ownBarRow(capLbl + " GPP", capLbl + " slot · tournaments" + (v.cptSalary ? " · " + money(v.cptSalary) : ""), v.cptGpp, "gpp", false);
+    cur += ownBarRow("UTIL GPP", "UTIL slot · tournaments", v.flexGpp, "gpp", !cash);
+    cur += ownBarRow(capLbl + " Cash", capLbl + " slot · cash", v.cptCash, "cash", false);
+    cur += ownBarRow("UTIL Cash", "UTIL slot · cash", v.flexCash, "cash", cash);
+    if (v.cptGpp !== null && v.flexGpp !== null) cur += '<div class="own-delta">' + capLbl + " vs UTIL (GPP): <b>" + ownSigned(v.cptGpp - v.flexGpp) + "</b></div>";
+    if (v.flexGpp !== null && v.flexCash !== null) {
+      const d = v.flexCash - v.flexGpp;
+      cur += '<div class="own-delta">UTIL Cash vs GPP: <b>' + ownSigned(d) + "</b> " + (d > 0.05 ? "higher in Cash" : d < -0.05 ? "lower in Cash" : "same in Cash") + "</div>";
+    }
+    cur = '<div class="own-sec"><div class="own-sec-h"><div class="pj-sec">' + siteName + ' · Showdown</div><span class="own-sal">UTIL ' + money(base.salary) + (capRow ? " · " + capLbl + " " + money(capRow.salary) : "") + "</span></div>" + cur + "</div>";
+  }
+
+  let oth = "";
+  let salTxt = "";
+  if (!showdown) {
+    const v = ownClassicVals(liveFeedBlock(p, other, "classic"), rec, other);
+    const mine = ownClassicVals(liveFeedBlock(p, site, "classic"), rec, site);
+    oth += ownBarRow(otherName + " GPP", "Tournament ownership", v.gpp, "other", false);
+    oth += ownBarRow(otherName + " Cash", "Cash ownership", v.cash, "other", false);
+    const cm = cash ? "cash" : "gpp";
+    if (v[cm] !== null && mine[cm] !== null) {
+      const d = mine[cm] - v[cm];
+      oth += '<div class="own-delta">' + (cash ? "Cash" : "GPP") + " gap: <b>" + ownSigned(d) + "</b> " + (Math.abs(d) < 0.05 ? "same on both sites" : d > 0 ? "more owned on " + siteName : "more owned on " + otherName) + "</div>";
+    }
+    salTxt = otherName + " " + (v.salary ? money(v.salary) : "—") + " · " + ownPctTxt(v.gpp) + " GPP / " + ownPctTxt(v.cash) + " Cash";
+  } else {
+    const v = ownShowdownVals(liveFeedBlock(p, other, "showdown"), rec, other);
+    const any = [v.cptGpp, v.flexGpp, v.cptCash, v.flexCash].some((x) => x !== null);
+    if (any) {
+      oth += ownBarRow(otherCapLbl + " GPP", otherCapLbl + " slot · tournaments", v.cptGpp, "other", false);
+      oth += ownBarRow("UTIL GPP", "UTIL slot · tournaments", v.flexGpp, "other", false);
+      oth += ownBarRow(otherCapLbl + " Cash", otherCapLbl + " slot · cash", v.cptCash, "other", false);
+      oth += ownBarRow("UTIL Cash", "UTIL slot · cash", v.flexCash, "other", false);
+      salTxt = otherName + " UTIL " + (v.salary ? money(v.salary) : "—") + (v.cptSalary ? " · " + otherCapLbl + " " + money(v.cptSalary) : "");
+    } else {
+      const c = ownClassicVals(liveFeedBlock(p, other, "classic"), rec, other);
+      oth += ownBarRow(otherName + " GPP", "Classic tournament ownership", c.gpp, "other", false);
+      oth += ownBarRow(otherName + " Cash", "Classic cash ownership", c.cash, "other", false);
+      oth += '<div class="own-delta">No ' + otherName + " showdown ownership for this game; showing classic.</div>";
+      salTxt = otherName + " " + (c.salary ? money(c.salary) : "—");
+    }
+  }
+  oth = '<div class="own-sec other"><div class="own-sec-h"><div class="pj-sec">' + otherName + ' · Other site</div><span class="own-sal">' + salTxt + "</span></div>" + oth + "</div>";
+
+  const note = '<p class="note" style="margin-top:0;">Projected ownership by site and contest type. The highlighted row is the contest type selected in the Builder (' + siteName + " " + (cash ? "Cash" : "GPP") + '). Tiers: Chalk 25%+, High 15–25%, Mid 8–15%, Low 3–8%, Contrarian under 3%. A dash means no ownership is posted for that site or contest.</p>';
+  return strip + cur + oth + note;
+}
+
 function drawerPane(p, games, loading, mates, opp, exp) {
   if (drawerTab === "proj") return projPane(p);
+  if (drawerTab === "own") return ownershipPane(p);
   if (drawerTab === "onoff") return onOffCard(p);
   if (drawerTab === "log") return gameLogPane(p, games, loading);
   if (drawerTab === "splits") return splitsPane(p, games, loading);

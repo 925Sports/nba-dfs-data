@@ -373,6 +373,30 @@ tr.swapped-row td.swap { color:var(--aqua); font-weight:600; }
 .log-wrap table { font-size:0.72rem; }
 .log-wrap th { font-size:0.6rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--muted); }
 .log-wrap td { white-space:nowrap; font-variant-numeric:tabular-nums; }
+.log-tools { display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin:0 0 0.45rem; }
+.log-search { position:relative; flex:1 1 190px; max-width:300px; min-width:0; }
+.log-search input { width:100%; box-sizing:border-box; padding:0.38rem 1.9rem 0.38rem 0.6rem; border:1px solid var(--border); border-radius:8px; background:var(--card2); color:var(--text); font-size:0.76rem; }
+.log-search input:focus { outline:none; border-color:var(--aqua); box-shadow:0 0 0 2px rgba(71,198,200,0.25); }
+.log-search input::-webkit-search-cancel-button { display:none; }
+.log-clear { position:absolute; right:0.3rem; top:50%; transform:translateY(-50%); width:1.35rem; height:1.35rem; padding:0; border:none; border-radius:50%; background:transparent; color:var(--muted); font-size:0.78rem; line-height:1; cursor:pointer; }
+.log-clear:hover { color:var(--text); background:rgba(127,127,127,0.18); }
+.log-opp-pill { padding:0.3rem 0.6rem; border:1px solid var(--border); border-radius:999px; background:var(--card2); color:var(--text); font-size:0.72rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+.log-opp-pill:hover { border-color:var(--aqua); }
+.log-opp-pill.on { background:rgba(71,198,200,0.22); border-color:var(--aqua); color:var(--text); }
+.log-count { margin-left:auto; font-size:0.72rem; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.log-avg { display:flex; flex-wrap:wrap; gap:0.3rem 0.75rem; padding:0.35rem 0.55rem; margin:0 0 0.45rem; border:1px solid var(--border); border-radius:8px; background:var(--card2); font-size:0.7rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+.log-avg b { color:var(--text); margin-left:0.2rem; }
+.log-avg .log-avg-k { font-weight:800; color:var(--text); }
+.log-wrap.log-sortable { max-width:100%; }
+.log-wrap.log-sortable th { position:sticky; top:0; z-index:2; }
+.log-wrap th.log-sort { cursor:pointer; user-select:none; }
+.log-wrap th.log-sort:hover { color:var(--text); }
+.log-wrap th.log-sort:focus-visible { outline:2px solid var(--aqua); outline-offset:-2px; }
+.log-wrap th.log-sort.on { color:var(--text); background:color-mix(in srgb, var(--aqua) 22%, var(--card2)); box-shadow:inset 0 -2px 0 var(--aqua); }
+.log-arrow { display:inline-block; margin-left:0.15rem; font-size:0.62rem; }
+.log-wrap.log-sortable { font-variant-numeric:tabular-nums; }
+.log-wrap tr.log-empty td { text-align:center; color:var(--muted); padding:0.8rem; }
+@media (max-width:600px) { .log-search { flex:1 1 100%; max-width:none; } .log-count { margin-left:0; } }
 .log-wrap tr.log-opp td { background:rgba(71,198,200,0.16); }
 .log-wrap tr.log-opp:hover td { background:rgba(71,198,200,0.28); }
 .log-wrap tr.log-opp td:first-child { box-shadow:inset 3px 0 0 var(--aqua); }
@@ -7589,9 +7613,14 @@ function dkFpts(g) {
   return g.pts + 0.5 * g.fg3m + 1.25 * g.reb + 1.5 * g.ast + 2 * g.stl + 2 * g.blk - 0.5 * g.tov + bonus;
 }
 function parseLogDate(s) {
-  const m = String(s || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  const str = String(s || "").trim();
+  let m = str.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);
+  if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  m = str.match(/(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})/);
   if (!m) return 0;
-  return Date.UTC(+m[3], +m[1] - 1, +m[2]);
+  let y = +m[3];
+  if (m[3].length === 2) y += y >= 70 ? 1900 : 2000;
+  return Date.UTC(y, +m[1] - 1, +m[2]);
 }
 function ensureLogs() {
   if (logByName) return Promise.resolve(logByName);
@@ -8333,6 +8362,7 @@ function renderPlayerCard(p) {
       renderPlayerCard(p);
     };
   });
+  if (drawerTab === "log") bindGameLog(p, games);
   bindNames(body);
   bindActs(body);
   bindOverrides(body);
@@ -8569,20 +8599,106 @@ function fpHeatClass(fpts, salary) {
   if (x >= 4) return "fp-4";
   return "fp-3";
 }
-function gameLogPane(p, games, loading) {
-  if (loading) return `<p class="note">Loading the game log…</p>`;
-  if (!games.length) return `<p class="note">No game log for this name${logSpan ? " in " + logSpan : ""}.</p>`;
-  const salary = p && p.salary > 0 ? p.salary : 0;
-  const ordered = games.slice().sort((a, b) => (a.t || 0) - (b.t || 0));
-  const rows = ordered.map((g) => {
-    const wl = g.wl === "W" ? "wl-w" : g.wl === "L" ? "wl-l" : "";
-    const pm = g.pm > 0 ? "wl-w" : g.pm < 0 ? "wl-l" : "";
-    const short = shortDate(g.date);
-    const vs = p && p.opp && facedOpp(g.match, p.opp);
-    const heat = fpHeatClass(g.fpts, salary);
-    const mult = salary ? g.fpts / (salary / 1000) : 0;
-    const tip = salary ? `${mult.toFixed(1)}x at today's ${money(salary)}` : "";
-    return `<tr class="${vs ? "log-opp" : ""}">
+// --- Player popup game log: search, sort, newest first ---
+let gameLogState = { who: "", q: "", key: "date", dir: -1 };
+const LOG_COLS = [
+  { key: "date", label: "Date", type: "num" },
+  { key: "fpts", label: "FPTS", type: "num" },
+  { key: "match", label: "Matchup", type: "text" },
+  { key: "score", label: "Score", type: "text" },
+  { key: "wl", label: "W/L", type: "text" },
+  { key: "min", label: "Min", type: "num" },
+  { key: "pts", label: "Pts", type: "num" },
+  { key: "reb", label: "Reb", type: "num" },
+  { key: "ast", label: "Ast", type: "num" },
+  { key: "blk", label: "Blk", type: "num" },
+  { key: "stl", label: "Stl", type: "num" },
+  { key: "pf", label: "PF", type: "num" },
+  { key: "tov", label: "TO", type: "num" },
+  { key: "fgm", label: "FGM-FGA", type: "num" },
+  { key: "fg", label: "FG%", type: "num" },
+  { key: "fg3m", label: "3PM-3PA", type: "num" },
+  { key: "fg3", label: "3P%", type: "num" },
+  { key: "ftm", label: "FTM-FTA", type: "num" },
+  { key: "ft", label: "FT%", type: "num" },
+  { key: "pm", label: "+/-", type: "num" },
+];
+function logDateValue(g) {
+  if (g && Number.isFinite(g.t) && g.t > 0) return g.t;
+  return parseLogDate(g && g.date);
+}
+function logOppOf(g) {
+  const m = String((g && g.match) || "").toUpperCase().match(/([A-Z]{2,4})\s*(?:@|VS\.?)\s*([A-Z]{2,4})/);
+  if (!m) return "";
+  const team = canonTeam(String(g.team || m[1]).toUpperCase());
+  const a = canonTeam(m[1]);
+  const b = canonTeam(m[2]);
+  if (a === team) return b;
+  if (b === team) return a;
+  return b;
+}
+function logTeamNames(abbr) {
+  const want = canonTeam(abbr);
+  const names = [];
+  Object.keys(TEAM_FULL).forEach((n) => { if (TEAM_FULL[n] === want) names.push(n.toLowerCase()); });
+  return names;
+}
+function logQueryMatches(g, q) {
+  const raw = String(q || "").trim().toLowerCase();
+  if (!raw) return true;
+  const opp = logOppOf(g);
+  const oppL = opp.toLowerCase();
+  const match = String(g.match || "").toLowerCase();
+  const cleaned = raw.replace(/^(?:@|vs\.?|versus|at)\s*/, "").replace(/\s*(?:@|vs\.?)\s*$/, "").trim();
+  if (!cleaned) return match.includes(raw);
+  if (oppL && (oppL === cleaned || oppL.startsWith(cleaned))) return true;
+  if (/^[a-z]{2,4}$/.test(cleaned) && opp && canonTeam(cleaned.toUpperCase()) === opp) return true;
+  if (cleaned.length >= 3 && opp && logTeamNames(opp).some((n) => n.includes(cleaned))) return true;
+  if (/@|vs/.test(raw) && oppL && match.includes(raw.replace(/\s+/g, " "))) return true;
+  return false;
+}
+function logSortValue(g, key) {
+  if (key === "date") return logDateValue(g);
+  if (key === "match") return logOppOf(g) || String(g.match || "");
+  if (key === "fg" || key === "fg3" || key === "ft") {
+    const made = key === "fg" ? g.fgm : key === "fg3" ? g.fg3m : g.ftm;
+    const att = key === "fg" ? g.fga : key === "fg3" ? g.fg3a : g.fta;
+    if (att > 0) return made / att;
+    const n = parseFloat(g[key]);
+    return Number.isFinite(n) ? n / 100 : null;
+  }
+  if (key === "score" || key === "wl") return String(g[key] || "");
+  const n = Number(g[key]);
+  return Number.isFinite(n) ? n : null;
+}
+function logSortRows(rows, key, dir) {
+  const col = LOG_COLS.find((c) => c.key === key) || LOG_COLS[0];
+  return rows.slice().sort((a, b) => {
+    const va = logSortValue(a, col.key);
+    const vb = logSortValue(b, col.key);
+    const ea = va == null || va === "";
+    const eb = vb == null || vb === "";
+    if (ea || eb) {
+      if (ea && eb) return logDateValue(b) - logDateValue(a);
+      return ea ? 1 : -1;
+    }
+    let c = col.type === "text" || typeof va === "string" ? String(va).localeCompare(String(vb)) : va - vb;
+    if (c) return c * dir;
+    return logDateValue(b) - logDateValue(a);
+  });
+}
+function logFilteredRows(games) {
+  return games.filter((g) => logQueryMatches(g, gameLogState.q));
+}
+function logRowHtml(p, g, salary) {
+  const wl = g.wl === "W" ? "wl-w" : g.wl === "L" ? "wl-l" : "";
+  const pm = g.pm > 0 ? "wl-w" : g.pm < 0 ? "wl-l" : "";
+  const short = shortDate(g.date);
+  const vs = p && p.opp && facedOpp(g.match, p.opp);
+  const heat = fpHeatClass(g.fpts, salary);
+  const mult = salary ? g.fpts / (salary / 1000) : 0;
+  const tip = salary ? `${mult.toFixed(1)}x at today's ${money(salary)}` : "";
+  return `<tr class="${vs ? "log-opp" : ""}">
       <td>${esc(short)}</td>
       <td>${heat ? `<span class="fp-heat ${heat}" title="${esc(tip)}">${g.fpts.toFixed(1)}</span>` : `<b>${g.fpts.toFixed(1)}</b>`}</td>
       <td>${esc(g.match)}</td>
@@ -8604,15 +8720,106 @@ function gameLogPane(p, games, loading) {
       <td>${g.ft ? esc(g.ft) : "—"}</td>
       <td class="${pm}">${g.pm > 0 ? "+" : ""}${Math.round(g.pm)}</td>
     </tr>`;
-  }).join("");
+}
+function logCountText(shown, total) {
+  const word = total === 1 ? "game" : "games";
+  return shown === total ? `${total} ${word}` : `${shown} of ${total} ${word}`;
+}
+function logAvgHtml(rows, total) {
+  if (!rows.length) return `<span class="log-avg-k">No games match</span>`;
+  const avg = (k) => splitAvg(rows, k).toFixed(1);
+  const pct = (m, a) => {
+    const att = rows.reduce((s, g) => s + (g[a] || 0), 0);
+    const made = rows.reduce((s, g) => s + (g[m] || 0), 0);
+    return att ? ((made / att) * 100).toFixed(1) + "%" : "—";
+  };
+  const label = rows.length === total ? "Season avg" : `Avg over ${rows.length} ${rows.length === 1 ? "game" : "games"}`;
+  return `<span class="log-avg-k">${label}</span><span>FPTS<b>${avg("fpts")}</b></span><span>MIN<b>${avg("min")}</b></span><span>PTS<b>${avg("pts")}</b></span><span>REB<b>${avg("reb")}</b></span><span>AST<b>${avg("ast")}</b></span><span>STL<b>${avg("stl")}</b></span><span>BLK<b>${avg("blk")}</b></span><span>TO<b>${avg("tov")}</b></span><span>FG%<b>${pct("fgm", "fga")}</b></span><span>3P%<b>${pct("fg3m", "fg3a")}</b></span>`;
+}
+function refreshGameLog(p, games) {
+  const pane = document.getElementById("drawerPane");
+  if (!pane) return;
+  const salary = p && p.salary > 0 ? p.salary : 0;
+  const rows = logSortRows(logFilteredRows(games), gameLogState.key, gameLogState.dir);
+  const body = pane.querySelector("[data-logbody]");
+  if (body) body.innerHTML = rows.length ? rows.map((g) => logRowHtml(p, g, salary)).join("") : `<tr class="log-empty"><td colspan="${LOG_COLS.length}">No games against that opponent.</td></tr>`;
+  const count = pane.querySelector("[data-logcount]");
+  if (count) count.textContent = logCountText(rows.length, games.length);
+  const avg = pane.querySelector("[data-logavg]");
+  if (avg) avg.innerHTML = logAvgHtml(rows, games.length);
+  const clear = pane.querySelector("[data-logclear]");
+  if (clear) clear.hidden = !gameLogState.q;
+  pane.querySelectorAll("[data-logsort]").forEach((th) => {
+    const on = th.dataset.logsort === gameLogState.key;
+    th.classList.toggle("on", on);
+    th.setAttribute("aria-sort", on ? (gameLogState.dir === 1 ? "ascending" : "descending") : "none");
+    const arrow = th.querySelector(".log-arrow");
+    if (arrow) arrow.textContent = on ? (gameLogState.dir === 1 ? "▲" : "▼") : "";
+  });
+  const pill = pane.querySelector("[data-logpill]");
+  if (pill) {
+    const on = canonTeam(String(gameLogState.q || "").trim().toUpperCase()) === canonTeam(pill.dataset.logpill) && !!gameLogState.q;
+    pill.classList.toggle("on", on);
+    pill.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+function bindGameLog(p, games) {
+  const pane = document.getElementById("drawerPane");
+  if (!pane || !games || !games.length) return;
+  const input = pane.querySelector("[data-logsearch]");
+  if (!input) return;
+  input.oninput = () => { gameLogState.q = input.value; refreshGameLog(p, games); };
+  const clear = pane.querySelector("[data-logclear]");
+  if (clear) clear.onclick = () => { gameLogState.q = ""; input.value = ""; refreshGameLog(p, games); input.focus(); };
+  const pill = pane.querySelector("[data-logpill]");
+  if (pill) pill.onclick = () => {
+    const opp = pill.dataset.logpill;
+    const on = canonTeam(String(gameLogState.q || "").trim().toUpperCase()) === canonTeam(opp) && !!gameLogState.q;
+    gameLogState.q = on ? "" : opp;
+    input.value = gameLogState.q;
+    refreshGameLog(p, games);
+  };
+  const sortBy = (th) => {
+    const key = th.dataset.logsort;
+    const col = LOG_COLS.find((c) => c.key === key);
+    if (!col) return;
+    if (gameLogState.key === key) gameLogState.dir = -gameLogState.dir;
+    else { gameLogState.key = key; gameLogState.dir = col.type === "text" ? 1 : -1; }
+    refreshGameLog(p, games);
+  };
+  pane.querySelectorAll("[data-logsort]").forEach((th) => {
+    th.onclick = () => sortBy(th);
+    th.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); sortBy(th); } };
+  });
+}
+function gameLogPane(p, games, loading) {
+  if (loading) return `<p class="note">Loading the game log…</p>`;
+  if (!games.length) return `<p class="note">No game log for this name${logSpan ? " in " + logSpan : ""}.</p>`;
+  const who = p && p.name ? p.name : "";
+  if (gameLogState.who !== who) gameLogState = { who, q: "", key: "date", dir: -1 };
+  const salary = p && p.salary > 0 ? p.salary : 0;
+  const rows = logSortRows(logFilteredRows(games), gameLogState.key, gameLogState.dir);
+  const body = rows.length ? rows.map((g) => logRowHtml(p, g, salary)).join("") : `<tr class="log-empty"><td colspan="${LOG_COLS.length}">No games against that opponent.</td></tr>`;
   const vsN = p && p.opp ? games.filter((g) => facedOpp(g.match, p.opp)).length : 0;
+  const pillOn = p && p.opp && gameLogState.q && canonTeam(String(gameLogState.q).trim().toUpperCase()) === canonTeam(p.opp);
+  const head = LOG_COLS.map((c) => {
+    const on = c.key === gameLogState.key;
+    return `<th class="log-sort${on ? " on" : ""}" data-logsort="${c.key}" tabindex="0" role="button" aria-sort="${on ? (gameLogState.dir === 1 ? "ascending" : "descending") : "none"}" title="Sort by ${esc(c.label)}">${esc(c.label)}<span class="log-arrow">${on ? (gameLogState.dir === 1 ? "▲" : "▼") : ""}</span></th>`;
+  }).join("");
   return `
-    <p class="note" style="margin:0 0 0.4rem;">DraftKings scoring. ${games.length} games${logSpan ? " · " + logSpan : ""}, oldest first so the latest game is at the bottom.${p && p.opp ? ` ${vsN} against ${esc(p.opp)}, marked in the table.` : ""} FPTS color is that game at today's salary${salary ? " (" + money(salary) + ")" : ""}, because the log does not store that night's price. <span class="fp-key"><span class="fp-heat fp-7">7x</span><span class="fp-heat fp-5">5–6x</span><span class="fp-heat fp-4">4x</span><span class="fp-heat fp-3">under 4x</span></span></p>
-    <div class="log-wrap"><table>
-      <thead><tr>
-        <th>Date</th><th>FPTS</th><th>Matchup</th><th>Score</th><th>W/L</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>Blk</th><th>Stl</th><th>PF</th><th>TO</th><th>FGM-FGA</th><th>FG%</th><th>3PM-3PA</th><th>3P%</th><th>FTM-FTA</th><th>FT%</th><th>+/-</th>
-      </tr></thead>
-      <tbody>${rows}</tbody>
+    <div class="log-tools">
+      <div class="log-search">
+        <input type="search" data-logsearch autocomplete="off" placeholder="Filter by opponent (e.g. BOS, LAL)..." aria-label="Filter game log by opponent" value="${esc(gameLogState.q)}">
+        <button type="button" class="log-clear" data-logclear aria-label="Clear opponent filter" title="Clear"${gameLogState.q ? "" : " hidden"}>✕</button>
+      </div>
+      ${p && p.opp && vsN ? `<button type="button" class="log-opp-pill${pillOn ? " on" : ""}" data-logpill="${esc(canonTeam(p.opp))}" aria-pressed="${pillOn ? "true" : "false"}" title="Show only games against ${esc(p.opp)}">vs ${esc(p.opp)} (${vsN})</button>` : ""}
+      <span class="log-count" data-logcount>${logCountText(rows.length, games.length)}</span>
+    </div>
+    <div class="log-avg" data-logavg>${logAvgHtml(rows, games.length)}</div>
+    <p class="note" style="margin:0 0 0.4rem;">DraftKings scoring. ${games.length} games${logSpan ? " · " + logSpan : ""}, newest first by default. Click any column to sort.${p && p.opp ? ` ${vsN} against ${esc(p.opp)}, marked in the table.` : ""} FPTS color is that game at today's salary${salary ? " (" + money(salary) + ")" : ""}, because the log does not store that night's price. <span class="fp-key"><span class="fp-heat fp-7">7x</span><span class="fp-heat fp-5">5–6x</span><span class="fp-heat fp-4">4x</span><span class="fp-heat fp-3">under 4x</span></span></p>
+    <div class="log-wrap log-sortable"><table>
+      <thead><tr>${head}</tr></thead>
+      <tbody data-logbody>${body}</tbody>
     </table></div>
   `;
 }

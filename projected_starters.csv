@@ -1,23 +1,18 @@
 Team,Position,Player Name,Source
-ATL,PG,Kingston Flemings,RotoWire
-ATL,SG,Nickeil Alexander-Walker,RotoWire
-ATL,SF,Dyson Daniels,RotoWire
-ATL,PF,Luguentz Dort,RotoWire
-ATL,C,Onyeka Okongwu,RotoWire
 BKN,SG,Trey Murphy III,STAT-API
 BKN,PF,Julius Randle,STAT-API
 BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
 BKN,SF,Danny Wolf,STAT-API
 BOS,PG,Derrick White,STAT-API
-BOS,SF,Paul George,STAT-API
-BOS,PF,Jayson Tatum,STAT-API
+BOS,SF,Jayson Tatum,STAT-API
+BOS,PF,Paul George,STAT-API
 BOS,C,Neemias Queta,STAT-API
 BOS,SG,Jordan Walsh,STAT-API
 CHA,SG,Grayson Allen,STAT-API
 CHA,C,Moussa Diabate,STAT-API
-CHA,PF,Naz Reid,STAT-API
 CHA,SF,Brandon Miller,STAT-API
+CHA,PF,Naz Reid,STAT-API
 CHA,PG,Dennis Schroder,STAT-API
 CHI,PG,Josh Giddey,STAT-API
 CHI,SG,Isaac Okoro,STAT-API
@@ -25,25 +20,15 @@ CHI,SF,Norman Powell,STAT-API
 CHI,PF,Matas Buzelis,STAT-API
 CHI,C,Jalen Smith,STAT-API
 CLE,SG,Donovan Mitchell,STAT-API
+CLE,PF,Evan Mobley,STAT-API
 CLE,SF,Sam Merrill,STAT-API
 CLE,PG,James Harden,STAT-API
 CLE,C,Jarrett Allen,STAT-API
-CLE,PF,Evan Mobley,STAT-API
-DAL,PG,Cooper Flagg,RotoWire
-DAL,SG,Caleb Martin,RotoWire
-DAL,SF,Zaccharie Risacher,RotoWire
-DAL,PF,Morez Johnson,RotoWire
-DAL,C,Daniel Gafford,RotoWire
-DEN,PG,Jamal Murray,RotoWire
-DEN,SG,Trevon Brazile,RotoWire
-DEN,SF,Christian Braun,RotoWire
-DEN,PF,Cameron Johnson,RotoWire
-DEN,C,Nikola Jokic,RotoWire
 DET,PG,Daniss Jenkins,STAT-API
+DET,PF,Ausar Thompson,STAT-API
 DET,SG,Duncan Robinson,STAT-API
 DET,SF,John Collins,STAT-API
 DET,C,Jalen Duren,STAT-API
-DET,PF,Ausar Thompson,STAT-API
 GSW,SF,Yaxel Lendeborg,STAT-API
 GSW,SG,Brandin Podziemski,STAT-API
 GSW,PF,Draymond Green,STAT-API
@@ -54,11 +39,6 @@ HOU,PF,Alperen Sengun,STAT-API
 HOU,C,Jabari Smith Jr.,STAT-API
 HOU,SF,Kevin Durant,STAT-API
 HOU,PG,Fred VanVleet,STAT-API
-IND,PG,Braden Smith,RotoWire
-IND,SG,Andrew Nembhard,RotoWire
-IND,SF,Aaron Nesmith,RotoWire
-IND,PF,Pascal Siakam,RotoWire
-IND,C,Ivica Zubac,RotoWire
 LAC,SG,Brandon Ingram,STAT-API
 LAC,PG,Darius Garland,STAT-API
 LAC,SF,Max Strus,STAT-API
@@ -85,9 +65,9 @@ MIL,PG,Ryan Rollins,STAT-API
 MIL,SF,Caris LeVert,STAT-API
 MIL,SG,Tyler Herro,STAT-API
 MIN,C,Rudy Gobert,STAT-API
-MIN,PG,LaMelo Ball,STAT-API
-MIN,SG,Ayo Dosunmu,STAT-API
 MIN,SF,Jaden McDaniels,STAT-API
+MIN,SG,Ayo Dosunmu,STAT-API
+MIN,PG,LaMelo Ball,STAT-API
 MIN,PF,Jonathan Kuminga,STAT-API
 NOP,SF,Michael Porter Jr.,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API
@@ -102,28 +82,18 @@ NYK,SF,Mikal Bridges,STAT-API
 OKC,SG,Jared McCain,STAT-API
 OKC,SF,Ajay Mitchell,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,STAT-API
-OKC,PF,Aday Mara,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
+OKC,PF,Aday Mara,STAT-API
 ORL,SG,Desmond Bane,STAT-API
 ORL,PF,Wendell Carter Jr.,STAT-API
 ORL,SF,Tristan da Silva,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
 ORL,C,Goga Bitadze,STAT-API
-PHI,PG,Tyrese Maxey,RotoWire
-PHI,SG,VJ Edgecombe,RotoWire
-PHI,SF,Jaylen Brown,RotoWire
-PHI,PF,LeBron James,RotoWire
-PHI,C,Joel Embiid,RotoWire
-PHX,SG,Devin Booker,STAT-API
-PHX,PF,Miles Bridges,STAT-API
 PHX,SF,Dillon Brooks,STAT-API
+PHX,PF,Miles Bridges,STAT-API
 PHX,C,Khaman Maluach,STAT-API
 PHX,PG,Dejounte Murray,STAT-API
-POR,PG,Ja Morant,RotoWire
-POR,SG,Jayson Kent,RotoWire
-POR,SF,Toumani Camara,RotoWire
-POR,PF,Deni Avdija,RotoWire
-POR,C,Donovan Clingan,RotoWire
+PHX,SG,Devin Booker,STAT-API
 SAC,PG,Darius Acuff Jr.,STAT-API
 SAC,SF,Zach LaVine,STAT-API
 SAC,SG,De'Andre Hunter,STAT-API

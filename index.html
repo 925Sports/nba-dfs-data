@@ -1179,6 +1179,76 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
   .own-row { grid-template-columns:minmax(92px,1.2fr) 1.4fr 50px auto; gap:0.4rem; }
   .own-strip { gap:0.3rem; }
 }
+
+/* ===== How to Use tab ===== */
+.hu-wrap { display:grid; gap:0.95rem; }
+.hu-wrap > * { min-width:0; max-width:100%; }
+.hu-steps > *, .hu-grid > *, .hu-legend > * { min-width:0; }
+.hu-seg { -webkit-overflow-scrolling:touch; }
+.hu-hero { position:relative; overflow:hidden; border:1px solid rgba(71,198,200,.28); border-radius:16px; padding:1.25rem 1.35rem 1.3rem; background:radial-gradient(120% 140% at 0% 0%, rgba(71,198,200,.18), transparent 55%), radial-gradient(90% 120% at 100% 0%, rgba(62,224,180,.12), transparent 60%), linear-gradient(180deg, rgba(255,255,255,.02), transparent), var(--card); box-shadow:var(--shadow-1, 0 12px 32px rgba(0,0,0,.16)); }
+.hu-eyebrow { display:inline-flex; align-items:center; gap:.4rem; font-size:.66rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--aqua); }
+.hu-hero h2 { margin:.3rem 0 .3rem; font-size:1.5rem; font-weight:800; letter-spacing:-.02em; line-height:1.2; }
+.hu-hero p { margin:0; color:var(--muted); font-size:.9rem; max-width:760px; }
+.hu-steps { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:.7rem; margin-top:1.05rem; }
+.hu-step { position:relative; background:color-mix(in srgb, var(--card2) 85%, transparent); border:1px solid var(--border); border-radius:13px; padding:.85rem .9rem .9rem; display:flex; flex-direction:column; gap:.4rem; transition:border-color .18s ease, transform .18s ease; }
+.hu-step:hover { border-color:rgba(71,198,200,.55); transform:translateY(-1px); }
+.hu-num { width:28px; height:28px; border-radius:9px; display:grid; place-items:center; font-weight:800; font-size:.82rem; color:#06221c; background:linear-gradient(160deg,#7ee7e4,#34d8ad); box-shadow:0 4px 12px rgba(52,216,173,.3); }
+.hu-step h3 { margin:0; font-size:.95rem; font-weight:750; }
+.hu-step p { margin:0; font-size:.8rem; color:var(--muted); line-height:1.45; flex:1; }
+.hu-jumps, .hu-links { display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.25rem; }
+.hu-jump { display:inline-flex; align-items:center; gap:.25rem; border:1px solid rgba(71,198,200,.4); background:rgba(71,198,200,.08); color:var(--aqua); border-radius:999px; padding:.28rem .7rem; font-size:.74rem; font-weight:700; cursor:pointer; min-height:30px; transition:background .18s ease, border-color .18s ease, color .18s ease; }
+.hu-jump:hover { background:rgba(71,198,200,.2); border-color:var(--aqua); color:var(--text); }
+.hu-sec { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.05rem 1.15rem 1.15rem; box-shadow:var(--shadow-1, 0 12px 32px rgba(0,0,0,.16)); }
+.hu-sec-head { display:flex; align-items:baseline; justify-content:space-between; gap:.6rem; flex-wrap:wrap; margin-bottom:.75rem; }
+.hu-sec-head h3 { margin:0; font-size:1.05rem; font-weight:780; letter-spacing:-.01em; }
+.hu-sec-head span { color:var(--muted); font-size:.78rem; }
+.hu-seg { display:inline-flex; gap:.25rem; padding:.25rem; border-radius:999px; background:var(--card2); border:1px solid var(--border); max-width:100%; overflow-x:auto; scrollbar-width:none; }
+.hu-seg button { border:none; background:transparent; color:var(--muted); border-radius:999px; padding:.4rem .9rem; font-size:.8rem; font-weight:700; cursor:pointer; white-space:nowrap; min-height:34px; transition:background .18s ease, color .18s ease; }
+.hu-seg button:hover { color:var(--text); }
+.hu-seg button.on { background:linear-gradient(135deg, var(--brand), #2c8f90); color:#fff; box-shadow:0 3px 10px rgba(35,115,116,.35); }
+.hu-play { margin-top:.8rem; border:1px solid var(--border); border-radius:13px; background:var(--card2); padding:.9rem 1rem 1rem; animation:huFade .22s ease; }
+@keyframes huFade { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+.hu-play-top { display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; margin-bottom:.55rem; }
+.hu-play-top b { font-size:.95rem; }
+.hu-chip { font-size:.66rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; padding:.12rem .5rem; border-radius:999px; border:1px solid rgba(71,198,200,.4); color:var(--aqua); background:rgba(71,198,200,.1); }
+.hu-check { list-style:none; margin:0; padding:0; display:grid; gap:.45rem; counter-reset:hu; }
+.hu-check li { counter-increment:hu; display:grid; grid-template-columns:24px 1fr; gap:.6rem; align-items:start; font-size:.84rem; line-height:1.45; }
+.hu-check li::before { content:counter(hu); width:24px; height:24px; border-radius:50%; display:grid; place-items:center; font-size:.72rem; font-weight:800; color:var(--aqua); background:rgba(71,198,200,.12); border:1px solid rgba(71,198,200,.35); }
+.hu-check li b { color:var(--text); }
+.hu-legend { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:.7rem; }
+.hu-leg { border:1px solid var(--border); border-radius:13px; background:var(--card2); padding:.8rem .85rem; }
+.hu-leg h4 { margin:0 0 .55rem; font-size:.82rem; font-weight:780; }
+.hu-leg-row { display:flex; align-items:center; gap:.55rem; font-size:.78rem; color:var(--muted); padding:.2rem 0; }
+.hu-leg-row > :first-child { flex:none; }
+.hu-leg-row b { color:var(--text); font-weight:700; }
+.hu-leg .min-dot { width:10px; height:10px; }
+.hu-demo-sel { display:inline-flex; align-items:center; border:1px solid var(--border); border-radius:999px; padding:.1rem .55rem; font-size:.72rem; font-weight:700; background:var(--card); color:var(--text); min-width:70px; }
+.hu-demo-sel.exp-lock { color:#6ee7c8; border-color:#34d399; background:rgba(16,185,129,.18); box-shadow:0 0 0 1px rgba(52,211,153,.35), 0 0 14px rgba(52,211,153,.35); }
+.hu-demo-sel.exp-fade { color:#fca5a5; border-color:#f87171; background:rgba(239,68,68,.16); box-shadow:0 0 0 1px rgba(248,113,113,.35), 0 0 14px rgba(239,68,68,.32); }
+.hu-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:.75rem; }
+.hu-card { position:relative; border:1px solid var(--border); border-radius:14px; background:var(--card2); padding:.95rem 1rem 1rem; overflow:hidden; display:flex; flex-direction:column; gap:.45rem; transition:border-color .18s ease, transform .18s ease; }
+.hu-card::before { content:""; position:absolute; left:0; right:0; top:0; height:3px; background:var(--hu-accent, var(--aqua)); opacity:.9; }
+.hu-card:hover { border-color:color-mix(in srgb, var(--hu-accent, var(--aqua)) 55%, var(--border)); transform:translateY(-1px); }
+.hu-card h4 { margin:.1rem 0 0; font-size:.95rem; font-weight:780; display:flex; align-items:center; gap:.45rem; }
+.hu-ico { width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:.85rem; background:color-mix(in srgb, var(--hu-accent, var(--aqua)) 16%, transparent); border:1px solid color-mix(in srgb, var(--hu-accent, var(--aqua)) 35%, transparent); }
+.hu-card ul { margin:0; padding-left:1.05rem; display:grid; gap:.3rem; font-size:.81rem; color:var(--muted); line-height:1.45; flex:1; }
+.hu-card ul b { color:var(--text); font-weight:700; }
+.hu-card .hu-links { margin-top:.3rem; }
+.hu-faq { display:grid; gap:.45rem; }
+.hu-faq details { border:1px solid var(--border); border-radius:12px; background:var(--card2); transition:border-color .18s ease; }
+.hu-faq details[open] { border-color:rgba(71,198,200,.5); }
+.hu-faq summary { cursor:pointer; list-style:none; padding:.7rem .9rem; font-weight:700; font-size:.86rem; display:flex; justify-content:space-between; align-items:center; gap:.6rem; }
+.hu-faq summary::-webkit-details-marker { display:none; }
+.hu-faq summary::after { content:"+"; flex:none; width:22px; height:22px; border-radius:50%; display:grid; place-items:center; color:var(--aqua); border:1px solid rgba(71,198,200,.4); font-weight:800; transition:transform .18s ease; }
+.hu-faq details[open] summary::after { content:"−"; }
+.hu-faq .hu-a { padding:0 .9rem .8rem; font-size:.82rem; color:var(--muted); line-height:1.5; }
+.hu-inline-link { background:none; border:none; padding:0; color:var(--aqua); font-weight:700; font-size:inherit; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+[data-theme="light"] .hu-hero { background:radial-gradient(120% 140% at 0% 0%, rgba(35,115,116,.14), transparent 55%), radial-gradient(90% 120% at 100% 0%, rgba(62,224,180,.14), transparent 60%), #fff; }
+[data-theme="light"] .hu-step, [data-theme="light"] .hu-play, [data-theme="light"] .hu-leg, [data-theme="light"] .hu-card, [data-theme="light"] .hu-faq details, [data-theme="light"] .hu-seg { background:#f7fffe; }
+[data-theme="light"] .hu-demo-sel.exp-lock { color:#047857; }
+[data-theme="light"] .hu-demo-sel.exp-fade { color:#b91c1c; }
+[data-theme="light"] .hu-jump { color:#1d6a6b; }
+@media (max-width: 860px) { .hu-steps, .hu-grid { grid-template-columns:1fr; } .hu-hero { padding:1rem; } .hu-hero h2 { font-size:1.22rem; } .hu-sec { padding:.9rem .85rem 1rem; } .hu-seg { display:flex; width:100%; } .hu-seg button { flex:1 0 auto; } .hu-jump { min-height:36px; } }
 </style>
 </head>
 <body>
@@ -1226,6 +1296,7 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
   <button class="tab" type="button" data-tab="stacks">Stacks Lab</button>
   <button class="tab" type="button" data-tab="leverage">Ownership Leverage</button>
   <button class="tab" type="button" data-tab="variations">Lineup Variations</button>
+  <button class="tab" type="button" data-tab="howto">How to Use</button>
 </div></div>
 <div class="status-strip"><div id="status" class="status-line" role="status" aria-live="polite">Loading player pool…</div></div>
 </div>
@@ -1271,6 +1342,7 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
           <li>Use one point-guard stack, two or three players from that team. A five-man stack is not the edge. Bring-back adds a score bonus. It does not throw a lineup out.</li>
           <li>Run it, then read the review. Salary left over $800 on a classic slate, or over $1,800 on showdown, a chalky ownership lean, or a point guard with no teammate is a set to rebuild before you download. This is a pre-lock build. Late-swap if the starting lineup changes.</li>
         </ol>
+        <p class="note" style="margin:0.5rem 0 0;"><button type="button" class="hu-inline-link" data-hu-jump="howto">Open full How to Use guide →</button></p>
       </div>
     </div>
     <div class="card">
@@ -1772,6 +1844,169 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
     <div id="varBoard"></div>
     <div id="varList"></div>
   </div></div></div>
+  <div id="tab-howto" style="display:none;">
+    <div class="hu-wrap">
+      <section class="hu-hero">
+        <span class="hu-eyebrow">925 Sports · Member guide</span>
+        <h2>925 Sports NBA DFS · How to Use This Tool</h2>
+        <p>A step-by-step walkthrough of every tab, signal, and workflow so you can go from slate setup to an uploaded lineup set with confidence.</p>
+        <div class="hu-steps">
+          <div class="hu-step">
+            <span class="hu-num">1</span>
+            <h3>Set Site, Slate &amp; Mode</h3>
+            <p>Choose DraftKings or FanDuel, pick the Classic or Showdown slate, and switch Cash or GPP so ownership and presets match your contest.</p>
+            <div class="hu-jumps"><button type="button" class="hu-jump" data-hu-jump="builder">Open Builder →</button></div>
+          </div>
+          <div class="hu-step">
+            <span class="hu-num">2</span>
+            <h3>Check News, On/Off &amp; Leverage</h3>
+            <p>Use Status What-If (<b>A / IN / OUT</b>) on injury news, read the combined On/Off team cards, and compare Ownership Leverage (<b>Opt% − Own%</b>) for pivots.</p>
+            <div class="hu-jumps"><button type="button" class="hu-jump" data-hu-jump="onoff">Open On/Off →</button><button type="button" class="hu-jump" data-hu-jump="leverage">Open Ownership Leverage →</button></div>
+          </div>
+          <div class="hu-step">
+            <span class="hu-num">3</span>
+            <h3>Pick a Preset, Build &amp; Export CSV</h3>
+            <p>Choose a Contest Preset, tune Lock / Exposure / Fade on key players, build your lineups, and export the CSV straight for DraftKings or FanDuel upload.</p>
+            <div class="hu-jumps"><button type="button" class="hu-jump" data-hu-jump="builder">Go to Build →</button><button type="button" class="hu-jump" data-hu-jump="variations">Open Lineup Variations →</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hu-sec">
+        <div class="hu-sec-head"><h3>Slate playbooks</h3><span>Pick the contest you are playing for a tailored 5-step checklist.</span></div>
+        <div class="hu-seg" role="tablist" aria-label="Slate playbook">
+          <button type="button" role="tab" class="on" data-hu-play="cash" aria-selected="true">Cash / Single Entry</button>
+          <button type="button" role="tab" data-hu-play="gpp" aria-selected="false">GPP / 20-Max &amp; 150-Max</button>
+          <button type="button" role="tab" data-hu-play="late" aria-selected="false">Final-15-Min Late Swap &amp; News</button>
+        </div>
+        <div class="hu-play" id="huPlay" role="tabpanel"></div>
+      </section>
+
+      <section class="hu-sec">
+        <div class="hu-sec-head"><h3>Visual signal decoder</h3><span>Every badge in the tool uses these live styles.</span></div>
+        <div class="hu-legend">
+          <div class="hu-leg">
+            <h4>Minutes confidence dots</h4>
+            <div class="hu-leg-row"><span class="min-dot min-blue"></span><span><b>Blue</b> · locked-in role, tight minutes range</span></div>
+            <div class="hu-leg-row"><span class="min-dot min-green"></span><span><b>Green</b> · solid, fairly stable minutes</span></div>
+            <div class="hu-leg-row"><span class="min-dot min-yellow"></span><span><b>Amber</b> · moderate variance</span></div>
+            <div class="hu-leg-row"><span class="min-dot min-red"></span><span><b>Red</b> · volatile / risky minutes</span></div>
+          </div>
+          <div class="hu-leg">
+            <h4>DVP matchup pills</h4>
+            <div class="hu-leg-row"><span class="dvp-pill soft">#4</span><span><b>#1–10</b> · soft matchup, allows the most to the position</span></div>
+            <div class="hu-leg-row"><span class="dvp-pill mid">#15</span><span><b>#11–20</b> · neutral, middle of the pack</span></div>
+            <div class="hu-leg-row"><span class="dvp-pill tough">#27</span><span><b>#21–30</b> · tough matchup, allows the least</span></div>
+          </div>
+          <div class="hu-leg">
+            <h4>Status What-If (A / IN / OUT)</h4>
+            <div class="hu-leg-row"><span class="ov-seg"><button type="button" class="on" data-ov="auto" tabindex="-1">A</button><button type="button" data-ov="active" tabindex="-1">IN</button><button type="button" data-ov="out" tabindex="-1">OUT</button></span><span><b>A</b> · Auto, follow the latest status</span></div>
+            <div class="hu-leg-row"><span class="ov-seg"><button type="button" data-ov="auto" tabindex="-1">A</button><button type="button" class="on" data-ov="active" tabindex="-1">IN</button><button type="button" data-ov="out" tabindex="-1">OUT</button></span><span><b>IN</b> · force Active and undo the teammate bumps</span></div>
+            <div class="hu-leg-row"><span class="ov-seg"><button type="button" data-ov="auto" tabindex="-1">A</button><button type="button" data-ov="active" tabindex="-1">IN</button><button type="button" class="on" data-ov="out" tabindex="-1">OUT</button></span><span><b>OUT</b> · force Out, apply the on/off move, remove from builds</span></div>
+          </div>
+          <div class="hu-leg">
+            <h4>Exposure controls</h4>
+            <div class="hu-leg-row"><span class="hu-demo-sel exp-lock">Lock ▾</span><span><b>Lock</b> · in every lineup (emerald glow)</span></div>
+            <div class="hu-leg-row"><span class="hu-demo-sel">Core ▾</span><span><b>Core / High / Mid / Low</b> · percentage exposure bands</span></div>
+            <div class="hu-leg-row"><span class="hu-demo-sel">Limit ▾</span><span><b>Limit</b> · legal only when needed, capped near 12%</span></div>
+            <div class="hu-leg-row"><span class="hu-demo-sel exp-fade">Fade ▾</span><span><b>Fade</b> · excluded from every lineup (red)</span></div>
+          </div>
+          <div class="hu-leg">
+            <h4>Ownership tiers</h4>
+            <div class="hu-leg-row"><span class="own-badge chalk">Chalk</span><span><b>25%+</b> projected ownership</span></div>
+            <div class="hu-leg-row"><span class="own-badge high">High</span><span><b>15–25%</b></span></div>
+            <div class="hu-leg-row"><span class="own-badge mid">Mid</span><span><b>8–15%</b></span></div>
+            <div class="hu-leg-row"><span class="own-badge low">Low</span><span><b>3–8%</b></span></div>
+            <div class="hu-leg-row"><span class="own-badge contrarian">Contrarian</span><span><b>Under 3%</b></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="hu-sec">
+        <div class="hu-sec-head"><h3>Feature-by-feature walkthrough</h3><span>Jump straight into any tab to try it.</span></div>
+        <div class="hu-grid">
+          <article class="hu-card" style="--hu-accent:#47C6C8">
+            <h4><span class="hu-ico">🏀</span>Builder &amp; Player Pool</h4>
+            <ul>
+              <li><b>Projections and minutes</b> for the selected site, slate, and contest mode, with floor and ceiling ranges.</li>
+              <li><b>Value micro-bars</b> show points per $1,000 of salary at a glance.</li>
+              <li><b>Contest-specific ownership</b> follows your site, Cash/GPP mode, and Classic/Showdown slate.</li>
+              <li><b>Minutes confidence dots</b> and <b>DVP pills</b> sit right next to each player.</li>
+              <li><b>Quick actions</b>: search, position and team filters, bulk lock/fade, and one-click Status What-If.</li>
+            </ul>
+            <div class="hu-links"><button type="button" class="hu-jump" data-hu-jump="builder">Open Builder →</button></div>
+          </article>
+          <article class="hu-card" style="--hu-accent:#34d8ad">
+            <h4><span class="hu-ico">🔁</span>Status What-If &amp; Combined On/Off Court</h4>
+            <ul>
+              <li>Teams with several outs get one combined card, e.g. <b>ATL · Out: Player A, Player B, Player C</b>.</li>
+              <li><b>Combo log</b> uses real games where all of those teammates were out together; <b>Blended splits</b> combines the single-player splits with diminishing returns when there are fewer than two such games.</li>
+              <li><b>Inline What-If switches</b> on each card let you flip teammates IN or OUT and watch the combination update.</li>
+              <li>The <b>Individual breakdowns</b> drawer keeps the one-player-at-a-time view.</li>
+            </ul>
+            <div class="hu-links"><button type="button" class="hu-jump" data-hu-jump="onoff">Open On/Off →</button></div>
+          </article>
+          <article class="hu-card" style="--hu-accent:#7ee7e4">
+            <h4><span class="hu-ico">👤</span>Player Popup &amp; Ownership Tab</h4>
+            <ul>
+              <li>Click any player name to open the popup: <b>NBA headshot</b>, team color stripe, and a header like <b>$5,800 (32.2%)</b> with projected ownership.</li>
+              <li>The <b>Ownership</b> tab splits <b>GPP</b>, <b>Cash</b>, and the <b>other site</b> (FanDuel when you are on DraftKings, and vice versa), plus CPT/MVP vs UTIL on Showdown.</li>
+              <li><b>Overview</b> shows the play grade, <b>Why to Play / Risks</b> cards, and a shrunk, ±8%-capped <b>DVP Adj</b>.</li>
+            </ul>
+            <div class="hu-links"><button type="button" class="hu-jump" data-hu-jump="builder">Open Player Pool →</button></div>
+          </article>
+          <article class="hu-card" style="--hu-accent:#fbbf24">
+            <h4><span class="hu-ico">⚖️</span>Ownership Leverage</h4>
+            <ul>
+              <li>Four <b>KPI cards</b>: Top Leverage Play, Biggest Chalk Trap, Chalk Core, and the pool/sim summary.</li>
+              <li>Runs <b>60 floor-to-ceiling simulations</b> on Classic (70 on Showdown) to find how often each player lands in the best lineup (<b>Opt%</b>).</li>
+              <li><b>Leverage = Opt% − Own%</b>; positive means under-owned relative to how often he is optimal.</li>
+              <li>Side-by-side <b>Leverage Pivots</b> vs <b>Over-owned Chalk</b>, with one-click <b>Lock / Limit / Fade</b>.</li>
+            </ul>
+            <div class="hu-links"><button type="button" class="hu-jump" data-hu-jump="leverage">Open Ownership Leverage →</button></div>
+          </article>
+          <article class="hu-card" style="--hu-accent:#60a5fa">
+            <h4><span class="hu-ico">🧬</span>Lineup Variations &amp; Late Swap</h4>
+            <ul>
+              <li>DraftKings Classic slots run <b>PG, SG, SF, PF, C, G, F, UTIL</b>; <b>G / F / UTIL</b> start checked for late swap.</li>
+              <li><b>Load top build</b> generates the highest-projected lineup even before you run the Builder; <b>Load chalk build</b> loads the most popular legal lineup.</li>
+              <li>Five variation archetypes: <b>Core optimal</b>, <b>Leverage pivot</b>, <b>Ceiling upside</b>, <b>Cash safe</b>, and <b>Balanced value</b>.</li>
+            </ul>
+            <div class="hu-links"><button type="button" class="hu-jump" data-hu-jump="variations">Open Lineup Variations →</button></div>
+          </article>
+          <article class="hu-card" style="--hu-accent:#a78bfa">
+            <h4><span class="hu-ico">📋</span>Cheat Sheet, DVP, Game Preview &amp; Stacks Lab</h4>
+            <ul>
+              <li>The <b>Cheat Sheet</b> sorts plays into six tiers (Core, High-Value, GPP Leverage, Cash / Floor, Matchup / DVP Targets, Punts) with <b>Copy</b> and <b>Print</b>.</li>
+              <li><b>DVP</b> compares Season vs Last 10 with true per-minute FPPM; #1 is the softest matchup.</li>
+              <li><b>Game Preview</b> shows totals, spreads, and positional matchups; <b>Stacks Lab</b> ranks stack shapes by game.</li>
+            </ul>
+            <div class="hu-links"><button type="button" class="hu-jump" data-hu-jump="cheatsheet">Open Cheat Sheet →</button><button type="button" class="hu-jump" data-hu-jump="dvp">Open DVP →</button><button type="button" class="hu-jump" data-hu-jump="game">Open Game Preview →</button><button type="button" class="hu-jump" data-hu-jump="stacks">Open Stacks Lab →</button></div>
+          </article>
+          <article class="hu-card" style="--hu-accent:#fb923c">
+            <h4><span class="hu-ico">🎯</span>Contest Presets &amp; CSV Upload Tips</h4>
+            <ul>
+              <li><b>Classic:</b> Normal (best score), Fair &amp; Balanced (even salaries), Cash Floor and Eat the Chalk (single entry / H2H), GPP Leverage (20-max default), Milly Winner (150-max, more leverage and uniqueness), Stars &amp; Scrubs, Four Uniques, and Mini Stack (PG + 1).</li>
+              <li><b>Showdown:</b> Showdown Cash (3–3), Showdown GPP (4–2 with a captain teammate), and Showdown Smash (5–1 toward the favorite).</li>
+              <li><b>FanDuel</b> Single Game uses <b>1 MVP (1.5×) + 5 UTIL</b> and uploads as <b>ID:Name</b>; <b>DraftKings</b> uploads as <b>Name (ID)</b>.</li>
+            </ul>
+            <div class="hu-links"><button type="button" class="hu-jump" data-hu-jump="builder">Open Builder →</button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="hu-sec">
+        <div class="hu-sec-head"><h3>Member FAQ</h3><span>Tap a question to expand.</span></div>
+        <div class="hu-faq">
+          <details><summary>How is Cash ownership different from GPP ownership?</summary><div class="hu-a">Cash contests (50/50s, double-ups, head-to-heads) reward a safe floor, so popular, high-minute players are owned even more heavily. GPPs reward ceiling and differentiation, so ownership spreads out. The Cash/GPP switch changes which ownership the pool, popup, and leverage views use, and the popup Ownership tab shows both side by side.</div></details>
+          <details><summary>How does multi-player On/Off avoid over-inflating projections?</summary><div class="hu-a">When two or more teammates are out, their individual boosts are not simply added. If there are at least two games where all of them were out together, the combined card uses that real combined split (Combo log). Otherwise it blends the individual splits with diminishing returns, so each extra absence counts a little less, and caps the move. The Player Pool uses the same combined numbers.</div></details>
+          <details><summary>How is DVP Adj calculated, and why is it capped at ±8%?</summary><div class="hu-a">DVP Adj blends how many fantasy points the opponent allows to that position per minute and per game, then shrinks it toward zero based on sample size. Real positional defense rarely moves a player more than a few percent, so the adjustment is capped at ±8%. A #1 (softest) matchup always boosts and a #30 (toughest) always trims.</div></details>
+          <details><summary>Why do DraftKings Showdown and FanDuel Single Game differ?</summary><div class="hu-a">DraftKings Showdown uses a Captain (CPT) plus five UTIL at a $50,000 cap, and the captain costs 1.5× salary for 1.5× points. FanDuel Single Game uses an MVP plus five UTIL; the MVP also costs 1.5× salary for 1.5× points, under a $60,000 cap. The tool switches roster rules, ownership, and the upload format automatically (Name (ID) on DraftKings, ID:Name on FanDuel).</div></details>
+          <details><summary>Any tips for using the tool on mobile?</summary><div class="hu-a">Swipe the tab bar left and right to reach every tab, including How to Use. Tables scroll sideways, the Player Popup opens full-screen, and inputs are sized so your phone will not zoom in when you tap them. Use the What-If switches right in the Player Pool for quick injury news before lock.</div></details>
+        </div>
+      </section>
+    </div>
+  </div>
 </div>
 <div class="drawer-back" id="drawerBack"></div>
 <div class="drawer" id="playerDrawer" aria-hidden="true">
@@ -10153,14 +10388,57 @@ function renderHand() {
 document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
   document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
   t.classList.add("active");
-  ["builder", "cheatsheet", "slate", "game", "dvp", "onoff", "stacks", "leverage", "variations"].forEach((id) => {
+  ["builder", "cheatsheet", "slate", "game", "dvp", "onoff", "stacks", "leverage", "variations", "howto"].forEach((id) => {
     document.getElementById("tab-" + id).style.display = t.dataset.tab === id ? "block" : "none";
   });
+  if (t.dataset.tab === "howto" && t.scrollIntoView) { try { t.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" }); } catch (e) {} }
   if (t.dataset.tab === "variations") renderHand();
   if (t.dataset.tab === "dvp") { renderDvp(); ensureLogs().then(() => renderDvp()); }
   if (t.dataset.tab === "onoff") renderOnOff();
   if (t.dataset.tab === "leverage") renderLeverage();
 });
+
+// ---------- How to Use tab ----------
+const HU_PLAYS = {
+  cash: { title: "Cash / Single Entry", chip: "Floor first", steps: [
+    "<b>Set the mode.</b> Pick your site and slate, then switch to <b>Cash</b> so ownership reflects cash contests.",
+    "<b>Start from a preset.</b> Use <b>Cash Floor</b> or <b>Eat the Chalk</b> on Classic, or <b>Showdown Cash</b> (3–3 split) on single game.",
+    "<b>Favor secure minutes.</b> Prefer blue and green minutes-confidence dots, confirmed starters, and players gaining minutes from teammates who are out.",
+    "<b>Check injury news.</b> Use Status What-If (<b>A / IN / OUT</b>) and the combined On/Off cards to see who absorbs minutes when a teammate sits.",
+    "<b>Build, review, export.</b> Build one lineup, read the review for leftover salary, and export the CSV (<b>Name (ID)</b> on DraftKings, <b>ID:Name</b> on FanDuel)."
+  ] },
+  gpp: { title: "GPP / 20-Max & 150-Max", chip: "Ceiling & leverage", steps: [
+    "<b>Set the mode.</b> Switch to <b>GPP</b> so ownership, leverage, and presets use tournament projections.",
+    "<b>Pick the preset.</b> <b>GPP Leverage</b> is the 20-max default; <b>Milly Winner</b>, <b>Stars & Scrubs</b>, and <b>Four Uniques</b> fit 150-max.",
+    "<b>Find leverage.</b> Open Ownership Leverage and look for positive <b>Opt% − Own%</b> pivots; use Limit or Fade on over-owned chalk you want less of.",
+    "<b>Set exposure.</b> Lock your favorite plays, cap chalk with Max %, and spread lineups with stacks from Game Preview and Stacks Lab.",
+    "<b>Build variations and export.</b> Use Lineup Variations with <b>Load top build</b> or <b>Load chalk build</b>, generate leverage and ceiling variations, then export."
+  ] },
+  late: { title: "Final-15-Min Late Swap & News", chip: "Before lock", steps: [
+    "<b>Refresh the tool</b> and re-check statuses in the Player Pool for late scratches and surprise starters.",
+    "<b>Flip Status What-If.</b> Set a surprise scratch to <b>OUT</b> or a returning player to <b>IN</b>; projections and teammate on/off moves update everywhere.",
+    "<b>Read the combined card.</b> When several teammates are out, use the combined <b>Out: …</b> card so the boost is not double-counted.",
+    "<b>Late swap smartly.</b> On DraftKings Classic, keep the later <b>G, F, UTIL</b> slots flexible in Lineup Variations and swap only players whose games have not started.",
+    "<b>Rebuild and re-export.</b> Re-run the build with the updated statuses and upload the new CSV before lock (FanDuel Single Game: 1 MVP + 5 UTIL)."
+  ] }
+};
+function huRenderPlay(key) {
+  const box = document.getElementById("huPlay");
+  const d = HU_PLAYS[key] || HU_PLAYS.cash;
+  if (!box) return;
+  box.innerHTML = '<div class="hu-play-top"><b>' + d.title + '</b><span class="hu-chip">' + d.chip + '</span></div><ol class="hu-check">' + d.steps.map((s) => "<li><span>" + s + "</span></li>").join("") + "</ol>";
+  document.querySelectorAll("[data-hu-play]").forEach((b) => { const on = b.dataset.huPlay === key; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); });
+}
+document.querySelectorAll("[data-hu-play]").forEach((b) => b.addEventListener("click", () => huRenderPlay(b.dataset.huPlay)));
+document.addEventListener("click", (e) => {
+  const j = e.target.closest && e.target.closest("[data-hu-jump]");
+  if (!j) return;
+  e.preventDefault();
+  const t = document.querySelector('.tab[data-tab="' + j.dataset.huJump + '"]');
+  if (t) t.click();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+huRenderPlay("cash");
 function refreshDvp() {
   dvpCache = null;
   dvpIndexCache = null;

@@ -5,14 +5,14 @@ BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
 BKN,SF,Danny Wolf,STAT-API
 BOS,PG,Derrick White,STAT-API
-BOS,SF,Jayson Tatum,STAT-API
-BOS,PF,Paul George,STAT-API
+BOS,SF,Paul George,STAT-API
+BOS,PF,Jayson Tatum,STAT-API
 BOS,C,Neemias Queta,STAT-API
 BOS,SG,Jordan Walsh,STAT-API
-CHA,SG,Grayson Allen,STAT-API
 CHA,C,Moussa Diabate,STAT-API
-CHA,PF,Naz Reid,STAT-API
+CHA,SG,Grayson Allen,STAT-API
 CHA,SF,Brandon Miller,STAT-API
+CHA,PF,Naz Reid,STAT-API
 CHA,PG,Dennis Schroder,STAT-API
 CHI,PG,Josh Giddey,STAT-API
 CHI,SG,Isaac Okoro,STAT-API
@@ -31,9 +31,9 @@ DET,SF,John Collins,STAT-API
 DET,C,Jalen Duren,STAT-API
 GSW,SF,Yaxel Lendeborg,STAT-API
 GSW,SG,Brandin Podziemski,STAT-API
+GSW,PG,Stephen Curry,STAT-API
 GSW,PF,Gui Santos,STAT-API
 GSW,C,Charles Bassey,STAT-API
-GSW,PG,Stephen Curry,STAT-API
 HOU,SG,Amen Thompson,STAT-API
 HOU,PF,Alperen Sengun,STAT-API
 HOU,C,Jabari Smith Jr.,STAT-API
@@ -57,8 +57,8 @@ MEM,C,Zach Edey,STAT-API
 MIA,C,Bam Adebayo,STAT-API
 MIA,PF,Giannis Antetokounmpo,STAT-API
 MIA,SF,Pelle Larsson,STAT-API
-MIA,SG,Klay Thompson,STAT-API
 MIA,PG,Ryan Conwell,STAT-API
+MIA,SG,Klay Thompson,STAT-API
 MIL,PF,Kyle Kuzma,STAT-API
 MIL,C,Kel'el Ware,STAT-API
 MIL,PG,Ryan Rollins,STAT-API
@@ -80,14 +80,14 @@ NYK,C,Karl-Anthony Towns,STAT-API
 NYK,PF,OG Anunoby,STAT-API
 NYK,SG,Josh Hart,STAT-API
 OKC,SG,Jared McCain,STAT-API
-OKC,PG,Shai Gilgeous-Alexander,STAT-API
 OKC,SF,Ajay Mitchell,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
+OKC,PG,Shai Gilgeous-Alexander,STAT-API
 OKC,PF,Aday Mara,STAT-API
 ORL,SG,Desmond Bane,STAT-API
 ORL,C,Goga Bitadze,STAT-API
-ORL,SF,Tristan da Silva,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
+ORL,SF,Tristan da Silva,STAT-API
 ORL,PF,Anthony Black,STAT-API
 PHX,SG,Devin Booker,STAT-API
 PHX,PF,Miles Bridges,STAT-API
@@ -104,11 +104,11 @@ SAS,C,Victor Wembanyama,STAT-API
 SAS,SG,Stephon Castle,STAT-API
 SAS,PF,Julian Champagnie,STAT-API
 SAS,PG,Dylan Harper,STAT-API
-TOR,C,Jakob Poeltl,STAT-API
-TOR,SG,Ja'Kobe Walter,STAT-API
-TOR,SF,RJ Barrett,STAT-API
 TOR,PG,Immanuel Quickley,STAT-API
+TOR,SF,RJ Barrett,STAT-API
+TOR,C,Jakob Poeltl,STAT-API
 TOR,PF,Allen Graves,STAT-API
+TOR,SG,Jamal Shead,STAT-API
 UTA,PG,Keyonte George,STAT-API
 UTA,SF,Ace Bailey,STAT-API
 UTA,PF,Lauri Markkanen,STAT-API

@@ -6305,17 +6305,31 @@ function clockOf(start) {
   if (!time) return "";
   return `${parseInt(time[1], 10)}:${time[2]} ${time[3].toUpperCase()} ET`;
 }
+function dateOf(start) {
+  const m = String(start || "").match(/(\d{1,2})\/(\d{1,2})\/\d{4}/);
+  if (!m) return "";
+  return `${parseInt(m[1], 10)}/${parseInt(m[2], 10)}`;
+}
+function slateDateLabel(role, games) {
+  const fromStart = games && games[0] ? dateOf(games[0][1]) : "";
+  if (fromStart) return fromStart;
+  const m = String(role || "").match(/\b(\d{1,2})\/(\d{1,2})\b/);
+  return m ? `${parseInt(m[1], 10)}/${parseInt(m[2], 10)}` : "";
+}
 function slateChoiceCopy(role) {
   const games = slateGames(role);
   const showdown = String(role).startsWith("Showdown");
   const first = games[0] ? clockOf(games[0][1]) : "";
+  const day = slateDateLabel(role, games);
+  const lead = day ? `${day} · ` : "";
   const bits = games.map(([game, start]) => {
     const when = clockOf(start);
     return when ? `${game} ${when}` : game;
   });
-  if (showdown) return { title: first ? `${first} · Showdown` : "Showdown", detail: bits[0] || role };
+  if (showdown) return { title: first ? `${lead}${first} · Showdown` : `${day ? day + " · " : ""}Showdown`, detail: bits[0] || role };
+  const gameWord = `${games.length} ${games.length === 1 ? "game" : "games"}`;
   return {
-    title: `${first || "Slate"} first tip · ${games.length} games`,
+    title: `${lead}${first ? first + " first tip" : "Slate"} · ${gameWord}`,
     detail: bits.join(" · ") || role,
   };
 }

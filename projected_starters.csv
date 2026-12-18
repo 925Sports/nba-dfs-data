@@ -1,9 +1,9 @@
 Team,Position,Player Name,Source
-ATL,C,Onyeka Okongwu,STAT-API
-ATL,SG,Nickeil Alexander-Walker,STAT-API
-ATL,PG,Kingston Flemings,STAT-API
-ATL,SF,Dyson Daniels,STAT-API
-ATL,PF,Luguentz Dort,STAT-API
+ATL,PG,Kingston Flemings,RotoWire
+ATL,SG,Nickeil Alexander-Walker,RotoWire
+ATL,SF,Dyson Daniels,RotoWire
+ATL,PF,Luguentz Dort,RotoWire
+ATL,C,Onyeka Okongwu,RotoWire
 BKN,SG,Trey Murphy III,STAT-API
 BKN,PF,Julius Randle,STAT-API
 BKN,PG,Mikel Brown Jr.,STAT-API
@@ -34,11 +34,11 @@ DAL,SG,Caleb Martin,RotoWire
 DAL,SF,Zaccharie Risacher,RotoWire
 DAL,PF,Morez Johnson,RotoWire
 DAL,C,Daniel Gafford,RotoWire
-DEN,C,Nikola Jokic,STAT-API
-DEN,SG,Christian Braun,STAT-API
-DEN,PG,Jamal Murray,STAT-API
-DEN,SF,Cameron Johnson,STAT-API
-DEN,PF,Trevon Brazile,STAT-API
+DEN,PG,Jamal Murray,RotoWire
+DEN,SG,Trevon Brazile,RotoWire
+DEN,SF,Christian Braun,RotoWire
+DEN,PF,Cameron Johnson,RotoWire
+DEN,C,Nikola Jokic,RotoWire
 DET,PG,Daniss Jenkins,STAT-API
 DET,PF,Ausar Thompson,STAT-API
 DET,SG,Duncan Robinson,STAT-API

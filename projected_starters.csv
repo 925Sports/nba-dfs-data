@@ -1,7 +1,7 @@
 Team,Position,Player Name,Source
-BKN,PG,Mikel Brown Jr.,STAT-API
-BKN,PF,Julius Randle,STAT-API
 BKN,SG,Trey Murphy III,STAT-API
+BKN,PF,Julius Randle,STAT-API
+BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
 BKN,SF,Danny Wolf,STAT-API
 BOS,PG,Derrick White,STAT-API
@@ -29,8 +29,8 @@ DET,PF,Ausar Thompson,STAT-API
 DET,SG,Duncan Robinson,STAT-API
 DET,SF,John Collins,STAT-API
 DET,C,Jalen Duren,STAT-API
-GSW,SG,Brandin Podziemski,STAT-API
 GSW,SF,Yaxel Lendeborg,STAT-API
+GSW,SG,Brandin Podziemski,STAT-API
 GSW,PF,Gui Santos,STAT-API
 GSW,C,Charles Bassey,STAT-API
 GSW,PG,Stephen Curry,STAT-API
@@ -80,15 +80,15 @@ NYK,C,Karl-Anthony Towns,STAT-API
 NYK,PF,OG Anunoby,STAT-API
 NYK,SG,Josh Hart,STAT-API
 OKC,SG,Jared McCain,STAT-API
+OKC,PG,Shai Gilgeous-Alexander,STAT-API
 OKC,SF,Ajay Mitchell,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
-OKC,PG,Shai Gilgeous-Alexander,STAT-API
 OKC,PF,Aday Mara,STAT-API
-ORL,SF,Tristan da Silva,STAT-API
 ORL,SG,Desmond Bane,STAT-API
-ORL,PG,Jalen Suggs,STAT-API
 ORL,C,Goga Bitadze,STAT-API
-ORL,PF,Wendell Carter Jr.,STAT-API
+ORL,SF,Tristan da Silva,STAT-API
+ORL,PG,Jalen Suggs,STAT-API
+ORL,PF,Anthony Black,STAT-API
 PHX,SG,Devin Booker,STAT-API
 PHX,PF,Miles Bridges,STAT-API
 PHX,SF,Dillon Brooks,STAT-API
@@ -105,17 +105,17 @@ SAS,SG,Stephon Castle,STAT-API
 SAS,PF,Julian Champagnie,STAT-API
 SAS,PG,Dylan Harper,STAT-API
 TOR,C,Jakob Poeltl,STAT-API
+TOR,SG,Ja'Kobe Walter,STAT-API
 TOR,SF,RJ Barrett,STAT-API
 TOR,PG,Immanuel Quickley,STAT-API
-TOR,SG,Ja'Kobe Walter,STAT-API
 TOR,PF,Allen Graves,STAT-API
 UTA,PG,Keyonte George,STAT-API
 UTA,SF,Ace Bailey,STAT-API
 UTA,PF,Lauri Markkanen,STAT-API
 UTA,SG,Svi Mykhailiuk,STAT-API
 UTA,C,Jusuf Nurkic,STAT-API
-WAS,SG,Kyshawn George,STAT-API
 WAS,SF,AJ Dybantsa,STAT-API
+WAS,SG,Kyshawn George,STAT-API
 WAS,PG,Trae Young,STAT-API
+WAS,PF,Will Riley,STAT-API
 WAS,C,Alexandre Sarr,STAT-API
-WAS,PF,Anthony Davis,STAT-API

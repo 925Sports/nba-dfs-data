@@ -10322,36 +10322,67 @@ function varSubsets(arr, k, limit) {
   return out.sort(() => Math.random() - 0.5).slice(0, limit);
 }
 // Pure engine so it can be tested: returns { vars, rejected, locked }.
-function buildVariations(base, opt) {
+// Site rules beyond slots, duplicates and the cap: DraftKings Classic needs players from at least 2 games,
+// FanDuel Classic allows at most 4 from one team, and Showdown needs at least one player from each team.
+function varSiteRuleIssue(roster, isShowdown) {
+  const ps = Object.values(roster).filter(Boolean);
+  if (isShowdown) {
+    const teams = new Set(ps.map((p) => p.team).filter(Boolean));
+    const slateTeams = new Set(pool.map((p) => p.team).filter(Boolean));
+    if (slateTeams.size >= 2 && teams.size < 2) return "one team";
+    return "";
+  }
+  if (siteIsFd()) {
+    if (Object.values(teamCounts(roster)).some((n) => n > 4)) return "team max";
+    return "";
+  }
+  const games = new Set(ps.map((p) => p.game || [p.team, p.opp].filter(Boolean).sort().join("@")).filter(Boolean));
+  if (games.size < 2) return "one game";
+  return "";
+}
+// One search pass. cfg controls how tight the optional rules are:
+//   rules: "builder" (Builder tab rules), "site" (site rules only)
+//   tols: salary windows tried per spot, in order; a spot moves to the next window when fewer than 4 players fit
+//   maxDrop: projection drop allowed vs the base (Infinity = none)
+//   floor: minimum lineup salary (0 = none)
+function buildVariations(base, opt, cfg) {
+  cfg = cfg || {};
   const keys = opt.keys;
   const isShowdown = !!opt.isShowdown;
   const settings = opt.settings;
-  const strict = opt.strict !== false;
+  const builderRules = cfg.rules ? cfg.rules === "builder" : opt.strict !== false;
   const cap = salaryCap();
-  let floor = strict ? Math.max(Number(settings.minSalary) || 0, (Number(settings.maxLeft) || 0) > 0 ? cap - Number(settings.maxLeft) : 0) : 0;
+  let floor = cfg.floor != null ? cfg.floor : (builderRules ? Math.max(Number(settings.minSalary) || 0, (Number(settings.maxLeft) || 0) > 0 ? cap - Number(settings.maxLeft) : 0) : 0);
   // A base that already sits under the spend floor (a chalk build, a hand-built lineup) can still vary:
   // only hold variations to the floor when the base itself meets it.
-  if (floor > 0 && keys.reduce((s, k) => s + ((base[k] && base[k].salary) || 0), 0) < floor) floor = 0;
+  const baseSal = keys.reduce((s, k) => s + ((base[k] && base[k].salary) || 0), 0);
+  if (floor > 0 && baseSal < floor) floor = 0;
   const locked = opt.marked.filter((k) => base[k] && base[k].use === "lock");
   const marked = opt.marked.filter((k) => !(base[k] && base[k].use === "lock"));
   const rejected = { cap: 0, floor: 0, team: 0, rules: 0, drop: 0 };
-  if (!marked.length) return { vars: [], rejected, locked };
+  if (!marked.length) return { vars: [], rejected, locked, widened: false };
   const swaps = Math.max(1, Math.min(marked.length, opt.swaps || 1));
   const kinds = opt.kinds || (contestIsCash(settings) ? ["core", "floor", "value", "lev"] : ["core", "lev", "ceil", "value"]);
   const basePlayers = keys.map((k) => base[k]);
   const baseProj = basePlayers.reduce((s, p) => s + (p.proj || 0), 0);
   const baseOwn = basePlayers.reduce((s, p) => s + (p.own || 0), 0);
   const baseSig = basePlayers.map((p) => p.name).sort().join("|");
-  const maxDrop = opt.maxDrop != null ? opt.maxDrop : (isShowdown ? 9 : 10);
-  const groupsNow = opt.groups || [];
+  const maxDrop = cfg.maxDrop != null ? cfg.maxDrop : (opt.maxDrop != null ? opt.maxDrop : (isShowdown ? 9 : 10));
+  const groupsNow = builderRules ? (opt.groups || []) : [];
   const groups0 = groupsNow.length ? groupsState(base, groupsNow).length : 0;
-  const issue0 = constructionIssue(base, settings);
+  const issue0 = builderRules ? constructionIssue(base, settings) : "";
+  const siteTeamCap = isShowdown ? 5 : (siteIsFd() ? 4 : 8);
+  const teamCap = builderRules ? Math.min(Number(settings.teamCap) || siteTeamCap, siteTeamCap) : siteTeamCap;
   const eligible = opt.pool.filter((p) => {
     if (!p || p.phantom || (p.proj || 0) <= 0) return false;
     if (p.use === "fade" || p.exp === "fade" || !(Number(p.maxExp ?? 100) > 0)) return false;
     if (opt.passes && !opt.passes(p)) return false;
     return true;
   });
+  const tol0 = Math.max(0, Number(opt.tol) || 0);
+  const tols = cfg.tols || [tol0];
+  const ignorePivots = !!cfg.ignorePivots;
+  let widened = false;
   const subsets = varSubsets(marked, swaps, opt.maxSubsets || 36);
   const found = new Map();
   for (const sub of subsets) {
@@ -10362,56 +10393,67 @@ function buildVariations(base, opt) {
       const lists = sub.map((slot) => {
         const cur = base[slot];
         const pivots = opt.pivots && opt.pivots[slot];
-        return eligible.filter((p) => {
+        const usePivots = !ignorePivots && opt.pivotOnly && pivots && pivots.size;
+        const all = eligible.filter((p) => {
           if (fixedNames.has(p.name) || p.name === cur.name) return false;
           if (!canPlay(p, slot, isShowdown)) return false;
-          if (opt.pivotOnly && pivots && pivots.size) return pivots.has(p.id);
-          return Math.abs(p.salary - cur.salary) <= opt.tol;
-        }).sort((a, b) => varObjective(kind, b) - varObjective(kind, a)).slice(0, 14);
+          if (usePivots) return pivots.has(p.id);
+          return true;
+        });
+        let list = all;
+        if (!usePivots) {
+          // Salary tolerance is a preference: start at the chosen window and widen only when the spot is thin.
+          for (let ti = 0; ti < tols.length; ti++) {
+            const w = tols[ti];
+            list = Number.isFinite(w) ? all.filter((p) => Math.abs(p.salary - cur.salary) <= w) : all;
+            if (list.length >= 4 || ti === tols.length - 1) { if (ti > 0) widened = true; break; }
+          }
+        }
+        const sorted = list.slice().sort((a, b) => varObjective(kind, b) - varObjective(kind, a));
+        const keep = sorted.slice(0, 16);
+        // Keep some cheaper options too, so a pricier swap in another spot can still fit under the cap.
+        sorted.slice(16).sort((a, b) => a.salary - b.salary).slice(0, 6).forEach((p) => keep.push(p));
+        return keep;
       });
       if (lists.some((l) => !l.length)) continue;
       let beam = [{ picks: [], sal: fixedSal, obj: 0, names: new Set() }];
       for (let si = 0; si < sub.length; si++) {
         const next = [];
-        const left = sub.length - si - 1;
         for (const st of beam) {
           for (const p of lists[si]) {
             if (st.names.has(p.name)) continue;
             const sal = st.sal + p.salary;
-            if (sal > cap) continue;
-            if (left === 0 && strict && sal < floor) continue;
+            if (sal > cap) { rejected.cap += 1; continue; }
             const names = new Set(st.names);
             names.add(p.name);
             next.push({ picks: [...st.picks, p], sal, obj: st.obj + varObjective(kind, p), names });
           }
         }
         next.sort((a, b) => b.obj - a.obj);
-        beam = next.slice(0, 40);
+        beam = next.slice(0, 60);
       }
       let kept = 0;
       for (const st of beam) {
-        if (kept >= 6) break;
+        if (kept >= 8) break;
+        if (st.sal < floor) { rejected.floor += 1; continue; }
         const roster = {};
         keys.forEach((k) => { roster[k] = base[k]; });
         sub.forEach((slot, i) => { roster[slot] = st.picks[i]; });
         const players = keys.map((k) => roster[k]);
         const sig = players.map((p) => p.name).sort().join("|");
-        if (sig === baseSig) continue;
-        if (strict && Object.values(teamCounts(roster)).some((n) => n > settings.teamCap)) { rejected.team += 1; continue; }
-        if (strict && groupsNow.length && groupsState(roster, groupsNow).length > groups0) { rejected.rules += 1; continue; }
-        if (strict && !issue0 && constructionIssue(roster, settings)) { rejected.rules += 1; continue; }
+        if (sig === baseSig || found.has(sig)) continue;
+        if (varSiteRuleIssue(roster, isShowdown)) { rejected.rules += 1; continue; }
+        if (Object.values(teamCounts(roster)).some((n) => n > teamCap)) { rejected.team += 1; continue; }
+        if (groupsNow.length && groupsState(roster, groupsNow).length > groups0) { rejected.rules += 1; continue; }
+        if (builderRules && !issue0 && constructionIssue(roster, settings)) { rejected.rules += 1; continue; }
         const salary = players.reduce((s, p) => s + p.salary, 0);
         if (lineupLegal({ slots: roster, players, salary }, isShowdown)) { rejected.rules += 1; continue; }
         const proj = players.reduce((s, p) => s + (p.proj || 0), 0);
         if (proj < baseProj - maxDrop - (kind === "lev" || kind === "ceil" ? 2 : 0)) { rejected.drop += 1; continue; }
         kept += 1;
-        const prev = found.get(sig);
-        const score = st.obj;
-        if (prev && prev.kinds.has(kind)) continue;
-        if (prev) { prev.kinds.add(kind); prev.rank[kind] = score; continue; }
         const own = players.reduce((s, p) => s + (p.own || 0), 0);
         const ceil = players.reduce((s, p) => s + playerRange(p).ceil, 0);
-        found.set(sig, { slots: roster, players, proj, salary, own, ceil, sig, changed: new Set(sub.filter((k) => roster[k] !== base[k])), from: base, kinds: new Set([kind]), rank: { [kind]: score }, dProj: proj - baseProj, dOwn: own - baseOwn });
+        found.set(sig, { slots: roster, players, proj, salary, own, ceil, sig, changed: new Set(sub.filter((k) => roster[k] !== base[k])), from: base, kinds: new Set([kind]), rank: { [kind]: st.obj }, dProj: proj - baseProj, dOwn: own - baseOwn });
       }
     }
   }
@@ -10442,37 +10484,113 @@ function buildVariations(base, opt) {
       });
     }
   }
-  return { vars: chosen, rejected, locked, baseProj };
+  return { vars: chosen, rejected, locked, baseProj, widened };
+}
+
+// Runs the search in passes: Builder rules first, then site rules only, then with no projection-drop cutoff.
+// Earlier passes keep priority, so relaxed variations only fill spots the stricter passes could not.
+function buildVariationsTiered(base, opt) {
+  const count = opt.count;
+  const cap = salaryCap();
+  const tol = Math.max(0, Number(opt.tol) || 0);
+  const userStrict = opt.strict !== false;
+  const baseDrop = opt.isShowdown ? 9 : 10;
+  const wideTols = [tol, tol * 2, tol * 3, Infinity];
+  const passes = [];
+  if (userStrict) passes.push({ name: "strict", rules: "builder", tols: [tol], maxDrop: baseDrop });
+  passes.push({ name: "strictWide", rules: userStrict ? "builder" : "site", tols: wideTols, maxDrop: baseDrop });
+  if (userStrict) passes.push({ name: "relaxed", rules: "site", tols: wideTols, maxDrop: baseDrop + 4 });
+  passes.push({ name: "wide", rules: "site", tols: [Infinity], maxDrop: Infinity });
+  const pivotSets = opt.pivotOnly && opt.pivots && opt.marked.some((k) => opt.pivots[k] && opt.pivots[k].size);
+  if (pivotSets) passes.push({ name: "noPivots", rules: "site", tols: [Infinity], maxDrop: Infinity, ignorePivots: true });
+  const merged = [];
+  const sigs = new Set();
+  const rejected = { cap: 0, floor: 0, team: 0, rules: 0, drop: 0 };
+  const used = new Set();
+  let locked = [];
+  let widened = false;
+  for (const cfg of passes) {
+    if (merged.length >= count) break;
+    const res = buildVariations(base, { ...opt, count: Math.max(count, 12) }, cfg);
+    locked = res.locked;
+    if (res.widened) widened = true;
+    Object.keys(rejected).forEach((k) => { rejected[k] += res.rejected[k] || 0; });
+    let added = 0;
+    for (const v of res.vars) {
+      if (merged.length >= count) break;
+      if (sigs.has(v.sig)) continue;
+      sigs.add(v.sig);
+      v.pass = cfg.name;
+      merged.push(v);
+      added += 1;
+    }
+    if (added) used.add(cfg.name);
+  }
+  return { vars: merged, rejected, locked, widened, usedPasses: [...used], cap };
 }
 
 function renderVariations() {
   const status = document.getElementById("varStatus");
   const keys = handKeys();
   const isShowdown = keys[0] === "CPT" || keys[0] === "MVP";
-  const filled = keys.map((k) => handRoster[k]).filter(Boolean);
+  let filled = keys.map((k) => handRoster[k]).filter(Boolean);
+  let autoNote = "";
+  if (filled.length === 0) {
+    // Nothing loaded yet: start from the top build instead of failing.
+    let base0 = null;
+    const top = topLineupIndex();
+    if (top >= 0 && lineups[top] && lineups[top].slots) base0 = lineups[top];
+    else { try { base0 = bestHandLineup((p) => p.proj || 0); } catch (e) { base0 = null; } }
+    if (base0) {
+      loadHandFromLineup(base0, "");
+      autoNote = "No lineup was loaded, so the top build was loaded first. ";
+      filled = keys.map((k) => handRoster[k]).filter(Boolean);
+    }
+  }
   if (filled.length !== keys.length) {
-    status.textContent = "The lineup has " + filled.length + " of " + keys.length + " spots. Fill it, check Swap on the spots to change, then build.";
+    status.textContent = "The lineup has " + filled.length + " of " + keys.length + " spots. Fill it (or click Load top build), check Swap on the spots to change, then build.";
     document.getElementById("varList").innerHTML = "";
     lastVars = [];
     return;
   }
-  const marked = keys.filter((k) => handSwap.has(k));
+  let marked = keys.filter((k) => handSwap.has(k));
   if (!marked.length) {
-    status.textContent = "Check Swap on the spots you want changed. Everyone else stays.";
+    // Nothing checked: fall back to the default late-swap spots for this site.
+    const defs = isShowdown
+      ? keys.filter((k) => k !== keys[0] && handRoster[k]).sort((a, b) => gameTime(handRoster[b]) - gameTime(handRoster[a])).slice(0, 2)
+      : (siteIsFd() ? ["GF", "FC", "U1", "U2"] : ["G", "F", "UTIL"]);
+    defs.forEach((k) => { if (handRoster[k] && handRoster[k].use !== "lock") handSwap.add(k); });
+    marked = keys.filter((k) => handSwap.has(k));
+    if (marked.length) { autoNote += "No spots were checked, so the usual swap spots were checked. "; renderHand(); }
+  }
+  if (!marked.length) {
+    status.textContent = autoNote + "Check Swap on the spots you want changed. Everyone else stays.";
     return;
   }
-  const swaps = Math.max(1, Math.min(marked.length, parseInt(document.getElementById("varSwaps").value, 10) || marked.length));
+  const wantSwaps = Math.max(1, parseInt(document.getElementById("varSwaps").value, 10) || marked.length);
+  const swaps = Math.max(1, Math.min(marked.length, wantSwaps));
+  const swapNote = wantSwaps > marked.length ? " Swaps per variation was lowered to " + swaps + " because only " + marked.length + " spot" + (marked.length === 1 ? " is" : "s are") + " checked." : "";
   const count = Math.max(1, Math.min(80, parseInt(document.getElementById("varCount").value, 10) || 12));
   const strict = document.getElementById("varRules").value !== "cap";
   const settings = currentSettings();
   const base = {};
   keys.forEach((k) => { base[k] = handRoster[k]; });
-  const tol = Math.max(0, parseInt(document.getElementById("varTol").value, 10) || 2000);
+  const tolRaw = parseInt(document.getElementById("varTol").value, 10);
+  const tol = Math.max(0, Number.isFinite(tolRaw) ? tolRaw : 2000);
   const pivotOnly = document.getElementById("pivotOnly").checked;
-  const res = buildVariations(base, {
-    keys, isShowdown, settings, strict, marked, swaps, count, tol, pivotOnly,
-    pivots: handPivots, pool, groups: packGroups(groups), passes: passesInjury,
-  });
+  let res;
+  try {
+    res = buildVariationsTiered(base, {
+      keys, isShowdown, settings, strict, marked, swaps, count, tol, pivotOnly,
+      pivots: handPivots, pool, groups: packGroups(groups), passes: passesInjury,
+    });
+  } catch (e) {
+    lastVars = [];
+    document.getElementById("varList").innerHTML = "";
+    status.textContent = "Variations could not be built from this lineup. Load the top build and try again.";
+    console.warn("variations", e);
+    return;
+  }
   const vars = res.vars;
   lastVars = vars;
   document.getElementById("varBoard").innerHTML = "";
@@ -10493,12 +10611,20 @@ function renderVariations() {
     ? '<div class="lab-wrap"><table class="var-table"><thead><tr><th>#</th><th>Type</th>' + head + "<th>Salary</th><th>FP</th><th>Own</th><th>Ceil</th><th>Left</th></tr></thead><tbody>" + body + "</tbody></table></div>"
     : "";
   bindNames(document.getElementById("varList"));
-  const drops = Object.entries(res.rejected).filter(([, n]) => n > 0).map(([k, n]) => n + " " + k).join(", ");
   const lockNote = res.locked.length ? " Locked spots stay: " + res.locked.map((k) => base[k].name).join(", ") + "." : "";
   const mix = Object.keys(VAR_ARCH).map((k) => [k, vars.filter((v) => v.arch === k).length]).filter(([, n]) => n).map(([k, n]) => n + " " + VAR_ARCH[k].label.toLowerCase()).join(", ");
-  status.textContent = vars.length
-    ? vars.length + " variations (" + mix + "). Highlighted spots changed; FP shows the change vs the base." + lockNote + (drops ? " Skipped: " + drops + "." : "")
-    : "No legal variation. " + (drops || "Those spots had no different player inside the tolerance, or no pivot was checked.") + lockNote;
+  const up = res.usedPasses || [];
+  const loosen = [];
+  const wideTolUsed = vars.some((v) => v.pass && v.pass !== "strict") && res.widened;
+  if (wideTolUsed) loosen.push("looked beyond the salary tolerance for some spots");
+  if (up.includes("relaxed")) loosen.push("set aside some Builder settings (such as leftover salary, team limits, stacks or showdown split) for a few lineups");
+  if (up.includes("wide")) loosen.push("allowed bigger projection drops");
+  if (up.includes("noPivots")) loosen.push("used players outside the chosen pivots");
+  const loosenNote = loosen.length ? " To reach these, it " + loosen.join(", ") + ". Every variation still fits the salary cap and the site's roster rules." : "";
+  const shortNote = vars.length && vars.length < count ? " Only " + vars.length + " different legal swap" + (vars.length === 1 ? "" : "s") + " could be found for these spots." : "";
+  status.textContent = autoNote + (vars.length
+    ? vars.length + " variation" + (vars.length === 1 ? "" : "s") + " (" + mix + "). Highlighted spots changed; FP shows the change vs the base." + lockNote + swapNote + loosenNote + shortNote
+    : "No legal variation exists for these spots: every swap would break the salary cap or repeat a player." + lockNote + swapNote);
 }
 
 // Lineup Variations display order. DraftKings Classic reads PG, SG, SF, PF, C, G, F, UTIL (the upload order);

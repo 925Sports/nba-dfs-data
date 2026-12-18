@@ -1249,6 +1249,49 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
 [data-theme="light"] .hu-demo-sel.exp-fade { color:#b91c1c; }
 [data-theme="light"] .hu-jump { color:#1d6a6b; }
 @media (max-width: 860px) { .hu-steps, .hu-grid { grid-template-columns:1fr; } .hu-hero { padding:1rem; } .hu-hero h2 { font-size:1.22rem; } .hu-sec { padding:.9rem .85rem 1rem; } .hu-seg { display:flex; width:100%; } .hu-seg button { flex:1 0 auto; } .hu-jump { min-height:36px; } }
+
+/* ===== Interactive tour ===== */
+.hu-tour-row { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem .9rem; margin-top:.95rem; }
+.hu-tour-btn { display:inline-flex; align-items:center; gap:.5rem; font-size:.92rem; padding:.68rem 1.2rem; border-radius:11px; }
+.hu-tour-btn svg { flex:0 0 auto; }
+.hu-tour-hint { color:var(--muted); font-size:.8rem; }
+.hu-link-sep { color:var(--muted); }
+#tourRoot { position:fixed; inset:0; z-index:9000; }
+#tourRoot[hidden] { display:none !important; }
+.tour-blocker { position:absolute; inset:0; background:rgba(4,8,18,.62); transition:opacity .2s ease; }
+.tour-blocker.cut { background:transparent; }
+#tourSpot { position:fixed; border-radius:14px; pointer-events:none; box-shadow:0 0 0 9999px rgba(4,8,18,.64), 0 0 0 2px #5ff0c8, 0 0 0 6px rgba(95,240,200,.22), 0 0 34px 6px rgba(95,240,200,.38); transition:top .22s ease, left .22s ease, width .22s ease, height .22s ease; }
+#tourSpot[hidden] { display:none; }
+[data-theme="light"] #tourSpot { box-shadow:0 0 0 9999px rgba(10,30,34,.5), 0 0 0 2px #1f8f80, 0 0 0 6px rgba(31,143,128,.22), 0 0 30px 6px rgba(31,143,128,.3); }
+[data-theme="light"] .tour-blocker { background:rgba(10,30,34,.48); }
+#tourPop { position:fixed; width:min(380px, calc(100vw - 24px)); background:var(--card); color:var(--text); border:1px solid rgba(95,240,200,.35); border-radius:14px; box-shadow:0 22px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.03) inset; padding:.95rem 1.05rem .95rem; outline:none; transition:top .22s ease, left .22s ease, opacity .18s ease; overflow:hidden; }
+#tourPop::before { content:""; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, #5ff0c8, #47c6c8); }
+[data-theme="light"] #tourPop { border-color:rgba(31,143,128,.4); box-shadow:0 20px 50px rgba(12,38,39,.25); }
+.tour-top { display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:.45rem; }
+.tour-count { font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--aqua); }
+.tour-x { background:transparent; border:1px solid var(--border); color:var(--muted); width:28px; height:28px; border-radius:8px; font-size:1rem; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; padding:0; }
+.tour-x:hover { color:var(--text); border-color:var(--aqua); }
+.tour-bar { display:flex; gap:4px; margin:0 0 .6rem; }
+.tour-bar i { flex:1; height:4px; border-radius:3px; background:var(--border); transition:background .2s ease; }
+.tour-bar i.on { background:linear-gradient(90deg, #5ff0c8, #47c6c8); }
+#tourTitle { margin:0 0 .3rem; font-size:1.02rem; font-weight:800; letter-spacing:-.01em; line-height:1.25; }
+#tourText { margin:0 0 .8rem; font-size:.86rem; line-height:1.5; color:var(--muted); }
+#tourText b { color:var(--text); }
+.tour-foot { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.tour-keys { font-size:.68rem; color:var(--muted); }
+.tour-nav { display:flex; gap:.45rem; margin-left:auto; }
+.tour-nav button { min-height:34px; padding:.4rem .85rem; border-radius:9px; font-size:.82rem; cursor:pointer; }
+.tour-nav button.secondary { background:transparent; border:1px solid var(--border); color:var(--text); }
+.tour-nav button[hidden] { display:none; }
+@media (max-width:768px) {
+  #tourPop { width:calc(100vw - 20px); padding:.85rem .9rem .85rem; border-radius:14px; }
+  #tourText { font-size:.84rem; margin-bottom:.65rem; }
+  .tour-keys { display:none; }
+  .tour-nav button { min-height:40px; padding:.45rem 1rem; }
+  .tour-x { width:34px; height:34px; }
+  .hu-tour-btn { width:100%; justify-content:center; min-height:44px; }
+}
+@media (prefers-reduced-motion: reduce) { #tourSpot, #tourPop { transition:none; } }
 </style>
 </head>
 <body>
@@ -1342,7 +1385,7 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
           <li>Use one point-guard stack, two or three players from that team. A five-man stack is not the edge. Bring-back adds a score bonus. It does not throw a lineup out.</li>
           <li>Run it, then read the review. Salary left over $800 on a classic slate, or over $1,800 on showdown, a chalky ownership lean, or a point guard with no teammate is a set to rebuild before you download. This is a pre-lock build. Late-swap if the starting lineup changes.</li>
         </ol>
-        <p class="note" style="margin:0.5rem 0 0;"><button type="button" class="hu-inline-link" data-hu-jump="howto">Open full How to Use guide →</button></p>
+        <p class="note" style="margin:0.5rem 0 0;"><button type="button" class="hu-inline-link" data-hu-jump="howto">Open full How to Use guide →</button><span class="hu-link-sep" aria-hidden="true"> · </span><button type="button" class="hu-inline-link" data-tour-start>Start interactive tour</button></p>
       </div>
     </div>
     <div class="card">
@@ -1850,6 +1893,10 @@ img.avatar.shot-fallback { object-fit:contain; object-position:50% 100%; }
         <span class="hu-eyebrow">925 Sports · Member guide</span>
         <h2>925 Sports NBA DFS · How to Use This Tool</h2>
         <p>A step-by-step walkthrough of every tab, signal, and workflow so you can go from slate setup to an uploaded lineup set with confidence.</p>
+        <div class="hu-tour-row">
+          <button type="button" class="primary hu-tour-btn" id="huTourStart" data-tour-start><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.53.85l10.6-6.8a1 1 0 0 0 0-1.7L9.53 4.35A1 1 0 0 0 8 5.2z"/></svg> Start Interactive Tour</button>
+          <span class="hu-tour-hint">A 9-step guided spotlight that walks you through the live tool.</span>
+        </div>
         <div class="hu-steps">
           <div class="hu-step">
             <span class="hu-num">1</span>
@@ -11701,5 +11748,265 @@ function toast(msg, kind) {
 })();
 </script>
 
+
+<div id="tourRoot" hidden aria-hidden="true">
+  <div class="tour-blocker cut" id="tourBlocker"></div>
+  <div id="tourSpot" hidden></div>
+  <div id="tourPop" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText" tabindex="-1">
+    <div class="tour-top"><span class="tour-count" id="tourCount">Step 1 of 9</span><button type="button" class="tour-x" id="tourClose" aria-label="Exit tour" title="Exit tour">&#10005;</button></div>
+    <div class="tour-bar" id="tourBar" aria-hidden="true"></div>
+    <h3 id="tourTitle"></h3>
+    <p id="tourText"></p>
+    <div class="tour-foot">
+      <span class="tour-keys">&larr; &rarr; to move &middot; Esc to exit</span>
+      <div class="tour-nav">
+        <button type="button" class="secondary" id="tourExit">Exit</button>
+        <button type="button" class="secondary" id="tourBack">Back</button>
+        <button type="button" class="primary" id="tourNext">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---------- Interactive tour ----------
+(function () {
+  const root = document.getElementById("tourRoot");
+  if (!root) return;
+  const spot = document.getElementById("tourSpot");
+  const blocker = document.getElementById("tourBlocker");
+  const pop = document.getElementById("tourPop");
+  const cardOf = (sel) => { const el = document.querySelector(sel); return el ? (el.closest(".card") || el) : null; };
+  const STEPS = [
+    { tab: "builder", title: "Site, Contest & Slate Bar",
+      text: "At the top of the <b>Builder</b>, switch between <b>DraftKings</b> and <b>FanDuel</b> and <b>Cash</b> or <b>GPP</b>, then pick your Classic or Showdown slate in the <b>Slate</b> card just below.",
+      targets: () => [document.getElementById("siteBar"), cardOf("#slateChoices")] },
+    { tab: "builder", title: "Player Pool & Row Controls",
+      text: "The <b>Player Pool</b> sits lower on the Builder. Click a column header to sort by Projection, Value, Own%, or DVP, click any player's name for their full profile, and set Lock, Exposure, or Fade right on each row.",
+      targets: () => [cardOf("#poolTable")], focus: "#poolTable" },
+    { tab: "builder", title: "Presets & Optimizer Controls",
+      text: "In <b>Contest presets</b>, pick a preset such as Cash Floor, Fair & Balanced, GPP Leverage, or Milly Winner. Open <b>Optimizer settings</b> below it to dial in lineup count, randomness, and stacking rules.",
+      targets: () => [cardOf(".presets")] },
+    { tab: "builder", title: "Build & Export Lineups",
+      text: "At the bottom of the Builder, the <b>Generated lineups</b> card holds <b>Run optimizer</b>. Build your set, review exposures and the review notes, then export a ready-to-upload CSV.",
+      targets: () => [document.getElementById("lineupsCard")] },
+    { tab: "cheatsheet", title: "Daily Cheat Sheet",
+      text: "The <b>Cheat Sheet</b> tab groups today's players into Core, Value, GPP Leverage, Cash / Floor, Matchup, and Punt tiers. Use <b>Copy</b> or <b>Print</b> to grab the whole board in one click.",
+      targets: () => [document.getElementById("tab-cheatsheet")] },
+    { tab: "onoff", title: "On / Off Court Splits",
+      text: "The <b>On/Off</b> tab shows who gains the most minutes and usage when teammates sit, grouped as combined <b>Out:</b> cards. Flip the <b>A / IN / OUT</b> What-If switches to update projections live across the tool.",
+      targets: () => [document.getElementById("tab-onoff")] },
+    { tab: "leverage", title: "Ownership Leverage",
+      text: "On <b>Ownership Leverage</b>, compare Optimal% with projected Own%. Under-owned players who show up often in optimal lineups are GPP pivots; over-owned chalk is where you can find fades.",
+      targets: () => [document.getElementById("tab-leverage")] },
+    { tab: "variations", title: "Lineup Variations & Late Swap",
+      text: "In <b>Lineup Variations</b>, use <b>Load top build</b> or <b>Load chalk build</b>, lock your early-game slots, and generate smart late-swap variations before tip-off.",
+      targets: () => [document.getElementById("tab-variations")] },
+    { tab: "dvp", title: "DVP Matchups",
+      text: "The <b>DVP</b> tab ranks each defense by what it allows to each position for the season and the last 10 games. Use it to break close ties between similar plays.",
+      targets: () => [document.getElementById("tab-dvp")] }
+  ];
+  let idx = 0, active = false, opener = null, seq = 0, raf = 0;
+  const bar = document.getElementById("tourBar");
+  bar.innerHTML = STEPS.map(() => "<i></i>").join("");
+
+  function visible(el) {
+    if (!el || !el.isConnected) return false;
+    const cs = getComputedStyle(el);
+    if (cs.display === "none" || cs.visibility === "hidden") return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 4 && r.height > 4;
+  }
+  function switchTab(tab) {
+    const cur = document.querySelector(".tab.active");
+    if (cur && cur.dataset.tab === tab) return;
+    const t = document.querySelector('.tab[data-tab="' + tab + '"]');
+    if (t) t.click();
+  }
+  function topInset() {
+    const tb = document.querySelector(".topbar");
+    return (tb ? tb.getBoundingClientRect().height : 0) + 10;
+  }
+  function targetRect(step) {
+    let els = [];
+    try { els = (step.targets() || []).filter(visible); } catch (e) { els = []; }
+    if (!els.length) {
+      const fb = document.getElementById("tab-" + step.tab);
+      if (visible(fb)) els = [fb];
+    }
+    if (!els.length) return { rect: null, els: [] };
+    let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+    els.forEach((el) => { const q = el.getBoundingClientRect(); l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); });
+    return { rect: { left: l, top: t, right: r, bottom: b }, els };
+  }
+  function scrollToTarget(step) {
+    const { rect, els } = targetRect(step);
+    if (!rect) { window.scrollTo({ top: 0, behavior: "auto" }); return; }
+    const vh = window.innerHeight, vw = window.innerWidth;
+    const ti = topInset();
+    const mobile = vw <= 768;
+    const popH = pop.offsetHeight || 220;
+    const avail = mobile ? vh - popH - 36 : vh;
+    let y;
+    const h = rect.bottom - rect.top;
+    if (mobile) {
+      // keep the target in the band away from the docked popover
+      y = window.scrollY + rect.top - (ti + 8);
+    } else if (h + ti + 24 < avail) {
+      y = window.scrollY + rect.top - ti - Math.max(0, (avail - ti - h) * 0.25);
+    } else {
+      y = window.scrollY + rect.top - ti - 6;
+    }
+    if (step.focus) {
+      const f = document.querySelector(step.focus);
+      if (visible(f) && h > avail * 0.9) {
+        const fr = f.getBoundingClientRect();
+        y = Math.max(y, window.scrollY + fr.top - ti - 70);
+      }
+    }
+    window.scrollTo({ top: Math.max(0, y), behavior: "auto" });
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function place() {
+    if (!active) return;
+    const step = STEPS[idx];
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const { rect } = targetRect(step);
+    const pad = 6;
+    let s = null;
+    if (rect) {
+      const l = clamp(rect.left - pad, 4, vw - 4), t = clamp(rect.top - pad, 4, vh - 4);
+      const r = clamp(rect.right + pad, 4, vw - 4), b = clamp(rect.bottom + pad, 4, vh - 4);
+      if (r - l > 8 && b - t > 8) s = { l, t, r, b };
+    }
+    pop.style.visibility = "hidden";
+    const pw = pop.offsetWidth, ph = pop.offsetHeight;
+    const gap = 14, m = vw <= 768 ? 10 : 12;
+    let x, y;
+    if (vw <= 768) {
+      x = (vw - pw) / 2;
+      if (!s) y = (vh - ph) / 2;
+      else {
+        const bottomY = vh - ph - m, topY = m;
+        const topBand = topInset();
+        const fitsBottom = s.b + gap + ph <= vh - m;
+        const fitsTop = s.t - gap - ph >= m;
+        if (fitsBottom) y = bottomY;
+        else if (fitsTop) y = topY;
+        else {
+          // tall target: dock the popover on the side that leaves more of the target visible, then trim the spotlight
+          const roomBelow = (vh - m - ph - gap) - Math.max(s.t, topBand);
+          const roomAbove = Math.min(s.b, vh) - (topY + ph + gap);
+          if (roomBelow >= roomAbove) { y = bottomY; s = { l: s.l, t: s.t, r: s.r, b: Math.max(s.t + 60, bottomY - gap) }; }
+          else { y = topY; s = { l: s.l, t: Math.min(s.b - 60, topY + ph + gap), r: s.r, b: s.b }; }
+        }
+      }
+    } else if (!s) {
+      x = (vw - pw) / 2; y = (vh - ph) / 2;
+    } else {
+      const cx = (s.l + s.r) / 2;
+      if (s.b + gap + ph <= vh - m) { y = s.b + gap; x = cx - pw / 2; }
+      else if (s.t - gap - ph >= m) { y = s.t - gap - ph; x = cx - pw / 2; }
+      else if (s.r + gap + pw <= vw - m) { x = s.r + gap; y = (s.t + s.b) / 2 - ph / 2; }
+      else if (s.l - gap - pw >= m) { x = s.l - gap - pw; y = (s.t + s.b) / 2 - ph / 2; }
+      else {
+        // tall target: trim the spotlight so the popover sits fully below (or above) it without covering it
+        const topBand = topInset();
+        const roomBelow = (vh - m - ph - gap) - Math.max(s.t, topBand);
+        if (roomBelow >= 150) {
+          s = { l: s.l, t: s.t, r: s.r, b: vh - m - ph - gap };
+          y = s.b + gap;
+        } else {
+          s = { l: s.l, t: m + ph + gap, r: s.r, b: s.b };
+          y = m;
+        }
+        x = cx - pw / 2;
+      }
+    }
+    if (s && s.b - s.t > 8) {
+      spot.hidden = false; blocker.classList.add("cut");
+      spot.style.left = s.l + "px"; spot.style.top = s.t + "px";
+      spot.style.width = (s.r - s.l) + "px"; spot.style.height = (s.b - s.t) + "px";
+    } else {
+      spot.hidden = true; blocker.classList.remove("cut");
+    }
+    pop.style.left = clamp(x, m, Math.max(m, vw - pw - m)) + "px";
+    pop.style.top = clamp(y, m, Math.max(m, vh - ph - m)) + "px";
+    pop.style.visibility = "visible";
+  }
+  function schedule() {
+    if (!active || raf) return;
+    raf = requestAnimationFrame(() => { raf = 0; place(); });
+  }
+  function render() {
+    const step = STEPS[idx];
+    const my = ++seq;
+    document.getElementById("tourCount").textContent = "Step " + (idx + 1) + " of " + STEPS.length;
+    document.getElementById("tourTitle").textContent = step.title;
+    document.getElementById("tourText").innerHTML = step.text;
+    Array.prototype.forEach.call(bar.children, (d, i) => d.classList.toggle("on", i <= idx));
+    document.getElementById("tourBack").hidden = idx === 0;
+    document.getElementById("tourNext").textContent = idx === STEPS.length - 1 ? "Done" : "Next \u2192";
+    switchTab(step.tab);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (!active || my !== seq) return;
+      try { scrollToTarget(step); } catch (e) {}
+      requestAnimationFrame(() => { if (active && my === seq) { place(); try { pop.focus({ preventScroll: true }); } catch (e) {} } });
+      setTimeout(() => { if (active && my === seq) place(); }, 260);
+    }));
+  }
+  function start(btn) {
+    opener = btn || document.activeElement;
+    idx = 0; active = true;
+    root.hidden = false; root.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("tour-open");
+    render();
+  }
+  function go(n) {
+    if (n < 0) return;
+    if (n >= STEPS.length) { end(true); return; }
+    idx = n; render();
+  }
+  function end(done) {
+    if (!active) return;
+    active = false; seq++;
+    root.hidden = true; root.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("tour-open");
+    if (done) { switchTab("builder"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    const back = done ? document.querySelector('.tab[data-tab="builder"]') : opener;
+    if (back && back.focus) { try { back.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-tour-start]");
+    if (!b) return;
+    e.preventDefault();
+    start(b);
+  });
+  document.getElementById("tourNext").addEventListener("click", () => go(idx + 1));
+  document.getElementById("tourBack").addEventListener("click", () => go(idx - 1));
+  document.getElementById("tourExit").addEventListener("click", () => end(false));
+  document.getElementById("tourClose").addEventListener("click", () => end(false));
+  document.addEventListener("keydown", (e) => {
+    if (!active) return;
+    if (e.key === "Escape") { e.preventDefault(); end(false); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); go(idx + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
+    else if (e.key === "Enter") {
+      const t = e.target;
+      if (t && (t.id === "tourBack" || t.id === "tourExit" || t.id === "tourClose")) return;
+      e.preventDefault(); go(idx + 1);
+    } else if (e.key === "Tab") {
+      const f = Array.prototype.filter.call(pop.querySelectorAll("button"), (b) => !b.hidden && b.offsetParent !== null);
+      if (!f.length) return;
+      const i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  }, true);
+  window.addEventListener("resize", schedule);
+  window.addEventListener("scroll", schedule, { passive: true, capture: true });
+  window.addEventListener("orientationchange", schedule);
+})();
+</script>
 </body>
 </html>

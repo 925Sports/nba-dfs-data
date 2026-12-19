@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T06:09:33.833676Z",
+  "updated": "2026-12-19T06:24:32.919382Z",
   "slates": [
     {
       "slateId": "1070217",
@@ -19,11 +19,11 @@
     },
     {
       "slateId": "1070090",
-      "count": 431
+      "count": 432
     },
     {
       "slateId": "1070089",
-      "count": 431
+      "count": 432
     },
     {
       "slateId": "1070088",
@@ -31,7 +31,7 @@
     },
     {
       "slateId": "1070087",
-      "count": 34
+      "count": 35
     },
     {
       "slateId": "1070086",
@@ -42,7 +42,7 @@
       "count": 432
     }
   ],
-  "playerCount": 358,
+  "playerCount": 357,
   "players": {
     "mike conley": {
       "info": {
@@ -8227,36 +8227,6 @@
         "stl": 0.0,
         "blk": 0.0,
         "to": 0.0,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "brandon ingram": {
-      "info": {
-        "player": "Brandon Ingram",
-        "position": "SF",
-        "team": "LAC",
-        "opp": "",
-        "slateId": "1070090",
-        "fdId": "2416",
-        "numberFireId": "2416",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 33.0,
-        "fpts": 34.8,
-        "pts": 19.8,
-        "reb": 5.8,
-        "ast": 3.7,
-        "stl": 0.9,
-        "blk": 0.7,
-        "to": 2.3,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

@@ -1,6 +1,6 @@
 Team,Position,Player Name,Source
-ATL,C,Onyeka Okongwu,STAT-API
 ATL,SF,Luguentz Dort,STAT-API
+ATL,C,Onyeka Okongwu,STAT-API
 ATL,SG,Nickeil Alexander-Walker,STAT-API
 ATL,PF,Dyson Daniels,STAT-API
 ATL,PG,Kingston Flemings,STAT-API
@@ -16,8 +16,8 @@ BOS,PF,Paul George,RotoWire
 BOS,C,Neemias Queta,RotoWire
 CHA,PF,Naz Reid,STAT-API
 CHA,SG,Grayson Allen,STAT-API
+CHA,PG,Coby White,STAT-API
 CHA,C,Moussa Diabate,STAT-API
-CHA,PG,Dennis Schroder,STAT-API
 CHA,SF,Brandon Miller,STAT-API
 CHI,SG,Norman Powell,STAT-API
 CHI,PF,Matas Buzelis,STAT-API
@@ -99,19 +99,19 @@ OKC,SG,Jared McCain,RotoWire
 OKC,SF,Ajay Mitchell,RotoWire
 OKC,PF,Kenrich Williams,RotoWire
 OKC,C,Isaiah Hartenstein,RotoWire
-ORL,SG,Anthony Black,STAT-API
-ORL,PG,Jalen Suggs,STAT-API
 ORL,SF,Tristan da Silva,STAT-API
+ORL,PG,Jalen Suggs,STAT-API
+ORL,SG,Desmond Bane,STAT-API
 ORL,C,Goga Bitadze,STAT-API
-ORL,PF,Desmond Bane,STAT-API
+ORL,PF,Wendell Carter Jr.,STAT-API
 PHX,PG,Dejounte Murray,RotoWire
 PHX,SG,Devin Booker,RotoWire
 PHX,SF,Dillon Brooks,RotoWire
 PHX,PF,Miles Bridges,RotoWire
 PHX,C,Khaman Maluach,RotoWire
-POR,SF,Toumani Camara,STAT-API
 POR,PF,Deni Avdija,STAT-API
 POR,PG,Ja Morant,STAT-API
+POR,SF,Toumani Camara,STAT-API
 POR,C,Donovan Clingan,STAT-API
 POR,SG,Jayson Kent,STAT-API
 SAC,PG,Darius Acuff,RotoWire

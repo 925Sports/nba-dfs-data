@@ -1,4 +1,9 @@
 Team,Position,Player Name,Source
+ATL,C,Onyeka Okongwu,STAT-API
+ATL,SF,Luguentz Dort,STAT-API
+ATL,SG,Nickeil Alexander-Walker,STAT-API
+ATL,PF,Dyson Daniels,STAT-API
+ATL,PG,Kingston Flemings,STAT-API
 BKN,PG,Mikel Brown,RotoWire
 BKN,SG,Trey Murphy,RotoWire
 BKN,SF,Danny Wolf,RotoWire
@@ -89,11 +94,11 @@ OKC,SG,Jared McCain,RotoWire
 OKC,SF,Ajay Mitchell,RotoWire
 OKC,PF,Kenrich Williams,RotoWire
 OKC,C,Isaiah Hartenstein,RotoWire
-ORL,PG,Jalen Suggs,RotoWire
-ORL,SG,Desmond Bane,RotoWire
-ORL,SF,Tristan da Silva,RotoWire
-ORL,PF,Nikola Vucevic,RotoWire
-ORL,C,Goga Bitadze,RotoWire
+ORL,SG,Anthony Black,STAT-API
+ORL,PG,Jalen Suggs,STAT-API
+ORL,SF,Desmond Bane,STAT-API
+ORL,PF,Tristan da Silva,STAT-API
+ORL,C,Goga Bitadze,STAT-API
 PHX,PG,Dejounte Murray,RotoWire
 PHX,SG,Devin Booker,RotoWire
 PHX,SF,Dillon Brooks,RotoWire

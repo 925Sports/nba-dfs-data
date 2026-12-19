@@ -14,11 +14,11 @@ BOS,SG,Jordan Walsh,RotoWire
 BOS,SF,Jayson Tatum,RotoWire
 BOS,PF,Paul George,RotoWire
 BOS,C,Neemias Queta,RotoWire
-CHA,PG,Dennis Schroder,RotoWire
-CHA,SG,Grayson Allen,RotoWire
-CHA,SF,Brandon Miller,RotoWire
-CHA,PF,Naz Reid,RotoWire
-CHA,C,Moussa Diabate,RotoWire
+CHA,PF,Naz Reid,STAT-API
+CHA,SG,Grayson Allen,STAT-API
+CHA,C,Moussa Diabate,STAT-API
+CHA,PG,Dennis Schroder,STAT-API
+CHA,SF,Brandon Miller,STAT-API
 CHI,SG,Norman Powell,STAT-API
 CHI,PF,Matas Buzelis,STAT-API
 CHI,SF,Isaac Okoro,STAT-API
@@ -34,6 +34,11 @@ DAL,PF,Santi Aldama,STAT-API
 DAL,C,Daniel Gafford,STAT-API
 DAL,SG,Caleb Martin,STAT-API
 DAL,SF,Zaccharie Risacher,STAT-API
+DEN,SG,Christian Braun,STAT-API
+DEN,C,Nikola Jokic,STAT-API
+DEN,PG,Jamal Murray,STAT-API
+DEN,SF,Cameron Johnson,STAT-API
+DEN,PF,Derrick Jones Jr.,STAT-API
 DET,PG,Daniss Jenkins,RotoWire
 DET,SG,Isaiah Joe,RotoWire
 DET,SF,Duncan Robinson,RotoWire
@@ -54,11 +59,11 @@ LAC,SG,Brandon Ingram,RotoWire
 LAC,SF,Kobe Sanders,RotoWire
 LAC,PF,Isaiah Jackson,RotoWire
 LAC,C,Brook Lopez,RotoWire
-LAL,PG,Luka Doncic,RotoWire
-LAL,SG,Austin Reaves,RotoWire
-LAL,SF,Matisse Thybulle,RotoWire
-LAL,PF,Jake LaRavia,RotoWire
-LAL,C,Walker Kessler,RotoWire
+LAL,C,Walker Kessler,STAT-API
+LAL,PG,Luka Doncic,STAT-API
+LAL,SG,Austin Reaves,STAT-API
+LAL,PF,Jake LaRavia,STAT-API
+LAL,SF,Matisse Thybulle,STAT-API
 MEM,PG,Cam Spencer,RotoWire
 MEM,SG,Cedric Coward,RotoWire
 MEM,SF,Jaylen Wells,RotoWire
@@ -104,6 +109,11 @@ PHX,SG,Devin Booker,RotoWire
 PHX,SF,Dillon Brooks,RotoWire
 PHX,PF,Miles Bridges,RotoWire
 PHX,C,Khaman Maluach,RotoWire
+POR,SF,Toumani Camara,STAT-API
+POR,PF,Deni Avdija,STAT-API
+POR,PG,Ja Morant,STAT-API
+POR,C,Donovan Clingan,STAT-API
+POR,SG,Jayson Kent,STAT-API
 SAC,PG,Darius Acuff,RotoWire
 SAC,SG,Zach LaVine,RotoWire
 SAC,SF,De'Andre Hunter,RotoWire

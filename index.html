@@ -915,6 +915,43 @@ td.val-cell { min-width:64px; }
   .ooc-out { font-size:0.72rem; }
 }
 
+/* On/Off combination sample game log (Player Popup) */
+.ool-box { border:1px solid var(--border); border-radius:12px; background:var(--card2); padding:0.65rem 0.75rem; margin:0.6rem 0 0.75rem; }
+.ool-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.35rem; }
+.ool-title { font-size:0.78rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; color:var(--aqua); }
+.ool-actions { display:flex; align-items:center; gap:0.3rem; flex-wrap:wrap; }
+.ool-btn { background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:999px; padding:0.16rem 0.55rem; font-size:0.68rem; font-weight:700; cursor:pointer; }
+.ool-btn:hover { color:var(--text); border-color:var(--aqua); }
+.ool-hint { font-size:0.7rem; color:var(--muted); margin:0 0 0.45rem; line-height:1.35; }
+.ool-pills { display:flex; flex-wrap:wrap; gap:0.3rem; margin-bottom:0.5rem; }
+.ool-pill { display:inline-flex; align-items:center; gap:0.28rem; padding:0.2rem 0.52rem; border-radius:999px; border:1px solid var(--border); background:rgba(148,163,184,.08); color:var(--text); font-size:0.71rem; font-weight:650; cursor:pointer; transition:border-color .12s, background .12s; }
+.ool-pill:hover { border-color:var(--aqua); }
+.ool-pill .ool-st { font-size:0.6rem; font-weight:800; letter-spacing:0.04em; padding:0.04rem 0.32rem; border-radius:999px; text-transform:uppercase; }
+.ool-pill.off { background:rgba(248,113,113,.16); border-color:rgba(248,113,113,.55); color:#fca5a5; }
+.ool-pill.off .ool-st { background:rgba(248,113,113,.28); color:#fecaca; }
+.ool-pill.on { background:rgba(52,211,153,.16); border-color:rgba(52,211,153,.55); color:#6ee7b7; }
+.ool-pill.on .ool-st { background:rgba(52,211,153,.28); color:#a7f3d0; }
+.ool-pill .ool-inj { font-size:0.6rem; font-weight:800; opacity:0.85; }
+.ool-summary { display:flex; flex-wrap:wrap; gap:0.3rem 0.8rem; padding:0.4rem 0.55rem; margin:0 0 0.45rem; border:1px solid var(--border); border-radius:8px; background:rgba(15,23,42,.35); font-size:0.73rem; color:var(--muted); align-items:center; }
+.ool-summary b { color:var(--text); margin-left:0.18rem; font-variant-numeric:tabular-nums; }
+.ool-summary .ool-combo-lbl { font-weight:800; color:var(--text); }
+.ool-wrap { max-height:270px; overflow:auto; border:1px solid var(--border); border-radius:8px; }
+.ool-wrap table { width:100%; border-collapse:collapse; font-size:0.73rem; font-variant-numeric:tabular-nums; }
+.ool-wrap th { position:sticky; top:0; z-index:1; background:var(--card, #0f172a); text-align:right; padding:0.32rem 0.42rem; border-bottom:1px solid var(--border); font-size:0.67rem; white-space:nowrap; }
+.ool-wrap th:nth-child(1), .ool-wrap th:nth-child(2), .ool-wrap th:nth-child(3),
+.ool-wrap td:nth-child(1), .ool-wrap td:nth-child(2), .ool-wrap td:nth-child(3) { text-align:left; }
+.ool-wrap td { text-align:right; padding:0.28rem 0.42rem; border-bottom:1px solid rgba(148,163,184,.12); white-space:nowrap; }
+.ool-wrap td.ool-min { font-weight:800; color:var(--aqua); }
+.ool-wrap tfoot td { position:sticky; bottom:0; background:var(--card, #0f172a); border-top:1px solid var(--border); border-bottom:none; font-weight:800; color:var(--text); padding:0.36rem 0.42rem; }
+.ool-jump { background:transparent; border:1px solid var(--border); color:var(--aqua); border-radius:999px; padding:0.06rem 0.4rem; font-size:0.64rem; font-weight:750; cursor:pointer; margin-left:0.25rem; }
+.ool-jump:hover { background:rgba(71,198,200,.14); border-color:var(--aqua); }
+[data-theme="light"] .ool-pill.off { background:#fee2e2; border-color:#f87171; color:#991b1b; }
+[data-theme="light"] .ool-pill.off .ool-st { background:#fecaca; color:#7f1d1d; }
+[data-theme="light"] .ool-pill.on { background:#d1fae5; border-color:#34d399; color:#065f46; }
+[data-theme="light"] .ool-pill.on .ool-st { background:#a7f3d0; color:#064e3b; }
+[data-theme="light"] .ool-summary { background:#f1f5f9; }
+[data-theme="light"] .ool-wrap td.ool-min { color:#0f766e; }
+
 /* ===== Header / Leverage / Cheat Sheet polish ===== */
 .sr-only { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
 .topbar { border-bottom:1px solid rgba(71,198,200,.16); box-shadow:0 10px 30px rgba(2,6,18,.28); -webkit-backdrop-filter:saturate(150%) blur(12px); backdrop-filter:saturate(150%) blur(12px); }
@@ -5621,6 +5658,191 @@ function onOffProjection(p) {
   }
   return { vsOpp };
 }
+let cardOnOffCombo = { who: "", states: {} };
+function cardOnOffTeammates(p) {
+  const team = canonTeam(p.team);
+  const byKey = new Map();
+  const src = allRows.length ? allRows : sourceRows;
+  src.forEach((m) => {
+    if (!m || !m.name || canonTeam(m.team) !== team || samePlayer(m.name, p.name)) return;
+    const k = onOffKey(m.name, m.team);
+    const prev = byKey.get(k);
+    if (!prev || (OO_CAPTAIN.has(prev.pos) && !OO_CAPTAIN.has(m.pos))) byKey.set(k, m);
+  });
+  const list = [...byKey.values()].filter((m) => {
+    if (isOutStatus(m.injury) || isQStatus(m.injury)) return true;
+    if (normalMinutes(m) >= 8) return true;
+    const pm = ooPlayedMap(m.name, team);
+    return !!(pm && pm.size >= 3);
+  });
+  list.sort((a, b) =>
+    Number(isOutStatus(b.injury)) - Number(isOutStatus(a.injury)) ||
+    Number(isQStatus(b.injury)) - Number(isQStatus(a.injury)) ||
+    normalMinutes(b) - normalMinutes(a) ||
+    a.name.localeCompare(b.name)
+  );
+  return list.slice(0, 14);
+}
+function ensureCardOnOffCombo(p, mates) {
+  const who = onOffKey(p.name, p.team);
+  if (cardOnOffCombo.who === who) return cardOnOffCombo.states;
+  const states = {};
+  mates.forEach((m) => {
+    if (isOutStatus(m.injury) && (normalMinutes(m) >= 14 || ovMode(m) === "out" || ooPlayedMap(m.name, p.team))) {
+      states[m.name] = "off";
+    }
+  });
+  cardOnOffCombo = { who, states };
+  return states;
+}
+function onOffComboLogHtml(p, mates) {
+  const team = canonTeam(p.team);
+  const states = ensureCardOnOffCombo(p, mates);
+  const outMates = mates.filter((m) => isOutStatus(m.injury) && (normalMinutes(m) >= 14 || ovMode(m) === "out" || ooPlayedMap(m.name, team)));
+  const activeOff = [];
+  const activeOn = [];
+  mates.forEach((m) => {
+    if (states[m.name] === "off") activeOff.push(m.name);
+    else if (states[m.name] === "on") activeOn.push(m.name);
+  });
+  const hasFilter = activeOff.length > 0 || activeOn.length > 0;
+  const pills = mates.map((m) => {
+    const st = states[m.name] || "";
+    const cls = st === "off" ? " off" : st === "on" ? " on" : "";
+    const stBadge = st ? '<span class="ool-st">' + (st === "off" ? "OFF" : "ON") + '</span>' : "";
+    const inj = isOutStatus(m.injury) ? '<span class="ool-inj">OUT</span>' : isQStatus(m.injury) ? '<span class="ool-inj">Q</span>' : "";
+    return '<button type="button" class="ool-pill' + cls + '" data-ool-pill="' + esc(m.name) + '" title="Click to cycle: Any → Off (missed game) → On (played)">' + esc(m.name) + (inj ? " " + inj : "") + stBadge + '</button>';
+  }).join("");
+  const actions = (outMates.length ? '<button type="button" class="ool-btn" data-ool-preset="out" title="Select all currently Out teammates as Off">Current out (' + outMates.length + ')</button>' : "") +
+    (hasFilter ? '<button type="button" class="ool-btn" data-ool-preset="clear">Clear</button>' : "");
+  const header = '<div class="ool-head"><span class="ool-title">On/Off sample game log (minutes by game)</span><div class="ool-actions">' + actions + '</div></div>' +
+    '<p class="ool-hint">Click any teammate to cycle <b>Any → Off</b> (did not play) <b>→ On</b> (played). Combine multiple teammates to inspect the exact games and minutes in that sample.</p>' +
+    (pills ? '<div class="ool-pills">' + pills + '</div>' : "");
+  if (!logByName) {
+    return '<div class="ool-box">' + header + '<p class="note" style="margin:0;">Loading game log…</p></div>';
+  }
+  const mine = ooPlayedMap(p.name, team);
+  const allGames = mine ? [...mine.values()].sort((a, b) => b.t - a.t) : [];
+  if (!allGames.length) {
+    return '<div class="ool-box">' + header + '<p class="note" style="margin:0;">No 2026–27 game log found for ' + esc(p.name) + ' with ' + esc(team) + '.</p></div>';
+  }
+  const offMaps = activeOff.map((nm) => ooPlayedMap(nm, team) || new Map());
+  const onMaps = activeOn.map((nm) => ooPlayedMap(nm, team) || new Map());
+  const matched = allGames.filter((g) => {
+    for (let i = 0; i < offMaps.length; i++) if (offMaps[i].has(g.t)) return false;
+    for (let i = 0; i < onMaps.length; i++) if (!onMaps[i].has(g.t)) return false;
+    return true;
+  });
+  const baseMin = allGames.reduce((s, g) => s + g.min, 0) / allGames.length;
+  const baseFp = allGames.reduce((s, g) => s + g.fpts, 0) / allGames.length;
+  const comboParts = [];
+  if (activeOff.length) comboParts.push("Off: " + activeOff.join(", "));
+  if (activeOn.length) comboParts.push("On: " + activeOn.join(", "));
+  const comboLbl = comboParts.length ? comboParts.join(" · ") : "All 2026–27 games";
+  if (!matched.length) {
+    return '<div class="ool-box">' + header +
+      '<div class="ool-summary"><span class="ool-combo-lbl">' + esc(comboLbl) + '</span><span>Games:<b>0 / ' + allGames.length + '</b></span></div>' +
+      '<p class="note" style="margin:0;">No 2026–27 games for ' + esc(p.name) + ' match this exact On/Off combination.</p></div>';
+  }
+  const n = matched.length;
+  const totMin = matched.reduce((s, g) => s + g.min, 0);
+  const totFp = matched.reduce((s, g) => s + g.fpts, 0);
+  const totPts = matched.reduce((s, g) => s + g.pts, 0);
+  const totReb = matched.reduce((s, g) => s + g.reb, 0);
+  const totAst = matched.reduce((s, g) => s + g.ast, 0);
+  const totPoss = matched.reduce((s, g) => s + (g.fga || 0) + 0.44 * (g.fta || 0) + (g.tov || 0), 0);
+  const avgMin = totMin / n;
+  const avgFp = totFp / n;
+  const fppm = totMin > 0 ? totFp / totMin : 0;
+  const usg40 = totMin > 0 ? (totPoss / totMin) * 40 : 0;
+  const minDiff = avgMin - baseMin;
+  const fpDiff = avgFp - baseFp;
+  const diffStr = (d) => hasFilter ? ' <span class="cs-sub">(' + signedHtml(d, 1) + ' vs avg)</span>' : "";
+  const summary = '<div class="ool-summary">' +
+    '<span class="ool-combo-lbl">' + esc(comboLbl) + '</span>' +
+    '<span>Games:<b>' + n + ' / ' + allGames.length + '</b></span>' +
+    '<span>Total Min:<b>' + Math.round(totMin) + '</b></span>' +
+    '<span>Avg Min:<b>' + avgMin.toFixed(1) + '</b>' + diffStr(minDiff) + '</span>' +
+    '<span>Avg FPTS:<b>' + avgFp.toFixed(1) + '</b>' + diffStr(fpDiff) + '</span>' +
+    '<span>FP/Min:<b>' + fppm.toFixed(2) + '</b></span>' +
+    '</div>';
+  const salary = p && p.salary > 0 ? p.salary : 0;
+  const bodyRows = matched.map((g) => {
+    const gFppm = g.min > 0 ? g.fpts / g.min : 0;
+    const gUsg = g.min > 0 ? (((g.fga || 0) + 0.44 * (g.fta || 0) + (g.tov || 0)) / g.min) * 40 : 0;
+    const heat = fpHeatClass(g.fpts, salary);
+    const wlCls = g.wl === "W" ? "pos" : g.wl === "L" ? "neg" : "";
+    return '<tr>' +
+      '<td>' + esc(shortDate(g.date)) + '</td>' +
+      '<td>' + esc(g.match || "") + '</td>' +
+      '<td class="' + wlCls + '">' + esc(g.wl || "—") + '</td>' +
+      '<td class="ool-min">' + Math.round(g.min) + '</td>' +
+      '<td><span class="fp-heat ' + heat + '">' + g.fpts.toFixed(1) + '</span></td>' +
+      '<td>' + gFppm.toFixed(2) + '</td>' +
+      '<td>' + Math.round(g.pts) + '</td>' +
+      '<td>' + Math.round(g.reb) + '</td>' +
+      '<td>' + Math.round(g.ast) + '</td>' +
+      '<td>' + gUsg.toFixed(1) + '</td>' +
+      '</tr>';
+  }).join("");
+  const footRow = '<tr>' +
+    '<td colspan="3">Sample (' + n + ' G) · Total / Avg</td>' +
+    '<td class="ool-min">' + Math.round(totMin) + ' (' + avgMin.toFixed(1) + ')</td>' +
+    '<td>' + avgFp.toFixed(1) + '</td>' +
+    '<td>' + fppm.toFixed(2) + '</td>' +
+    '<td>' + (totPts / n).toFixed(1) + '</td>' +
+    '<td>' + (totReb / n).toFixed(1) + '</td>' +
+    '<td>' + (totAst / n).toFixed(1) + '</td>' +
+    '<td>' + usg40.toFixed(1) + '</td>' +
+    '</tr>';
+  return '<div class="ool-box">' + header + summary +
+    '<div class="ool-wrap"><table>' +
+    '<thead><tr><th>Date</th><th>Matchup</th><th>W/L</th><th>Min</th><th>FPTS</th><th>FP/M</th><th>Pts</th><th>Reb</th><th>Ast</th><th>Usg/40</th></tr></thead>' +
+    '<tbody>' + bodyRows + '</tbody>' +
+    '<tfoot>' + footRow + '</tfoot>' +
+    '</table></div></div>';
+}
+function bindOnOffCard(p) {
+  const body = document.getElementById("drawerBody");
+  if (!body) return;
+  const mates = cardOnOffTeammates(p);
+  const states = ensureCardOnOffCombo(p, mates);
+  body.querySelectorAll("[data-ool-pill]").forEach((btn) => {
+    btn.onclick = () => {
+      const nm = btn.dataset.oolPill;
+      const cur = states[nm] || "";
+      if (!cur) states[nm] = "off";
+      else if (cur === "off") states[nm] = "on";
+      else delete states[nm];
+      renderPlayerCard(p);
+    };
+  });
+  body.querySelectorAll("[data-ool-preset]").forEach((btn) => {
+    btn.onclick = () => {
+      const kind = btn.dataset.oolPreset;
+      Object.keys(states).forEach((k) => delete states[k]);
+      if (kind === "out") {
+        mates.forEach((m) => {
+          if (isOutStatus(m.injury) && (normalMinutes(m) >= 14 || ovMode(m) === "out" || ooPlayedMap(m.name, p.team))) {
+            states[m.name] = "off";
+          }
+        });
+      }
+      renderPlayerCard(p);
+    };
+  });
+  body.querySelectorAll("[data-ool-jump]").forEach((btn) => {
+    btn.onclick = () => {
+      const nm = btn.dataset.oolJump;
+      const prev = states[nm] || "";
+      Object.keys(states).forEach((k) => delete states[k]);
+      states[nm] = prev === "off" ? "on" : "off";
+      renderPlayerCard(p);
+      const box = document.querySelector("#drawerBody .ool-box");
+      if (box) box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    };
+  });
+}
 function onOffCard(p) {
   if (!logByName) ensureLogs().then(() => { const drawer = document.getElementById("playerDrawer"); if (drawer && drawer.classList.contains("open")) renderPlayerCard(p); });
   const mode = window.cardOnOffMode || "all";
@@ -5649,18 +5871,19 @@ function onOffCard(p) {
   const head = Math.abs(delta) >= 0.05 || Math.abs(p.minBump || 0) >= 0.5
     ? '<p class="note" style="margin:0 0 0.45rem;">Applied now: ' + signedHtml(delta) + ' FP, ' + signedHtml(p.minBump || 0, 1) + ' min. ' + esc(p.onOffWhy || "") + '</p>'
     : '<p class="note" style="margin:0 0 0.45rem;">' + (onOffEnabled() ? "No teammate absence moves this projection right now." : "The Builder on/off checkbox is off.") + '</p>';
+  const comboLog = onOffComboLogHtml(p, cardOnOffTeammates(p));
   const filter = '<div class="row" style="margin-bottom:0.4rem;"><label>Show <select id="cardOnOffMode"><option value="all"' + (mode === "all" ? " selected" : "") + '>All teammates</option><option value="out"' + (mode === "out" ? " selected" : "") + '>Confirmed out</option><option value="q"' + (mode === "q" ? " selected" : "") + '>Questionable</option></select></label></div>';
-  if (!hits.length) return head + filter + ovImpactHtml(p, 8) + '<p class="note">No with/without sample for this filter yet.</p>';
+  if (!hits.length) return head + comboLog + filter + ovImpactHtml(p, 8) + '<p class="note">No with/without sample for this filter yet.</p>';
   const arrow = (a, b, d) => (a > 0 || b > 0) ? a.toFixed(d) + " → " + b.toFixed(d) : "—";
   const rows = hits.map((h) => {
     const r = h.row;
     const src = h.eff && h.eff.source === "stints" ? ' <span class="cs-sub">stints</span>' : "";
-    return '<tr><td>' + nameBtn(h.star) + ' ' + injuryTag(h.status) + src + '</td><td>' + (r ? r.withGp + " / " + r.withoutGp : "—") + '</td><td>' + (r ? arrow(r.withMin, r.withoutMin, 0) : "—") + '</td><td>' + (r ? arrow(r.withFp, r.withoutFp, 1) : "—") + '</td><td>' + (r ? arrow(r.withUsg, r.withoutUsg, 1) : "—") + '</td><td>' + (h.eff ? signedHtml(h.lift) : "—") + '</td><td>' + signedHtml(h.applied) + '</td></tr>';
+    const jumpBtn = r && r.withoutGp > 0 ? '<button type="button" class="ool-jump" data-ool-jump="' + esc(h.star) + '" title="Show these games in the sample log above">Log</button>' : "";
+    return '<tr><td>' + nameBtn(h.star) + ' ' + injuryTag(h.status) + src + '</td><td>' + (r ? r.withGp + " / " + r.withoutGp : "—") + jumpBtn + '</td><td>' + (r ? arrow(r.withMin, r.withoutMin, 0) : "—") + '</td><td>' + (r ? arrow(r.withFp, r.withoutFp, 1) : "—") + '</td><td>' + (r ? arrow(r.withUsg, r.withoutUsg, 1) : "—") + '</td><td>' + (h.eff ? signedHtml(h.lift) : "—") + '</td><td>' + signedHtml(h.applied) + '</td></tr>';
   }).join("");
-  const note = "With → without is " + esc(p.name) + "'s per-game line in games that teammate played and missed this season. If out Δ is shrunk by the sample and by the share of games his season average already spent without him. It can be negative: some players lose value when a teammate sits.";
-  return head + filter + ovImpactHtml(p, 8) + '<p class="note">' + note + '</p><table><thead><tr><th>Teammate</th><th>GP with / without</th><th>Min</th><th>DK FP</th><th>Usage/40</th><th>If out Δ</th><th>Applied</th></tr></thead><tbody>' + rows + '</tbody></table>';
+  const note = "With → without is " + esc(p.name) + "'s per-game line in games that teammate played and missed this season. If out Δ is shrunk by the sample and by the share of games his season average already spent without him. It can be negative: some players lose value when a teammate sits. Rows marked stints use season-aggregated in-game bench-stint rates when fewer than two full missed games exist.";
+  return head + comboLog + filter + ovImpactHtml(p, 8) + '<p class="note">' + note + '</p><table><thead><tr><th>Teammate</th><th>GP with / without</th><th>Min</th><th>DK FP</th><th>Usage/40</th><th>If out Δ</th><th>Applied</th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
-
 function parseOddsDate(text) {
   const iso = String(text || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (iso) return new Date(iso[1], iso[2] - 1, iso[3]).getTime();
@@ -8423,6 +8646,7 @@ function renderPlayerCard(p) {
     };
   });
   if (drawerTab === "log") bindGameLog(p, games);
+  if (drawerTab === "onoff") bindOnOffCard(p);
   bindNames(body);
   bindActs(body);
   bindOverrides(body);

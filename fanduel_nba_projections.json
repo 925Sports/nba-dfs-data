@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T04:09:29.159008Z",
+  "updated": "2026-12-19T04:24:27.865727Z",
   "slates": [
     {
       "slateId": "1070217",
@@ -19,11 +19,11 @@
     },
     {
       "slateId": "1070090",
-      "count": 432
+      "count": 431
     },
     {
       "slateId": "1070089",
-      "count": 432
+      "count": 431
     },
     {
       "slateId": "1070088",
@@ -31,7 +31,7 @@
     },
     {
       "slateId": "1070087",
-      "count": 35
+      "count": 34
     },
     {
       "slateId": "1070086",
@@ -42,7 +42,7 @@
       "count": 431
     }
   ],
-  "playerCount": 358,
+  "playerCount": 357,
   "players": {
     "mike conley": {
       "info": {
@@ -10747,36 +10747,6 @@
         "stl": 0.1,
         "blk": 0.1,
         "to": 0.2,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "ziaire williams": {
-      "info": {
-        "player": "Ziaire Williams",
-        "position": "SF",
-        "team": "LAL",
-        "opp": "",
-        "slateId": "1070090",
-        "fdId": "2972",
-        "numberFireId": "2972",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 10.51,
-        "fpts": 7.9,
-        "pts": 4.2,
-        "reb": 1.2,
-        "ast": 0.6,
-        "stl": 0.5,
-        "blk": 0.1,
-        "to": 0.4,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

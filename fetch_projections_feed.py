@@ -87,11 +87,28 @@ def num(val, default=0.0):
     return out if out == out else default
 
 
-def to_pct(val):
+def raw_own(val):
+    """Raw ownership number exactly as the API sent it (units decided per slate + field)."""
+    return num(val, 0.0)
+
+
+def field_is_fraction(values):
+    """Decide the unit of one ownership field for one slate.
+
+    Classic ownership arrives as a percent (0.97 means 0.97%), showdown ownership as a
+    fraction (0.15 means 15%). Looking at a single value can not tell 0.97% from 97%, so
+    the whole field is inspected: only when every positive value is <= 1.0 is the field a
+    fraction that needs * 100. Otherwise the values are already percents.
+    """
+    pos = [num(v, 0.0) for v in values if num(v, 0.0) > 0]
+    return bool(pos) and max(pos) <= 1.0
+
+
+def to_pct(val, fraction=False):
     v = num(val, 0.0)
     if v <= 0:
         return 0.0
-    return round(v * 100.0 if v <= 1.0 else v, 2)
+    return round(v * 100.0 if fraction else v, 2)
 
 
 def site_of(slate):
@@ -191,7 +208,9 @@ def slate_games(client, slate_id):
 
 
 def contest_ownership(client, slate_id):
-    """{base: {'gpp': {'own','cpt','flex'}, 'cash': {...}}} from the biggest contest of each kind."""
+    """{base: {'gpp': {'own','cpt','flex'}, 'cash': {...}}} from the biggest contest of each kind.
+
+    Values are raw (not converted); build() decides the unit per slate and field."""
     try:
         resp = client.get("/contests?slate_id=%s&limit=50" % slate_id)
     except Exception as exc:
@@ -229,9 +248,9 @@ def contest_ownership(client, slate_id):
             if not name or not isinstance(own, dict):
                 continue
             seat = seat_of(cp)
-            pct = to_pct(first(own.get("ownership_pct"), own.get("projected_ownership")))
-            cpt = to_pct(own.get("captain_ownership"))
-            flex = to_pct(own.get("flex_ownership"))
+            pct = raw_own(first(own.get("ownership_pct"), own.get("projected_ownership")))
+            cpt = raw_own(own.get("captain_ownership"))
+            flex = raw_own(own.get("flex_ownership"))
             if seat == "cpt" and not cpt:
                 cpt = pct
             if seat == "flex" and not flex:
@@ -306,10 +325,11 @@ def pull(client):
 
 # ---------------------------------------------------------------- build
 
-def site_block_from_row(row, meta, owns_for_player):
+def site_block_from_row(row, meta, owns_for_player, units=None):
     pl = row.get("player") or {}
     proj = row.get("projection") or {}
     seat = seat_of(row)
+    units = units or {}
     blk = {"slate_id": meta["id"]}
     salary = int(num(first(pl.get("salary"), row.get("salary")), 0))
     export_id = str(first(pl.get("operator_player_export_id"), row.get("operator_player_export_id"), pl.get("export_id")) or "")
@@ -320,7 +340,8 @@ def site_block_from_row(row, meta, owns_for_player):
     else:
         blk.update({"salary": salary, "export_id": export_id, "fantasy_pts": round(fp, 3), "position": pos})
     own_row = row.get("ownership") or {}
-    slate_pct = to_pct(first(own_row.get("ownership_pct"), own_row.get("projected_ownership"))) if isinstance(own_row, dict) else 0.0
+    slate_pct = raw_own(first(own_row.get("ownership_pct"), own_row.get("projected_ownership"))) if isinstance(own_row, dict) else 0.0
+    slate_pct = to_pct(slate_pct, units.get("slate_" + seat, False))
     if meta["game_type"] == "classic":
         g = (owns_for_player.get("gpp") or {}).get("own") or slate_pct
         c = (owns_for_player.get("cash") or {}).get("own") or 0.0
@@ -361,9 +382,45 @@ def pick_slate(metas):
     return sorted(metas, key=lambda m: (not m.get("main"), -int(m.get("game_count") or 0), m.get("start_time") or ""))[0]
 
 
+def slate_own_units(meta, rows, owns):
+    """Per slate + field fraction flags: contest gpp/cash own, cpt, flex, and slate-level pct by seat."""
+    vals = {}
+    def add(field, v):
+        vals.setdefault(field, []).append(num(v, 0.0))
+    for kinds in (owns or {}).values():
+        for kind in ("gpp", "cash"):
+            o = kinds.get(kind) or {}
+            for f in ("own", "cpt", "flex"):
+                if f in o:
+                    add(kind + "_" + f, o.get(f))
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        own_row = row.get("ownership") or {}
+        if isinstance(own_row, dict):
+            add("slate_" + seat_of(row), raw_own(first(own_row.get("ownership_pct"), own_row.get("projected_ownership"))))
+    units = {f: field_is_fraction(v) for f, v in vals.items()}
+    frac = sorted(f for f, is_frac in units.items() if is_frac)
+    if frac:
+        print("  ownership units: fraction (x100) for %s" % ", ".join(frac))
+    return units
+
+
+def scale_contest_ownership(owns, units):
+    """Convert raw contest ownership to percents using the slate + field units."""
+    out = {}
+    for base, kinds in (owns or {}).items():
+        dst = out.setdefault(base, {})
+        for kind, o in kinds.items():
+            dst[kind] = {f: to_pct(v, units.get(kind + "_" + f, False)) for f, v in (o or {}).items()}
+    return out
+
+
 def build(dates, slates, raw):
     players = {}
     for meta, rows, owns in raw:
+        units = slate_own_units(meta, rows, owns)
+        owns = scale_contest_ownership(owns, units)
         for row in rows:
             if not isinstance(row, dict):
                 continue
@@ -421,7 +478,7 @@ def build(dates, slates, raw):
                 entry["zero_reason"] = zero
             if not entry["team"] and pl.get("team"):
                 entry["team"] = str(pl.get("team")).upper()
-            _, blk = site_block_from_row(row, meta, owns.get(base, {}))
+            _, blk = site_block_from_row(row, meta, owns.get(base, {}), units)
             merge_block(entry["slates"].setdefault(meta["id"], {}), blk)
             if blk.get("position") and (meta["site"] == "dk" or not entry["position"]):
                 if meta["game_type"] == "classic" or not entry["position"]:
@@ -463,6 +520,33 @@ def flatten(e):
     e["salary"] = e.get("dk_salary") or e.get("fd_salary") or 0
     e["export_id"] = e.get("dk_export_id") or e.get("fd_export_id") or ""
     e["game_type"] = "classic" if dk_cl or (e.get("fd", {}).get("classic")) else "showdown"
+
+
+def expected_own_total(site, gt, field):
+    if gt == "classic":
+        return 900.0 if site == "fd" else 800.0
+    return 100.0 if "_cpt_" in field else 500.0
+
+
+def check_slate_totals(feed):
+    """Log each slate's ownership sums and warn (never fail) when they are far from expected."""
+    players = feed.get("players") or {}
+    print("Ownership totals by slate:")
+    for s in feed.get("slates") or []:
+        sid = s["id"]
+        blocks = [e["slates"][sid] for e in players.values() if sid in (e.get("slates") or {})]
+        if not blocks:
+            continue
+        fields = ["own_gpp", "own_cash"] if s["game_type"] == "classic" else ["own_cpt_gpp", "own_flex_gpp", "own_cpt_cash", "own_flex_cash"]
+        parts = []
+        for f in fields:
+            total = sum(num(b.get(f)) for b in blocks)
+            exp = expected_own_total(s["site"], s["game_type"], f)
+            parts.append("%s %.1f" % (f, total))
+            if total > 0 and abs(total - exp) > 0.2 * exp:
+                print("::warning::Ownership total off for slate %s (%s %s %s): %s sums to %.1f%%, expected about %.0f%%" % (
+                    sid, s.get("site"), s.get("game_type"), s.get("name"), f, total, exp))
+        print("  %s | %s %s | %s | %s" % (sid, s.get("site"), s.get("game_type"), s.get("name"), ", ".join(parts)))
 
 
 def finish(dates, slates, players):
@@ -584,6 +668,7 @@ def main(argv):
             print("No slates with projections. Keeping the existing files.")
             return 0
         feed = build(dates, slates, raw)
+    check_slate_totals(feed)
     if not feed["players"]:
         print("0 players. Keeping the existing files.")
         return 0

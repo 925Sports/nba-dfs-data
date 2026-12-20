@@ -4111,15 +4111,16 @@ function chalkScore(p) {
   return s;
 }
 function modelOwnership(list) {
-  const showdown = list.some((p) => p.pos === "CPT" || p.pos === "UTIL");
+  const showdown = list.some((p) => pricedCopy(p) || p.pos === "UTIL");
+  const classicSlots = siteIsFd() ? 9 : 8;
   const buckets = new Map();
   list.forEach((p) => {
-    const key = p.pos === "CPT" ? "CPT" : "roster";
+    const key = pricedCopy(p) ? "CPT" : "roster";
     if (!buckets.has(key)) buckets.set(key, []);
     buckets.get(key).push(p);
   });
   buckets.forEach((group, key) => {
-    const slots = key === "CPT" ? 1 : (showdown ? 5 : 8);
+    const slots = key === "CPT" ? 1 : (showdown ? 5 : classicSlots);
     const cap = key === "CPT" ? 42 : 46;
     const open = group.filter((p) => !p._ownTouched);
     const total = open.reduce((sum, p) => sum + chalkScore(p), 0);
@@ -6795,7 +6796,7 @@ function renderPool() {
       <td class="val-cell ${valueClass(val)}">${val.toFixed(2)}x${valueBarHtml(val)}</td>
       <td>${p.ou ? Number(p.ou).toFixed(1) : "—"}</td>
       <td>${sprTxt}</td>
-      <td><input type="number" class="ownin${ownFromFeed && p.ownSource !== "feed" && p.ownSource !== "manual" ? " own-est" : ""}" data-id="${p.id}" value="${Math.round(p.own)}" min="0" max="100" title="${ownSourceLabel(p)}"></td>
+      <td><input type="number" class="ownin${ownFromFeed && p.ownSource !== "feed" && p.ownSource !== "manual" ? " own-est" : ""}" data-id="${p.id}" value="${(Number(p.own) || 0).toFixed(1)}" min="0" max="100" step="0.1" title="${ownSourceLabel(p)}"></td>
       <td><input type="number" class="min" data-id="${p.id}" value="${p.minExp || 0}" min="0" max="100"></td>
       <td><input type="number" class="max" data-id="${p.id}" value="${p.maxExp}" min="0" max="100"></td>
     </tr>`;
@@ -7040,7 +7041,7 @@ function rowsNamed(name) {
 }
 function primaryRow(name) {
   const rows = rowsNamed(name);
-  return rows.find((p) => p.pos !== "CPT" && p.pos !== "UTIL") || rows.find((p) => p.pos !== "CPT") || rows[0];
+  return rows.find((p) => !pricedCopy(p)) || rows[0];
 }
 function refreshBoards() {
   renderPool();
@@ -8688,15 +8689,16 @@ function ownBarRow(label, note, v, kind, active) {
 function ownClassicVals(blk, rec, site) {
   let g = blk ? ownFeedNum(blk.own_gpp) : null;
   let c = blk ? ownFeedNum(blk.own_cash) : null;
-  if (g === null && rec) g = ownFeedNum(rec["ownership_gpp_" + site]);
-  if (c === null && rec) c = ownFeedNum(rec["ownership_cash_" + site]);
+  // Flat copies are 0 when nothing is posted, so only a positive flat value counts as data.
+  if (g === null && rec && !blk) g = ownFeedNum(rec["ownership_gpp_" + site]) || null;
+  if (c === null && rec && !blk) c = ownFeedNum(rec["ownership_cash_" + site]) || null;
   const sal = blk ? ownFeedNum(blk.salary) : null;
   return { gpp: g, cash: c, salary: sal !== null && sal > 0 ? sal : (rec ? ownFeedNum(rec[site + "_salary"]) : null) };
 }
 function ownShowdownVals(blk, rec, site) {
   const pick = (k) => {
     let v = blk ? ownFeedNum(blk[k]) : null;
-    if (v === null && rec) v = ownFeedNum(rec["ownership_" + k.replace(/^own_/, "") + "_" + site]);
+    if (v === null && rec && !blk) v = ownFeedNum(rec["ownership_" + k.replace(/^own_/, "") + "_" + site]) || null;
     return v;
   };
   const sal = blk ? ownFeedNum(blk.salary) : null;
@@ -8767,7 +8769,7 @@ function ownershipPane(p) {
 
   let cur = "";
   if (!showdown) {
-    const v = ownClassicVals(liveFeedBlock(p, site, "classic"), rec, site);
+    const v = ownClassicVals(liveFeedOwnBlock(p, site, "classic"), rec, site);
     cur += ownBarRow(siteName + " GPP", "Tournament ownership", v.gpp, "gpp", !cash);
     cur += ownBarRow(siteName + " Cash", "Cash / double-up ownership", v.cash, "cash", cash);
     if (v.gpp !== null && v.cash !== null) {
@@ -8778,7 +8780,7 @@ function ownershipPane(p) {
     }
     cur = '<div class="own-sec"><div class="own-sec-h"><div class="pj-sec">' + siteName + ' · Classic</div><span class="own-sal">' + (v.salary ? money(v.salary) : money(base.salary)) + "</span></div>" + cur + "</div>";
   } else {
-    const v = ownShowdownVals(liveFeedBlock(p, site, "showdown"), rec, site);
+    const v = ownShowdownVals(liveFeedOwnBlock(p, site, "showdown"), rec, site);
     cur += ownBarRow(capLbl + " GPP", capLbl + " slot · tournaments" + (v.cptSalary ? " · " + money(v.cptSalary) : ""), v.cptGpp, "gpp", false);
     cur += ownBarRow("UTIL GPP", "UTIL slot · tournaments", v.flexGpp, "gpp", !cash);
     cur += ownBarRow(capLbl + " Cash", capLbl + " slot · cash", v.cptCash, "cash", false);
@@ -8794,8 +8796,8 @@ function ownershipPane(p) {
   let oth = "";
   let salTxt = "";
   if (!showdown) {
-    const v = ownClassicVals(liveFeedBlock(p, other, "classic"), rec, other);
-    const mine = ownClassicVals(liveFeedBlock(p, site, "classic"), rec, site);
+    const v = ownClassicVals(liveFeedOwnBlock(p, other, "classic"), rec, other);
+    const mine = ownClassicVals(liveFeedOwnBlock(p, site, "classic"), rec, site);
     oth += ownBarRow(otherName + " GPP", "Tournament ownership", v.gpp, "other", false);
     oth += ownBarRow(otherName + " Cash", "Cash ownership", v.cash, "other", false);
     const cm = cash ? "cash" : "gpp";
@@ -8805,7 +8807,7 @@ function ownershipPane(p) {
     }
     salTxt = otherName + " " + (v.salary ? money(v.salary) : "—") + " · " + ownPctTxt(v.gpp) + " GPP / " + ownPctTxt(v.cash) + " Cash";
   } else {
-    const v = ownShowdownVals(liveFeedBlock(p, other, "showdown"), rec, other);
+    const v = ownShowdownVals(liveFeedOwnBlock(p, other, "showdown"), rec, other);
     const any = [v.cptGpp, v.flexGpp, v.cptCash, v.flexCash].some((x) => x !== null);
     if (any) {
       oth += ownBarRow(otherCapLbl + " GPP", otherCapLbl + " slot · tournaments", v.cptGpp, "other", false);
@@ -8814,7 +8816,7 @@ function ownershipPane(p) {
       oth += ownBarRow("UTIL Cash", "UTIL slot · cash", v.flexCash, "other", false);
       salTxt = otherName + " UTIL " + (v.salary ? money(v.salary) : "—") + (v.cptSalary ? " · " + otherCapLbl + " " + money(v.cptSalary) : "");
     } else {
-      const c = ownClassicVals(liveFeedBlock(p, other, "classic"), rec, other);
+      const c = ownClassicVals(liveFeedOwnBlock(p, other, "classic"), rec, other);
       oth += ownBarRow(otherName + " GPP", "Classic tournament ownership", c.gpp, "other", false);
       oth += ownBarRow(otherName + " Cash", "Classic cash ownership", c.cash, "other", false);
       oth += '<div class="own-delta">No ' + otherName + " showdown ownership for this game; showing classic.</div>";
@@ -11300,7 +11302,7 @@ document.getElementById("saveBuild").onclick = () => {
     shape: activeShape,
     settings: ["numLineups", "minSalary", "minMinutes", "minFp", "maxLeft", "randomness", "maxExposure", "leverage", "minUnique", "maxTeam", "pgStack", "bringBack", "ceiling", "ownBand", "gameStack", "gameMin", "sdSplit", "cptMate", "totalLean", "ouCut"]
       .reduce((o, id) => { o[id] = document.getElementById(id).value; return o; }, {}),
-    players: pool.map((p) => ({ key: playerKey(p), use: p.use, exp: p.exp || "play", weight: p.weight, proj: p.proj, own: p.own, minExp: p.minExp || 0, maxExp: p.maxExp, tagOverride: p.tagOverride || "" })),
+    players: pool.map((p) => ({ key: playerKey(p), use: p.use, exp: p.exp || "play", weight: p.weight, proj: p.proj, own: p.own, ownManual: !!(p._ownTouched || p.ownSource === "manual"), minExp: p.minExp || 0, maxExp: p.maxExp, tagOverride: p.tagOverride || "" })),
     stacks,
     groups,
   };
@@ -11361,9 +11363,11 @@ document.getElementById("loadBuild").onclick = () => {
       p.baseProj = p.pos === "CPT" || p.pos === "MVP" ? p.proj / 1.5 : p.proj;
       p.projTouched = true;
     }
-    if (saved.own !== undefined) {
+    // Only ownership the user typed in is restored. Older saves (no ownManual flag) kept a
+    // snapshot of every player's ownership, which could bring back stale numbers.
+    if (saved.own !== undefined && saved.ownManual === true) {
       const savedOwn = Number(saved.own) || 0;
-      if (Math.abs(savedOwn - (p.own || 0)) >= 0.5) {
+      if (Math.abs(savedOwn - (p.own || 0)) >= 0.05) {
         p.own = savedOwn;
         p.ownFeed = false;
         p.ownSource = "manual";
@@ -11996,10 +12000,21 @@ function isShowdownRow(p) {
 // The feed slate that matches a builder slate: same site, game type and date, then the
 // same number of games and lock time. Falls back to the feed's main slate for that day.
 const liveFeedSlateCache = new Map();
+const liveFeedSlateMiss = new Set();
 function easternClock(iso) {
   try {
     return new Date(iso).toLocaleTimeString("en-US", { timeZone: "America/New_York", hour: "numeric", minute: "2-digit" }).replace(/\s/g, "").toUpperCase();
   } catch (e) { return ""; }
+}
+function feedGameKey(away, home) {
+  return canonTeam(String(away || "").toUpperCase()) + "@" + canonTeam(String(home || "").toUpperCase());
+}
+function feedSlateOverlap(sl, role) {
+  const games = new Set(slateGames(role).map((g) => {
+    const parts = String(g[0] || "").split("@");
+    return parts.length === 2 ? feedGameKey(parts[0].trim(), parts[1].trim()) : "";
+  }));
+  return (sl.games || []).filter((g) => games.has(feedGameKey(g.away, g.home))).length;
 }
 function liveFeedSlateFor(p, site, gt) {
   const role = String((p && p.slate) || "");
@@ -12007,6 +12022,7 @@ function liveFeedSlateFor(p, site, gt) {
   const ck = site + "|" + gt + "|" + role + "|" + date;
   if (liveFeedSlateCache.has(ck)) return liveFeedSlateCache.get(ck);
   let found = "";
+  liveFeedSlateMiss.delete(ck);
   const cands = (liveFeedMeta.slates || []).filter((sl) => sl.site === site && sl.game_type === gt && (!date || sl.date === date));
   if (cands.length && gt === "classic") {
     const gm = role.match(/,\s*(\d+)\s+Games?/i);
@@ -12015,8 +12031,35 @@ function liveFeedSlateFor(p, site, gt) {
     const clock = tm ? tm[1].toUpperCase() : "";
     const byCount = n ? cands.filter((sl) => Number(sl.game_count) === n) : [];
     const byClock = byCount.filter((sl) => clock && easternClock(sl.start_time) === clock);
-    const pick = byClock[0] || (byCount.length === 1 ? byCount[0] : null) || byCount.find((sl) => sl.main) || null;
+    let pick = byClock[0] || (byCount.length === 1 ? byCount[0] : null) || byCount.find((sl) => sl.main) || null;
+    // Same game count is not enough across sites (e.g. a 3-game night slate vs a 3-game early
+    // slate): the feed slate must share at least one game with this slate.
+    if (pick && (pick.games || []).length && !feedSlateOverlap(pick, role)) pick = null;
     found = pick ? String(pick.id) : "";
+    // The slate names its game count but no feed slate of that site has it (e.g. a FanDuel
+    // Turbo or Night slate when only the FanDuel Main slate is posted): no slate match.
+    if (!found && n && (!byCount.length || !byCount.some((sl) => !(sl.games || []).length || feedSlateOverlap(sl, role)))) liveFeedSlateMiss.add(ck);
+    // Several feed slates share the game count and none is the main one: pick the one whose
+    // games overlap this slate's games the most.
+    if (!found && byCount.length > 1) {
+      let best = null; let bestN = 0;
+      byCount.forEach((sl) => {
+        const hit = feedSlateOverlap(sl, role);
+        if (hit > bestN) { bestN = hit; best = sl; }
+      });
+      if (best) { found = String(best.id); liveFeedSlateMiss.delete(ck); }
+    }
+  }
+  if (!found && gt === "showdown" && cands.length) {
+    // Showdown: match the feed slate for the same game; otherwise this site has no showdown for it.
+    const games = slateGames(role);
+    const label = String(games.length ? games[0][0] : role).replace(/\s+/g, "").toUpperCase();
+    const hit = cands.find((sl) => (sl.games || []).some((g) => {
+      const a = String(g.away || "").toUpperCase(); const h = String(g.home || "").toUpperCase();
+      return label.includes(a + "@" + h) || label.includes(canonTeam(a) + "@" + canonTeam(h));
+    }));
+    if (hit) found = String(hit.id);
+    else liveFeedSlateMiss.add(ck);
   }
   liveFeedSlateCache.set(ck, found);
   return found;
@@ -12027,6 +12070,29 @@ function liveFeedBlock(p, site, gt) {
   for (const e of liveFeedEntries(p)) {
     const slates = e.slates || {};
     if (sid && slates[sid]) return slates[sid];
+    const blk = e[site] && e[site][gt];
+    if (blk && typeof blk === "object") return blk;
+  }
+  return null;
+}
+function liveFeedSlateMissed(p, site, gt) {
+  const role = String((p && p.slate) || "");
+  const date = liveFeedRowDate(p);
+  liveFeedSlateFor(p, site, gt);
+  return liveFeedSlateMiss.has(site + "|" + gt + "|" + role + "|" + date);
+}
+// Ownership block for a site + game type. Unlike prices, ownership never borrows the
+// site's main slate when this slate has no matching feed slate.
+function liveFeedOwnBlock(p, site, gt) {
+  const sid = liveFeedSlateFor(p, site, gt);
+  const missed = liveFeedSlateMissed(p, site, gt);
+  for (const e of liveFeedEntries(p)) {
+    const slates = e.slates || {};
+    if (sid) {
+      if (slates[sid]) return slates[sid];
+      continue;
+    }
+    if (missed) return null;
     const blk = e[site] && e[site][gt];
     if (blk && typeof blk === "object") return blk;
   }
@@ -12048,12 +12114,22 @@ function liveFeedOwn(p) {
   const mode = contestMode === "cash" ? "cash" : "gpp";
   const showdown = isShowdownRow(p);
   if (liveFeedMeta.schema >= 2) {
-    const blk = liveFeedBlock(p, site, showdown ? "showdown" : "classic");
-    if (!blk) return 0;
-    const k = showdown ? "own_" + (pricedCopy(p) ? "cpt" : "flex") + "_" + mode : "own_" + mode;
-    return Number(blk[k]) || 0;
+    const v = liveFeedOwnRaw(p);
+    return v === null ? 0 : v;
   }
   return liveFeedValue(p, feedOwnKey(p));
+}
+// Feed ownership for the row, or null when the feed has no ownership for this row's slate.
+function liveFeedOwnRaw(p) {
+  const site = siteIsFd() ? "fd" : "dk";
+  const mode = contestMode === "cash" ? "cash" : "gpp";
+  const showdown = isShowdownRow(p);
+  const blk = liveFeedOwnBlock(p, site, showdown ? "showdown" : "classic");
+  if (!blk) return null;
+  const k = showdown ? "own_" + (pricedCopy(p) ? "cpt" : "flex") + "_" + mode : "own_" + mode;
+  if (blk[k] === undefined || blk[k] === null || blk[k] === "") return null;
+  const v = Number(blk[k]);
+  return Number.isFinite(v) ? v : null;
 }
 function ownSourceLabel(p) {
   if (p.ownSource === "manual") return "Manual edit";
@@ -12061,16 +12137,25 @@ function ownSourceLabel(p) {
   return "Model estimate";
 }
 // Puts live-feed ownership on each row for the current site (DK/FD) and contest (Cash/GPP).
-// Manual edits are kept. Rows with no feed value (missing or 0) fall back to the model estimate.
+// Manual edits are kept. When the slate has feed ownership, a feed 0 is a real 0%.
+// Only when the slate has no feed ownership at all do rows use the model estimate.
 function applyFeedOwnership(list) {
   const rows = list || pool;
   let hits = 0;
+  const schema2 = liveFeedMeta.schema >= 2;
+  const raw = new Map();
+  let slateHasFeed = false;
+  rows.forEach((p) => {
+    const v = schema2 ? liveFeedOwnRaw(p) : (liveFeedOwn(p) || null);
+    raw.set(p, v);
+    if (v !== null && v > 0) slateHasFeed = true;
+  });
   rows.forEach((p) => {
     if (p._ownTouched) return;
-    const v = liveFeedOwn(p);
-    if (v > 0) {
+    const v = raw.get(p);
+    if (slateHasFeed && (v !== null || schema2)) {
       if (!p.ownFeed && p.ownModel === undefined) p.ownModel = p.own;
-      p.own = Math.round(v * 10) / 10;
+      p.own = Math.round((v || 0) * 10) / 10;
       p.ownFeed = true;
       p.ownSource = "feed";
       hits += 1;

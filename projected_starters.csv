@@ -1,19 +1,19 @@
 Team,Position,Player Name,Source
-ATL,SG,Dyson Daniels,STAT-API
-ATL,PF,Nickeil Alexander-Walker,STAT-API
-ATL,C,Onyeka Okongwu,STAT-API
-ATL,SF,Luguentz Dort,STAT-API
-ATL,PG,Kingston Flemings,STAT-API
-CHA,PF,Naz Reid,STAT-API
-CHA,SG,Brandon Miller,STAT-API
-CHA,SF,Grayson Allen,STAT-API
-CHA,PG,Coby White,STAT-API
-CHA,C,Moussa Diabate,STAT-API
-CHI,SG,Isaac Okoro,STAT-API
+ATL,PG,Kingston Flemings,RotoWire
+ATL,SG,Nickeil Alexander-Walker,RotoWire
+ATL,SF,Dyson Daniels,RotoWire
+ATL,PF,Luguentz Dort,RotoWire
+ATL,C,Onyeka Okongwu,RotoWire
+CHA,PG,Coby White,RotoWire
+CHA,SG,Grayson Allen,RotoWire
+CHA,SF,Brandon Miller,RotoWire
+CHA,PF,Naz Reid,RotoWire
+CHA,C,Moussa Diabate,RotoWire
+CHI,SG,Norman Powell,STAT-API
+CHI,SF,Isaac Okoro,STAT-API
 CHI,PF,Matas Buzelis,STAT-API
 CHI,C,Nic Claxton,STAT-API
 CHI,PG,Josh Giddey,STAT-API
-CHI,SF,Norman Powell,STAT-API
 DAL,PG,Cooper Flagg,STAT-API
 DAL,C,Daniel Gafford,STAT-API
 DAL,PF,Santi Aldama,STAT-API
@@ -29,13 +29,13 @@ LAL,PF,Jake LaRavia,STAT-API
 LAL,C,Walker Kessler,STAT-API
 LAL,SG,Collin Sexton,STAT-API
 LAL,SF,Matisse Thybulle,STAT-API
-ORL,PG,Jalen Suggs,STAT-API
-ORL,SF,Tristan da Silva,STAT-API
-ORL,SG,Desmond Bane,STAT-API
-ORL,C,Goga Bitadze,STAT-API
-ORL,PF,Wendell Carter Jr.,STAT-API
-POR,PG,Ja Morant,STAT-API
-POR,PF,Deni Avdija,STAT-API
-POR,SF,Toumani Camara,STAT-API
-POR,C,Donovan Clingan,STAT-API
-POR,SG,Jayson Kent,STAT-API
+ORL,PG,Jalen Suggs,RotoWire
+ORL,SG,Desmond Bane,RotoWire
+ORL,SF,Tristan da Silva,RotoWire
+ORL,PF,Wendell Carter,RotoWire
+ORL,C,Goga Bitadze,RotoWire
+POR,PG,Ja Morant,RotoWire
+POR,SG,Jayson Kent,RotoWire
+POR,SF,Toumani Camara,RotoWire
+POR,PF,Deni Avdija,RotoWire
+POR,C,Donovan Clingan,RotoWire

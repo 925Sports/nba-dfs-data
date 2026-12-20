@@ -24,21 +24,21 @@ DAL,SG,Caleb Martin,RotoWire
 DAL,SF,Zaccharie Risacher,RotoWire
 DAL,PF,Morez Johnson,RotoWire
 DAL,C,Daniel Gafford,RotoWire
-DEN,C,Nikola Jokic,STAT-API
-DEN,SG,Christian Braun,STAT-API
-DEN,PG,Jamal Murray,STAT-API
-DEN,SF,Cameron Johnson,STAT-API
-DEN,PF,Rui Hachimura,STAT-API
+DEN,PG,Jamal Murray,RotoWire
+DEN,SG,Christian Braun,RotoWire
+DEN,SF,Cameron Johnson,RotoWire
+DEN,PF,Rui Hachimura,RotoWire
+DEN,C,Nikola Jokic,RotoWire
 HOU,PF,Jabari Smith Jr.,STAT-API
 HOU,C,Alperen Sengun,STAT-API
 HOU,SG,Amen Thompson,STAT-API
 HOU,SF,Kevin Durant,STAT-API
 HOU,PG,Fred VanVleet,STAT-API
-LAL,PG,Austin Reaves,STAT-API
-LAL,SG,Quentin Grimes,STAT-API
-LAL,C,Walker Kessler,STAT-API
-LAL,SF,Jake LaRavia,STAT-API
-LAL,PF,Ziaire Williams,STAT-API
+LAL,PG,Austin Reaves,RotoWire
+LAL,SG,Quentin Grimes,RotoWire
+LAL,SF,Ziaire Williams,RotoWire
+LAL,PF,Jake LaRavia,RotoWire
+LAL,C,Walker Kessler,RotoWire
 MEM,SG,Cedric Coward,STAT-API
 MEM,PG,Cam Spencer,STAT-API
 MEM,PF,Kris Murray,STAT-API
@@ -49,6 +49,11 @@ MIA,SG,Pelle Larsson,STAT-API
 MIA,PG,Davion Mitchell,STAT-API
 MIA,C,Bam Adebayo,STAT-API
 MIA,SF,Klay Thompson,STAT-API
+NOP,PF,Zion Williamson,STAT-API
+NOP,PG,Jeremiah Fears,STAT-API
+NOP,SF,Michael Porter Jr.,STAT-API
+NOP,SG,Jalen Green,STAT-API
+NOP,C,Yves Missi,STAT-API
 ORL,PG,Jalen Suggs,RotoWire
 ORL,SG,Desmond Bane,RotoWire
 ORL,SF,Tristan da Silva,RotoWire
@@ -69,6 +74,11 @@ SAC,SF,De'Andre Hunter,STAT-API
 SAC,PG,Darius Acuff Jr.,STAT-API
 SAC,C,Domantas Sabonis,STAT-API
 SAC,PF,Precious Achiuwa,STAT-API
+SAS,PG,Dylan Harper,STAT-API
+SAS,SF,Julian Champagnie,STAT-API
+SAS,SG,Stephon Castle,STAT-API
+SAS,C,Victor Wembanyama,STAT-API
+SAS,PF,Devin Vassell,STAT-API
 TOR,SF,RJ Barrett,STAT-API
 TOR,PG,Immanuel Quickley,STAT-API
 TOR,SG,Ja'Kobe Walter,STAT-API

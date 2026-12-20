@@ -4,11 +4,11 @@ ATL,C,Onyeka Okongwu,STAT-API
 ATL,PG,Kingston Flemings,STAT-API
 ATL,SF,Luguentz Dort,STAT-API
 ATL,PF,Nickeil Alexander-Walker,STAT-API
-BKN,SG,Trey Murphy III,STAT-API
-BKN,PF,Julius Randle,STAT-API
-BKN,C,Day'Ron Sharpe,STAT-API
-BKN,PG,Mikel Brown Jr.,STAT-API
-BKN,SF,Danny Wolf,STAT-API
+BKN,PG,Mikel Brown,RotoWire
+BKN,SG,Trey Murphy,RotoWire
+BKN,SF,Danny Wolf,RotoWire
+BKN,PF,Julius Randle,RotoWire
+BKN,C,Day'Ron Sharpe,RotoWire
 BOS,PG,Derrick White,STAT-API
 BOS,SF,Jayson Tatum,STAT-API
 BOS,PF,Paul George,STAT-API
@@ -29,11 +29,11 @@ GSW,PF,Yaxel Lendeborg,STAT-API
 GSW,C,Charles Bassey,STAT-API
 GSW,PG,Stephen Curry,STAT-API
 GSW,SF,Gui Santos,STAT-API
-HOU,PF,Jabari Smith Jr.,STAT-API
-HOU,C,Alperen Sengun,STAT-API
-HOU,SF,Kevin Durant,STAT-API
-HOU,SG,Amen Thompson,STAT-API
-HOU,PG,Fred VanVleet,STAT-API
+HOU,PG,Fred VanVleet,RotoWire
+HOU,SG,Amen Thompson,RotoWire
+HOU,SF,Kevin Durant,RotoWire
+HOU,PF,Jabari Smith,RotoWire
+HOU,C,Alperen Sengun,RotoWire
 IND,PG,Andrew Nembhard,STAT-API
 IND,PF,Pascal Siakam,STAT-API
 IND,SG,Aaron Nesmith,STAT-API
@@ -84,18 +84,18 @@ SAS,SG,Stephon Castle,STAT-API
 SAS,SF,Devin Vassell,STAT-API
 SAS,C,Victor Wembanyama,STAT-API
 SAS,PF,Julian Champagnie,STAT-API
-TOR,PF,Collin Murray-Boyles,STAT-API
-TOR,SF,RJ Barrett,STAT-API
-TOR,PG,Immanuel Quickley,STAT-API
-TOR,SG,Jamal Shead,STAT-API
-TOR,C,Allen Graves,STAT-API
+TOR,PG,Immanuel Quickley,RotoWire
+TOR,SG,Jamal Shead,RotoWire
+TOR,SF,RJ Barrett,RotoWire
+TOR,PF,Allen Graves,RotoWire
+TOR,C,Collin Murray-Boyles,RotoWire
 UTA,PG,Keyonte George,STAT-API
 UTA,SF,Ace Bailey,STAT-API
 UTA,PF,Lauri Markkanen,STAT-API
 UTA,SG,Svi Mykhailiuk,STAT-API
 UTA,C,Jusuf Nurkic,STAT-API
-WAS,PF,Anthony Davis,STAT-API
-WAS,PG,Trae Young,STAT-API
-WAS,SG,Kyshawn George,STAT-API
-WAS,SF,AJ Dybantsa,STAT-API
-WAS,C,Alexandre Sarr,STAT-API
+WAS,PG,Trae Young,RotoWire
+WAS,SG,Kyshawn George,RotoWire
+WAS,SF,AJ Dybantsa,RotoWire
+WAS,PF,Anthony Davis,RotoWire
+WAS,C,Alex Sarr,RotoWire

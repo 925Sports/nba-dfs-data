@@ -8686,19 +8686,19 @@ function ownBarRow(label, note, v, kind, active) {
   const badge = active ? '<span class="own-badge active">Active</span>' : (v !== null ? '<span class="own-badge ' + tier.key + '">' + tier.label + '</span>' : '<span class="own-badge">—</span>');
   return '<div class="own-row' + (active ? " active" : "") + '"><span class="pj-l"><b>' + label + '</b>' + (note ? '<small>' + note + '</small>' : '') + '</span><span class="pj-bar"><i class="' + kind + '" style="width:' + w.toFixed(1) + '%"></i></span><span class="own-v">' + ownPctTxt(v) + '</span>' + badge + '</div>';
 }
-function ownClassicVals(blk, rec, site) {
+function ownClassicVals(blk, rec, site, missed) {
   let g = blk ? ownFeedNum(blk.own_gpp) : null;
   let c = blk ? ownFeedNum(blk.own_cash) : null;
   // Flat copies are 0 when nothing is posted, so only a positive flat value counts as data.
-  if (g === null && rec && !blk) g = ownFeedNum(rec["ownership_gpp_" + site]) || null;
-  if (c === null && rec && !blk) c = ownFeedNum(rec["ownership_cash_" + site]) || null;
+  if (g === null && rec && !blk && !missed) g = ownFeedNum(rec["ownership_gpp_" + site]) || null;
+  if (c === null && rec && !blk && !missed) c = ownFeedNum(rec["ownership_cash_" + site]) || null;
   const sal = blk ? ownFeedNum(blk.salary) : null;
   return { gpp: g, cash: c, salary: sal !== null && sal > 0 ? sal : (rec ? ownFeedNum(rec[site + "_salary"]) : null) };
 }
-function ownShowdownVals(blk, rec, site) {
+function ownShowdownVals(blk, rec, site, missed) {
   const pick = (k) => {
     let v = blk ? ownFeedNum(blk[k]) : null;
-    if (v === null && rec && !blk) v = ownFeedNum(rec["ownership_" + k.replace(/^own_/, "") + "_" + site]) || null;
+    if (v === null && rec && !blk && !missed) v = ownFeedNum(rec["ownership_" + k.replace(/^own_/, "") + "_" + site]) || null;
     return v;
   };
   const sal = blk ? ownFeedNum(blk.salary) : null;
@@ -8769,7 +8769,7 @@ function ownershipPane(p) {
 
   let cur = "";
   if (!showdown) {
-    const v = ownClassicVals(liveFeedOwnBlock(p, site, "classic"), rec, site);
+    const v = ownClassicVals(liveFeedOwnBlock(p, site, "classic"), rec, site, liveFeedSlateMissed(p, site, "classic"));
     cur += ownBarRow(siteName + " GPP", "Tournament ownership", v.gpp, "gpp", !cash);
     cur += ownBarRow(siteName + " Cash", "Cash / double-up ownership", v.cash, "cash", cash);
     if (v.gpp !== null && v.cash !== null) {
@@ -8780,7 +8780,7 @@ function ownershipPane(p) {
     }
     cur = '<div class="own-sec"><div class="own-sec-h"><div class="pj-sec">' + siteName + ' · Classic</div><span class="own-sal">' + (v.salary ? money(v.salary) : money(base.salary)) + "</span></div>" + cur + "</div>";
   } else {
-    const v = ownShowdownVals(liveFeedOwnBlock(p, site, "showdown"), rec, site);
+    const v = ownShowdownVals(liveFeedOwnBlock(p, site, "showdown"), rec, site, liveFeedSlateMissed(p, site, "showdown"));
     cur += ownBarRow(capLbl + " GPP", capLbl + " slot · tournaments" + (v.cptSalary ? " · " + money(v.cptSalary) : ""), v.cptGpp, "gpp", false);
     cur += ownBarRow("UTIL GPP", "UTIL slot · tournaments", v.flexGpp, "gpp", !cash);
     cur += ownBarRow(capLbl + " Cash", capLbl + " slot · cash", v.cptCash, "cash", false);
@@ -8796,8 +8796,8 @@ function ownershipPane(p) {
   let oth = "";
   let salTxt = "";
   if (!showdown) {
-    const v = ownClassicVals(liveFeedOwnBlock(p, other, "classic"), rec, other);
-    const mine = ownClassicVals(liveFeedOwnBlock(p, site, "classic"), rec, site);
+    const v = ownClassicVals(liveFeedOwnBlock(p, other, "classic"), rec, other, liveFeedSlateMissed(p, other, "classic"));
+    const mine = ownClassicVals(liveFeedOwnBlock(p, site, "classic"), rec, site, liveFeedSlateMissed(p, site, "classic"));
     oth += ownBarRow(otherName + " GPP", "Tournament ownership", v.gpp, "other", false);
     oth += ownBarRow(otherName + " Cash", "Cash ownership", v.cash, "other", false);
     const cm = cash ? "cash" : "gpp";
@@ -8807,7 +8807,7 @@ function ownershipPane(p) {
     }
     salTxt = otherName + " " + (v.salary ? money(v.salary) : "—") + " · " + ownPctTxt(v.gpp) + " GPP / " + ownPctTxt(v.cash) + " Cash";
   } else {
-    const v = ownShowdownVals(liveFeedOwnBlock(p, other, "showdown"), rec, other);
+    const v = ownShowdownVals(liveFeedOwnBlock(p, other, "showdown"), rec, other, liveFeedSlateMissed(p, other, "showdown"));
     const any = [v.cptGpp, v.flexGpp, v.cptCash, v.flexCash].some((x) => x !== null);
     if (any) {
       oth += ownBarRow(otherCapLbl + " GPP", otherCapLbl + " slot · tournaments", v.cptGpp, "other", false);
@@ -8816,7 +8816,7 @@ function ownershipPane(p) {
       oth += ownBarRow("UTIL Cash", "UTIL slot · cash", v.flexCash, "other", false);
       salTxt = otherName + " UTIL " + (v.salary ? money(v.salary) : "—") + (v.cptSalary ? " · " + otherCapLbl + " " + money(v.cptSalary) : "");
     } else {
-      const c = ownClassicVals(liveFeedOwnBlock(p, other, "classic"), rec, other);
+      const c = ownClassicVals(liveFeedOwnBlock(p, other, "classic"), rec, other, liveFeedSlateMissed(p, other, "classic"));
       oth += ownBarRow(otherName + " GPP", "Classic tournament ownership", c.gpp, "other", false);
       oth += ownBarRow(otherName + " Cash", "Classic cash ownership", c.cash, "other", false);
       oth += '<div class="own-delta">No ' + otherName + " showdown ownership for this game; showing classic.</div>";

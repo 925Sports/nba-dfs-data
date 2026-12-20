@@ -9,11 +9,11 @@ BKN,SG,Trey Murphy,RotoWire
 BKN,SF,Danny Wolf,RotoWire
 BKN,PF,Julius Randle,RotoWire
 BKN,C,Day'Ron Sharpe,RotoWire
+BOS,SF,Paul George,STAT-API
 BOS,PG,Derrick White,STAT-API
-BOS,SF,Jayson Tatum,STAT-API
-BOS,PF,Paul George,STAT-API
+BOS,PF,Jayson Tatum,STAT-API
+BOS,C,Mitchell Robinson,STAT-API
 BOS,SG,Jordan Walsh,STAT-API
-BOS,C,Neemias Queta,STAT-API
 CLE,PG,James Harden,RotoWire
 CLE,SG,Donovan Mitchell,RotoWire
 CLE,SF,Sam Merrill,RotoWire
@@ -21,9 +21,9 @@ CLE,PF,Evan Mobley,RotoWire
 CLE,C,Jarrett Allen,RotoWire
 DET,PG,Daniss Jenkins,STAT-API
 DET,SF,Ausar Thompson,STAT-API
-DET,PF,John Collins,STAT-API
-DET,C,Isaiah Joe,STAT-API
 DET,SG,Duncan Robinson,STAT-API
+DET,C,Isaiah Joe,STAT-API
+DET,PF,John Collins,STAT-API
 GSW,SG,Brandin Podziemski,STAT-API
 GSW,PF,Yaxel Lendeborg,STAT-API
 GSW,C,Charles Bassey,STAT-API
@@ -54,11 +54,11 @@ MIA,SG,Klay Thompson,RotoWire
 MIA,SF,Pelle Larsson,RotoWire
 MIA,PF,Giannis Antetokounmpo,RotoWire
 MIA,C,Bam Adebayo,RotoWire
-MIL,SG,Tyler Herro,STAT-API
 MIL,C,Kel'el Ware,STAT-API
 MIL,PF,Kyle Kuzma,STAT-API
 MIL,PG,Ryan Rollins,STAT-API
 MIL,SF,Ousmane Dieng,STAT-API
+MIL,SG,Tyler Herro,STAT-API
 NOP,PF,Zion Williamson,STAT-API
 NOP,SF,Michael Porter Jr.,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API

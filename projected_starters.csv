@@ -1,13 +1,13 @@
 Team,Position,Player Name,Source
-BKN,SG,Trey Murphy III,STAT-API
-BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,PF,Julius Randle,STAT-API
-BKN,C,Day'Ron Sharpe,STAT-API
 BKN,SF,Danny Wolf,STAT-API
+BKN,SG,Noah Clowney,STAT-API
+BKN,C,Grant Nelson,STAT-API
+BKN,PG,Egor Demin,STAT-API
 CHA,SG,Grayson Allen,STAT-API
 CHA,PF,Naz Reid,STAT-API
-CHA,PG,Coby White,STAT-API
 CHA,SF,Brandon Miller,STAT-API
+CHA,PG,Coby White,STAT-API
 CHA,C,Moussa Diabate,STAT-API
 CHI,PG,Josh Giddey,STAT-API
 CHI,SG,Isaac Okoro,STAT-API
@@ -53,7 +53,7 @@ MIL,C,Kel'el Ware,STAT-API
 MIL,PG,Ryan Rollins,STAT-API
 MIL,PF,Kyle Kuzma,STAT-API
 MIL,SG,Tyler Herro,STAT-API
-MIL,SF,Jaime Jaquez Jr.,STAT-API
+MIL,SF,Brayden Burries,STAT-API
 MIN,C,Rudy Gobert,STAT-API
 MIN,SF,Jaden McDaniels,STAT-API
 MIN,PG,LaMelo Ball,STAT-API
@@ -61,9 +61,9 @@ MIN,SG,Ayo Dosunmu,STAT-API
 MIN,PF,Jonathan Kuminga,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API
 NOP,PF,Zion Williamson,STAT-API
-NOP,SF,Michael Porter Jr.,STAT-API
 NOP,SG,Jalen Green,STAT-API
 NOP,C,Yves Missi,STAT-API
+NOP,SF,Michael Porter Jr.,STAT-API
 NYK,C,Karl-Anthony Towns,STAT-API
 NYK,PF,OG Anunoby,STAT-API
 NYK,SG,Josh Hart,STAT-API
@@ -74,28 +74,28 @@ ORL,SG,Desmond Bane,STAT-API
 ORL,C,Anthony Black,STAT-API
 ORL,PF,Wendell Carter Jr.,STAT-API
 ORL,SF,Tristan da Silva,STAT-API
+PHI,SG,Jaylen Brown,STAT-API
+PHI,SF,VJ Edgecombe,STAT-API
 PHI,PF,LeBron James,STAT-API
 PHI,PG,Tyrese Maxey,STAT-API
-PHI,SG,VJ Edgecombe,STAT-API
-PHI,SF,Jaylen Brown,STAT-API
 PHI,C,Adem Bona,STAT-API
 PHX,PF,Miles Bridges,STAT-API
 PHX,SG,Devin Booker,STAT-API
 PHX,PG,Dejounte Murray,STAT-API
 PHX,C,Khaman Maluach,STAT-API
 PHX,SF,Dillon Brooks,STAT-API
-POR,PF,Deni Avdija,STAT-API
 POR,PG,Ja Morant,STAT-API
 POR,SF,Toumani Camara,STAT-API
+POR,PF,Deni Avdija,STAT-API
 POR,C,Donovan Clingan,STAT-API
 POR,SG,Jayson Kent,STAT-API
-SAC,C,Domantas Sabonis,STAT-API
-SAC,PG,Darius Acuff Jr.,STAT-API
-SAC,SG,Zach LaVine,STAT-API
 SAC,PF,Precious Achiuwa,STAT-API
+SAC,PG,Darius Acuff Jr.,STAT-API
+SAC,C,Domantas Sabonis,STAT-API
+SAC,SG,Zach LaVine,STAT-API
 SAC,SF,De'Andre Hunter,STAT-API
-SAS,SF,Devin Vassell,STAT-API
-SAS,PF,Julian Champagnie,STAT-API
-SAS,PG,Dylan Harper,STAT-API
-SAS,C,Victor Wembanyama,STAT-API
 SAS,SG,Stephon Castle,STAT-API
+SAS,SF,Julian Champagnie,STAT-API
+SAS,PG,Dylan Harper,STAT-API
+SAS,C,Luke Kornet,STAT-API
+SAS,PF,Tobias Harris,STAT-API

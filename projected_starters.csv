@@ -24,10 +24,10 @@ DEN,SG,Christian Braun,STAT-API
 DEN,C,Nikola Jokic,STAT-API
 DEN,SF,Cameron Johnson,STAT-API
 DEN,PF,Rui Hachimura,STAT-API
-IND,PG,Andrew Nembhard,STAT-API
 IND,PF,Pascal Siakam,STAT-API
-IND,C,Ivica Zubac,STAT-API
 IND,SG,Aaron Nesmith,STAT-API
+IND,PG,Andrew Nembhard,STAT-API
+IND,C,Ivica Zubac,STAT-API
 IND,SF,Kelly Oubre Jr.,STAT-API
 LAC,SG,Brandon Ingram,STAT-API
 LAC,PG,Darius Garland,STAT-API
@@ -49,10 +49,10 @@ MIA,PG,Davion Mitchell,STAT-API
 MIA,SG,Pelle Larsson,STAT-API
 MIA,PF,Giannis Antetokounmpo,STAT-API
 MIA,SF,Klay Thompson,STAT-API
-MIL,PF,Kyle Kuzma,STAT-API
 MIL,PG,Ryan Rollins,STAT-API
-MIL,C,Kel'el Ware,STAT-API
+MIL,PF,Kyle Kuzma,STAT-API
 MIL,SG,Brayden Burries,STAT-API
+MIL,C,Kel'el Ware,STAT-API
 MIL,SF,Ousmane Dieng,STAT-API
 MIN,C,Rudy Gobert,STAT-API
 MIN,SF,Jaden McDaniels,STAT-API
@@ -69,11 +69,11 @@ NYK,PF,OG Anunoby,STAT-API
 NYK,SG,Josh Hart,STAT-API
 NYK,SF,Mikal Bridges,STAT-API
 NYK,PG,Jose Alvarado,STAT-API
-ORL,SG,Desmond Bane,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
-ORL,C,Anthony Black,STAT-API
-ORL,SF,Tristan da Silva,STAT-API
 ORL,PF,Wendell Carter Jr.,STAT-API
+ORL,SG,Anthony Black,STAT-API
+ORL,SF,Desmond Bane,STAT-API
+ORL,C,Tristan da Silva,STAT-API
 PHI,SG,Jaylen Brown,STAT-API
 PHI,SF,VJ Edgecombe,STAT-API
 PHI,PF,LeBron James,STAT-API
@@ -85,8 +85,8 @@ PHX,PG,Dejounte Murray,STAT-API
 PHX,C,Khaman Maluach,STAT-API
 PHX,SF,Oso Ighodaro,STAT-API
 POR,PF,Deni Avdija,STAT-API
-POR,SF,Toumani Camara,STAT-API
 POR,PG,Ja Morant,STAT-API
+POR,SF,Toumani Camara,STAT-API
 POR,C,Donovan Clingan,STAT-API
 POR,SG,Jayson Kent,STAT-API
 SAC,PG,Darius Acuff Jr.,STAT-API

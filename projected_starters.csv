@@ -44,16 +44,21 @@ HOU,SG,Amen Thompson,RotoWire
 HOU,SF,Kevin Durant,RotoWire
 HOU,PF,Jabari Smith,RotoWire
 HOU,C,Alperen Sengun,RotoWire
-IND,PG,Andrew Nembhard,RotoWire
-IND,SG,Aaron Nesmith,RotoWire
-IND,SF,Jalen Slawson,RotoWire
-IND,PF,Pascal Siakam,RotoWire
-IND,C,Ivica Zubac,RotoWire
+IND,PG,Andrew Nembhard,STAT-API
+IND,PF,Pascal Siakam,STAT-API
+IND,SG,Aaron Nesmith,STAT-API
+IND,C,Ivica Zubac,STAT-API
+IND,SF,Kelly Oubre Jr.,STAT-API
 LAC,PG,Darius Garland,RotoWire
 LAC,SG,Brandon Ingram,RotoWire
 LAC,SF,Kobe Sanders,RotoWire
 LAC,PF,Baba Miller,RotoWire
 LAC,C,Brook Lopez,RotoWire
+LAL,C,Walker Kessler,STAT-API
+LAL,PG,Luka Doncic,STAT-API
+LAL,SG,Austin Reaves,STAT-API
+LAL,PF,Jake LaRavia,STAT-API
+LAL,SF,Matisse Thybulle,STAT-API
 MEM,PG,Cam Spencer,STAT-API
 MEM,SG,Cedric Coward,STAT-API
 MEM,SF,Jaylen Wells,STAT-API
@@ -89,6 +94,11 @@ OKC,SG,Jared McCain,RotoWire
 OKC,SF,Bennett Stirtz,RotoWire
 OKC,PF,Kenrich Williams,RotoWire
 OKC,C,Isaiah Hartenstein,RotoWire
+ORL,PG,Jalen Suggs,STAT-API
+ORL,PF,Wendell Carter Jr.,STAT-API
+ORL,SG,Anthony Black,STAT-API
+ORL,SF,Desmond Bane,STAT-API
+ORL,C,Tristan da Silva,STAT-API
 PHI,PF,LeBron James,STAT-API
 PHI,SG,VJ Edgecombe,STAT-API
 PHI,PG,Tyrese Maxey,STAT-API
@@ -104,11 +114,11 @@ POR,SF,Toumani Camara,STAT-API
 POR,PG,Ja Morant,STAT-API
 POR,C,Donovan Clingan,STAT-API
 POR,SG,Jayson Kent,STAT-API
-SAC,PG,Darius Acuff,RotoWire
-SAC,SG,Zach LaVine,RotoWire
-SAC,SF,De'Andre Hunter,RotoWire
-SAC,PF,Precious Achiuwa,RotoWire
-SAC,C,Domantas Sabonis,RotoWire
+SAC,PG,Darius Acuff Jr.,STAT-API
+SAC,SF,De'Andre Hunter,STAT-API
+SAC,C,Domantas Sabonis,STAT-API
+SAC,PF,Precious Achiuwa,STAT-API
+SAC,SG,Zach LaVine,STAT-API
 SAS,PG,Dylan Harper,RotoWire
 SAS,SG,Stephon Castle,RotoWire
 SAS,SF,Julian Champagnie,RotoWire

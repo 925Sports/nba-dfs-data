@@ -6,17 +6,17 @@ BKN,PG,Egor Demin,STAT-API
 BKN,C,Grant Nelson,STAT-API
 CHA,SG,Grayson Allen,STAT-API
 CHA,PF,Naz Reid,STAT-API
-CHA,PG,Coby White,STAT-API
 CHA,SF,Brandon Miller,STAT-API
+CHA,PG,Coby White,STAT-API
 CHA,C,Moussa Diabate,STAT-API
 CHI,PG,Josh Giddey,STAT-API
-CHI,SG,Isaac Okoro,STAT-API
 CHI,PF,Matas Buzelis,STAT-API
+CHI,SG,Isaac Okoro,STAT-API
 CHI,SF,Norman Powell,STAT-API
 CHI,C,Nic Claxton,STAT-API
 CLE,SG,Donovan Mitchell,STAT-API
-CLE,C,Jarrett Allen,STAT-API
 CLE,PF,Evan Mobley,STAT-API
+CLE,C,Jarrett Allen,STAT-API
 CLE,PG,James Harden,STAT-API
 CLE,SF,Sam Merrill,STAT-API
 DEN,SG,Christian Braun,STAT-API
@@ -65,19 +65,19 @@ NOP,SG,Jalen Green,STAT-API
 NOP,C,Yves Missi,STAT-API
 NOP,SF,Michael Porter Jr.,STAT-API
 NYK,SF,Mikal Bridges,STAT-API
-NYK,C,Karl-Anthony Towns,STAT-API
 NYK,PF,OG Anunoby,STAT-API
+NYK,C,Karl-Anthony Towns,STAT-API
 NYK,SG,Josh Hart,STAT-API
-NYK,PG,Jose Alvarado,STAT-API
+NYK,PG,Tyler Kolek,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
-ORL,SG,Desmond Bane,STAT-API
-ORL,C,Anthony Black,STAT-API
 ORL,PF,Wendell Carter Jr.,STAT-API
+ORL,SG,Desmond Bane,STAT-API
 ORL,SF,Tristan da Silva,STAT-API
-PHI,SG,Jaylen Brown,STAT-API
-PHI,SF,VJ Edgecombe,STAT-API
+ORL,C,Nikola Vucevic,STAT-API
 PHI,PF,LeBron James,STAT-API
 PHI,PG,Tyrese Maxey,STAT-API
+PHI,SG,VJ Edgecombe,STAT-API
+PHI,SF,Jaylen Brown,STAT-API
 PHI,C,Adem Bona,STAT-API
 PHX,SG,Devin Booker,STAT-API
 PHX,PG,Dejounte Murray,STAT-API
@@ -95,7 +95,7 @@ SAC,C,Domantas Sabonis,STAT-API
 SAC,SG,Zach LaVine,STAT-API
 SAC,SF,De'Andre Hunter,STAT-API
 SAS,SG,Stephon Castle,STAT-API
-SAS,PG,Dylan Harper,STAT-API
 SAS,SF,Julian Champagnie,STAT-API
-SAS,PF,Tobias Harris,STAT-API
+SAS,PG,Dylan Harper,STAT-API
+SAS,PF,Carter Bryant,STAT-API
 SAS,C,Luke Kornet,STAT-API

@@ -2,8 +2,8 @@ Team,Position,Player Name,Source
 BKN,PF,Julius Randle,STAT-API
 BKN,SF,Danny Wolf,STAT-API
 BKN,SG,Noah Clowney,STAT-API
-BKN,C,Grant Nelson,STAT-API
 BKN,PG,Egor Demin,STAT-API
+BKN,C,Grant Nelson,STAT-API
 CHA,SG,Grayson Allen,STAT-API
 CHA,PF,Naz Reid,STAT-API
 CHA,SF,Brandon Miller,STAT-API
@@ -24,16 +24,16 @@ DEN,PG,Jamal Murray,STAT-API
 DEN,C,Nikola Jokic,STAT-API
 DEN,SF,Cameron Johnson,STAT-API
 DEN,PF,Rui Hachimura,STAT-API
-IND,PG,Andrew Nembhard,STAT-API
-IND,PF,Pascal Siakam,STAT-API
 IND,SG,Aaron Nesmith,STAT-API
+IND,PF,Pascal Siakam,STAT-API
+IND,PG,Andrew Nembhard,STAT-API
 IND,C,Ivica Zubac,STAT-API
-IND,SF,Braden Smith,STAT-API
+IND,SF,Jalen Slawson,STAT-API
 LAC,SG,Brandon Ingram,STAT-API
-LAC,PG,Darius Garland,STAT-API
 LAC,C,Brook Lopez,STAT-API
-LAC,SF,Kobe Sanders,STAT-API
 LAC,PF,Aaron Gordon,STAT-API
+LAC,PG,Keaton Wagler,STAT-API
+LAC,SF,Kobe Sanders,STAT-API
 LAL,C,Walker Kessler,STAT-API
 LAL,SG,Austin Reaves,STAT-API
 LAL,PG,Luka Doncic,STAT-API
@@ -49,9 +49,9 @@ MIA,C,Bam Adebayo,STAT-API
 MIA,SG,Pelle Larsson,STAT-API
 MIA,PG,Davion Mitchell,STAT-API
 MIA,SF,Klay Thompson,STAT-API
-MIL,PG,Ryan Rollins,STAT-API
-MIL,SF,Brayden Burries,STAT-API
 MIL,PF,Kel'el Ware,STAT-API
+MIL,SF,Brayden Burries,STAT-API
+MIL,PG,Ryan Rollins,STAT-API
 MIL,C,Pete Nance,STAT-API
 MIL,SG,AJ Green,STAT-API
 MIN,PG,LaMelo Ball,STAT-API
@@ -84,10 +84,10 @@ PHX,PF,Miles Bridges,STAT-API
 PHX,PG,Dejounte Murray,STAT-API
 PHX,C,Khaman Maluach,STAT-API
 PHX,SF,Ryan Dunn,STAT-API
-POR,PF,Deni Avdija,STAT-API
 POR,PG,Ja Morant,STAT-API
 POR,SF,Toumani Camara,STAT-API
 POR,C,Donovan Clingan,STAT-API
+POR,PF,Deni Avdija,STAT-API
 POR,SG,Jayson Kent,STAT-API
 SAC,PF,Precious Achiuwa,STAT-API
 SAC,PG,Darius Acuff Jr.,STAT-API
@@ -95,7 +95,7 @@ SAC,C,Domantas Sabonis,STAT-API
 SAC,SG,Zach LaVine,STAT-API
 SAC,SF,De'Andre Hunter,STAT-API
 SAS,SG,Stephon Castle,STAT-API
-SAS,SF,Julian Champagnie,STAT-API
 SAS,PG,Dylan Harper,STAT-API
-SAS,C,Luke Kornet,STAT-API
+SAS,SF,Julian Champagnie,STAT-API
 SAS,PF,Tobias Harris,STAT-API
+SAS,C,Luke Kornet,STAT-API

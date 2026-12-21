@@ -44,8 +44,8 @@ HOU,SG,Amen Thompson,RotoWire
 HOU,SF,Kevin Durant,RotoWire
 HOU,PF,Jabari Smith,RotoWire
 HOU,C,Alperen Sengun,RotoWire
-IND,PG,Andrew Nembhard,STAT-API
 IND,PF,Pascal Siakam,STAT-API
+IND,PG,Andrew Nembhard,STAT-API
 IND,SG,Aaron Nesmith,STAT-API
 IND,C,Ivica Zubac,STAT-API
 IND,SF,Kelly Oubre Jr.,STAT-API
@@ -55,18 +55,18 @@ LAC,SF,Kobe Sanders,RotoWire
 LAC,PF,Baba Miller,RotoWire
 LAC,C,Brook Lopez,RotoWire
 LAL,C,Walker Kessler,STAT-API
-LAL,PG,Luka Doncic,STAT-API
 LAL,SG,Austin Reaves,STAT-API
+LAL,PG,Luka Doncic,STAT-API
 LAL,PF,Jake LaRavia,STAT-API
 LAL,SF,Matisse Thybulle,STAT-API
 MEM,PG,Cam Spencer,STAT-API
 MEM,SG,Cedric Coward,STAT-API
 MEM,SF,Jaylen Wells,STAT-API
-MEM,C,Zach Edey,STAT-API
 MEM,PF,Kris Murray,STAT-API
+MEM,C,Zach Edey,STAT-API
+MIA,C,Bam Adebayo,STAT-API
 MIA,PG,Davion Mitchell,STAT-API
 MIA,SG,Pelle Larsson,STAT-API
-MIA,C,Bam Adebayo,STAT-API
 MIA,PF,Giannis Antetokounmpo,STAT-API
 MIA,SF,Klay Thompson,STAT-API
 MIL,PG,Ryan Rollins,RotoWire
@@ -75,20 +75,20 @@ MIL,SF,AJ Green,RotoWire
 MIL,PF,Kyle Kuzma,RotoWire
 MIL,C,Kel'el Ware,RotoWire
 MIN,C,Rudy Gobert,STAT-API
-MIN,PG,LaMelo Ball,STAT-API
 MIN,SF,Jaden McDaniels,STAT-API
+MIN,PG,LaMelo Ball,STAT-API
 MIN,SG,Ayo Dosunmu,STAT-API
 MIN,PF,Jonathan Kuminga,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API
 NOP,PF,Zion Williamson,STAT-API
-NOP,SF,Michael Porter Jr.,STAT-API
 NOP,SG,Jalen Green,STAT-API
+NOP,SF,Michael Porter Jr.,STAT-API
 NOP,C,Yves Missi,STAT-API
 NYK,SF,Mikal Bridges,STAT-API
+NYK,C,Karl-Anthony Towns,STAT-API
 NYK,PF,OG Anunoby,STAT-API
 NYK,SG,Josh Hart,STAT-API
 NYK,PG,Jose Alvarado,STAT-API
-NYK,C,Karl-Anthony Towns,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,RotoWire
 OKC,SG,Jared McCain,RotoWire
 OKC,SF,Bennett Stirtz,RotoWire
@@ -100,8 +100,8 @@ ORL,SG,Anthony Black,STAT-API
 ORL,SF,Desmond Bane,STAT-API
 ORL,C,Tristan da Silva,STAT-API
 PHI,PF,LeBron James,STAT-API
-PHI,SG,VJ Edgecombe,STAT-API
 PHI,PG,Tyrese Maxey,STAT-API
+PHI,SG,VJ Edgecombe,STAT-API
 PHI,SF,Jaylen Brown,STAT-API
 PHI,C,Adem Bona,STAT-API
 PHX,SG,Devin Booker,STAT-API
@@ -115,8 +115,8 @@ POR,PG,Ja Morant,STAT-API
 POR,C,Donovan Clingan,STAT-API
 POR,SG,Jayson Kent,STAT-API
 SAC,PG,Darius Acuff Jr.,STAT-API
-SAC,SF,De'Andre Hunter,STAT-API
 SAC,C,Domantas Sabonis,STAT-API
+SAC,SF,De'Andre Hunter,STAT-API
 SAC,PF,Precious Achiuwa,STAT-API
 SAC,SG,Zach LaVine,STAT-API
 SAS,PG,Dylan Harper,RotoWire

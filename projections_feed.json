@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "updated": "2026-12-22T03:39:50.965352+00:00",
+ "updated": "2026-12-22T03:54:51.966320+00:00",
  "dates": [
   "2026-12-21",
   "2026-12-22"
@@ -42,7 +42,7 @@
    "start_time": "2026-12-22T00:30:00+00:00",
    "game_count": 5,
    "operator_slate_id": "138305",
-   "status": "Live",
+   "status": "Completed",
    "games": [
     {
      "away": "MEM",
@@ -142,7 +142,7 @@
    "start_time": "2026-12-22T00:00:00+00:00",
    "game_count": 8,
    "operator_slate_id": "138303",
-   "status": "Live",
+   "status": "Completed",
    "games": [
     {
      "away": "MEM",
@@ -237,7 +237,7 @@
    "start_time": "2026-12-22T01:00:00+00:00",
    "game_count": 3,
    "operator_slate_id": "158635",
-   "status": "Live",
+   "status": "Completed",
    "games": [
     {
      "away": "MIL",
@@ -337,7 +337,7 @@
    "start_time": "2026-12-22T00:00:00+00:00",
    "game_count": 8,
    "operator_slate_id": "158630",
-   "status": "Live",
+   "status": "Completed",
    "games": [
     {
      "away": "MIL",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T20:49:06.370734+00:00",
+ "updated": "2026-12-22T20:55:09.806506+00:00",
  "players": {
   "cooper flagg": {
    "name": "Cooper Flagg",
@@ -36,8 +36,8 @@
    "ownership_cash_fd": 82.62,
    "ownership_cpt_gpp_dk": 57.6,
    "ownership_flex_gpp_dk": 41.77,
-   "ownership_cpt_cash_dk": 84.87,
-   "ownership_flex_cash_dk": 15.12,
+   "ownership_cpt_cash_dk": 84.85,
+   "ownership_flex_cash_dk": 15.14,
    "ownership_cpt_gpp_fd": 67.34,
    "ownership_flex_gpp_fd": 32.66,
    "ownership_cpt_cash_fd": 92.42,
@@ -120,12 +120,12 @@
    "ownership_cash_fd": 26.22,
    "ownership_cpt_gpp_dk": 11.46,
    "ownership_flex_gpp_dk": 46.82,
-   "ownership_cpt_cash_dk": 5.56,
-   "ownership_flex_cash_dk": 77.49,
+   "ownership_cpt_cash_dk": 5.57,
+   "ownership_flex_cash_dk": 77.51,
    "ownership_cpt_gpp_fd": 15.73,
    "ownership_flex_gpp_fd": 68.95,
    "ownership_cpt_cash_fd": 3.49,
-   "ownership_flex_cash_fd": 94.66
+   "ownership_flex_cash_fd": 94.65
   },
   "ausar thompson": {
    "name": "Ausar Thompson",
@@ -205,11 +205,11 @@
    "ownership_cpt_gpp_dk": 9.06,
    "ownership_flex_gpp_dk": 55.41,
    "ownership_cpt_cash_dk": 2.74,
-   "ownership_flex_cash_dk": 31.62,
+   "ownership_flex_cash_dk": 31.63,
    "ownership_cpt_gpp_fd": 8.82,
    "ownership_flex_gpp_fd": 70.34,
-   "ownership_cpt_cash_fd": 1.45,
-   "ownership_flex_cash_fd": 89.61
+   "ownership_cpt_cash_fd": 1.44,
+   "ownership_flex_cash_fd": 89.66
   },
   "isaiah hartenstein": {
    "name": "Isaiah Hartenstein",
@@ -289,11 +289,11 @@
    "ownership_cpt_gpp_dk": 2.25,
    "ownership_flex_gpp_dk": 21.15,
    "ownership_cpt_cash_dk": 1.29,
-   "ownership_flex_cash_dk": 29.5,
+   "ownership_flex_cash_dk": 29.48,
    "ownership_cpt_gpp_fd": 0.15,
    "ownership_flex_gpp_fd": 16.03,
    "ownership_cpt_cash_fd": 0.13,
-   "ownership_flex_cash_fd": 8.0
+   "ownership_flex_cash_fd": 8.04
   },
   "aday mara": {
    "name": "Aday Mara",
@@ -373,11 +373,11 @@
    "ownership_cpt_gpp_dk": 1.35,
    "ownership_flex_gpp_dk": 25.31,
    "ownership_cpt_cash_dk": 0.29,
-   "ownership_flex_cash_dk": 4.63,
+   "ownership_flex_cash_dk": 4.64,
    "ownership_cpt_gpp_fd": 3.98,
    "ownership_flex_gpp_fd": 51.21,
    "ownership_cpt_cash_fd": 0.62,
-   "ownership_flex_cash_fd": 51.04
+   "ownership_flex_cash_fd": 51.32
   },
   "daniss jenkins": {
    "name": "Daniss Jenkins",
@@ -499,11 +499,11 @@
    "ownership_cpt_gpp_dk": 1.38,
    "ownership_flex_gpp_dk": 25.54,
    "ownership_cpt_cash_dk": 0.98,
-   "ownership_flex_cash_dk": 59.99,
+   "ownership_flex_cash_dk": 60.02,
    "ownership_cpt_gpp_fd": 0.05,
    "ownership_flex_gpp_fd": 24.92,
-   "ownership_cpt_cash_fd": 0.06,
-   "ownership_flex_cash_fd": 63.43
+   "ownership_cpt_cash_fd": 0.07,
+   "ownership_flex_cash_fd": 63.67
   },
   "isaiah joe": {
    "name": "Isaiah Joe",
@@ -587,7 +587,7 @@
    "ownership_cpt_gpp_fd": 1.26,
    "ownership_flex_gpp_fd": 30.77,
    "ownership_cpt_cash_fd": 0.52,
-   "ownership_flex_cash_fd": 22.01
+   "ownership_flex_cash_fd": 22.04
   },
   "morez johnson": {
    "name": "Morez Johnson",
@@ -625,11 +625,11 @@
    "ownership_cpt_gpp_dk": 5.22,
    "ownership_flex_gpp_dk": 46.89,
    "ownership_cpt_cash_dk": 0.96,
-   "ownership_flex_cash_dk": 83.66,
+   "ownership_flex_cash_dk": 83.72,
    "ownership_cpt_gpp_fd": 0.55,
    "ownership_flex_gpp_fd": 36.16,
    "ownership_cpt_cash_fd": 0.34,
-   "ownership_flex_cash_fd": 23.78
+   "ownership_flex_cash_fd": 23.54
   },
   "jared mccain": {
    "name": "Jared McCain",
@@ -708,12 +708,12 @@
    "ownership_cash_fd": 42.25,
    "ownership_cpt_gpp_dk": 2.92,
    "ownership_flex_gpp_dk": 40.35,
-   "ownership_cpt_cash_dk": 1.13,
-   "ownership_flex_cash_dk": 67.65,
+   "ownership_cpt_cash_dk": 1.14,
+   "ownership_flex_cash_dk": 67.63,
    "ownership_cpt_gpp_fd": 0.23,
    "ownership_flex_gpp_fd": 35.99,
    "ownership_cpt_cash_fd": 0.12,
-   "ownership_flex_cash_fd": 40.69
+   "ownership_flex_cash_fd": 40.58
   },
   "charles bassey": {
    "name": "Charles Bassey",
@@ -751,7 +751,7 @@
    "ownership_cpt_gpp_dk": 1.93,
    "ownership_flex_gpp_dk": 24.96,
    "ownership_cpt_cash_dk": 0.23,
-   "ownership_flex_cash_dk": 6.65,
+   "ownership_flex_cash_dk": 6.67,
    "ownership_cpt_gpp_fd": 1.33,
    "ownership_flex_gpp_fd": 33.39,
    "ownership_cpt_cash_fd": 0.53,
@@ -877,11 +877,11 @@
    "ownership_cpt_gpp_dk": 2.0,
    "ownership_flex_gpp_dk": 34.17,
    "ownership_cpt_cash_dk": 0.39,
-   "ownership_flex_cash_dk": 64.86,
+   "ownership_flex_cash_dk": 64.87,
    "ownership_cpt_gpp_fd": 0.28,
    "ownership_flex_gpp_fd": 26.34,
    "ownership_cpt_cash_fd": 0.07,
-   "ownership_flex_cash_fd": 13.01
+   "ownership_flex_cash_fd": 13.2
   },
   "kenrich williams": {
    "name": "Kenrich Williams",
@@ -961,11 +961,11 @@
    "ownership_cpt_gpp_dk": 1.59,
    "ownership_flex_gpp_dk": 37.46,
    "ownership_cpt_cash_dk": 0.42,
-   "ownership_flex_cash_dk": 28.05,
+   "ownership_flex_cash_dk": 28.08,
    "ownership_cpt_gpp_fd": 0.15,
    "ownership_flex_gpp_fd": 31.58,
    "ownership_cpt_cash_fd": 0.06,
-   "ownership_flex_cash_fd": 53.19
+   "ownership_flex_cash_fd": 53.53
   },
   "kevin huerter": {
    "name": "Kevin Huerter",
@@ -1045,11 +1045,11 @@
    "ownership_cpt_gpp_dk": 0.87,
    "ownership_flex_gpp_dk": 20.37,
    "ownership_cpt_cash_dk": 0.47,
-   "ownership_flex_cash_dk": 4.8,
+   "ownership_flex_cash_dk": 4.62,
    "ownership_cpt_gpp_fd": 0.13,
    "ownership_flex_gpp_fd": 24.82,
    "ownership_cpt_cash_fd": 0.13,
-   "ownership_flex_cash_fd": 8.93
+   "ownership_flex_cash_fd": 8.08
   },
   "bennett stirtz": {
    "name": "Bennett Stirtz",
@@ -1133,7 +1133,7 @@
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 6.9,
    "ownership_cpt_cash_fd": 0.02,
-   "ownership_flex_cash_fd": 4.12
+   "ownership_flex_cash_fd": 4.15
   },
   "georges niang": {
    "name": "Georges Niang",
@@ -1171,7 +1171,7 @@
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 3.03,
    "ownership_cpt_cash_dk": 0,
-   "ownership_flex_cash_dk": 2.31,
+   "ownership_flex_cash_dk": 2.32,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0.58,
    "ownership_cpt_cash_fd": 0.01,
@@ -1297,7 +1297,7 @@
    "ownership_cpt_gpp_dk": 0.2,
    "ownership_flex_gpp_dk": 9.1,
    "ownership_cpt_cash_dk": 0.15,
-   "ownership_flex_cash_dk": 1.51,
+   "ownership_flex_cash_dk": 1.5,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 6.3,
    "ownership_cpt_cash_fd": 0.02,
@@ -1339,7 +1339,7 @@
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 13.22,
    "ownership_cpt_cash_dk": 0,
-   "ownership_flex_cash_dk": 2.26,
+   "ownership_flex_cash_dk": 2.27,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0.98,
    "ownership_cpt_cash_fd": 0.01,
@@ -1507,11 +1507,11 @@
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 4.88,
    "ownership_cpt_cash_dk": 0,
-   "ownership_flex_cash_dk": 1.23,
+   "ownership_flex_cash_dk": 1.24,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 1.31,
    "ownership_cpt_cash_fd": 0,
-   "ownership_flex_cash_fd": 1.39
+   "ownership_flex_cash_fd": 1.4
   },
   "lj cryer": {
    "name": "LJ Cryer",
@@ -1591,7 +1591,7 @@
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 3.26,
    "ownership_cpt_cash_dk": 0,
-   "ownership_flex_cash_dk": 0.87,
+   "ownership_flex_cash_dk": 0.86,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0.23,
    "ownership_cpt_cash_fd": 0,

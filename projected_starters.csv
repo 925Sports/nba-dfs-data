@@ -25,8 +25,8 @@ DEN,SF,Cameron Johnson,STAT-API
 DEN,PG,Jamal Murray,STAT-API
 DEN,PF,Rui Hachimura,STAT-API
 DET,PG,Daniss Jenkins,STAT-API
-DET,SF,Ausar Thompson,STAT-API
 DET,SG,Duncan Robinson,STAT-API
+DET,SF,Ausar Thompson,STAT-API
 DET,C,Isaiah Joe,STAT-API
 DET,PF,John Collins,STAT-API
 GSW,PG,Brandin Podziemski,STAT-API
@@ -39,11 +39,11 @@ HOU,SF,Kevin Durant,STAT-API
 HOU,PF,Alperen Sengun,STAT-API
 HOU,SG,Amen Thompson,STAT-API
 HOU,C,Tari Eason,STAT-API
-IND,PG,Andrew Nembhard,STAT-API
 IND,PF,Pascal Siakam,STAT-API
+IND,PG,Andrew Nembhard,STAT-API
 IND,SG,Aaron Nesmith,STAT-API
-IND,C,Ivica Zubac,STAT-API
 IND,SF,Jalen Slawson,STAT-API
+IND,C,Ivica Zubac,STAT-API
 LAL,C,Walker Kessler,STAT-API
 LAL,PF,Jake LaRavia,STAT-API
 LAL,PG,Luka Doncic,STAT-API
@@ -51,8 +51,8 @@ LAL,SG,Austin Reaves,STAT-API
 LAL,SF,Matisse Thybulle,STAT-API
 OKC,SF,Kenrich Williams,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,STAT-API
-OKC,C,Isaiah Hartenstein,STAT-API
 OKC,SG,Jared McCain,STAT-API
+OKC,C,Isaiah Hartenstein,STAT-API
 OKC,PF,Bennett Stirtz,STAT-API
 ORL,PF,Wendell Carter Jr.,STAT-API
 ORL,SF,Tristan da Silva,STAT-API
@@ -79,13 +79,13 @@ SAS,SG,Stephon Castle,STAT-API
 SAS,SF,Devin Vassell,STAT-API
 SAS,PG,Dylan Harper,STAT-API
 SAS,PF,Julian Champagnie,STAT-API
-TOR,SF,RJ Barrett,STAT-API
-TOR,PG,Immanuel Quickley,STAT-API
-TOR,PF,Collin Murray-Boyles,STAT-API
-TOR,SG,Jamal Shead,STAT-API
-TOR,C,Allen Graves,STAT-API
-WAS,SG,Kyshawn George,STAT-API
-WAS,SF,AJ Dybantsa,STAT-API
-WAS,PF,Anthony Davis,STAT-API
-WAS,PG,Trae Young,STAT-API
-WAS,C,Alexandre Sarr,STAT-API
+TOR,PG,Immanuel Quickley,RotoWire
+TOR,SG,Jamal Shead,RotoWire
+TOR,SF,RJ Barrett,RotoWire
+TOR,PF,Allen Graves,RotoWire
+TOR,C,Collin Murray-Boyles,RotoWire
+WAS,PG,Trae Young,RotoWire
+WAS,SG,Kyshawn George,RotoWire
+WAS,SF,AJ Dybantsa,RotoWire
+WAS,PF,Anthony Davis,RotoWire
+WAS,C,Alex Sarr,RotoWire

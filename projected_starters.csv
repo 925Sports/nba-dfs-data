@@ -39,16 +39,16 @@ DEN,C,Nikola Jokic,STAT-API
 DEN,PG,Jamal Murray,STAT-API
 DEN,SF,Cameron Johnson,STAT-API
 DEN,PF,Rui Hachimura,STAT-API
+DET,PG,Daniss Jenkins,STAT-API
 DET,SG,Duncan Robinson,STAT-API
 DET,SF,Ausar Thompson,STAT-API
-DET,PG,Daniss Jenkins,STAT-API
 DET,C,Isaiah Joe,STAT-API
 DET,PF,John Collins,STAT-API
-GSW,SG,Brandin Podziemski,STAT-API
 GSW,PF,Yaxel Lendeborg,STAT-API
+GSW,SG,Brandin Podziemski,STAT-API
+GSW,PG,Stephen Curry,STAT-API
 GSW,SF,Gui Santos,STAT-API
-GSW,C,Charles Bassey,STAT-API
-GSW,PG,L.J. Cryer,STAT-API
+GSW,C,Draymond Green,STAT-API
 HOU,PG,Fred VanVleet,STAT-API
 HOU,SF,Kevin Durant,STAT-API
 HOU,PF,Alperen Sengun,STAT-API
@@ -99,10 +99,10 @@ NYK,C,Karl-Anthony Towns,STAT-API
 NYK,SG,Josh Hart,STAT-API
 NYK,PF,OG Anunoby,STAT-API
 NYK,PG,Jalen Brunson,STAT-API
+OKC,SG,Jared McCain,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,STAT-API
 OKC,SF,Kenrich Williams,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
-OKC,SG,Jared McCain,STAT-API
 OKC,PF,Aday Mara,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
 ORL,PF,Wendell Carter Jr.,STAT-API
@@ -134,11 +134,11 @@ SAS,SG,Stephon Castle,STAT-API
 SAS,SF,Devin Vassell,STAT-API
 SAS,PG,Dylan Harper,STAT-API
 SAS,PF,Julian Champagnie,STAT-API
-TOR,SG,RJ Barrett,STAT-API
 TOR,PG,Immanuel Quickley,STAT-API
-TOR,PF,Ja'Kobe Walter,STAT-API
-TOR,C,Jamal Shead,STAT-API
+TOR,SG,RJ Barrett,STAT-API
+TOR,PF,Jamal Shead,STAT-API
 TOR,SF,Allen Graves,STAT-API
+TOR,C,Jakob Poeltl,STAT-API
 UTA,PG,Keyonte George,STAT-API
 UTA,SF,Ace Bailey,STAT-API
 UTA,PF,Lauri Markkanen,STAT-API

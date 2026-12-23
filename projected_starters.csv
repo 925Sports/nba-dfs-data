@@ -24,11 +24,11 @@ DEN,C,Nikola Jokic,STAT-API
 DEN,SF,Cameron Johnson,STAT-API
 DEN,PG,Jamal Murray,STAT-API
 DEN,PF,Rui Hachimura,STAT-API
-DET,PG,Daniss Jenkins,STAT-API
-DET,SG,Duncan Robinson,STAT-API
-DET,SF,Ausar Thompson,STAT-API
-DET,PF,John Collins,STAT-API
-DET,C,Isaiah Joe,STAT-API
+DET,PG,Daniss Jenkins,RotoWire
+DET,SG,Isaiah Joe,RotoWire
+DET,SF,Duncan Robinson,RotoWire
+DET,PF,Ausar Thompson,RotoWire
+DET,C,John Collins,RotoWire
 GSW,PG,Brandin Podziemski,STAT-API
 GSW,PF,Yaxel Lendeborg,STAT-API
 GSW,SF,Gui Santos,STAT-API
@@ -49,11 +49,21 @@ LAL,PF,Jake LaRavia,STAT-API
 LAL,PG,Luka Doncic,STAT-API
 LAL,SG,Austin Reaves,STAT-API
 LAL,SF,Matisse Thybulle,STAT-API
-OKC,PG,Shai Gilgeous-Alexander,STAT-API
-OKC,SF,Kenrich Williams,STAT-API
-OKC,SG,Jared McCain,STAT-API
-OKC,C,Isaiah Hartenstein,STAT-API
-OKC,PF,Bennett Stirtz,STAT-API
+MIL,C,Kel'el Ware,STAT-API
+MIL,PF,Kyle Kuzma,STAT-API
+MIL,PG,Ryan Rollins,STAT-API
+MIL,SG,AJ Green,STAT-API
+MIL,SF,Tyler Herro,STAT-API
+MIN,PG,LaMelo Ball,STAT-API
+MIN,C,Rudy Gobert,STAT-API
+MIN,SG,Ayo Dosunmu,STAT-API
+MIN,SF,Jaden McDaniels,STAT-API
+MIN,PF,Jonathan Kuminga,STAT-API
+OKC,PG,Shai Gilgeous-Alexander,RotoWire
+OKC,SG,Jared McCain,RotoWire
+OKC,SF,Bennett Stirtz,RotoWire
+OKC,PF,Kenrich Williams,RotoWire
+OKC,C,Isaiah Hartenstein,RotoWire
 ORL,PG,Jalen Suggs,STAT-API
 ORL,PF,Wendell Carter Jr.,STAT-API
 ORL,SF,Tristan da Silva,STAT-API

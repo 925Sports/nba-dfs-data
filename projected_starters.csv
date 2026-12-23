@@ -24,8 +24,8 @@ DAL,SG,Caleb Martin,STAT-API
 DAL,SF,Zaccharie Risacher,STAT-API
 DAL,C,Daniel Gafford,STAT-API
 DAL,PF,Morez Johnson,STAT-API
-DEN,SG,Christian Braun,STAT-API
 DEN,C,Nikola Jokic,STAT-API
+DEN,SG,Christian Braun,STAT-API
 DEN,PG,Jamal Murray,STAT-API
 DEN,SF,Cameron Johnson,STAT-API
 DEN,PF,Rui Hachimura,STAT-API
@@ -34,11 +34,11 @@ DET,SG,Isaiah Joe,RotoWire
 DET,SF,Duncan Robinson,RotoWire
 DET,PF,Ausar Thompson,RotoWire
 DET,C,John Collins,RotoWire
-GSW,PG,Brandin Podziemski,STAT-API
 GSW,PF,Yaxel Lendeborg,STAT-API
+GSW,SG,Brandin Podziemski,STAT-API
 GSW,SF,Gui Santos,STAT-API
 GSW,C,Charles Bassey,STAT-API
-GSW,SG,De'Anthony Melton,STAT-API
+GSW,PG,Brandon Williams,STAT-API
 HOU,PG,Fred VanVleet,STAT-API
 HOU,SF,Kevin Durant,STAT-API
 HOU,PF,Alperen Sengun,STAT-API
@@ -69,10 +69,10 @@ MIN,C,Rudy Gobert,STAT-API
 MIN,SG,Ayo Dosunmu,STAT-API
 MIN,SF,Jaden McDaniels,STAT-API
 MIN,PF,Jonathan Kuminga,STAT-API
-NYK,SG,Josh Hart,STAT-API
-NYK,C,Karl-Anthony Towns,STAT-API
-NYK,PF,OG Anunoby,STAT-API
 NYK,SF,Mikal Bridges,STAT-API
+NYK,C,Karl-Anthony Towns,STAT-API
+NYK,SG,Josh Hart,STAT-API
+NYK,PF,OG Anunoby,STAT-API
 NYK,PG,Jalen Brunson,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,RotoWire
 OKC,SG,Jared McCain,RotoWire

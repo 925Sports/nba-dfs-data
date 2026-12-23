@@ -1,9 +1,9 @@
 Team,Position,Player Name,Source
-ATL,C,Onyeka Okongwu,STAT-API
-ATL,SF,Luguentz Dort,STAT-API
 ATL,SG,Nickeil Alexander-Walker,STAT-API
 ATL,PG,Kingston Flemings,STAT-API
-ATL,PF,Dyson Daniels,STAT-API
+ATL,SF,Dyson Daniels,STAT-API
+ATL,PF,Luguentz Dort,STAT-API
+ATL,C,Onyeka Okongwu,STAT-API
 BKN,PF,Julius Randle,STAT-API
 BKN,SG,Trey Murphy III,STAT-API
 BKN,PG,Mikel Brown Jr.,STAT-API
@@ -54,9 +54,9 @@ HOU,SF,Kevin Durant,STAT-API
 HOU,PF,Alperen Sengun,STAT-API
 HOU,SG,Amen Thompson,STAT-API
 HOU,C,Tari Eason,STAT-API
+IND,SG,Aaron Nesmith,STAT-API
 IND,PF,Pascal Siakam,STAT-API
 IND,PG,Andrew Nembhard,STAT-API
-IND,SG,Aaron Nesmith,STAT-API
 IND,SF,Jalen Slawson,STAT-API
 IND,C,Ivica Zubac,STAT-API
 LAC,SG,Brandon Ingram,STAT-API
@@ -89,10 +89,10 @@ MIN,SG,Ayo Dosunmu,STAT-API
 MIN,C,Rudy Gobert,STAT-API
 MIN,SF,Jaden McDaniels,STAT-API
 MIN,PF,Jonathan Kuminga,STAT-API
-NOP,PF,Zion Williamson,STAT-API
-NOP,SF,Michael Porter Jr.,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API
+NOP,SF,Michael Porter Jr.,STAT-API
 NOP,SG,Jalen Green,STAT-API
+NOP,PF,Zion Williamson,STAT-API
 NOP,C,Yves Missi,STAT-API
 NYK,SF,Mikal Bridges,STAT-API
 NYK,C,Karl-Anthony Towns,STAT-API

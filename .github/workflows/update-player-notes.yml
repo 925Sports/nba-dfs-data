@@ -1,0 +1,55 @@
+name: Player notes
+
+# Builds nba_player_news.json: injury detail and player notes for the Player Popup News tab.
+# Every 2 hours, plus a manual run.
+on:
+  schedule:
+    - cron: "41 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nba-player-notes
+  cancel-in-progress: false
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Build nba_player_news.json
+        run: python3 fetch_player_notes.py
+
+      - name: Check nba_player_news.json
+        run: |
+          python3 - <<'EOF'
+          import json
+          doc = json.load(open("nba_player_news.json"))
+          assert isinstance(doc.get("players"), dict) and len(doc["players"]) >= 150, "too few players"
+          print("players:", len(doc["players"]))
+          EOF
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nba_player_news.json
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Player notes refresh $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5; do
+            git pull --rebase origin main || { git rebase --abort || true; git pull --rebase -X theirs origin main || true; }
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+          done
+          exit 1

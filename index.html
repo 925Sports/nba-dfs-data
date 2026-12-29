@@ -1462,6 +1462,79 @@ body.setup-open { overflow:hidden; }
   .setup-card { padding:1.15rem 1rem 1rem; }
   .setup-card h2 { font-size:1.1rem; }
 }
+
+/* ---- Player Popup: Injury & News report ---- */
+.ir-report { font-size:0.86rem; }
+.ir-title { margin-top:0.1rem; }
+.ir-muted { color:var(--muted); font-size:0.72rem; font-weight:500; }
+.ir-status { background:var(--card2); border:1px solid var(--border); border-left:3px solid var(--aqua); border-radius:10px; padding:0.6rem 0.75rem; margin:0 0 0.7rem; }
+.ir-status.q { border-left-color:#fbbf24; }
+.ir-status.doubt { border-left-color:#f97316; }
+.ir-status.out { border-left-color:#ef4444; }
+.ir-status.prob { border-left-color:#7dd3fc; }
+.ir-status.ok { border-left-color:var(--accent); }
+.ir-status-top { display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+.ir-badge { display:inline-block; padding:0.12rem 0.55rem; border-radius:999px; font-size:0.72rem; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; background:#14351f; color:#8dffb4; }
+.ir-badge.q { background:#3a2a10; color:#ffe3a6; }
+.ir-badge.doubt { background:#4a3210; color:#ffd08a; }
+.ir-badge.out { background:#4a1515; color:#ffb4b4; }
+.ir-badge.prob { background:#0f2a3f; color:#a5dcff; }
+.ir-detail { font-weight:700; color:var(--text); }
+.ir-meta { display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.45rem; }
+.ir-chip { display:inline-block; padding:0.1rem 0.5rem; border-radius:999px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:0.7rem; font-weight:600; }
+.ir-chip.muted { color:var(--muted); font-weight:500; }
+.ir-chip.out { border-color:#ef4444; color:#ffb4b4; }
+.ir-note { margin-top:0.5rem; color:var(--text); line-height:1.45; }
+.ir-kpis { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:0.45rem; margin:0 0 0.4rem; }
+.ir-kpi { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:0.45rem 0.55rem; min-width:0; }
+.ir-kpi .k { font-size:0.62rem; font-weight:700; letter-spacing:0.07em; text-transform:uppercase; color:var(--muted); }
+.ir-kpi .v { font-size:1.05rem; font-weight:800; color:var(--text); line-height:1.25; }
+.ir-kpi .v.warn { color:#fbbf24; }
+.ir-kpi .s { font-size:0.66rem; color:var(--muted); line-height:1.3; }
+.cs-pn-head { display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem; flex-wrap:wrap; margin:0.8rem 0 0.35rem; }
+.cs-pn-head h4 { margin:0; font-size:0.92rem; }
+.cs-pn-lead { background:#13203f; border:1px solid #2b3d6e; border-left:3px solid #3ee0b4; border-radius:10px; padding:0.6rem 0.75rem; }
+.cs-pn-lead .k { font-size:0.64rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#3ee0b4; margin-bottom:0.25rem; }
+.cs-pn-lead .hl { font-weight:700; color:#ffffff; font-size:0.92rem; line-height:1.4; }
+.cs-pn-lead .tx, .cs-pn-item .tx { color:#c9d4ee; font-size:0.82rem; line-height:1.5; margin-top:0.35rem; }
+.cs-pn-when { color:#9aa6c3; font-size:0.7rem; margin-top:0.3rem; }
+.cs-pn-more { margin-top:0.55rem; }
+.cs-pn-more > summary { cursor:pointer; font-weight:700; color:#d7e3ff; font-size:0.82rem; list-style:none; padding:0.3rem 0; }
+.cs-pn-more > summary::-webkit-details-marker { display:none; }
+.cs-pn-more > summary::before { content:'\25B8 '; color:#3ee0b4; }
+.cs-pn-more[open] > summary::before { content:'\25BE '; }
+.cs-pn-item { position:relative; padding:0.45rem 0 0.45rem 0.85rem; border-left:2px solid #243056; margin-left:0.2rem; }
+.cs-pn-item .hl { color:#e6ecfb; font-size:0.84rem; line-height:1.4; font-weight:600; }
+[data-theme="light"] .cs-pn-lead { background:#eef7f7; border-color:#bfe3e3; }
+[data-theme="light"] .cs-pn-lead .hl { color:#0C2627; }
+[data-theme="light"] .cs-pn-lead .tx, [data-theme="light"] .cs-pn-item .tx { color:#23494a; }
+[data-theme="light"] .cs-pn-item .hl { color:#0C2627; }
+[data-theme="light"] .cs-pn-more > summary { color:#0C2627; }
+.ir-mins { display:flex; gap:0.35rem; flex-wrap:wrap; margin:0.2rem 0 0.3rem; }
+.ir-min { display:inline-flex; flex-direction:column; align-items:center; min-width:44px; padding:0.25rem 0.4rem; border-radius:8px; border:1px solid var(--border); background:var(--card2); }
+.ir-min b { font-size:0.95rem; }
+.ir-min small { font-size:0.62rem; color:var(--muted); }
+.ir-min.hi b { color:var(--accent); }
+.ir-min.lo b { color:#fbbf24; }
+.ir-trend-note { margin:0.15rem 0 0.2rem; }
+.ir-table-wrap { overflow-x:auto; }
+.ir-table { width:100%; border-collapse:collapse; font-size:0.76rem; }
+.ir-table th, .ir-table td { padding:0.3rem 0.4rem; border-bottom:1px solid var(--border); text-align:right; white-space:nowrap; }
+.ir-table th:first-child, .ir-table td:first-child { text-align:left; }
+.ir-table th { color:var(--muted); font-size:0.66rem; letter-spacing:0.04em; text-transform:uppercase; }
+.ir-table td.up { color:var(--good); }
+.ir-table td.down { color:var(--bad); }
+.ir-mini { display:inline-block; padding:0.02rem 0.35rem; border-radius:999px; font-size:0.62rem; font-weight:700; background:#14351f; color:#8dffb4; }
+.ir-mini.q { background:#3a2a10; color:#ffe3a6; }
+.ir-mini.out { background:#4a1515; color:#ffb4b4; }
+.ir-mini.prob { background:#0f2a3f; color:#a5dcff; }
+.status-note .ir-inline-note { display:block; margin-top:0.2rem; font-weight:500; color:var(--text); }
+.status-note .ir-inline-more { margin-left:0.4rem; font-size:0.74rem; font-weight:700; color:var(--aqua); cursor:pointer; background:none; border:none; padding:0; }
+@media (max-width:560px) {
+  .ir-kpis { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .cs-pn-lead { padding:0.55rem 0.6rem; }
+  .cs-pn-lead .hl { font-size:0.88rem; }
+}
 </style>
 </head>
 <body>
@@ -4993,8 +5066,8 @@ function ovSegHtml(p, big) {
 // Pool name cell: questionable, doubtful, out, or overridden players get the one-click control.
 function poolStatusHtml(p) {
   const feed = ovFeedStatus(p);
-  if (ovMode(p) === "auto" && !isQStatus(feed) && !isOutStatus(feed)) return injuryTag(p.injury);
-  return ovTagHtml(p) + ovSegHtml(p, false);
+  if (ovMode(p) === "auto" && !isQStatus(feed) && !isOutStatus(feed)) return withInjuryTip(injuryTag(p.injury), p);
+  return withInjuryTip(ovTagHtml(p), p) + ovSegHtml(p, false);
 }
 function ovStatusByName(name, team) {
   const row = allRows.find((p) => p.name === name && (!team || canonTeam(p.team) === canonTeam(team)));
@@ -5201,7 +5274,8 @@ function prettyReason(t) {
 }
 function statusNoteHtml(p) {
   const f = feedStatusInfo(p);
-  const status = f.status && !/^(active|healthy|available|none|probable)$/i.test(f.status) ? f.status : "";
+  let status = f.status && !/^(active|healthy|available|none|probable)$/i.test(f.status) ? f.status : "";
+  if (!status && !f.reason && /^probable$/i.test(f.status || "") && (p.news || (typeof playerNotesFor === "function" && playerNotesFor(p)))) status = "Probable";
   if (!status && !f.reason) return "";
   const outish = isOutStatus(status) || /^o$|out|inactive|injur|suspend/i.test(status + " " + (f.reason || ""));
   const cls = outish ? "out" : isQStatus(status) ? "q" : "";
@@ -5209,7 +5283,17 @@ function statusNoteHtml(p) {
   [prettyReason(status), prettyReason(f.reason), f.injury].forEach((x) => { if (x && !parts.includes(x)) parts.push(x); });
   const zero = f.fp <= 0 && !(p.proj > 0 && p._ovState === "active");
   const text = (zero ? "<b>Projected 0:</b>" : "<b>Status:</b>") + esc(parts.join(" \u2014 "));
-  return '<div class="status-note ' + cls + '">' + text + '</div>';
+  let noteLine = "";
+  try {
+    const notes = typeof playerNoteList === "function" ? playerNoteList(p) : [];
+    const detail = typeof injuryDetailText === "function" ? injuryDetailText(p) : "";
+    const head = notes.length ? notes[0].headline : "";
+    const bits = [];
+    if (detail && !parts.some((x) => String(x).toLowerCase().includes(detail.toLowerCase()))) bits.push(detail);
+    if (head) bits.push(head.length > 150 ? head.slice(0, 147) + "..." : head);
+    if (bits.length) noteLine = '<span class="ir-inline-note">' + esc(bits.join(" \u2014 ")) + '<button type="button" class="ir-inline-more" data-irjump="news">Full report \u203a</button></span>';
+  } catch (e) { noteLine = ""; }
+  return '<div class="status-note ' + cls + '">' + text + noteLine + '</div>';
 }
 function snapStat(k, v, sub, cls) {
   return '<div class="snap-stat"><div class="k">' + k + '</div><div class="v ' + (cls || "") + '">' + v + '</div><div class="s">' + (sub || "") + '</div></div>';
@@ -6096,6 +6180,7 @@ async function loadData() {
   const status = document.getElementById("status");
   loadDvpSheet();
   const onOffPromise = Promise.all([loadOnOff(), loadWithWithout()]);
+  loadPlayerNotes();
   try {
     const [pRes, sRes] = await Promise.all([fetch(cacheBust(PLAYERS_URL)), fetch(cacheBust(STATS_URL))]);
     if (!pRes.ok) throw new Error("players");
@@ -8797,6 +8882,15 @@ function renderPlayerCard(p) {
       renderPlayerCard(p);
     };
   });
+  body.querySelectorAll("[data-irjump]").forEach((btn) => {
+    btn.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      drawerTab = btn.dataset.irjump || "news";
+      renderPlayerCard(p);
+      bindNames(body);
+    };
+  });
   if (drawerTab === "log") bindGameLog(p, games);
   if (drawerTab === "onoff") bindOnOffCard(p);
   bindNames(body);
@@ -8984,9 +9078,389 @@ function drawerPane(p, games, loading, mates, opp, exp) {
   if (drawerTab === "log") return gameLogPane(p, games, loading);
   if (drawerTab === "splits") return splitsPane(p, games, loading);
   if (drawerTab === "mu") return matchupPane(p, games, opp);
-  if (drawerTab === "news") return newsPane(p);
+  if (drawerTab === "news") return injuryReportPane(p);
   return overviewPane(p, mates);
 }
+
+// ---- Player Popup: Injury & News report ----
+const PLAYER_NOTES_URL = "https://raw.githubusercontent.com/925Sports/nba-dfs-data/main/nba_player_news.json";
+let playerNotesIndex = null; // "fold|TEAM" -> record
+let playerNotesByName = new Map();
+let playerNotesUpdated = "";
+let playerNotesReportUpdated = "";
+let playerNotesPromise = null;
+function notesKeyName(name) {
+  return foldName(String(name || "").replace(/\s*\((CPT|MVP|UTIL|FLEX|STAR|PRO)\)\s*$/i, ""));
+}
+function loadPlayerNotes() {
+  if (playerNotesPromise) return playerNotesPromise;
+  const urls = [PLAYER_NOTES_URL, "/nba_player_news.json", "nba_player_news.json"];
+  playerNotesPromise = (async () => {
+    for (const url of urls) {
+      try {
+        const res = await fetch(cacheBust(url));
+        if (!res.ok) continue;
+        const doc = await res.json();
+        if (!doc || !doc.players || typeof doc.players !== "object") continue;
+        const idx = new Map();
+        const byName = new Map();
+        Object.entries(doc.players).forEach(([key, rec]) => {
+          if (!rec || typeof rec !== "object") return;
+          const cut = String(key).lastIndexOf("|");
+          if (cut < 0) return;
+          const nm = notesKeyName(String(key).slice(0, cut));
+          const tm = canonTeam(String(key).slice(cut + 1));
+          if (!nm) return;
+          idx.set(nm + "|" + tm, rec);
+          if (!byName.has(nm)) byName.set(nm, []);
+          byName.get(nm).push(rec);
+        });
+        if (!idx.size) continue;
+        playerNotesIndex = idx;
+        playerNotesByName = byName;
+        playerNotesUpdated = doc.updated || "";
+        playerNotesReportUpdated = doc.reportUpdated || "";
+        refreshOpenInjuryReport();
+        return idx;
+      } catch (e) { /* optional file */ }
+    }
+    return null;
+  })();
+  return playerNotesPromise;
+}
+function playerNotesFor(p) {
+  if (!playerNotesIndex || !p) return null;
+  const team = canonTeam(p.team || "");
+  const names = [p.name, p.baseName].filter(Boolean).map(notesKeyName).filter(Boolean);
+  if (team) {
+    for (const n of names) {
+      const rec = playerNotesIndex.get(n + "|" + team);
+      if (rec) return rec;
+    }
+    // Same player listed under another team code only when the name is unique league-wide.
+  }
+  for (const n of names) {
+    const hits = playerNotesByName.get(n) || [];
+    if (hits.length === 1) return hits[0];
+  }
+  if (team) {
+    for (const n of names) {
+      const hits = [];
+      playerNotesIndex.forEach((rec, key) => {
+        if (key.endsWith("|" + team) && samePlayer(key.slice(0, key.lastIndexOf("|")), n)) hits.push(rec);
+      });
+      if (hits.length === 1) return hits[0];
+    }
+  }
+  return null;
+}
+function refreshOpenInjuryReport() {
+  try {
+    const drawer = document.getElementById("playerDrawer");
+    const title = document.getElementById("drawerTitle");
+    if (!drawer || !drawer.classList.contains("open") || !title) return;
+    const p = primaryRow(title.textContent);
+    if (p) { renderPlayerCard(p); bindNames(drawer); }
+    if (typeof renderPool === "function" && document.getElementById("poolTable")) renderPool();
+  } catch (e) { /* optional refresh */ }
+}
+// Generic attribution cleanup for fallback sheet notes (reporter credits, outlet plugs).
+function cleanNoteText(text) {
+  let t = String(text || "").replace(/&amp;/g, "&").replace(/\u2019/g, "'");
+  const person = "[A-Z][\\w'\\u2019-]*(?:\\s+(?:[A-Z][\\w.'\\u2019-]*|[A-Z]\\.))*(?:\\s+(?:Jr\\.?|Sr\\.?|II|III|IV))?";
+  const role = "(?:(?:independent|NBA|team|beat|sideline|staff|radio)\\s+)?(?:writer|reporter|journalist|insider|Insider|columnist|voice|host)";
+  t = t.replace(new RegExp(",?\\s*\\b" + person + "(?:\\s+and\\s+" + person + ")?\\s+(?:of|from)\\s+(?:the\\s+)?[^,.;!?]{1,80}?\\s+reports?\\b\\.?", "g"), ".");
+  t = t.replace(new RegExp(",?\\s*\\b" + role + "\\s+" + person + "\\s+reports?\\b\\.?", "g"), ".");
+  t = t.replace(new RegExp(",\\s*" + person + "\\s+reports?\\b\\.?", "g"), ".");
+  t = t.replace(/,?\s*\b(?:[A-Z]\.\s*){1,3}[A-Z][\w'\u2019-]*(?:\s+[A-Z][\w'\u2019-]*)?\s+(?:of|from)\s+(?:the\s+)?[^,.;!?]{1,80}?\s+reports?\b\.?/g, ".");
+  t = t.replace(/,?\s+\bper\s+(?:[A-Z]\.\s*){1,3}[A-Z][\w'\u2019-]*(?:\s+[A-Z][\w'\u2019-]*)?\s+(?:of|from)\s+(?:the\s+)?[^,.;!?]{1,80}?(?=[,;]|\.(?:\s|$)|$)/g, "");
+  t = t.replace(/,?\s*\b(?:[A-Z][\w'\u2019-]*\s+){0,3}[A-Z][\w'\u2019-]*\s+(?:of|from)\s+(?:the\s+)?[A-Z][^,.;!?]{0,60}$/g, "");
+  t = t.replace(new RegExp(",?\\s+\\bper\\s+(?:" + role + "\\s+)?" + person + "(?:\\s+(?:of|from)\\s+(?:the\\s+)?[^,.;!?]{1,80}?)?(?=\\s+reports?\\b|[,;]|\\.(?:\\s|$)|$)", "g"), "");
+  t = t.replace(new RegExp(",?\\s+\\bper\\s+the\\s+(?:official\\s+)?(?:NBA\\s+)?injury\\s+report\\b", "g"), "");
+  t = t.replace(/\s*Visit\s+[A-Za-z0-9.]+\.(?:com|net|org)[^.]*\.?/gi, "");
+  t = t.replace(/(?<=[A-Za-z0-9'])\.(?:com|net|org)\b/g, "");
+  t = t.replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").replace(/\.\s*\./g, ".").replace(/,\s*\./g, ".");
+  return t.trim();
+}
+function noteWhen(isoStr) {
+  const d = new Date(isoStr || "");
+  if (!isoStr || isNaN(d.getTime())) return "";
+  const day = d.toLocaleDateString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric" });
+  const time = d.toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" });
+  const days = Math.floor((Date.now() - d.getTime()) / 86400000);
+  const rel = days <= 0 ? "today" : days === 1 ? "yesterday" : days < 14 ? days + " days ago" : days < 60 ? Math.round(days / 7) + " weeks ago" : "";
+  return day + ", " + time + " CT" + (rel ? " \u00b7 " + rel : "");
+}
+function noteDay(isoDay) {
+  const m = String(isoDay || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return "";
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12));
+  return d.toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric", year: "numeric" });
+}
+function playerNoteList(p) {
+  const rec = playerNotesFor(p);
+  const notes = rec && Array.isArray(rec.notes) ? rec.notes.filter((n) => n && (n.headline || n.text)) : [];
+  if (notes.length) return notes.map((n) => ({ date: n.date || "", headline: n.headline || n.text || "", text: n.text && n.text !== n.headline ? n.text : "" }));
+  const sheet = cleanNoteText(p.news || "");
+  return sheet ? [{ date: "", headline: sheet, text: "" }] : [];
+}
+// Status label for the report: the pool badge status wins, refined by the note text and feeds.
+function injuryReportStatus(p) {
+  const rec = playerNotesFor(p);
+  const notes = playerNoteList(p);
+  const head = notes.length ? notes[0].headline : "";
+  const feed = String(liveFeedText(p, "status") || "").toLowerCase();
+  const pool = String(p.injury || "");
+  const sheet = String(p.injuryFeed || "");
+  const wi = ovMode(p);
+  let label = "Active";
+  let cls = "ok";
+  const outish = isOutStatus(pool) || /^out$/i.test(feed) || /^out$/i.test(sheet);
+  if (outish) {
+    if (/doubtful/i.test(head) && !/ruled out|won't play|will not play|is out/i.test(head)) { label = "Doubtful"; cls = "doubt"; }
+    else { label = "Out"; cls = "out"; }
+    if (rec && rec.designation === "OFS") label = "Out for season";
+  } else if (isQStatus(pool) || /question|gtd|day/.test(feed) || /^q$/i.test(sheet) || (rec && rec.designation === "GTD")) {
+    if (/\bprobable\b/i.test(head) || feed === "probable") { label = "Probable"; cls = "prob"; }
+    else if (/\bdoubtful\b/i.test(head)) { label = "Doubtful"; cls = "doubt"; }
+    else if (/\bgame[- ]time decision\b/i.test(head)) { label = "Game-time decision"; cls = "q"; }
+    else { label = "Questionable"; cls = "q"; }
+  } else if (feed === "probable" || /\bprobable\b/i.test(head)) {
+    label = "Probable"; cls = "prob";
+  }
+  if (wi === "out") return { label: "Out (what-if)", cls: "out", feedLabel: label };
+  if (wi === "active") return { label: "Active (what-if)", cls: "ok", feedLabel: label };
+  return { label, cls, feedLabel: label };
+}
+function injuryDetailText(p) {
+  const rec = playerNotesFor(p);
+  if (rec && rec.injury) return rec.injury;
+  const notes = playerNoteList(p);
+  const rec2 = playerNotesFor(p);
+  const flagged = isQStatus(p.injury) || isOutStatus(p.injury) || (rec2 && rec2.status) || /question|out|doubt|probable/i.test(String(liveFeedText(p, "status") || ""));
+  if (!flagged) return "";
+  const m = notes.length ? String(notes[0].headline).match(/\(([^)]{2,40})\)/) : null;
+  if (m && !/\d/.test(m[1]) && !/^(CPT|MVP|UTIL)$/i.test(m[1])) return m[1].charAt(0).toUpperCase() + m[1].slice(1);
+  return "";
+}
+function feedProb(p, field) {
+  const e = liveFeedRecord(p) || {};
+  if (e[field] === undefined || e[field] === null || e[field] === "") return null;
+  const v = Number(e[field]);
+  return Number.isFinite(v) ? v : null;
+}
+function pctText(v) {
+  if (v == null) return "\u2014";
+  const pct = v <= 1 ? v * 100 : v;
+  return Math.round(pct) + "%";
+}
+function minutesTrend(p) {
+  const games = logsFor(p.name, p.team);
+  if (games == null) return null;
+  const last5 = games.slice(0, 5);
+  const seasonAvg = games.length ? games.reduce((s, g) => s + (g.min || 0), 0) / games.length : 0;
+  const l5 = last5.length ? last5.reduce((s, g) => s + (g.min || 0), 0) / last5.length : 0;
+  // Team games since his first game of the season (or his last game for his previous team) that he has no log for.
+  let missed = 0;
+  let missedRecent = 0;
+  let teamGamesSinceLast = 0;
+  const seasonStart = Date.UTC(2026, 9, 1);
+  const season = games.filter((g) => g.t >= seasonStart);
+  if (season.length) {
+    const played = new Set(season.map((g) => new Date(g.t).toISOString().slice(0, 10)));
+    const first = new Date(season[season.length - 1].t).toISOString().slice(0, 10);
+    const last = new Date(season[0].t).toISOString().slice(0, 10);
+    const team = canonTeam(season[0].team || p.team || "");
+    const days = logTeamDays.get(team);
+    if (days) {
+      const sorted = [...days].sort();
+      sorted.forEach((d) => {
+        if (d < first) return;
+        if (!played.has(d)) {
+          missed += 1;
+          if (d > last) teamGamesSinceLast += 1;
+        }
+      });
+      const recentDays = sorted.filter((d) => d >= first).slice(-10);
+      missedRecent = recentDays.filter((d) => !played.has(d)).length;
+      return { games, last5, seasonAvg, l5, missed, missedRecent, recentWindow: recentDays.length, sinceLast: teamGamesSinceLast, seasonGp: season.length };
+    }
+  }
+  return { games, last5, seasonAvg, l5, missed, missedRecent, recentWindow: 0, sinceLast: 0, seasonGp: season.length };
+}
+function irKpi(k, v, sub, cls) {
+  return '<div class="ir-kpi"><div class="k">' + k + '</div><div class="v ' + (cls || "") + '">' + v + '</div><div class="s">' + (sub || "") + '</div></div>';
+}
+function injuryTipText(p) {
+  const st = injuryReportStatus(p);
+  const detail = injuryDetailText(p);
+  const notes = playerNoteList(p);
+  const bits = [st.label + (detail ? " \u00b7 " + detail : "")];
+  if (notes.length) bits.push(notes[0].headline.length > 170 ? notes[0].headline.slice(0, 167) + "..." : notes[0].headline);
+  const pp = feedProb(p, "play_probability");
+  if (pp != null && st.cls !== "ok") bits.push("Play probability " + pctText(pp));
+  return bits.join(" \u2014 ");
+}
+function withInjuryTip(html, p) {
+  if (!html || !p) return html;
+  let tip = "";
+  try { tip = injuryTipText(p); } catch (e) { tip = ""; }
+  if (!tip) return html;
+  return html.replace(/<span class="tag ([qdo])"/, '<span class="tag $1" data-tip="' + esc(tip) + '"');
+}
+function injuryNotesHtml(p) {
+  const notes = playerNoteList(p).slice(0, 8);
+  const upd = noteWhen(playerNotesUpdated);
+  if (!notes.length) {
+    return '<div class="cs-pn-head"><h4>News &amp; Notes</h4>' + (upd ? '<span class="ir-muted">Updated ' + esc(upd) + '</span>' : "") + '</div>' +
+      '<p class="note">No recent news or notes for this player.</p>';
+  }
+  const item = (n, lead) => {
+    const when = noteWhen(n.date);
+    if (lead) {
+      return '<div class="cs-pn-lead"><div class="k">Latest update</div><div class="hl">' + esc(n.headline) + '</div>' + (n.text ? '<div class="tx">' + esc(n.text) + '</div>' : "") + (when ? '<div class="cs-pn-when">' + esc(when) + '</div>' : "") + '</div>';
+    }
+    return '<div class="cs-pn-item"><div class="hl">' + esc(n.headline) + '</div>' + (n.text ? '<div class="tx">' + esc(n.text) + '</div>' : "") + (when ? '<div class="cs-pn-when">' + esc(when) + '</div>' : "") + '</div>';
+  };
+  const rest = notes.slice(1, 6);
+  return '<div class="cs-pn-head"><h4>News &amp; Notes</h4>' + (upd ? '<span class="ir-muted">Updated ' + esc(upd) + '</span>' : "") + '</div>' +
+    item(notes[0], true) +
+    (rest.length ? '<details class="cs-pn-more"><summary>Earlier notes (' + rest.length + ')</summary>' + rest.map((n) => item(n, false)).join("") + '</details>' : "");
+}
+function injuryMinutesHtml(p) {
+  const t = minutesTrend(p);
+  if (!t) return '<div class="lu-label">Minutes trend</div><p class="note">Loading game logs\u2026</p>';
+  if (!t.games.length) return '<div class="lu-label">Minutes trend</div><p class="note">No games in the log for this player.</p>';
+  const chips = t.last5.slice().reverse().map((g) => {
+    const m = Math.round(g.min || 0);
+    const cls = m >= 30 ? "hi" : m >= 20 ? "mid" : "lo";
+    return '<span class="ir-min ' + cls + '" title="' + esc(shortDate(g.date) + " " + (g.match || "")) + '"><b>' + m + '</b><small>' + esc(shortDate(g.date)) + '</small></span>';
+  }).join("");
+  const proj = shownMinutes(p).proj || 0;
+  const bits = [];
+  bits.push("Last " + t.last5.length + " avg <b>" + t.l5.toFixed(1) + "</b> min");
+  if (t.seasonAvg) bits.push("season avg <b>" + t.seasonAvg.toFixed(1) + "</b>");
+  if (proj > 0) bits.push("projected <b>" + proj.toFixed(1) + "</b>");
+  if (t.seasonGp) {
+    bits.push("missed <b>" + t.missed + "</b> of his team's games since his season debut");
+    if (t.sinceLast > 0) bits.push("<b>" + t.sinceLast + "</b> straight since his last game (" + esc(shortDate(t.games[0].date)) + ")");
+  }
+  return '<div class="lu-label">Minutes trend <span class="ir-muted">(oldest \u2192 newest)</span></div>' +
+    '<div class="ir-mins">' + chips + '</div>' +
+    '<p class="note ir-trend-note">' + bits.join(" \u00b7 ") + '.</p>';
+}
+function injuryTeammateHtml(p) {
+  const st = injuryReportStatus(p);
+  const rows = wwRowsForAbsent(p.name, p.team).filter((r) => r.withoutGp >= 2);
+  const pool_ = uniqueProjected().filter((x) => canonTeam(x.team) === canonTeam(p.team) && x.name !== p.name && !pricedCopy(x));
+  const onSlate = (name) => pool_.find((x) => samePlayer(x.name, name));
+  const list = rows.map((r) => ({ r, mate: onSlate(r.mate) }))
+    .filter((x) => x.mate && !isOutStatus(x.mate.injury))
+    .sort((a, b) => (b.r.fpShr || 0) - (a.r.fpShr || 0));
+  const title = st.cls === "out" ? "Who gains while he is out" : "If he sits: teammate impact";
+  if (!list.length) {
+    return '<div class="lu-label">' + title + '</div><p class="note">No with/without sample for his teammates yet.</p>';
+  }
+  const top = list.slice(0, 5);
+  const body = top.map(({ r, mate }) => {
+    const gp = r.withGp + " / " + r.withoutGp;
+    return '<tr><td>' + nameBtn(mate.name) + ' <span class="cs-sub">' + esc(posToken(mate)) + '</span></td>' +
+      '<td class="num">' + gp + '</td>' +
+      '<td class="num">' + r.withMin.toFixed(1) + ' \u2192 ' + r.withoutMin.toFixed(1) + '</td>' +
+      '<td class="num ' + (r.minShr > 0.5 ? "up" : r.minShr < -0.5 ? "down" : "") + '">' + signedNum(r.minShr, 1) + '</td>' +
+      '<td class="num">' + r.withFp.toFixed(1) + ' \u2192 ' + r.withoutFp.toFixed(1) + '</td>' +
+      '<td class="num ' + (r.fpShr > 0.5 ? "up" : r.fpShr < -0.5 ? "down" : "") + '"><b>' + signedNum(r.fpShr, 1) + '</b></td></tr>';
+  }).join("");
+  const sample = Math.max(...top.map((x) => x.r.withoutGp));
+  return '<div class="lu-label">' + title + '</div>' +
+    '<div class="ir-table-wrap"><table class="ir-table"><thead><tr><th>Teammate</th><th title="Games with him / without him">GP W/W</th><th>MIN with \u2192 without</th><th title="Minutes change without him, shrunk toward zero for small samples">MIN \u0394</th><th>FP with \u2192 without</th><th title="Fantasy point change without him, shrunk toward zero for small samples">FP \u0394</th></tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<p class="note ir-trend-note">Based on up to ' + sample + ' team game' + (sample === 1 ? "" : "s") + ' without him. \u0394 columns are shrunk for small samples.</p>';
+}
+function injuryReportPane(p) {
+  if (!playerNotesPromise) loadPlayerNotes();
+  const rec = playerNotesFor(p);
+  const st = injuryReportStatus(p);
+  const detail = injuryDetailText(p);
+  const notes = playerNoteList(p);
+  const latest = notes.length ? notes[0] : null;
+  const meta = [];
+  if (rec && rec.designation === "GTD" && st.cls !== "out") meta.push('<span class="ir-chip">Game-time decision</span>');
+  if (rec && rec.designation === "OFS") meta.push('<span class="ir-chip out">Out for the season</span>');
+  if (rec && rec.returnDate) {
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+    if (rec.returnDate >= today) meta.push('<span class="ir-chip">Expected return ' + esc(noteDay(rec.returnDate)) + '</span>');
+  }
+  const updIso = (rec && rec.injuryUpdated) || (latest && latest.date) || "";
+  if (updIso && noteWhen(updIso)) meta.push('<span class="ir-chip muted">Status updated ' + esc(noteWhen(updIso)) + '</span>');
+  const statusCard = '<div class="ir-status ' + st.cls + '">' +
+    '<div class="ir-status-top"><span class="ir-badge ' + st.cls + '">' + esc(st.label) + '</span>' +
+    (detail ? '<span class="ir-detail">' + esc(detail) + '</span>' : "") +
+    (st.feedLabel && st.feedLabel !== st.label ? '<span class="ir-muted">Feed status: ' + esc(st.feedLabel) + '</span>' : "") + '</div>' +
+    (meta.length ? '<div class="ir-meta">' + meta.join("") + '</div>' : "") +
+    (latest ? '<div class="ir-note">' + esc(latest.headline) + '</div>' : '<div class="ir-note ir-muted">' + (st.cls === "ok" ? "No injury designation. He is active." : "No written note for this status.") + '</div>') +
+    '</div>';
+
+  const pp = feedProb(p, "play_probability");
+  const sp = feedProb(p, "start_probability");
+  const feedRec = liveFeedRecord(p) || {};
+  const feedMins = feedRec.minutes === undefined || feedRec.minutes === null || feedRec.minutes === "" ? null : Number(feedRec.minutes);
+  const mins = feedMins != null && Number.isFinite(feedMins) ? feedMins : (shownMinutes(p).proj || 0);
+  const p10 = Number(feedRec.minutes_p10);
+  const p90 = Number(feedRec.minutes_p90);
+  const range = Number.isFinite(p10) && Number.isFinite(p90) && (p90 > 0 || mins > 0) ? "range " + Math.round(p10) + "\u2013" + Math.round(p90) : "";
+  let starterTxt = p.starter === "Yes" ? "Yes" : "No";
+  let starterSub = sp != null ? pctText(sp) + " start probability" : "projected starter tag";
+  if (p.starter !== "Yes" && sp != null && sp >= 0.5) starterTxt = "Likely";
+  const kpis = '<div class="ir-kpis">' +
+    irKpi("Play prob", pctText(pp), pp == null ? "not in feed" : pp >= 0.95 ? "expected to play" : pp >= 0.6 ? "likely to play" : pp >= 0.3 ? "coin flip" : "unlikely", pp != null && pp < 0.6 ? "warn" : "") +
+    irKpi("Start prob", pctText(sp), sp == null ? "not in feed" : "") +
+    irKpi("Proj minutes", mins > 0 ? mins.toFixed(1) : "\u2014", range) +
+    irKpi("Starter", starterTxt, starterSub) +
+    '</div>';
+
+  const games = logsFor(p.name, p.team);
+  const recent = Array.isArray(games) ? games.slice(0, 4) : [];
+  const blurbs = recent.map((g) => {
+    const bits = [shortDate(g.date), Math.round(g.min) + " min", Math.round(g.pts) + " pts"];
+    if (g.reb) bits.push(Math.round(g.reb) + " reb");
+    if (g.ast) bits.push(Math.round(g.ast) + " ast");
+    bits.push(g.fpts.toFixed(1) + " FP");
+    return '<li><b>' + esc(bits[0]) + '</b> \u00b7 ' + esc(bits.slice(1).join(" \u00b7 ")) + (g.match ? " \u00b7 " + esc(g.match) : "") + '</li>';
+  }).join("");
+  const recentBlock = games == null ? '<p class="note">Loading recent games\u2026</p>' : (blurbs ? '<ul class="news-blurbs">' + blurbs + '</ul>' : '<p class="note">No recent games in the log for this name.</p>');
+
+  const slate = [];
+  const seen = new Set();
+  pool.forEach((x) => {
+    if (pricedCopy(x) || seen.has(x.name) || x.name === p.name) return;
+    const xr = playerNotesFor(x);
+    const flagged = isQStatus(x.injury) || isOutStatus(x.injury) || /question|out|doubt/i.test(x.injuryFeed || "") || (xr && xr.status);
+    if (!flagged && !x.news) return;
+    if (x.team !== p.team && x.team !== p.opp) return;
+    if (x.salary < puntLine() && !x.news && !flagged) return;
+    seen.add(x.name);
+    slate.push(x);
+  });
+  slate.sort((a, b) => Number(isOutStatus(b.injury)) - Number(isOutStatus(a.injury)) || b.salary - a.salary);
+  const rows = slate.slice(0, 8).map((x) => {
+    const xn = playerNoteList(x);
+    const txt = xn.length ? xn[0].headline : (x.injuryFeed || "Status only.");
+    const xs = injuryReportStatus(x);
+    return '<div class="sp-row"><span>' + nameBtn(x.name) + ' ' + (injuryTag(x.injury) || '<span class="ir-mini ' + xs.cls + '">' + esc(xs.label) + '</span>') + ' <span class="cs-sub">' + esc(x.team) + '</span></span><span>' + esc(txt.length > 110 ? txt.slice(0, 107) + "..." : txt) + '</span></div>';
+  }).join("") || '<div class="lu-empty">No other injury note in this game.</div>';
+
+  return '<div class="ir-report">' +
+    '<div class="cs-pn-head ir-title"><h4>Injury &amp; News Report</h4>' + (playerNotesReportUpdated && noteWhen(playerNotesReportUpdated) ? '<span class="ir-muted">Injury report ' + esc(noteWhen(playerNotesReportUpdated)) + '</span>' : "") + '</div>' +
+    statusCard + kpis +
+    injuryNotesHtml(p) +
+    injuryMinutesHtml(p) +
+    injuryTeammateHtml(p) +
+    '<div class="lu-label">Recent games</div>' + recentBlock +
+    '<div class="lu-label">Also in this game</div>' +
+    '<div class="news-side">' + rows + '</div>' +
+    '</div>';
+}
+
 function newsPane(p) {
   const games = logsFor(p.name, p.team);
   const recent = Array.isArray(games) ? games.slice(0, 4) : [];

@@ -5,10 +5,10 @@ ATL,PG,Kingston Flemings,STAT-API
 ATL,SF,Luguentz Dort,STAT-API
 ATL,PF,Nickeil Alexander-Walker,STAT-API
 BKN,PF,Julius Randle,STAT-API
+BKN,SG,Trey Murphy III,STAT-API
+BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
 BKN,SF,Danny Wolf,STAT-API
-BKN,PG,Mikel Brown Jr.,STAT-API
-BKN,SG,Trey Murphy III,STAT-API
 CHA,SG,Brandon Miller,STAT-API
 CHA,SF,Grayson Allen,STAT-API
 CHA,C,Moussa Diabate,STAT-API
@@ -31,14 +31,14 @@ HOU,C,Alperen Sengun,STAT-API
 HOU,SF,Kevin Durant,STAT-API
 IND,PG,Andrew Nembhard,STAT-API
 IND,SG,Aaron Nesmith,STAT-API
-IND,C,Ivica Zubac,STAT-API
 IND,SF,Kelly Oubre Jr.,STAT-API
+IND,C,Ivica Zubac,STAT-API
 IND,PF,Pascal Siakam,STAT-API
-LAC,SG,Brandon Ingram,STAT-API
 LAC,PG,Keaton Wagler,STAT-API
+LAC,PF,Aaron Gordon,STAT-API
+LAC,SG,Brandon Ingram,STAT-API
 LAC,C,Brook Lopez,STAT-API
 LAC,SF,Max Strus,STAT-API
-LAC,PF,Aaron Gordon,STAT-API
 LAL,SG,Austin Reaves,STAT-API
 LAL,C,Walker Kessler,STAT-API
 LAL,PF,Jake LaRavia,STAT-API
@@ -64,21 +64,21 @@ OKC,SG,Jared McCain,STAT-API
 OKC,SF,Alex Caruso,STAT-API
 OKC,PF,Kenrich Williams,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
+ORL,PF,Nikola Vucevic,STAT-API
+ORL,SF,Tristan da Silva,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
 ORL,SG,Desmond Bane,STAT-API
-ORL,PF,Wendell Carter Jr.,STAT-API
-ORL,C,Nikola Vucevic,STAT-API
-ORL,SF,Tristan da Silva,STAT-API
+ORL,C,Wendell Carter Jr.,STAT-API
+PHI,SF,Dominick Barlow,STAT-API
 PHI,SG,VJ Edgecombe,STAT-API
 PHI,PG,Tyrese Maxey,STAT-API
-PHI,PF,LeBron James,STAT-API
 PHI,C,Joel Embiid,STAT-API
-PHI,SF,Jaylen Brown,STAT-API
+PHI,PF,LeBron James,STAT-API
 POR,PG,Ja Morant,STAT-API
 POR,SF,Toumani Camara,STAT-API
 POR,PF,Deni Avdija,STAT-API
-POR,SG,Jayson Kent,STAT-API
 POR,C,Donovan Clingan,STAT-API
+POR,SG,Jayson Kent,STAT-API
 SAC,SG,Zach LaVine,STAT-API
 SAC,SF,De'Andre Hunter,STAT-API
 SAC,C,Domantas Sabonis,STAT-API

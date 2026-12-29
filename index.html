@@ -262,6 +262,7 @@ input[type="number"] { width:74px; }
 th[data-psort], th[data-lsort] { cursor:pointer; }
 .ownin, .min { width:52px; font-size:0.75rem; padding:0.28rem 0.3rem; }
 .ownin.own-est { opacity:0.62; font-style:italic; }
+  .own-est-tag { font-size:0.62rem; font-style:italic; opacity:0.75; margin-left:2px; }
 .subhead { font-size:0.78rem; font-weight:600; margin:0.7rem 0 0.3rem; }
 .game-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:0.65rem; }
 .side-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.55rem; }
@@ -4338,12 +4339,38 @@ function modelOwnership(list) {
   });
   buckets.forEach((group, key) => {
     const slots = key === "CPT" ? 1 : (showdown ? 5 : classicSlots);
-    const cap = key === "CPT" ? 42 : 46;
+    const baseCap = key === "CPT" ? 42 : 46;
     const open = group.filter((p) => !p._ownTouched);
-    const total = open.reduce((sum, p) => sum + chalkScore(p), 0);
-    open.forEach((p) => {
-      const s = chalkScore(p);
-      p.ownModel = s > 0 && total > 0 ? Math.min(cap, (100 * s / total) * slots) : 0;
+    const target = 100 * slots;
+    const scores = open.map((p) => chalkScore(p));
+    const live = scores.filter((s) => s > 0).length;
+    // Keep the usual cap unless it would stop the slate from reaching its target
+    // (small slates, Showdown captain). Then raise it just enough, never above 100%.
+    const scoreSum = scores.reduce((sum, sc) => sum + sc, 0);
+    const topShare = scoreSum > 0 ? target * Math.max(...scores) / scoreSum : 0;
+    // Raise the cap only as far as the top player's proportional share, so the slate
+    // reaches its target without flattening several players at the same capped value.
+    const cap = live ? Math.min(100, Math.max(baseCap, topShare)) : baseCap;
+    const vals = scores.map(() => 0);
+    const fixed = scores.map((s) => !(s > 0));
+    for (let iter = 0; iter <= open.length; iter++) {
+      const used = vals.reduce((sum, v, i) => sum + (fixed[i] ? v : 0), 0);
+      const freeScore = scores.reduce((sum, sc, i) => sum + (fixed[i] ? 0 : sc), 0);
+      if (freeScore <= 0) break;
+      const left = Math.max(0, target - used);
+      let cappedAny = false;
+      scores.forEach((sc, i) => {
+        if (fixed[i]) return;
+        const v = left * sc / freeScore;
+        if (v > cap + 1e-9) { vals[i] = cap; fixed[i] = true; cappedAny = true; }
+      });
+      if (!cappedAny) {
+        scores.forEach((sc, i) => { if (!fixed[i]) vals[i] = left * sc / freeScore; });
+        break;
+      }
+    }
+    open.forEach((p, i) => {
+      p.ownModel = vals[i];
       if (p.ownFeed) return;
       p.own = p.ownModel;
       p.ownSource = "model";
@@ -6588,6 +6615,106 @@ function buildFanDuelRows() {
     row.slate = p.slate;
     out.push(row);
   });
+  return regroupFdClassicSlates(out);
+}
+// FanDuel classic slates are not the DraftKings slates: the FanDuel Main slate can hold a
+// different set of games than any DraftKings slate. Classic rows built from the DraftKings
+// slate list are regrouped onto the FanDuel classic slates in the projections feed (a player
+// is on a FanDuel slate when the feed has that slate's block for him), so salaries and
+// ownership come from the FanDuel slate the member is actually playing. Classic rows whose
+// players are on no posted FanDuel classic slate keep their DraftKings slate grouping.
+function fdClassicSlateLabel(sl, dateHint) {
+  const n = Number(sl.game_count) || (sl.games || []).length || 0;
+  let day = "";
+  let clock = "";
+  try {
+    const d = new Date(sl.start_time);
+    if (!isNaN(d.getTime())) {
+      day = d.toLocaleDateString("en-US", { timeZone: "America/New_York", month: "numeric", day: "numeric" });
+      clock = easternClock(sl.start_time);
+    }
+  } catch (e) {}
+  if (!day && dateHint) day = dateHint;
+  return "Classic " + [day, clock].filter(Boolean).join(" ") + ", " + n + " Games";
+}
+function fdClassicFeedSlatesFor(p) {
+  const date = liveFeedRowDate(p);
+  const ids = new Set((liveFeedMeta.slates || [])
+    .filter((sl) => sl.site === "fd" && sl.game_type === "classic" && (!date || !sl.date || sl.date === date))
+    .map((sl) => String(sl.id)));
+  const hit = [];
+  liveFeedEntries(p).forEach((e) => {
+    Object.keys(e.slates || {}).forEach((sid) => {
+      if (ids.has(String(sid)) && !hit.includes(String(sid))) hit.push(String(sid));
+    });
+  });
+  return hit;
+}
+function regroupFdClassicSlates(rows) {
+  const slates = (liveFeedMeta.slates || []).filter((sl) => sl.site === "fd" && sl.game_type === "classic");
+  if (!slates.length || !rows.length) return rows;
+  const label = new Map();
+  const taken = new Set(rows.map((r) => r.slate));
+  const hint = rows.find((r) => !String(r.slate || "").startsWith("Showdown")) || {};
+  const dm = String(hint.slate || "").match(/\b(\d{1,2}\/\d{1,2})\b/);
+  slates.forEach((sl) => {
+    let lab = fdClassicSlateLabel(sl, dm ? dm[1] : "");
+    if (taken.has(lab) || [...label.values()].includes(lab)) lab += " " + (sl.name || sl.id);
+    label.set(String(sl.id), lab);
+  });
+  const out = [];
+  const left = [];
+  const seenFd = new Map();
+  rows.forEach((r) => {
+    if (String(r.slate || "").startsWith("Showdown")) { out.push(r); return; }
+    const ids = fdClassicFeedSlatesFor(r).filter((sid) => label.has(sid));
+    if (!ids.length) { left.push(r); return; }
+    ids.forEach((sid) => {
+      // The same player can sit on two DraftKings slates; keep one row per FanDuel slate.
+      const dk = String(r.slate || "").startsWith("Classic") && /,\s*(\d+)\s+Games?/i.test(r.slate) ? parseInt(String(r.slate).match(/,\s*(\d+)\s+Games?/i)[1], 10) : 0;
+      const key = sid + "|" + foldName(r.name) + "|" + canonTeam(r.team || "");
+      if (seenFd.has(key)) {
+        // Prefer the row priced from this FanDuel slate, then the row from the larger DraftKings slate.
+        const prev = seenFd.get(key);
+        const feed = r.fdSrc === "feed";
+        if ((feed && !prev.feed) || (feed === prev.feed && dk > prev.dk)) {
+          const copy = { ...r, slate: label.get(sid), fdSlateId: sid };
+          copy.id = String(r.id) + "|fd" + sid;
+          out[prev.idx] = copy;
+          seenFd.set(key, { idx: prev.idx, dk, feed });
+        }
+        return;
+      }
+      const copy = { ...r, slate: label.get(sid), fdSlateId: sid };
+      copy.id = String(r.id) + "|fd" + sid;
+      seenFd.set(key, { idx: out.length, dk, feed: r.fdSrc === "feed" });
+      out.push(copy);
+    });
+  });
+  // Rows on no posted FanDuel classic slate stay on their original slate grouping.
+  // The same leftover games can appear under two DraftKings slate names; show them once.
+  const gamesOf = new Map();
+  left.forEach((r) => {
+    const g = r.game || [r.team, r.opp].filter(Boolean).join(" @ ");
+    if (!gamesOf.has(r.slate)) gamesOf.set(r.slate, new Set());
+    if (g) gamesOf.get(r.slate).add(g);
+  });
+  const slateByGames = new Map();
+  const rename = new Map();
+  [...gamesOf.keys()].forEach((sl) => {
+    const sig = [...gamesOf.get(sl)].sort().join("|");
+    if (!sig) return;
+    if (slateByGames.has(sig)) rename.set(sl, slateByGames.get(sig));
+    else slateByGames.set(sig, sl);
+  });
+  const seenLeft = new Set();
+  left.forEach((r) => {
+    const sl = rename.get(r.slate) || r.slate;
+    const key = sl + "|" + foldName(r.name) + "|" + canonTeam(r.team || "");
+    if (seenLeft.has(key)) return;
+    seenLeft.add(key);
+    out.push(sl === r.slate ? r : { ...r, slate: sl });
+  });
   return out;
 }
 function fdStatusText() {
@@ -7029,7 +7156,7 @@ function renderPool() {
       <td class="val-cell ${valueClass(val)}">${val.toFixed(2)}x${valueBarHtml(val)}</td>
       <td>${p.ou ? Number(p.ou).toFixed(1) : "—"}</td>
       <td>${sprTxt}</td>
-      <td><input type="number" class="ownin${ownFromFeed && p.ownSource !== "feed" && p.ownSource !== "manual" ? " own-est" : ""}" data-id="${p.id}" value="${(Number(p.own) || 0).toFixed(1)}" min="0" max="100" step="0.1" title="${ownSourceLabel(p)}"></td>
+      <td><input type="number" class="ownin${p.ownSource !== "feed" && p.ownSource !== "manual" ? " own-est" : ""}" data-id="${p.id}" value="${(Number(p.own) || 0).toFixed(1)}" min="0" max="100" step="0.1" title="${ownSourceLabel(p)}">${p.ownSource !== "feed" && p.ownSource !== "manual" ? ' <span class="own-est-tag" title="Model estimate">Est.</span>' : ""}</td>
       <td><input type="number" class="min" data-id="${p.id}" value="${p.minExp || 0}" min="0" max="100"></td>
       <td><input type="number" class="max" data-id="${p.id}" value="${p.maxExp}" min="0" max="100"></td>
     </tr>`;
@@ -8920,7 +9047,10 @@ function ownTier(v) {
   if (v >= 3) return { key: "low", label: "Low" };
   return { key: "contrarian", label: "Contrarian" };
 }
-function ownPctTxt(v) { return v === null ? "—" : v.toFixed(1) + "%"; }
+// Same one-decimal rounding the Player Pool stores (Math.round), so the popup never
+// shows 6.8% next to a pool value of 6.9% for a feed value of 6.85%.
+function ownRound1(v) { return Math.round((Number(v) || 0) * 10) / 10; }
+function ownPctTxt(v) { return v === null ? "—" : ownRound1(v).toFixed(1) + "%"; }
 function ownSigned(d) { return (d >= 0 ? "+" : "−") + Math.abs(d).toFixed(1) + "%"; }
 function ownBarRow(label, note, v, kind, active) {
   const tier = ownTier(v);

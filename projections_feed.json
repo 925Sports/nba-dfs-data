@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "updated": "2026-12-30T19:46:45.447744+00:00",
+ "updated": "2026-12-30T20:01:49.922755+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31"
@@ -385,7 +385,7 @@
      "export_id": "138724-157908",
      "fantasy_pts": 45.815,
      "position": "C",
-     "own_gpp": 14.65,
+     "own_gpp": 14.6,
      "own_cash": 4.0
     },
     "showdown": {
@@ -456,7 +456,7 @@
      "export_id": "138724-157908",
      "fantasy_pts": 45.815,
      "position": "C",
-     "own_gpp": 14.65,
+     "own_gpp": 14.6,
      "own_cash": 4.0
     },
     "1944698": {
@@ -500,7 +500,7 @@
    "ownership_flex_cash_dk": 35.5,
    "dk_salary": 9900,
    "dk_export_id": "45563831",
-   "ownership_gpp_fd": 14.65,
+   "ownership_gpp_fd": 14.6,
    "ownership_cash_fd": 4.0,
    "ownership_cpt_gpp_fd": 48.2,
    "ownership_flex_gpp_fd": 50.3,
@@ -540,7 +540,7 @@
      "export_id": "138724-58462",
      "fantasy_pts": 44.957,
      "position": "C",
-     "own_gpp": 18.4,
+     "own_gpp": 18.45,
      "own_cash": 12.5
     }
    },
@@ -578,7 +578,7 @@
      "export_id": "138724-58462",
      "fantasy_pts": 44.957,
      "position": "C",
-     "own_gpp": 18.4,
+     "own_gpp": 18.45,
      "own_cash": 12.5
     }
    },
@@ -608,7 +608,7 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 9700,
    "dk_export_id": "45563257",
-   "ownership_gpp_fd": 18.4,
+   "ownership_gpp_fd": 18.45,
    "ownership_cash_fd": 12.5,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -637,8 +637,8 @@
      "export_id": "45563265",
      "fantasy_pts": 43.467,
      "position": "PG",
-     "own_gpp": 23.0,
-     "own_cash": 24.15
+     "own_gpp": 22.95,
+     "own_cash": 24.2
     }
    },
    "fd": {
@@ -677,8 +677,8 @@
      "export_id": "45563265",
      "fantasy_pts": 43.467,
      "position": "PG",
-     "own_gpp": 23.0,
-     "own_cash": 24.15
+     "own_gpp": 22.95,
+     "own_cash": 24.2
     },
     "1945948": {
      "slate_id": "1945948",
@@ -708,8 +708,8 @@
    "fg3m": 2.2912,
    "dd_prob": 0.1454,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 23.0,
-   "ownership_cash_dk": 24.15,
+   "ownership_gpp_dk": 22.95,
+   "ownership_cash_dk": 24.2,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
@@ -756,8 +756,8 @@
      "export_id": "138724-58460",
      "fantasy_pts": 41.279,
      "position": "PG",
-     "own_gpp": 22.1,
-     "own_cash": 18.9
+     "own_gpp": 22.05,
+     "own_cash": 19.0
     }
    },
    "slates": {
@@ -794,8 +794,8 @@
      "export_id": "138724-58460",
      "fantasy_pts": 41.279,
      "position": "PG",
-     "own_gpp": 22.1,
-     "own_cash": 18.9
+     "own_gpp": 22.05,
+     "own_cash": 19.0
     }
    },
    "minutes": 34.2818,
@@ -824,8 +824,8 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 9000,
    "dk_export_id": "45563262",
-   "ownership_gpp_fd": 22.1,
-   "ownership_cash_fd": 18.9,
+   "ownership_gpp_fd": 22.05,
+   "ownership_cash_fd": 19.0,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -853,7 +853,7 @@
      "export_id": "45563300",
      "fantasy_pts": 40.005,
      "position": "PG",
-     "own_gpp": 38.5,
+     "own_gpp": 38.45,
      "own_cash": 67.4
     }
    },
@@ -865,7 +865,7 @@
      "fantasy_pts": 37.685,
      "position": "PG",
      "own_gpp": 19.5,
-     "own_cash": 15.2
+     "own_cash": 15.15
     }
    },
    "slates": {
@@ -893,7 +893,7 @@
      "export_id": "45563300",
      "fantasy_pts": 40.005,
      "position": "PG",
-     "own_gpp": 38.5,
+     "own_gpp": 38.45,
      "own_cash": 67.4
     },
     "1945948": {
@@ -903,7 +903,7 @@
      "fantasy_pts": 37.685,
      "position": "PG",
      "own_gpp": 19.5,
-     "own_cash": 15.2
+     "own_cash": 15.15
     }
    },
    "minutes": 34.5482,
@@ -924,7 +924,7 @@
    "fg3m": 2.3576,
    "dd_prob": 0.3686,
    "td_prob": 0.004,
-   "ownership_gpp_dk": 38.5,
+   "ownership_gpp_dk": 38.45,
    "ownership_cash_dk": 67.4,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -933,7 +933,7 @@
    "dk_salary": 7500,
    "dk_export_id": "45563300",
    "ownership_gpp_fd": 19.5,
-   "ownership_cash_fd": 15.2,
+   "ownership_cash_fd": 15.15,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -961,7 +961,7 @@
      "export_id": "45563268",
      "fantasy_pts": 37.87,
      "position": "PG",
-     "own_gpp": 18.9,
+     "own_gpp": 18.85,
      "own_cash": 31.5
     }
    },
@@ -1001,7 +1001,7 @@
      "export_id": "45563268",
      "fantasy_pts": 37.87,
      "position": "PG",
-     "own_gpp": 18.9,
+     "own_gpp": 18.85,
      "own_cash": 31.5
     },
     "1945948": {
@@ -1032,7 +1032,7 @@
    "fg3m": 2.629,
    "dd_prob": 0.0274,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 18.9,
+   "ownership_gpp_dk": 18.85,
    "ownership_cash_dk": 31.5,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -1081,7 +1081,7 @@
      "fantasy_pts": 36.583,
      "position": "C",
      "own_gpp": 42.45,
-     "own_cash": 62.75
+     "own_cash": 62.8
     }
    },
    "slates": {
@@ -1119,7 +1119,7 @@
      "fantasy_pts": 36.583,
      "position": "C",
      "own_gpp": 42.45,
-     "own_cash": 62.75
+     "own_cash": 62.8
     }
    },
    "minutes": 32.1843,
@@ -1149,7 +1149,7 @@
    "dk_salary": 8100,
    "dk_export_id": "45563279",
    "ownership_gpp_fd": 42.45,
-   "ownership_cash_fd": 62.75,
+   "ownership_cash_fd": 62.8,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -1202,8 +1202,8 @@
      "export_id": "138724-248956",
      "fantasy_pts": 35.899,
      "position": "PF",
-     "own_gpp": 26.5,
-     "own_cash": 33.25
+     "own_gpp": 26.55,
+     "own_cash": 33.2
     },
     "showdown": {
      "slate_id": "1947270",
@@ -1273,8 +1273,8 @@
      "export_id": "138724-248956",
      "fantasy_pts": 35.899,
      "position": "PF",
-     "own_gpp": 26.5,
-     "own_cash": 33.25
+     "own_gpp": 26.55,
+     "own_cash": 33.2
     },
     "1944698": {
      "slate_id": "1944698",
@@ -1317,8 +1317,8 @@
    "ownership_flex_cash_dk": 80.6,
    "dk_salary": 7900,
    "dk_export_id": "45563853",
-   "ownership_gpp_fd": 26.5,
-   "ownership_cash_fd": 33.25,
+   "ownership_gpp_fd": 26.55,
+   "ownership_cash_fd": 33.2,
    "ownership_cpt_gpp_fd": 12.35,
    "ownership_flex_gpp_fd": 72.05,
    "ownership_cpt_cash_fd": 2.95,
@@ -1372,7 +1372,7 @@
      "fantasy_pts": 35.058,
      "position": "SF",
      "own_gpp": 37.25,
-     "own_cash": 61.8
+     "own_cash": 61.85
     },
     "showdown": {
      "slate_id": "1947270",
@@ -1443,7 +1443,7 @@
      "fantasy_pts": 35.058,
      "position": "SF",
      "own_gpp": 37.25,
-     "own_cash": 61.8
+     "own_cash": 61.85
     },
     "1944698": {
      "slate_id": "1944698",
@@ -1487,7 +1487,7 @@
    "dk_salary": 7800,
    "dk_export_id": "45563856",
    "ownership_gpp_fd": 37.25,
-   "ownership_cash_fd": 61.8,
+   "ownership_cash_fd": 61.85,
    "ownership_cpt_gpp_fd": 15.85,
    "ownership_flex_gpp_fd": 63.4,
    "ownership_cpt_cash_fd": 7.25,
@@ -1516,7 +1516,7 @@
      "fantasy_pts": 35.966,
      "position": "SF/PF",
      "own_gpp": 21.8,
-     "own_cash": 29.3
+     "own_cash": 29.35
     }
    },
    "fd": {
@@ -1556,7 +1556,7 @@
      "fantasy_pts": 35.966,
      "position": "SF/PF",
      "own_gpp": 21.8,
-     "own_cash": 29.3
+     "own_cash": 29.35
     },
     "1945948": {
      "slate_id": "1945948",
@@ -1587,7 +1587,7 @@
    "dd_prob": 0.2066,
    "td_prob": 0.0192,
    "ownership_gpp_dk": 21.8,
-   "ownership_cash_dk": 29.3,
+   "ownership_cash_dk": 29.35,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
@@ -1634,8 +1634,8 @@
      "export_id": "138724-80812",
      "fantasy_pts": 34.558,
      "position": "PF",
-     "own_gpp": 31.3,
-     "own_cash": 37.6
+     "own_gpp": 31.35,
+     "own_cash": 37.55
     }
    },
    "slates": {
@@ -1672,8 +1672,8 @@
      "export_id": "138724-80812",
      "fantasy_pts": 34.558,
      "position": "PF",
-     "own_gpp": 31.3,
-     "own_cash": 37.6
+     "own_gpp": 31.35,
+     "own_cash": 37.55
     }
    },
    "minutes": 34.8756,
@@ -1702,8 +1702,8 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 6900,
    "dk_export_id": "45563326",
-   "ownership_gpp_fd": 31.3,
-   "ownership_cash_fd": 37.6,
+   "ownership_gpp_fd": 31.35,
+   "ownership_cash_fd": 37.55,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -2188,8 +2188,8 @@
      "export_id": "138724-228133",
      "fantasy_pts": 30.493,
      "position": "SG",
-     "own_gpp": 10.95,
-     "own_cash": 8.8
+     "own_gpp": 10.9,
+     "own_cash": 8.75
     }
    },
    "slates": {
@@ -2226,8 +2226,8 @@
      "export_id": "138724-228133",
      "fantasy_pts": 30.493,
      "position": "SG",
-     "own_gpp": 10.95,
-     "own_cash": 8.8
+     "own_gpp": 10.9,
+     "own_cash": 8.75
     }
    },
    "minutes": 33.3502,
@@ -2256,8 +2256,8 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 6800,
    "dk_export_id": "45563330",
-   "ownership_gpp_fd": 10.95,
-   "ownership_cash_fd": 8.8,
+   "ownership_gpp_fd": 10.9,
+   "ownership_cash_fd": 8.75,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -2285,8 +2285,8 @@
      "export_id": "45563366",
      "fantasy_pts": 30.111,
      "position": "PF",
-     "own_gpp": 10.2,
-     "own_cash": 4.4
+     "own_gpp": 10.25,
+     "own_cash": 4.35
     }
    },
    "fd": {
@@ -2297,7 +2297,7 @@
      "fantasy_pts": 29.569,
      "position": "PF",
      "own_gpp": 8.9,
-     "own_cash": 2.45
+     "own_cash": 2.4
     }
    },
    "slates": {
@@ -2325,8 +2325,8 @@
      "export_id": "45563366",
      "fantasy_pts": 30.111,
      "position": "PF",
-     "own_gpp": 10.2,
-     "own_cash": 4.4
+     "own_gpp": 10.25,
+     "own_cash": 4.35
     },
     "1945948": {
      "slate_id": "1945948",
@@ -2335,7 +2335,7 @@
      "fantasy_pts": 29.569,
      "position": "PF",
      "own_gpp": 8.9,
-     "own_cash": 2.45
+     "own_cash": 2.4
     }
    },
    "minutes": 32.5964,
@@ -2356,8 +2356,8 @@
    "fg3m": 2.4008,
    "dd_prob": 0.0592,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 10.2,
-   "ownership_cash_dk": 4.4,
+   "ownership_gpp_dk": 10.25,
+   "ownership_cash_dk": 4.35,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
@@ -2365,7 +2365,7 @@
    "dk_salary": 6000,
    "dk_export_id": "45563366",
    "ownership_gpp_fd": 8.9,
-   "ownership_cash_fd": 2.45,
+   "ownership_cash_fd": 2.4,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -2393,7 +2393,7 @@
      "export_id": "45563295",
      "fantasy_pts": 30.253,
      "position": "SG/SF",
-     "own_gpp": 4.9,
+     "own_gpp": 4.95,
      "own_cash": 2.0
     }
    },
@@ -2433,7 +2433,7 @@
      "export_id": "45563295",
      "fantasy_pts": 30.253,
      "position": "SG/SF",
-     "own_gpp": 4.9,
+     "own_gpp": 4.95,
      "own_cash": 2.0
     },
     "1945948": {
@@ -2464,7 +2464,7 @@
    "fg3m": 1.209,
    "dd_prob": 0.0854,
    "td_prob": 0.0014,
-   "ownership_gpp_dk": 4.9,
+   "ownership_gpp_dk": 4.95,
    "ownership_cash_dk": 2.0,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -2512,7 +2512,7 @@
      "export_id": "138724-40562",
      "fantasy_pts": 29.25,
      "position": "SF",
-     "own_gpp": 14.05,
+     "own_gpp": 14.1,
      "own_cash": 7.9
     }
    },
@@ -2550,7 +2550,7 @@
      "export_id": "138724-40562",
      "fantasy_pts": 29.25,
      "position": "SF",
-     "own_gpp": 14.05,
+     "own_gpp": 14.1,
      "own_cash": 7.9
     }
    },
@@ -2580,7 +2580,7 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 6100,
    "dk_export_id": "45563357",
-   "ownership_gpp_fd": 14.05,
+   "ownership_gpp_fd": 14.1,
    "ownership_cash_fd": 7.9,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -2634,8 +2634,8 @@
      "export_id": "138724-157842",
      "fantasy_pts": 29.05,
      "position": "C",
-     "own_gpp": 34.05,
-     "own_cash": 46.05
+     "own_gpp": 34.0,
+     "own_cash": 46.0
     },
     "showdown": {
      "slate_id": "1947270",
@@ -2705,8 +2705,8 @@
      "export_id": "138724-157842",
      "fantasy_pts": 29.05,
      "position": "C",
-     "own_gpp": 34.05,
-     "own_cash": 46.05
+     "own_gpp": 34.0,
+     "own_cash": 46.0
     },
     "1944698": {
      "slate_id": "1944698",
@@ -2749,8 +2749,8 @@
    "ownership_flex_cash_dk": 50.35,
    "dk_salary": 5600,
    "dk_export_id": "45563918",
-   "ownership_gpp_fd": 34.05,
-   "ownership_cash_fd": 46.05,
+   "ownership_gpp_fd": 34.0,
+   "ownership_cash_fd": 46.0,
    "ownership_cpt_gpp_fd": 2.9,
    "ownership_flex_gpp_fd": 46.9,
    "ownership_cpt_cash_fd": 0.65,
@@ -2886,8 +2886,8 @@
      "export_id": "45563393",
      "fantasy_pts": 27.999,
      "position": "SF",
-     "own_gpp": 13.45,
-     "own_cash": 5.65
+     "own_gpp": 13.5,
+     "own_cash": 5.7
     }
    },
    "fd": {
@@ -2897,8 +2897,8 @@
      "export_id": "138724-228119",
      "fantasy_pts": 27.709,
      "position": "SF",
-     "own_gpp": 3.35,
-     "own_cash": 0.75
+     "own_gpp": 3.4,
+     "own_cash": 0.7
     }
    },
    "slates": {
@@ -2926,8 +2926,8 @@
      "export_id": "45563393",
      "fantasy_pts": 27.999,
      "position": "SF",
-     "own_gpp": 13.45,
-     "own_cash": 5.65
+     "own_gpp": 13.5,
+     "own_cash": 5.7
     },
     "1945948": {
      "slate_id": "1945948",
@@ -2935,8 +2935,8 @@
      "export_id": "138724-228119",
      "fantasy_pts": 27.709,
      "position": "SF",
-     "own_gpp": 3.35,
-     "own_cash": 0.75
+     "own_gpp": 3.4,
+     "own_cash": 0.7
     }
    },
    "minutes": 32.2867,
@@ -2957,16 +2957,16 @@
    "fg3m": 2.0954,
    "dd_prob": 0.0606,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 13.45,
-   "ownership_cash_dk": 5.65,
+   "ownership_gpp_dk": 13.5,
+   "ownership_cash_dk": 5.7,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
    "ownership_flex_cash_dk": 0,
    "dk_salary": 5500,
    "dk_export_id": "45563393",
-   "ownership_gpp_fd": 3.35,
-   "ownership_cash_fd": 0.75,
+   "ownership_gpp_fd": 3.4,
+   "ownership_cash_fd": 0.7,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -2995,7 +2995,7 @@
      "fantasy_pts": 27.767,
      "position": "SF",
      "own_gpp": 5.6,
-     "own_cash": 0.7
+     "own_cash": 0.65
     }
    },
    "fd": {
@@ -3005,7 +3005,7 @@
      "export_id": "138724-84670",
      "fantasy_pts": 27.369,
      "position": "SF",
-     "own_gpp": 5.4,
+     "own_gpp": 5.45,
      "own_cash": 0.95
     }
    },
@@ -3035,7 +3035,7 @@
      "fantasy_pts": 27.767,
      "position": "SF",
      "own_gpp": 5.6,
-     "own_cash": 0.7
+     "own_cash": 0.65
     },
     "1945948": {
      "slate_id": "1945948",
@@ -3043,7 +3043,7 @@
      "export_id": "138724-84670",
      "fantasy_pts": 27.369,
      "position": "SF",
-     "own_gpp": 5.4,
+     "own_gpp": 5.45,
      "own_cash": 0.95
     }
    },
@@ -3066,14 +3066,14 @@
    "dd_prob": 0.0054,
    "td_prob": 0.0,
    "ownership_gpp_dk": 5.6,
-   "ownership_cash_dk": 0.7,
+   "ownership_cash_dk": 0.65,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
    "ownership_flex_cash_dk": 0,
    "dk_salary": 5800,
    "dk_export_id": "45563377",
-   "ownership_gpp_fd": 5.4,
+   "ownership_gpp_fd": 5.45,
    "ownership_cash_fd": 0.95,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -3127,7 +3127,7 @@
      "export_id": "138724-171767",
      "fantasy_pts": 27.032,
      "position": "PF",
-     "own_gpp": 14.7,
+     "own_gpp": 14.65,
      "own_cash": 9.7
     },
     "showdown": {
@@ -3198,7 +3198,7 @@
      "export_id": "138724-171767",
      "fantasy_pts": 27.032,
      "position": "PF",
-     "own_gpp": 14.7,
+     "own_gpp": 14.65,
      "own_cash": 9.7
     },
     "1944698": {
@@ -3242,7 +3242,7 @@
    "ownership_flex_cash_dk": 12.55,
    "dk_salary": 5900,
    "dk_export_id": "45563901",
-   "ownership_gpp_fd": 14.7,
+   "ownership_gpp_fd": 14.65,
    "ownership_cash_fd": 9.7,
    "ownership_cpt_gpp_fd": 1.45,
    "ownership_flex_gpp_fd": 48.6,
@@ -3271,7 +3271,7 @@
      "export_id": "45563442",
      "fantasy_pts": 25.559,
      "position": "PF/C",
-     "own_gpp": 10.5,
+     "own_gpp": 10.45,
      "own_cash": 6.2
     }
    },
@@ -3282,7 +3282,7 @@
      "export_id": "138724-84683",
      "fantasy_pts": 25.683,
      "position": "PF",
-     "own_gpp": 2.2,
+     "own_gpp": 2.15,
      "own_cash": 0.65
     }
    },
@@ -3311,7 +3311,7 @@
      "export_id": "45563442",
      "fantasy_pts": 25.559,
      "position": "PF/C",
-     "own_gpp": 10.5,
+     "own_gpp": 10.45,
      "own_cash": 6.2
     },
     "1945948": {
@@ -3320,7 +3320,7 @@
      "export_id": "138724-84683",
      "fantasy_pts": 25.683,
      "position": "PF",
-     "own_gpp": 2.2,
+     "own_gpp": 2.15,
      "own_cash": 0.65
     }
    },
@@ -3342,7 +3342,7 @@
    "fg3m": 1.1768,
    "dd_prob": 0.0466,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 10.5,
+   "ownership_gpp_dk": 10.45,
    "ownership_cash_dk": 6.2,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -3350,7 +3350,7 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 4900,
    "dk_export_id": "45563442",
-   "ownership_gpp_fd": 2.2,
+   "ownership_gpp_fd": 2.15,
    "ownership_cash_fd": 0.65,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -3379,7 +3379,7 @@
      "export_id": "45563460",
      "fantasy_pts": 24.31,
      "position": "C",
-     "own_gpp": 8.2,
+     "own_gpp": 8.25,
      "own_cash": 1.85
     }
    },
@@ -3390,7 +3390,7 @@
      "export_id": "138724-228130",
      "fantasy_pts": 24.693,
      "position": "C",
-     "own_gpp": 23.0,
+     "own_gpp": 22.95,
      "own_cash": 38.0
     }
    },
@@ -3419,7 +3419,7 @@
      "export_id": "45563460",
      "fantasy_pts": 24.31,
      "position": "C",
-     "own_gpp": 8.2,
+     "own_gpp": 8.25,
      "own_cash": 1.85
     },
     "1945948": {
@@ -3428,7 +3428,7 @@
      "export_id": "138724-228130",
      "fantasy_pts": 24.693,
      "position": "C",
-     "own_gpp": 23.0,
+     "own_gpp": 22.95,
      "own_cash": 38.0
     }
    },
@@ -3450,7 +3450,7 @@
    "fg3m": 0.2304,
    "dd_prob": 0.1902,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 8.2,
+   "ownership_gpp_dk": 8.25,
    "ownership_cash_dk": 1.85,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -3458,7 +3458,7 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 4500,
    "dk_export_id": "45563460",
-   "ownership_gpp_fd": 23.0,
+   "ownership_gpp_fd": 22.95,
    "ownership_cash_fd": 38.0,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -3512,7 +3512,7 @@
      "export_id": "138724-163978",
      "fantasy_pts": 23.566,
      "position": "PG",
-     "own_gpp": 5.4,
+     "own_gpp": 5.35,
      "own_cash": 1.15
     },
     "showdown": {
@@ -3583,7 +3583,7 @@
      "export_id": "138724-163978",
      "fantasy_pts": 23.566,
      "position": "PG",
-     "own_gpp": 5.4,
+     "own_gpp": 5.35,
      "own_cash": 1.15
     },
     "1944698": {
@@ -3627,7 +3627,7 @@
    "ownership_flex_cash_dk": 45.7,
    "dk_salary": 4400,
    "dk_export_id": "45563960",
-   "ownership_gpp_fd": 5.4,
+   "ownership_gpp_fd": 5.35,
    "ownership_cash_fd": 1.15,
    "ownership_cpt_gpp_fd": 0.9,
    "ownership_flex_gpp_fd": 24.3,
@@ -3681,8 +3681,8 @@
      "export_id": "138724-171796",
      "fantasy_pts": 22.996,
      "position": "SF",
-     "own_gpp": 10.6,
-     "own_cash": 9.05
+     "own_gpp": 10.65,
+     "own_cash": 9.0
     },
     "showdown": {
      "slate_id": "1947270",
@@ -3752,8 +3752,8 @@
      "export_id": "138724-171796",
      "fantasy_pts": 22.996,
      "position": "SF",
-     "own_gpp": 10.6,
-     "own_cash": 9.05
+     "own_gpp": 10.65,
+     "own_cash": 9.0
     },
     "1944698": {
      "slate_id": "1944698",
@@ -3796,8 +3796,8 @@
    "ownership_flex_cash_dk": 27.25,
    "dk_salary": 4900,
    "dk_export_id": "45563947",
-   "ownership_gpp_fd": 10.6,
-   "ownership_cash_fd": 9.05,
+   "ownership_gpp_fd": 10.65,
+   "ownership_cash_fd": 9.0,
    "ownership_cpt_gpp_fd": 0.75,
    "ownership_flex_gpp_fd": 28.15,
    "ownership_cpt_cash_fd": 0.2,
@@ -3837,7 +3837,7 @@
      "fantasy_pts": 21.992,
      "position": "PG",
      "own_gpp": 2.85,
-     "own_cash": 0.7
+     "own_cash": 0.65
     }
    },
    "slates": {
@@ -3875,7 +3875,7 @@
      "fantasy_pts": 21.992,
      "position": "PG",
      "own_gpp": 2.85,
-     "own_cash": 0.7
+     "own_cash": 0.65
     }
    },
    "minutes": 21.163,
@@ -3905,7 +3905,7 @@
    "dk_salary": 4900,
    "dk_export_id": "45563438",
    "ownership_gpp_fd": 2.85,
-   "ownership_cash_fd": 0.7,
+   "ownership_cash_fd": 0.65,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -3934,7 +3934,7 @@
      "fantasy_pts": 21.413,
      "position": "SG/SF",
      "own_gpp": 5.1,
-     "own_cash": 0.55
+     "own_cash": 0.5
     }
    },
    "fd": {
@@ -3945,7 +3945,7 @@
      "fantasy_pts": 21.284,
      "position": "SG",
      "own_gpp": 3.35,
-     "own_cash": 0.6
+     "own_cash": 0.7
     }
    },
    "slates": {
@@ -3974,7 +3974,7 @@
      "fantasy_pts": 21.413,
      "position": "SG/SF",
      "own_gpp": 5.1,
-     "own_cash": 0.55
+     "own_cash": 0.5
     },
     "1945948": {
      "slate_id": "1945948",
@@ -3983,7 +3983,7 @@
      "fantasy_pts": 21.284,
      "position": "SG",
      "own_gpp": 3.35,
-     "own_cash": 0.6
+     "own_cash": 0.7
     }
    },
    "minutes": 22.5581,
@@ -4005,7 +4005,7 @@
    "dd_prob": 0.0178,
    "td_prob": 0.0,
    "ownership_gpp_dk": 5.1,
-   "ownership_cash_dk": 0.55,
+   "ownership_cash_dk": 0.5,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
@@ -4013,7 +4013,7 @@
    "dk_salary": 4400,
    "dk_export_id": "45563475",
    "ownership_gpp_fd": 3.35,
-   "ownership_cash_fd": 0.6,
+   "ownership_cash_fd": 0.7,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -4041,7 +4041,7 @@
      "export_id": "45563582",
      "fantasy_pts": 21.703,
      "position": "PG/SG",
-     "own_gpp": 41.35,
+     "own_gpp": 41.4,
      "own_cash": 56.95
     }
    },
@@ -4052,8 +4052,8 @@
      "export_id": "138724-157838",
      "fantasy_pts": 20.575,
      "position": "SG",
-     "own_gpp": 5.9,
-     "own_cash": 2.35
+     "own_gpp": 5.85,
+     "own_cash": 2.4
     }
    },
    "slates": {
@@ -4081,7 +4081,7 @@
      "export_id": "45563582",
      "fantasy_pts": 21.703,
      "position": "PG/SG",
-     "own_gpp": 41.35,
+     "own_gpp": 41.4,
      "own_cash": 56.95
     },
     "1945948": {
@@ -4090,8 +4090,8 @@
      "export_id": "138724-157838",
      "fantasy_pts": 20.575,
      "position": "SG",
-     "own_gpp": 5.9,
-     "own_cash": 2.35
+     "own_gpp": 5.85,
+     "own_cash": 2.4
     }
    },
    "minutes": 20.683,
@@ -4112,7 +4112,7 @@
    "fg3m": 1.3936,
    "dd_prob": 0.0054,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 41.35,
+   "ownership_gpp_dk": 41.4,
    "ownership_cash_dk": 56.95,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -4120,8 +4120,8 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 3600,
    "dk_export_id": "45563582",
-   "ownership_gpp_fd": 5.9,
-   "ownership_cash_fd": 2.35,
+   "ownership_gpp_fd": 5.85,
+   "ownership_cash_fd": 2.4,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -4512,7 +4512,7 @@
      "export_id": "138724-171769",
      "fantasy_pts": 18.85,
      "position": "PF",
-     "own_gpp": 0.65,
+     "own_gpp": 0.7,
      "own_cash": 0.2
     },
     "showdown": {
@@ -4583,7 +4583,7 @@
      "export_id": "138724-171769",
      "fantasy_pts": 18.85,
      "position": "PF",
-     "own_gpp": 0.65,
+     "own_gpp": 0.7,
      "own_cash": 0.2
     },
     "1944698": {
@@ -4627,7 +4627,7 @@
    "ownership_flex_cash_dk": 5.85,
    "dk_salary": 5200,
    "dk_export_id": "45563928",
-   "ownership_gpp_fd": 0.65,
+   "ownership_gpp_fd": 0.7,
    "ownership_cash_fd": 0.2,
    "ownership_cpt_gpp_fd": 1.15,
    "ownership_flex_gpp_fd": 13.25,
@@ -4657,7 +4657,7 @@
      "fantasy_pts": 18.085,
      "position": "C",
      "own_gpp": 2.45,
-     "own_cash": 0.5
+     "own_cash": 0.45
     }
    },
    "fd": {
@@ -4668,7 +4668,7 @@
      "fantasy_pts": 18.453,
      "position": "C",
      "own_gpp": 1.8,
-     "own_cash": 0.45
+     "own_cash": 0.5
     }
    },
    "slates": {
@@ -4697,7 +4697,7 @@
      "fantasy_pts": 18.085,
      "position": "C",
      "own_gpp": 2.45,
-     "own_cash": 0.5
+     "own_cash": 0.45
     },
     "1945948": {
      "slate_id": "1945948",
@@ -4706,7 +4706,7 @@
      "fantasy_pts": 18.453,
      "position": "C",
      "own_gpp": 1.8,
-     "own_cash": 0.45
+     "own_cash": 0.5
     }
    },
    "minutes": 17.6003,
@@ -4728,7 +4728,7 @@
    "dd_prob": 0.0826,
    "td_prob": 0.0,
    "ownership_gpp_dk": 2.45,
-   "ownership_cash_dk": 0.5,
+   "ownership_cash_dk": 0.45,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
@@ -4736,7 +4736,7 @@
    "dk_salary": 4600,
    "dk_export_id": "45563454",
    "ownership_gpp_fd": 1.8,
-   "ownership_cash_fd": 0.45,
+   "ownership_cash_fd": 0.5,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -4764,8 +4764,8 @@
      "export_id": "45563536",
      "fantasy_pts": 17.911,
      "position": "SF/PF",
-     "own_gpp": 1.4,
-     "own_cash": 0.1
+     "own_gpp": 1.45,
+     "own_cash": 0.15
     }
    },
    "fd": {
@@ -4775,8 +4775,8 @@
      "export_id": "138724-203724",
      "fantasy_pts": 18.329,
      "position": "SF",
-     "own_gpp": 0.65,
-     "own_cash": 0.1
+     "own_gpp": 0.6,
+     "own_cash": 0.2
     }
    },
    "slates": {
@@ -4804,8 +4804,8 @@
      "export_id": "45563536",
      "fantasy_pts": 17.911,
      "position": "SF/PF",
-     "own_gpp": 1.4,
-     "own_cash": 0.1
+     "own_gpp": 1.45,
+     "own_cash": 0.15
     },
     "1945948": {
      "slate_id": "1945948",
@@ -4813,8 +4813,8 @@
      "export_id": "138724-203724",
      "fantasy_pts": 18.329,
      "position": "SF",
-     "own_gpp": 0.65,
-     "own_cash": 0.1
+     "own_gpp": 0.6,
+     "own_cash": 0.2
     }
    },
    "minutes": 26.1753,
@@ -4835,16 +4835,16 @@
    "fg3m": 0.8382,
    "dd_prob": 0.0148,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 1.4,
-   "ownership_cash_dk": 0.1,
+   "ownership_gpp_dk": 1.45,
+   "ownership_cash_dk": 0.15,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
    "ownership_flex_cash_dk": 0,
    "dk_salary": 3800,
    "dk_export_id": "45563536",
-   "ownership_gpp_fd": 0.65,
-   "ownership_cash_fd": 0.1,
+   "ownership_gpp_fd": 0.6,
+   "ownership_cash_fd": 0.2,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -4873,7 +4873,7 @@
      "fantasy_pts": 17.593,
      "position": "C",
      "own_gpp": 0.65,
-     "own_cash": 0.15
+     "own_cash": 0.1
     }
    },
    "fd": {
@@ -4883,8 +4883,8 @@
      "export_id": "138724-203780",
      "fantasy_pts": 17.966,
      "position": "C",
-     "own_gpp": 0.6,
-     "own_cash": 0.2
+     "own_gpp": 0.65,
+     "own_cash": 0.15
     }
    },
    "slates": {
@@ -4913,7 +4913,7 @@
      "fantasy_pts": 17.593,
      "position": "C",
      "own_gpp": 0.65,
-     "own_cash": 0.15
+     "own_cash": 0.1
     },
     "1945948": {
      "slate_id": "1945948",
@@ -4921,8 +4921,8 @@
      "export_id": "138724-203780",
      "fantasy_pts": 17.966,
      "position": "C",
-     "own_gpp": 0.6,
-     "own_cash": 0.2
+     "own_gpp": 0.65,
+     "own_cash": 0.15
     }
    },
    "minutes": 21.3546,
@@ -4944,15 +4944,15 @@
    "dd_prob": 0.0178,
    "td_prob": 0.0,
    "ownership_gpp_dk": 0.65,
-   "ownership_cash_dk": 0.15,
+   "ownership_cash_dk": 0.1,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
    "ownership_flex_cash_dk": 0,
    "dk_salary": 3800,
    "dk_export_id": "45563540",
-   "ownership_gpp_fd": 0.6,
-   "ownership_cash_fd": 0.2,
+   "ownership_gpp_fd": 0.65,
+   "ownership_cash_fd": 0.15,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -5149,8 +5149,8 @@
      "export_id": "45563500",
      "fantasy_pts": 17.468,
      "position": "SG/SF",
-     "own_gpp": 0.65,
-     "own_cash": 0.1
+     "own_gpp": 0.55,
+     "own_cash": 0.15
     }
    },
    "fd": {
@@ -5160,7 +5160,7 @@
      "export_id": "138724-84724",
      "fantasy_pts": 16.701,
      "position": "SG",
-     "own_gpp": 0.3,
+     "own_gpp": 0.25,
      "own_cash": 0.05
     }
    },
@@ -5189,8 +5189,8 @@
      "export_id": "45563500",
      "fantasy_pts": 17.468,
      "position": "SG/SF",
-     "own_gpp": 0.65,
-     "own_cash": 0.1
+     "own_gpp": 0.55,
+     "own_cash": 0.15
     },
     "1945948": {
      "slate_id": "1945948",
@@ -5198,7 +5198,7 @@
      "export_id": "138724-84724",
      "fantasy_pts": 16.701,
      "position": "SG",
-     "own_gpp": 0.3,
+     "own_gpp": 0.25,
      "own_cash": 0.05
     }
    },
@@ -5220,15 +5220,15 @@
    "fg3m": 2.0846,
    "dd_prob": 0.0006,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.65,
-   "ownership_cash_dk": 0.1,
+   "ownership_gpp_dk": 0.55,
+   "ownership_cash_dk": 0.15,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
    "ownership_flex_cash_dk": 0,
    "dk_salary": 4100,
    "dk_export_id": "45563500",
-   "ownership_gpp_fd": 0.3,
+   "ownership_gpp_fd": 0.25,
    "ownership_cash_fd": 0.05,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -5257,8 +5257,8 @@
      "export_id": "45563542",
      "fantasy_pts": 16.937,
      "position": "SG/SF",
-     "own_gpp": 0.5,
-     "own_cash": 0.1
+     "own_gpp": 0.55,
+     "own_cash": 0.15
     }
    },
    "fd": {
@@ -5268,8 +5268,8 @@
      "export_id": "138724-84713",
      "fantasy_pts": 16.525,
      "position": "SG",
-     "own_gpp": 0.35,
-     "own_cash": 0.1
+     "own_gpp": 0.45,
+     "own_cash": 0.05
     }
    },
    "slates": {
@@ -5297,8 +5297,8 @@
      "export_id": "45563542",
      "fantasy_pts": 16.937,
      "position": "SG/SF",
-     "own_gpp": 0.5,
-     "own_cash": 0.1
+     "own_gpp": 0.55,
+     "own_cash": 0.15
     },
     "1945948": {
      "slate_id": "1945948",
@@ -5306,8 +5306,8 @@
      "export_id": "138724-84713",
      "fantasy_pts": 16.525,
      "position": "SG",
-     "own_gpp": 0.35,
-     "own_cash": 0.1
+     "own_gpp": 0.45,
+     "own_cash": 0.05
     }
    },
    "minutes": 28.7592,
@@ -5328,16 +5328,16 @@
    "fg3m": 1.8712,
    "dd_prob": 0.0002,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.5,
-   "ownership_cash_dk": 0.1,
+   "ownership_gpp_dk": 0.55,
+   "ownership_cash_dk": 0.15,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
    "ownership_flex_cash_dk": 0,
    "dk_salary": 3800,
    "dk_export_id": "45563542",
-   "ownership_gpp_fd": 0.35,
-   "ownership_cash_fd": 0.1,
+   "ownership_gpp_fd": 0.45,
+   "ownership_cash_fd": 0.05,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -5390,8 +5390,8 @@
      "export_id": "138724-9453",
      "fantasy_pts": 15.716,
      "position": "C",
-     "own_gpp": 0.75,
-     "own_cash": 0.0
+     "own_gpp": 0.8,
+     "own_cash": 0.05
     },
     "showdown": {
      "slate_id": "1947270",
@@ -5461,8 +5461,8 @@
      "export_id": "138724-9453",
      "fantasy_pts": 15.716,
      "position": "C",
-     "own_gpp": 0.75,
-     "own_cash": 0.0
+     "own_gpp": 0.8,
+     "own_cash": 0.05
     },
     "1944698": {
      "slate_id": "1944698",
@@ -5505,8 +5505,8 @@
    "ownership_flex_cash_dk": 1.0,
    "dk_salary": 4200,
    "dk_export_id": "45563969",
-   "ownership_gpp_fd": 0.75,
-   "ownership_cash_fd": 0,
+   "ownership_gpp_fd": 0.8,
+   "ownership_cash_fd": 0.05,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 2.75,
    "ownership_cpt_cash_fd": 0,
@@ -5534,8 +5534,8 @@
      "export_id": "45563426",
      "fantasy_pts": 16.408,
      "position": "PF",
-     "own_gpp": 0.1,
-     "own_cash": 0.0
+     "own_gpp": 0.05,
+     "own_cash": 0.05
     }
    },
    "fd": {
@@ -5574,8 +5574,8 @@
      "export_id": "45563426",
      "fantasy_pts": 16.408,
      "position": "PF",
-     "own_gpp": 0.1,
-     "own_cash": 0.0
+     "own_gpp": 0.05,
+     "own_cash": 0.05
     },
     "1945948": {
      "slate_id": "1945948",
@@ -5605,8 +5605,8 @@
    "fg3m": 1.5542,
    "dd_prob": 0.0128,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.1,
-   "ownership_cash_dk": 0,
+   "ownership_gpp_dk": 0.05,
+   "ownership_cash_dk": 0.05,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
@@ -5667,7 +5667,7 @@
      "export_id": "138724-58519",
      "fantasy_pts": 15.393,
      "position": "SG",
-     "own_gpp": 0.15,
+     "own_gpp": 0.2,
      "own_cash": 0.0
     },
     "showdown": {
@@ -5738,7 +5738,7 @@
      "export_id": "138724-58519",
      "fantasy_pts": 15.393,
      "position": "SG",
-     "own_gpp": 0.15,
+     "own_gpp": 0.2,
      "own_cash": 0.0
     },
     "1944698": {
@@ -5782,7 +5782,7 @@
    "ownership_flex_cash_dk": 1.15,
    "dk_salary": 3900,
    "dk_export_id": "45563990",
-   "ownership_gpp_fd": 0.15,
+   "ownership_gpp_fd": 0.2,
    "ownership_cash_fd": 0,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 1.55,
@@ -5837,7 +5837,7 @@
      "fantasy_pts": 14.03,
      "position": "PF",
      "own_gpp": 0.05,
-     "own_cash": 0.0
+     "own_cash": 0.05
     },
     "showdown": {
      "slate_id": "1947270",
@@ -5908,7 +5908,7 @@
      "fantasy_pts": 14.03,
      "position": "PF",
      "own_gpp": 0.05,
-     "own_cash": 0.0
+     "own_cash": 0.05
     },
     "1944698": {
      "slate_id": "1944698",
@@ -5952,7 +5952,7 @@
    "dk_salary": 3600,
    "dk_export_id": "45564038",
    "ownership_gpp_fd": 0.05,
-   "ownership_cash_fd": 0,
+   "ownership_cash_fd": 0.05,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 2.5,
    "ownership_cpt_cash_fd": 0,
@@ -6006,7 +6006,7 @@
      "fantasy_pts": 14.027,
      "position": "SG",
      "own_gpp": 0.0,
-     "own_cash": 0.1
+     "own_cash": 0.15
     },
     "showdown": {
      "slate_id": "1947270",
@@ -6077,7 +6077,7 @@
      "fantasy_pts": 14.027,
      "position": "SG",
      "own_gpp": 0.0,
-     "own_cash": 0.1
+     "own_cash": 0.15
     },
     "1944698": {
      "slate_id": "1944698",
@@ -6121,7 +6121,7 @@
    "dk_salary": 3700,
    "dk_export_id": "45564018",
    "ownership_gpp_fd": 0,
-   "ownership_cash_fd": 0.1,
+   "ownership_cash_fd": 0.15,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 2.75,
    "ownership_cpt_cash_fd": 0,
@@ -6149,7 +6149,7 @@
      "export_id": "45563522",
      "fantasy_pts": 10.708,
      "position": "PF/C",
-     "own_gpp": 0.25,
+     "own_gpp": 0.2,
      "own_cash": 0.0
     }
    },
@@ -6160,8 +6160,8 @@
      "export_id": "138724-171925",
      "fantasy_pts": 11.477,
      "position": "PF",
-     "own_gpp": 0.2,
-     "own_cash": 0.05
+     "own_gpp": 0.3,
+     "own_cash": 0.0
     }
    },
    "slates": {
@@ -6189,7 +6189,7 @@
      "export_id": "45563522",
      "fantasy_pts": 10.708,
      "position": "PF/C",
-     "own_gpp": 0.25,
+     "own_gpp": 0.2,
      "own_cash": 0.0
     },
     "1945948": {
@@ -6198,8 +6198,8 @@
      "export_id": "138724-171925",
      "fantasy_pts": 11.477,
      "position": "PF",
-     "own_gpp": 0.2,
-     "own_cash": 0.05
+     "own_gpp": 0.3,
+     "own_cash": 0.0
     }
    },
    "minutes": 15.081,
@@ -6220,7 +6220,7 @@
    "fg3m": 0.1794,
    "dd_prob": 0.0006,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.25,
+   "ownership_gpp_dk": 0.2,
    "ownership_cash_dk": 0,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -6228,8 +6228,8 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 4000,
    "dk_export_id": "45563522",
-   "ownership_gpp_fd": 0.2,
-   "ownership_cash_fd": 0.05,
+   "ownership_gpp_fd": 0.3,
+   "ownership_cash_fd": 0,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -6365,7 +6365,7 @@
      "export_id": "45563558",
      "fantasy_pts": 11.103,
      "position": "PG",
-     "own_gpp": 0.0,
+     "own_gpp": 0.05,
      "own_cash": 0.0
     }
    },
@@ -6405,7 +6405,7 @@
      "export_id": "45563558",
      "fantasy_pts": 11.103,
      "position": "PG",
-     "own_gpp": 0.0,
+     "own_gpp": 0.05,
      "own_cash": 0.0
     },
     "1945948": {
@@ -6436,7 +6436,7 @@
    "fg3m": 0.822,
    "dd_prob": 0.0,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0,
+   "ownership_gpp_dk": 0.05,
    "ownership_cash_dk": 0,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -6966,7 +6966,7 @@
      "export_id": "45563654",
      "fantasy_pts": 8.954,
      "position": "PG",
-     "own_gpp": 0.1,
+     "own_gpp": 0.05,
      "own_cash": 0.05
     }
    },
@@ -7006,7 +7006,7 @@
      "export_id": "45563654",
      "fantasy_pts": 8.954,
      "position": "PG",
-     "own_gpp": 0.1,
+     "own_gpp": 0.05,
      "own_cash": 0.05
     },
     "1945948": {
@@ -7037,7 +7037,7 @@
    "fg3m": 0.1944,
    "dd_prob": 0.0018,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.1,
+   "ownership_gpp_dk": 0.05,
    "ownership_cash_dk": 0.05,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -7424,7 +7424,7 @@
      "fantasy_pts": 7.548,
      "position": "PG",
      "own_gpp": 0.0,
-     "own_cash": 0.05
+     "own_cash": 0.0
     },
     "showdown": {
      "slate_id": "1947270",
@@ -7495,7 +7495,7 @@
      "fantasy_pts": 7.548,
      "position": "PG",
      "own_gpp": 0.0,
-     "own_cash": 0.05
+     "own_cash": 0.0
     },
     "1944698": {
      "slate_id": "1944698",
@@ -7539,7 +7539,7 @@
    "dk_salary": 3200,
    "dk_export_id": "45564070",
    "ownership_gpp_fd": 0,
-   "ownership_cash_fd": 0.05,
+   "ownership_cash_fd": 0,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0.2,
    "ownership_cpt_cash_fd": 0,
@@ -13220,8 +13220,8 @@
      "export_id": "45563249",
      "fantasy_pts": 50.556,
      "position": "SF/PF",
-     "own_gpp": 19.7,
-     "own_cash": 16.15
+     "own_gpp": 19.65,
+     "own_cash": 16.1
     },
     "showdown": {
      "slate_id": "1947173",
@@ -13245,7 +13245,7 @@
      "export_id": "138724-80808",
      "fantasy_pts": 47.997,
      "position": "PF",
-     "own_gpp": 22.35,
+     "own_gpp": 22.3,
      "own_cash": 14.45
     },
     "showdown": {
@@ -13316,8 +13316,8 @@
      "export_id": "45563249",
      "fantasy_pts": 50.556,
      "position": "SF/PF",
-     "own_gpp": 19.7,
-     "own_cash": 16.15
+     "own_gpp": 19.65,
+     "own_cash": 16.1
     },
     "1945948": {
      "slate_id": "1945948",
@@ -13325,7 +13325,7 @@
      "export_id": "138724-80808",
      "fantasy_pts": 47.997,
      "position": "PF",
-     "own_gpp": 22.35,
+     "own_gpp": 22.3,
      "own_cash": 14.45
     }
    },
@@ -13347,15 +13347,15 @@
    "fg3m": 3.1232,
    "dd_prob": 0.3278,
    "td_prob": 0.0362,
-   "ownership_gpp_dk": 19.7,
-   "ownership_cash_dk": 16.15,
+   "ownership_gpp_dk": 19.65,
+   "ownership_cash_dk": 16.1,
    "ownership_cpt_gpp_dk": 38.75,
    "ownership_flex_gpp_dk": 53.55,
    "ownership_cpt_cash_dk": 86.5,
    "ownership_flex_cash_dk": 12.45,
    "dk_salary": 10500,
    "dk_export_id": "45563249",
-   "ownership_gpp_fd": 22.35,
+   "ownership_gpp_fd": 22.3,
    "ownership_cash_fd": 14.45,
    "ownership_cpt_gpp_fd": 50.35,
    "ownership_flex_gpp_fd": 45.55,
@@ -13395,7 +13395,7 @@
      "export_id": "138724-110357",
      "fantasy_pts": 38.191,
      "position": "SG",
-     "own_gpp": 44.05,
+     "own_gpp": 44.0,
      "own_cash": 77.2
     }
    },
@@ -13433,7 +13433,7 @@
      "export_id": "138724-110357",
      "fantasy_pts": 38.191,
      "position": "SG",
-     "own_gpp": 44.05,
+     "own_gpp": 44.0,
      "own_cash": 77.2
     }
    },
@@ -13463,7 +13463,7 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 8200,
    "dk_export_id": "45563274",
-   "ownership_gpp_fd": 44.05,
+   "ownership_gpp_fd": 44.0,
    "ownership_cash_fd": 77.2,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -13492,7 +13492,7 @@
      "export_id": "45563271",
      "fantasy_pts": 39.531,
      "position": "PG",
-     "own_gpp": 7.1,
+     "own_gpp": 7.05,
      "own_cash": 1.75
     }
    },
@@ -13504,7 +13504,7 @@
      "fantasy_pts": 37.541,
      "position": "PG",
      "own_gpp": 24.7,
-     "own_cash": 36.0
+     "own_cash": 35.95
     }
    },
    "slates": {
@@ -13532,7 +13532,7 @@
      "export_id": "45563271",
      "fantasy_pts": 39.531,
      "position": "PG",
-     "own_gpp": 7.1,
+     "own_gpp": 7.05,
      "own_cash": 1.75
     },
     "1945948": {
@@ -13542,7 +13542,7 @@
      "fantasy_pts": 37.541,
      "position": "PG",
      "own_gpp": 24.7,
-     "own_cash": 36.0
+     "own_cash": 35.95
     }
    },
    "minutes": 34.8569,
@@ -13563,7 +13563,7 @@
    "fg3m": 2.1924,
    "dd_prob": 0.3714,
    "td_prob": 0.001,
-   "ownership_gpp_dk": 7.1,
+   "ownership_gpp_dk": 7.05,
    "ownership_cash_dk": 1.75,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -13572,7 +13572,7 @@
    "dk_salary": 8300,
    "dk_export_id": "45563271",
    "ownership_gpp_fd": 24.7,
-   "ownership_cash_fd": 36.0,
+   "ownership_cash_fd": 35.95,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -13719,7 +13719,7 @@
      "export_id": "138724-248945",
      "fantasy_pts": 35.51,
      "position": "SF",
-     "own_gpp": 23.1,
+     "own_gpp": 23.15,
      "own_cash": 26.6
     }
    },
@@ -13757,7 +13757,7 @@
      "export_id": "138724-248945",
      "fantasy_pts": 35.51,
      "position": "SF",
-     "own_gpp": 23.1,
+     "own_gpp": 23.15,
      "own_cash": 26.6
     }
    },
@@ -13787,7 +13787,7 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 8000,
    "dk_export_id": "45563281",
-   "ownership_gpp_fd": 23.1,
+   "ownership_gpp_fd": 23.15,
    "ownership_cash_fd": 26.6,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -13827,7 +13827,7 @@
      "export_id": "138724-145348",
      "fantasy_pts": 33.968,
      "position": "PG",
-     "own_gpp": 14.1,
+     "own_gpp": 14.15,
      "own_cash": 21.7
     }
    },
@@ -13865,7 +13865,7 @@
      "export_id": "138724-145348",
      "fantasy_pts": 33.968,
      "position": "PG",
-     "own_gpp": 14.1,
+     "own_gpp": 14.15,
      "own_cash": 21.7
     }
    },
@@ -13895,7 +13895,7 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 7800,
    "dk_export_id": "45563288",
-   "ownership_gpp_fd": 14.1,
+   "ownership_gpp_fd": 14.15,
    "ownership_cash_fd": 21.7,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -13924,8 +13924,8 @@
      "export_id": "45563322",
      "fantasy_pts": 34.889,
      "position": "SF/PF",
-     "own_gpp": 21.6,
-     "own_cash": 16.4
+     "own_gpp": 21.65,
+     "own_cash": 16.35
     },
     "showdown": {
      "slate_id": "1947173",
@@ -13950,7 +13950,7 @@
      "fantasy_pts": 33.792,
      "position": "SF",
      "own_gpp": 10.95,
-     "own_cash": 2.75
+     "own_cash": 2.85
     },
     "showdown": {
      "slate_id": "1947269",
@@ -14020,8 +14020,8 @@
      "export_id": "45563322",
      "fantasy_pts": 34.889,
      "position": "SF/PF",
-     "own_gpp": 21.6,
-     "own_cash": 16.4
+     "own_gpp": 21.65,
+     "own_cash": 16.35
     },
     "1945948": {
      "slate_id": "1945948",
@@ -14030,7 +14030,7 @@
      "fantasy_pts": 33.792,
      "position": "SF",
      "own_gpp": 10.95,
-     "own_cash": 2.75
+     "own_cash": 2.85
     }
    },
    "minutes": 31.4011,
@@ -14051,8 +14051,8 @@
    "fg3m": 3.2528,
    "dd_prob": 0.044,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 21.6,
-   "ownership_cash_dk": 16.4,
+   "ownership_gpp_dk": 21.65,
+   "ownership_cash_dk": 16.35,
    "ownership_cpt_gpp_dk": 12.15,
    "ownership_flex_gpp_dk": 47.95,
    "ownership_cpt_cash_dk": 2.95,
@@ -14060,7 +14060,7 @@
    "dk_salary": 7000,
    "dk_export_id": "45563322",
    "ownership_gpp_fd": 10.95,
-   "ownership_cash_fd": 2.75,
+   "ownership_cash_fd": 2.85,
    "ownership_cpt_gpp_fd": 9.0,
    "ownership_flex_gpp_fd": 42.25,
    "ownership_cpt_cash_fd": 4.15,
@@ -14089,7 +14089,7 @@
      "export_id": "138724-203764",
      "fantasy_pts": 33.197,
      "position": "C",
-     "own_gpp": 9.05,
+     "own_gpp": 9.0,
      "own_cash": 2.3
     }
    },
@@ -14109,7 +14109,7 @@
      "export_id": "138724-203764",
      "fantasy_pts": 33.197,
      "position": "C",
-     "own_gpp": 9.05,
+     "own_gpp": 9.0,
      "own_cash": 2.3
     }
    },
@@ -14139,7 +14139,7 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 0,
    "dk_export_id": "",
-   "ownership_gpp_fd": 9.05,
+   "ownership_gpp_fd": 9.0,
    "ownership_cash_fd": 2.3,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -14193,7 +14193,7 @@
      "export_id": "138724-49675",
      "fantasy_pts": 30.957,
      "position": "PG",
-     "own_gpp": 11.35,
+     "own_gpp": 11.4,
      "own_cash": 5.15
     },
     "showdown": {
@@ -14273,7 +14273,7 @@
      "export_id": "138724-49675",
      "fantasy_pts": 30.957,
      "position": "PG",
-     "own_gpp": 11.35,
+     "own_gpp": 11.4,
      "own_cash": 5.15
     }
    },
@@ -14303,7 +14303,7 @@
    "ownership_flex_cash_dk": 37.3,
    "dk_salary": 6300,
    "dk_export_id": "45563351",
-   "ownership_gpp_fd": 11.35,
+   "ownership_gpp_fd": 11.4,
    "ownership_cash_fd": 5.15,
    "ownership_cpt_gpp_fd": 5.15,
    "ownership_flex_gpp_fd": 39.1,
@@ -14332,8 +14332,8 @@
      "export_id": "45563307",
      "fantasy_pts": 31.939,
      "position": "PG",
-     "own_gpp": 0.95,
-     "own_cash": 0.05
+     "own_gpp": 1.0,
+     "own_cash": 0.1
     },
     "showdown": {
      "slate_id": "1947173",
@@ -14358,7 +14358,7 @@
      "fantasy_pts": 30.337,
      "position": "PG",
      "own_gpp": 3.25,
-     "own_cash": 0.5
+     "own_cash": 0.45
     },
     "showdown": {
      "slate_id": "1947269",
@@ -14428,8 +14428,8 @@
      "export_id": "45563307",
      "fantasy_pts": 31.939,
      "position": "PG",
-     "own_gpp": 0.95,
-     "own_cash": 0.05
+     "own_gpp": 1.0,
+     "own_cash": 0.1
     },
     "1945948": {
      "slate_id": "1945948",
@@ -14438,7 +14438,7 @@
      "fantasy_pts": 30.337,
      "position": "PG",
      "own_gpp": 3.25,
-     "own_cash": 0.5
+     "own_cash": 0.45
     }
    },
    "minutes": 30.0336,
@@ -14459,8 +14459,8 @@
    "fg3m": 1.3214,
    "dd_prob": 0.214,
    "td_prob": 0.0306,
-   "ownership_gpp_dk": 0.95,
-   "ownership_cash_dk": 0.05,
+   "ownership_gpp_dk": 1.0,
+   "ownership_cash_dk": 0.1,
    "ownership_cpt_gpp_dk": 3.7,
    "ownership_flex_gpp_dk": 28.0,
    "ownership_cpt_cash_dk": 0.5,
@@ -14468,7 +14468,7 @@
    "dk_salary": 7400,
    "dk_export_id": "45563307",
    "ownership_gpp_fd": 3.25,
-   "ownership_cash_fd": 0.5,
+   "ownership_cash_fd": 0.45,
    "ownership_cpt_gpp_fd": 2.65,
    "ownership_flex_gpp_fd": 24.65,
    "ownership_cpt_cash_fd": 0.75,
@@ -14507,7 +14507,7 @@
      "export_id": "138724-58378",
      "fantasy_pts": 29.076,
      "position": "C",
-     "own_gpp": 30.5,
+     "own_gpp": 30.45,
      "own_cash": 52.1
     }
    },
@@ -14545,7 +14545,7 @@
      "export_id": "138724-58378",
      "fantasy_pts": 29.076,
      "position": "C",
-     "own_gpp": 30.5,
+     "own_gpp": 30.45,
      "own_cash": 52.1
     }
    },
@@ -14575,7 +14575,7 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 5400,
    "dk_export_id": "45563407",
-   "ownership_gpp_fd": 30.5,
+   "ownership_gpp_fd": 30.45,
    "ownership_cash_fd": 52.1,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -14605,7 +14605,7 @@
      "fantasy_pts": 28.151,
      "position": "C",
      "own_gpp": 17.1,
-     "own_cash": 7.1
+     "own_cash": 7.05
     },
     "showdown": {
      "slate_id": "1947173",
@@ -14629,8 +14629,8 @@
      "export_id": "138724-157811",
      "fantasy_pts": 28.14,
      "position": "C",
-     "own_gpp": 11.7,
-     "own_cash": 4.1
+     "own_gpp": 11.75,
+     "own_cash": 4.15
     },
     "showdown": {
      "slate_id": "1947269",
@@ -14701,7 +14701,7 @@
      "fantasy_pts": 28.151,
      "position": "C",
      "own_gpp": 17.1,
-     "own_cash": 7.1
+     "own_cash": 7.05
     },
     "1945948": {
      "slate_id": "1945948",
@@ -14709,8 +14709,8 @@
      "export_id": "138724-157811",
      "fantasy_pts": 28.14,
      "position": "C",
-     "own_gpp": 11.7,
-     "own_cash": 4.1
+     "own_gpp": 11.75,
+     "own_cash": 4.15
     }
    },
    "minutes": 25.3386,
@@ -14732,15 +14732,15 @@
    "dd_prob": 0.2292,
    "td_prob": 0.0002,
    "ownership_gpp_dk": 17.1,
-   "ownership_cash_dk": 7.1,
+   "ownership_cash_dk": 7.05,
    "ownership_cpt_gpp_dk": 13.05,
    "ownership_flex_gpp_dk": 52.6,
    "ownership_cpt_cash_dk": 2.85,
    "ownership_flex_cash_dk": 90.3,
    "dk_salary": 5500,
    "dk_export_id": "45563400",
-   "ownership_gpp_fd": 11.7,
-   "ownership_cash_fd": 4.1,
+   "ownership_gpp_fd": 11.75,
+   "ownership_cash_fd": 4.15,
    "ownership_cpt_gpp_fd": 8.05,
    "ownership_flex_gpp_fd": 48.2,
    "ownership_cpt_cash_fd": 1.45,
@@ -14769,7 +14769,7 @@
      "fantasy_pts": 28.613,
      "position": "SG/SF",
      "own_gpp": 1.15,
-     "own_cash": 0.1
+     "own_cash": 0.05
     },
     "showdown": {
      "slate_id": "1947173",
@@ -14794,7 +14794,7 @@
      "fantasy_pts": 27.646,
      "position": "SG",
      "own_gpp": 2.2,
-     "own_cash": 0.25
+     "own_cash": 0.3
     },
     "showdown": {
      "slate_id": "1947269",
@@ -14865,7 +14865,7 @@
      "fantasy_pts": 28.613,
      "position": "SG/SF",
      "own_gpp": 1.15,
-     "own_cash": 0.1
+     "own_cash": 0.05
     },
     "1945948": {
      "slate_id": "1945948",
@@ -14874,7 +14874,7 @@
      "fantasy_pts": 27.646,
      "position": "SG",
      "own_gpp": 2.2,
-     "own_cash": 0.25
+     "own_cash": 0.3
     }
    },
    "minutes": 30.0163,
@@ -14896,7 +14896,7 @@
    "dd_prob": 0.001,
    "td_prob": 0.0,
    "ownership_gpp_dk": 1.15,
-   "ownership_cash_dk": 0.1,
+   "ownership_cash_dk": 0.05,
    "ownership_cpt_gpp_dk": 2.0,
    "ownership_flex_gpp_dk": 17.8,
    "ownership_cpt_cash_dk": 0.3,
@@ -14904,7 +14904,7 @@
    "dk_salary": 6600,
    "dk_export_id": "45563340",
    "ownership_gpp_fd": 2.2,
-   "ownership_cash_fd": 0.25,
+   "ownership_cash_fd": 0.3,
    "ownership_cpt_gpp_fd": 1.95,
    "ownership_flex_gpp_fd": 24.5,
    "ownership_cpt_cash_fd": 0.5,
@@ -14932,7 +14932,7 @@
      "export_id": "45563387",
      "fantasy_pts": 28.412,
      "position": "PG/SG",
-     "own_gpp": 18.9,
+     "own_gpp": 18.85,
      "own_cash": 12.25
     },
     "showdown": {
@@ -14957,8 +14957,8 @@
      "export_id": "138724-145335",
      "fantasy_pts": 26.935,
      "position": "PG",
-     "own_gpp": 16.3,
-     "own_cash": 12.1
+     "own_gpp": 16.25,
+     "own_cash": 12.0
     },
     "showdown": {
      "slate_id": "1947269",
@@ -15028,7 +15028,7 @@
      "export_id": "45563387",
      "fantasy_pts": 28.412,
      "position": "PG/SG",
-     "own_gpp": 18.9,
+     "own_gpp": 18.85,
      "own_cash": 12.25
     },
     "1945948": {
@@ -15037,8 +15037,8 @@
      "export_id": "138724-145335",
      "fantasy_pts": 26.935,
      "position": "PG",
-     "own_gpp": 16.3,
-     "own_cash": 12.1
+     "own_gpp": 16.25,
+     "own_cash": 12.0
     }
    },
    "minutes": 26.649,
@@ -15059,7 +15059,7 @@
    "fg3m": 2.7134,
    "dd_prob": 0.0188,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 18.9,
+   "ownership_gpp_dk": 18.85,
    "ownership_cash_dk": 12.25,
    "ownership_cpt_gpp_dk": 10.35,
    "ownership_flex_gpp_dk": 52.3,
@@ -15067,8 +15067,8 @@
    "ownership_flex_cash_dk": 83.75,
    "dk_salary": 5600,
    "dk_export_id": "45563387",
-   "ownership_gpp_fd": 16.3,
-   "ownership_cash_fd": 12.1,
+   "ownership_gpp_fd": 16.25,
+   "ownership_cash_fd": 12.0,
    "ownership_cpt_gpp_fd": 8.65,
    "ownership_flex_gpp_fd": 58.65,
    "ownership_cpt_cash_fd": 3.15,
@@ -15096,7 +15096,7 @@
      "export_id": "45563354",
      "fantasy_pts": 27.221,
      "position": "PF",
-     "own_gpp": 1.3,
+     "own_gpp": 1.25,
      "own_cash": 0.2
     },
     "showdown": {
@@ -15192,7 +15192,7 @@
      "export_id": "45563354",
      "fantasy_pts": 27.221,
      "position": "PF",
-     "own_gpp": 1.3,
+     "own_gpp": 1.25,
      "own_cash": 0.2
     },
     "1945948": {
@@ -15223,7 +15223,7 @@
    "fg3m": 2.0372,
    "dd_prob": 0.046,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 1.3,
+   "ownership_gpp_dk": 1.25,
    "ownership_cash_dk": 0.2,
    "ownership_cpt_gpp_dk": 2.7,
    "ownership_flex_gpp_dk": 25.75,
@@ -15260,8 +15260,8 @@
      "export_id": "45563415",
      "fantasy_pts": 22.972,
      "position": "PG/SG",
-     "own_gpp": 1.95,
-     "own_cash": 0.2
+     "own_gpp": 1.85,
+     "own_cash": 0.15
     },
     "showdown": {
      "slate_id": "1947173",
@@ -15285,7 +15285,7 @@
      "export_id": "138724-145323",
      "fantasy_pts": 22.791,
      "position": "PG",
-     "own_gpp": 0.7,
+     "own_gpp": 0.65,
      "own_cash": 0.15
     },
     "showdown": {
@@ -15356,8 +15356,8 @@
      "export_id": "45563415",
      "fantasy_pts": 22.972,
      "position": "PG/SG",
-     "own_gpp": 1.95,
-     "own_cash": 0.2
+     "own_gpp": 1.85,
+     "own_cash": 0.15
     },
     "1945948": {
      "slate_id": "1945948",
@@ -15365,7 +15365,7 @@
      "export_id": "138724-145323",
      "fantasy_pts": 22.791,
      "position": "PG",
-     "own_gpp": 0.7,
+     "own_gpp": 0.65,
      "own_cash": 0.15
     }
    },
@@ -15387,15 +15387,15 @@
    "fg3m": 0.5252,
    "dd_prob": 0.0222,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 1.95,
-   "ownership_cash_dk": 0.2,
+   "ownership_gpp_dk": 1.85,
+   "ownership_cash_dk": 0.15,
    "ownership_cpt_gpp_dk": 2.4,
    "ownership_flex_gpp_dk": 25.85,
    "ownership_cpt_cash_dk": 0.4,
    "ownership_flex_cash_dk": 27.35,
    "dk_salary": 5100,
    "dk_export_id": "45563415",
-   "ownership_gpp_fd": 0.7,
+   "ownership_gpp_fd": 0.65,
    "ownership_cash_fd": 0.15,
    "ownership_cpt_gpp_fd": 1.45,
    "ownership_flex_gpp_fd": 19.25,
@@ -15436,7 +15436,7 @@
      "fantasy_pts": 22.644,
      "position": "SG",
      "own_gpp": 3.85,
-     "own_cash": 1.4
+     "own_cash": 1.3
     }
    },
    "slates": {
@@ -15474,7 +15474,7 @@
      "fantasy_pts": 22.644,
      "position": "SG",
      "own_gpp": 3.85,
-     "own_cash": 1.4
+     "own_cash": 1.3
     }
    },
    "minutes": 31.4862,
@@ -15504,7 +15504,7 @@
    "dk_salary": 4700,
    "dk_export_id": "45563450",
    "ownership_gpp_fd": 3.85,
-   "ownership_cash_fd": 1.4,
+   "ownership_cash_fd": 1.3,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -15557,8 +15557,8 @@
      "export_id": "138724-110354",
      "fantasy_pts": 22.542,
      "position": "C",
-     "own_gpp": 7.95,
-     "own_cash": 2.8
+     "own_gpp": 7.9,
+     "own_cash": 2.85
     },
     "showdown": {
      "slate_id": "1947269",
@@ -15637,8 +15637,8 @@
      "export_id": "138724-110354",
      "fantasy_pts": 22.542,
      "position": "C",
-     "own_gpp": 7.95,
-     "own_cash": 2.8
+     "own_gpp": 7.9,
+     "own_cash": 2.85
     }
    },
    "minutes": 22.2439,
@@ -15667,8 +15667,8 @@
    "ownership_flex_cash_dk": 63.6,
    "dk_salary": 5000,
    "dk_export_id": "45563433",
-   "ownership_gpp_fd": 7.95,
-   "ownership_cash_fd": 2.8,
+   "ownership_gpp_fd": 7.9,
+   "ownership_cash_fd": 2.85,
    "ownership_cpt_gpp_fd": 5.95,
    "ownership_flex_gpp_fd": 39.55,
    "ownership_cpt_cash_fd": 1.55,
@@ -15696,7 +15696,7 @@
      "export_id": "45563371",
      "fantasy_pts": 21.977,
      "position": "SF/PF",
-     "own_gpp": 0.45,
+     "own_gpp": 0.5,
      "own_cash": 0.05
     },
     "showdown": {
@@ -15792,7 +15792,7 @@
      "export_id": "45563371",
      "fantasy_pts": 21.977,
      "position": "SF/PF",
-     "own_gpp": 0.45,
+     "own_gpp": 0.5,
      "own_cash": 0.05
     },
     "1945948": {
@@ -15823,7 +15823,7 @@
    "fg3m": 1.4154,
    "dd_prob": 0.019,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.45,
+   "ownership_gpp_dk": 0.5,
    "ownership_cash_dk": 0.05,
    "ownership_cpt_gpp_dk": 1.35,
    "ownership_flex_gpp_dk": 15.8,
@@ -15860,7 +15860,7 @@
      "export_id": "45563462",
      "fantasy_pts": 20.84,
      "position": "SG/SF",
-     "own_gpp": 2.15,
+     "own_gpp": 2.1,
      "own_cash": 0.35
     }
    },
@@ -15871,8 +15871,8 @@
      "export_id": "138724-188416",
      "fantasy_pts": 21.844,
      "position": "SF",
-     "own_gpp": 9.05,
-     "own_cash": 9.8
+     "own_gpp": 9.0,
+     "own_cash": 9.85
     }
    },
    "slates": {
@@ -15900,7 +15900,7 @@
      "export_id": "45563462",
      "fantasy_pts": 20.84,
      "position": "SG/SF",
-     "own_gpp": 2.15,
+     "own_gpp": 2.1,
      "own_cash": 0.35
     },
     "1945948": {
@@ -15909,8 +15909,8 @@
      "export_id": "138724-188416",
      "fantasy_pts": 21.844,
      "position": "SF",
-     "own_gpp": 9.05,
-     "own_cash": 9.8
+     "own_gpp": 9.0,
+     "own_cash": 9.85
     }
    },
    "minutes": 29.6267,
@@ -15931,7 +15931,7 @@
    "fg3m": 1.0016,
    "dd_prob": 0.0086,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 2.15,
+   "ownership_gpp_dk": 2.1,
    "ownership_cash_dk": 0.35,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -15939,8 +15939,8 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 4500,
    "dk_export_id": "45563462",
-   "ownership_gpp_fd": 9.05,
-   "ownership_cash_fd": 9.8,
+   "ownership_gpp_fd": 9.0,
+   "ownership_cash_fd": 9.85,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -15968,7 +15968,7 @@
      "export_id": "45563513",
      "fantasy_pts": 20.763,
      "position": "PG",
-     "own_gpp": 3.15,
+     "own_gpp": 3.2,
      "own_cash": 0.75
     }
    },
@@ -15979,8 +15979,8 @@
      "export_id": "138724-203721",
      "fantasy_pts": 20.175,
      "position": "PG",
-     "own_gpp": 1.55,
-     "own_cash": 0.5
+     "own_gpp": 1.45,
+     "own_cash": 0.45
     }
    },
    "slates": {
@@ -16008,7 +16008,7 @@
      "export_id": "45563513",
      "fantasy_pts": 20.763,
      "position": "PG",
-     "own_gpp": 3.15,
+     "own_gpp": 3.2,
      "own_cash": 0.75
     },
     "1945948": {
@@ -16017,8 +16017,8 @@
      "export_id": "138724-203721",
      "fantasy_pts": 20.175,
      "position": "PG",
-     "own_gpp": 1.55,
-     "own_cash": 0.5
+     "own_gpp": 1.45,
+     "own_cash": 0.45
     }
    },
    "minutes": 29.5935,
@@ -16039,7 +16039,7 @@
    "fg3m": 1.7118,
    "dd_prob": 0.0062,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 3.15,
+   "ownership_gpp_dk": 3.2,
    "ownership_cash_dk": 0.75,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -16047,8 +16047,8 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 4000,
    "dk_export_id": "45563513",
-   "ownership_gpp_fd": 1.55,
-   "ownership_cash_fd": 0.5,
+   "ownership_gpp_fd": 1.45,
+   "ownership_cash_fd": 0.45,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -16077,7 +16077,7 @@
      "fantasy_pts": 20.292,
      "position": "PG/SG",
      "own_gpp": 2.7,
-     "own_cash": 0.9
+     "own_cash": 0.95
     }
    },
    "fd": {
@@ -16117,7 +16117,7 @@
      "fantasy_pts": 20.292,
      "position": "PG/SG",
      "own_gpp": 2.7,
-     "own_cash": 0.9
+     "own_cash": 0.95
     },
     "1945948": {
      "slate_id": "1945948",
@@ -16148,7 +16148,7 @@
    "dd_prob": 0.028,
    "td_prob": 0.0,
    "ownership_gpp_dk": 2.7,
-   "ownership_cash_dk": 0.9,
+   "ownership_cash_dk": 0.95,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
@@ -16184,8 +16184,8 @@
      "export_id": "45563516",
      "fantasy_pts": 18.666,
      "position": "C",
-     "own_gpp": 1.1,
-     "own_cash": 0.2
+     "own_gpp": 1.0,
+     "own_cash": 0.25
     },
     "showdown": {
      "slate_id": "1947173",
@@ -16209,8 +16209,8 @@
      "export_id": "138724-84709",
      "fantasy_pts": 19.494,
      "position": "C",
-     "own_gpp": 2.7,
-     "own_cash": 0.55
+     "own_gpp": 2.75,
+     "own_cash": 0.5
     },
     "showdown": {
      "slate_id": "1947269",
@@ -16280,8 +16280,8 @@
      "export_id": "45563516",
      "fantasy_pts": 18.666,
      "position": "C",
-     "own_gpp": 1.1,
-     "own_cash": 0.2
+     "own_gpp": 1.0,
+     "own_cash": 0.25
     },
     "1945948": {
      "slate_id": "1945948",
@@ -16289,8 +16289,8 @@
      "export_id": "138724-84709",
      "fantasy_pts": 19.494,
      "position": "C",
-     "own_gpp": 2.7,
-     "own_cash": 0.55
+     "own_gpp": 2.75,
+     "own_cash": 0.5
     }
    },
    "minutes": 18.2089,
@@ -16311,16 +16311,16 @@
    "fg3m": 0.0112,
    "dd_prob": 0.0656,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 1.1,
-   "ownership_cash_dk": 0.2,
+   "ownership_gpp_dk": 1.0,
+   "ownership_cash_dk": 0.25,
    "ownership_cpt_gpp_dk": 2.45,
    "ownership_flex_gpp_dk": 33.9,
    "ownership_cpt_cash_dk": 0.3,
    "ownership_flex_cash_dk": 44.05,
    "dk_salary": 4000,
    "dk_export_id": "45563516",
-   "ownership_gpp_fd": 2.7,
-   "ownership_cash_fd": 0.55,
+   "ownership_gpp_fd": 2.75,
+   "ownership_cash_fd": 0.5,
    "ownership_cpt_gpp_fd": 1.25,
    "ownership_flex_gpp_fd": 27.4,
    "ownership_cpt_cash_fd": 0.3,
@@ -16360,7 +16360,7 @@
      "fantasy_pts": 17.837,
      "position": "SG",
      "own_gpp": 1.35,
-     "own_cash": 0.65
+     "own_cash": 0.7
     }
    },
    "slates": {
@@ -16398,7 +16398,7 @@
      "fantasy_pts": 17.837,
      "position": "SG",
      "own_gpp": 1.35,
-     "own_cash": 0.65
+     "own_cash": 0.7
     }
    },
    "minutes": 23.9708,
@@ -16428,7 +16428,7 @@
    "dk_salary": 3500,
    "dk_export_id": "45563586",
    "ownership_gpp_fd": 1.35,
-   "ownership_cash_fd": 0.65,
+   "ownership_cash_fd": 0.7,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -16481,8 +16481,8 @@
      "export_id": "138724-203715",
      "fantasy_pts": 16.039,
      "position": "SG",
-     "own_gpp": 0.15,
-     "own_cash": 0.1
+     "own_gpp": 0.2,
+     "own_cash": 0.05
     },
     "showdown": {
      "slate_id": "1947269",
@@ -16561,8 +16561,8 @@
      "export_id": "138724-203715",
      "fantasy_pts": 16.039,
      "position": "SG",
-     "own_gpp": 0.15,
-     "own_cash": 0.1
+     "own_gpp": 0.2,
+     "own_cash": 0.05
     }
    },
    "minutes": 18.9398,
@@ -16591,8 +16591,8 @@
    "ownership_flex_cash_dk": 2.8,
    "dk_salary": 4100,
    "dk_export_id": "45563495",
-   "ownership_gpp_fd": 0.15,
-   "ownership_cash_fd": 0.1,
+   "ownership_gpp_fd": 0.2,
+   "ownership_cash_fd": 0.05,
    "ownership_cpt_gpp_fd": 0.35,
    "ownership_flex_gpp_fd": 15.9,
    "ownership_cpt_cash_fd": 0,
@@ -16620,7 +16620,7 @@
      "export_id": "45563435",
      "fantasy_pts": 16.592,
      "position": "SG",
-     "own_gpp": 0.0,
+     "own_gpp": 0.05,
      "own_cash": 0.0
     },
     "showdown": {
@@ -16646,7 +16646,7 @@
      "fantasy_pts": 15.981,
      "position": "SF",
      "own_gpp": 0.3,
-     "own_cash": 0.05
+     "own_cash": 0.1
     },
     "showdown": {
      "slate_id": "1947269",
@@ -16716,7 +16716,7 @@
      "export_id": "45563435",
      "fantasy_pts": 16.592,
      "position": "SG",
-     "own_gpp": 0.0,
+     "own_gpp": 0.05,
      "own_cash": 0.0
     },
     "1945948": {
@@ -16726,7 +16726,7 @@
      "fantasy_pts": 15.981,
      "position": "SF",
      "own_gpp": 0.3,
-     "own_cash": 0.05
+     "own_cash": 0.1
     }
    },
    "minutes": 18.4014,
@@ -16747,7 +16747,7 @@
    "fg3m": 1.6692,
    "dd_prob": 0.0034,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0,
+   "ownership_gpp_dk": 0.05,
    "ownership_cash_dk": 0,
    "ownership_cpt_gpp_dk": 0.45,
    "ownership_flex_gpp_dk": 7.95,
@@ -16756,7 +16756,7 @@
    "dk_salary": 4900,
    "dk_export_id": "45563435",
    "ownership_gpp_fd": 0.3,
-   "ownership_cash_fd": 0.05,
+   "ownership_cash_fd": 0.1,
    "ownership_cpt_gpp_fd": 0.4,
    "ownership_flex_gpp_fd": 11.25,
    "ownership_cpt_cash_fd": 0.05,
@@ -16784,8 +16784,8 @@
      "export_id": "45563484",
      "fantasy_pts": 15.265,
      "position": "SF/PF",
-     "own_gpp": 0.55,
-     "own_cash": 0.05
+     "own_gpp": 0.6,
+     "own_cash": 0.0
     }
    },
    "fd": {
@@ -16795,8 +16795,8 @@
      "export_id": "138724-248959",
      "fantasy_pts": 15.301,
      "position": "PF",
-     "own_gpp": 0.25,
-     "own_cash": 0.05
+     "own_gpp": 0.3,
+     "own_cash": 0.0
     }
    },
    "slates": {
@@ -16824,8 +16824,8 @@
      "export_id": "45563484",
      "fantasy_pts": 15.265,
      "position": "SF/PF",
-     "own_gpp": 0.55,
-     "own_cash": 0.05
+     "own_gpp": 0.6,
+     "own_cash": 0.0
     },
     "1945948": {
      "slate_id": "1945948",
@@ -16833,8 +16833,8 @@
      "export_id": "138724-248959",
      "fantasy_pts": 15.301,
      "position": "PF",
-     "own_gpp": 0.25,
-     "own_cash": 0.05
+     "own_gpp": 0.3,
+     "own_cash": 0.0
     }
    },
    "minutes": 20.3881,
@@ -16855,16 +16855,16 @@
    "fg3m": 0.8962,
    "dd_prob": 0.0208,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.55,
-   "ownership_cash_dk": 0.05,
+   "ownership_gpp_dk": 0.6,
+   "ownership_cash_dk": 0,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
    "ownership_flex_cash_dk": 0,
    "dk_salary": 4200,
    "dk_export_id": "45563484",
-   "ownership_gpp_fd": 0.25,
-   "ownership_cash_fd": 0.05,
+   "ownership_gpp_fd": 0.3,
+   "ownership_cash_fd": 0,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -16892,8 +16892,8 @@
      "export_id": "45563572",
      "fantasy_pts": 14.996,
      "position": "SG",
-     "own_gpp": 0.25,
-     "own_cash": 0.05
+     "own_gpp": 0.2,
+     "own_cash": 0.0
     },
     "showdown": {
      "slate_id": "1947173",
@@ -16917,7 +16917,7 @@
      "export_id": "138724-188457",
      "fantasy_pts": 15.121,
      "position": "SF",
-     "own_gpp": 0.05,
+     "own_gpp": 0.0,
      "own_cash": 0.0
     },
     "showdown": {
@@ -16988,8 +16988,8 @@
      "export_id": "45563572",
      "fantasy_pts": 14.996,
      "position": "SG",
-     "own_gpp": 0.25,
-     "own_cash": 0.05
+     "own_gpp": 0.2,
+     "own_cash": 0.0
     },
     "1945948": {
      "slate_id": "1945948",
@@ -16997,7 +16997,7 @@
      "export_id": "138724-188457",
      "fantasy_pts": 15.121,
      "position": "SF",
-     "own_gpp": 0.05,
+     "own_gpp": 0.0,
      "own_cash": 0.0
     }
    },
@@ -17019,15 +17019,15 @@
    "fg3m": 1.0236,
    "dd_prob": 0.004,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.25,
-   "ownership_cash_dk": 0.05,
+   "ownership_gpp_dk": 0.2,
+   "ownership_cash_dk": 0,
    "ownership_cpt_gpp_dk": 0.1,
    "ownership_flex_gpp_dk": 25.7,
    "ownership_cpt_cash_dk": 0,
    "ownership_flex_cash_dk": 49.6,
    "dk_salary": 3600,
    "dk_export_id": "45563572",
-   "ownership_gpp_fd": 0.05,
+   "ownership_gpp_fd": 0,
    "ownership_cash_fd": 0,
    "ownership_cpt_gpp_fd": 0.2,
    "ownership_flex_gpp_fd": 18.2,
@@ -17056,7 +17056,7 @@
      "export_id": "45563526",
      "fantasy_pts": 14.779,
      "position": "C",
-     "own_gpp": 0.3,
+     "own_gpp": 0.35,
      "own_cash": 0.1
     }
    },
@@ -17067,8 +17067,8 @@
      "export_id": "138724-84673",
      "fantasy_pts": 14.904,
      "position": "C",
-     "own_gpp": 0.4,
-     "own_cash": 0.05
+     "own_gpp": 0.5,
+     "own_cash": 0.15
     }
    },
    "slates": {
@@ -17096,7 +17096,7 @@
      "export_id": "45563526",
      "fantasy_pts": 14.779,
      "position": "C",
-     "own_gpp": 0.3,
+     "own_gpp": 0.35,
      "own_cash": 0.1
     },
     "1945948": {
@@ -17105,8 +17105,8 @@
      "export_id": "138724-84673",
      "fantasy_pts": 14.904,
      "position": "C",
-     "own_gpp": 0.4,
-     "own_cash": 0.05
+     "own_gpp": 0.5,
+     "own_cash": 0.15
     }
    },
    "minutes": 16.0436,
@@ -17127,7 +17127,7 @@
    "fg3m": 0.009,
    "dd_prob": 0.0488,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.3,
+   "ownership_gpp_dk": 0.35,
    "ownership_cash_dk": 0.1,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -17135,8 +17135,8 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 3900,
    "dk_export_id": "45563526",
-   "ownership_gpp_fd": 0.4,
-   "ownership_cash_fd": 0.05,
+   "ownership_gpp_fd": 0.5,
+   "ownership_cash_fd": 0.15,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
    "ownership_cpt_cash_fd": 0,
@@ -17339,7 +17339,7 @@
      "export_id": "138724-213367",
      "fantasy_pts": 14.079,
      "position": "SF",
-     "own_gpp": 0.25,
+     "own_gpp": 0.15,
      "own_cash": 0.0
     }
    },
@@ -17377,7 +17377,7 @@
      "export_id": "138724-213367",
      "fantasy_pts": 14.079,
      "position": "SF",
-     "own_gpp": 0.25,
+     "own_gpp": 0.15,
      "own_cash": 0.0
     }
    },
@@ -17407,7 +17407,7 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 4100,
    "dk_export_id": "45563505",
-   "ownership_gpp_fd": 0.25,
+   "ownership_gpp_fd": 0.15,
    "ownership_cash_fd": 0,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -17436,7 +17436,7 @@
      "export_id": "45563518",
      "fantasy_pts": 11.648,
      "position": "SF/PF",
-     "own_gpp": 0.05,
+     "own_gpp": 0.1,
      "own_cash": 0.0
     },
     "showdown": {
@@ -17532,7 +17532,7 @@
      "export_id": "45563518",
      "fantasy_pts": 11.648,
      "position": "SF/PF",
-     "own_gpp": 0.05,
+     "own_gpp": 0.1,
      "own_cash": 0.0
     },
     "1945948": {
@@ -17563,7 +17563,7 @@
    "fg3m": 1.019,
    "dd_prob": 0.0012,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.05,
+   "ownership_gpp_dk": 0.1,
    "ownership_cash_dk": 0,
    "ownership_cpt_gpp_dk": 0.35,
    "ownership_flex_gpp_dk": 7.45,
@@ -17600,7 +17600,7 @@
      "export_id": "45563616",
      "fantasy_pts": 11.279,
      "position": "SG",
-     "own_gpp": 0.1,
+     "own_gpp": 0.05,
      "own_cash": 0.0
     }
    },
@@ -17640,7 +17640,7 @@
      "export_id": "45563616",
      "fantasy_pts": 11.279,
      "position": "SG",
-     "own_gpp": 0.1,
+     "own_gpp": 0.05,
      "own_cash": 0.0
     },
     "1945948": {
@@ -17671,7 +17671,7 @@
    "fg3m": 0.7022,
    "dd_prob": 0.0004,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.1,
+   "ownership_gpp_dk": 0.05,
    "ownership_cash_dk": 0,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -17708,7 +17708,7 @@
      "export_id": "45563593",
      "fantasy_pts": 11.265,
      "position": "SF/PF",
-     "own_gpp": 0.0,
+     "own_gpp": 0.05,
      "own_cash": 0.0
     }
    },
@@ -17719,7 +17719,7 @@
      "export_id": "138724-16261",
      "fantasy_pts": 10.807,
      "position": "SF",
-     "own_gpp": 0.05,
+     "own_gpp": 0.0,
      "own_cash": 0.0
     }
    },
@@ -17748,7 +17748,7 @@
      "export_id": "45563593",
      "fantasy_pts": 11.265,
      "position": "SF/PF",
-     "own_gpp": 0.0,
+     "own_gpp": 0.05,
      "own_cash": 0.0
     },
     "1945948": {
@@ -17757,7 +17757,7 @@
      "export_id": "138724-16261",
      "fantasy_pts": 10.807,
      "position": "SF",
-     "own_gpp": 0.05,
+     "own_gpp": 0.0,
      "own_cash": 0.0
     }
    },
@@ -17779,7 +17779,7 @@
    "fg3m": 0.759,
    "dd_prob": 0.0024,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0,
+   "ownership_gpp_dk": 0.05,
    "ownership_cash_dk": 0,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
@@ -17787,7 +17787,7 @@
    "ownership_flex_cash_dk": 0,
    "dk_salary": 3500,
    "dk_export_id": "45563593",
-   "ownership_gpp_fd": 0.05,
+   "ownership_gpp_fd": 0,
    "ownership_cash_fd": 0,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0,
@@ -17981,7 +17981,7 @@
      "fantasy_pts": 9.395,
      "position": "PG",
      "own_gpp": 0.05,
-     "own_cash": 0.05
+     "own_cash": 0.0
     }
    },
    "fd": {
@@ -18021,7 +18021,7 @@
      "fantasy_pts": 9.395,
      "position": "PG",
      "own_gpp": 0.05,
-     "own_cash": 0.05
+     "own_cash": 0.0
     },
     "1945948": {
      "slate_id": "1945948",
@@ -18052,7 +18052,7 @@
    "dd_prob": 0.0,
    "td_prob": 0.0,
    "ownership_gpp_dk": 0.05,
-   "ownership_cash_dk": 0.05,
+   "ownership_cash_dk": 0,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,
@@ -22440,7 +22440,7 @@
      "export_id": "45563303",
      "fantasy_pts": 36.512,
      "position": "SF/PF",
-     "own_gpp": 19.45,
+     "own_gpp": 19.4,
      "own_cash": 15.2
     },
     "showdown": {
@@ -22475,8 +22475,8 @@
      "cpt_fantasy_pts": 56.439,
      "own_cpt_gpp": 27.65,
      "own_flex_gpp": 60.9,
-     "own_cpt_cash": 26.55,
-     "own_flex_cash": 68.25,
+     "own_cpt_cash": 26.6,
+     "own_flex_cash": 68.15,
      "salary": 14000,
      "export_id": "138717-188426",
      "fantasy_pts": 37.626,
@@ -22491,8 +22491,8 @@
      "cpt_fantasy_pts": 56.439,
      "own_cpt_gpp": 27.65,
      "own_flex_gpp": 60.9,
-     "own_cpt_cash": 26.55,
-     "own_flex_cash": 68.25,
+     "own_cpt_cash": 26.6,
+     "own_flex_cash": 68.15,
      "salary": 14000,
      "export_id": "138717-188426",
      "fantasy_pts": 37.626,
@@ -22518,7 +22518,7 @@
      "export_id": "45563303",
      "fantasy_pts": 36.512,
      "position": "SF/PF",
-     "own_gpp": 19.45,
+     "own_gpp": 19.4,
      "own_cash": 15.2
     },
     "1945948": {
@@ -22549,7 +22549,7 @@
    "fg3m": 0.1282,
    "dd_prob": 0.2938,
    "td_prob": 0.0258,
-   "ownership_gpp_dk": 19.45,
+   "ownership_gpp_dk": 19.4,
    "ownership_cash_dk": 15.2,
    "ownership_cpt_gpp_dk": 23.55,
    "ownership_flex_gpp_dk": 62.6,
@@ -22561,8 +22561,8 @@
    "ownership_cash_fd": 11.05,
    "ownership_cpt_gpp_fd": 27.65,
    "ownership_flex_gpp_fd": 60.9,
-   "ownership_cpt_cash_fd": 26.55,
-   "ownership_flex_cash_fd": 68.25,
+   "ownership_cpt_cash_fd": 26.6,
+   "ownership_flex_cash_fd": 68.15,
    "fd_salary": 7900,
    "fd_export_id": "138724-188426",
    "salary": 7400,
@@ -22586,7 +22586,7 @@
      "export_id": "45563319",
      "fantasy_pts": 36.62,
      "position": "PF",
-     "own_gpp": 28.65,
+     "own_gpp": 28.75,
      "own_cash": 67.0
     },
     "showdown": {
@@ -22595,9 +22595,9 @@
      "cpt_export_id": "45566707",
      "cpt_fantasy_pts": 54.929,
      "own_cpt_gpp": 19.25,
-     "own_flex_gpp": 62.3,
-     "own_cpt_cash": 18.7,
-     "own_flex_cash": 74.45,
+     "own_flex_gpp": 62.35,
+     "own_cpt_cash": 18.35,
+     "own_flex_cash": 74.85,
      "salary": 9800,
      "export_id": "45566671",
      "fantasy_pts": 36.62,
@@ -22611,7 +22611,7 @@
      "export_id": "138724-110310",
      "fantasy_pts": 36.627,
      "position": "PF",
-     "own_gpp": 13.15,
+     "own_gpp": 13.1,
      "own_cash": 8.25
     },
     "showdown": {
@@ -22620,9 +22620,9 @@
      "cpt_export_id": "138717-110310",
      "cpt_fantasy_pts": 54.941,
      "own_cpt_gpp": 24.9,
-     "own_flex_gpp": 58.35,
-     "own_cpt_cash": 48.15,
-     "own_flex_cash": 45.3,
+     "own_flex_gpp": 58.3,
+     "own_cpt_cash": 48.1,
+     "own_flex_cash": 45.4,
      "salary": 13200,
      "export_id": "138717-110310",
      "fantasy_pts": 36.627,
@@ -22636,9 +22636,9 @@
      "cpt_export_id": "138717-110310",
      "cpt_fantasy_pts": 54.941,
      "own_cpt_gpp": 24.9,
-     "own_flex_gpp": 58.35,
-     "own_cpt_cash": 48.15,
-     "own_flex_cash": 45.3,
+     "own_flex_gpp": 58.3,
+     "own_cpt_cash": 48.1,
+     "own_flex_cash": 45.4,
      "salary": 13200,
      "export_id": "138717-110310",
      "fantasy_pts": 36.627,
@@ -22650,9 +22650,9 @@
      "cpt_export_id": "45566707",
      "cpt_fantasy_pts": 54.929,
      "own_cpt_gpp": 19.25,
-     "own_flex_gpp": 62.3,
-     "own_cpt_cash": 18.7,
-     "own_flex_cash": 74.45,
+     "own_flex_gpp": 62.35,
+     "own_cpt_cash": 18.35,
+     "own_flex_cash": 74.85,
      "salary": 9800,
      "export_id": "45566671",
      "fantasy_pts": 36.62,
@@ -22664,7 +22664,7 @@
      "export_id": "45563319",
      "fantasy_pts": 36.62,
      "position": "PF",
-     "own_gpp": 28.65,
+     "own_gpp": 28.75,
      "own_cash": 67.0
     },
     "1945948": {
@@ -22673,7 +22673,7 @@
      "export_id": "138724-110310",
      "fantasy_pts": 36.627,
      "position": "PF",
-     "own_gpp": 13.15,
+     "own_gpp": 13.1,
      "own_cash": 8.25
     }
    },
@@ -22695,20 +22695,20 @@
    "fg3m": 0.2554,
    "dd_prob": 0.0936,
    "td_prob": 0.0002,
-   "ownership_gpp_dk": 28.65,
+   "ownership_gpp_dk": 28.75,
    "ownership_cash_dk": 67.0,
    "ownership_cpt_gpp_dk": 19.25,
-   "ownership_flex_gpp_dk": 62.3,
-   "ownership_cpt_cash_dk": 18.7,
-   "ownership_flex_cash_dk": 74.45,
+   "ownership_flex_gpp_dk": 62.35,
+   "ownership_cpt_cash_dk": 18.35,
+   "ownership_flex_cash_dk": 74.85,
    "dk_salary": 7100,
    "dk_export_id": "45563319",
-   "ownership_gpp_fd": 13.15,
+   "ownership_gpp_fd": 13.1,
    "ownership_cash_fd": 8.25,
    "ownership_cpt_gpp_fd": 24.9,
-   "ownership_flex_gpp_fd": 58.35,
-   "ownership_cpt_cash_fd": 48.15,
-   "ownership_flex_cash_fd": 45.3,
+   "ownership_flex_gpp_fd": 58.3,
+   "ownership_cpt_cash_fd": 48.1,
+   "ownership_flex_cash_fd": 45.4,
    "fd_salary": 7700,
    "fd_export_id": "138724-110310",
    "salary": 7100,
@@ -22741,9 +22741,9 @@
      "cpt_export_id": "45566710",
      "cpt_fantasy_pts": 45.943,
      "own_cpt_gpp": 7.65,
-     "own_flex_gpp": 47.85,
-     "own_cpt_cash": 2.3,
-     "own_flex_cash": 64.35,
+     "own_flex_gpp": 47.7,
+     "own_cpt_cash": 2.35,
+     "own_flex_cash": 64.15,
      "salary": 8200,
      "export_id": "45566674",
      "fantasy_pts": 30.628,
@@ -22766,9 +22766,9 @@
      "cpt_export_id": "138717-228131",
      "cpt_fantasy_pts": 45.053,
      "own_cpt_gpp": 6.8,
-     "own_flex_gpp": 43.35,
+     "own_flex_gpp": 43.2,
      "own_cpt_cash": 1.95,
-     "own_flex_cash": 49.45,
+     "own_flex_cash": 49.4,
      "salary": 10600,
      "export_id": "138717-228131",
      "fantasy_pts": 30.035,
@@ -22782,9 +22782,9 @@
      "cpt_export_id": "138717-228131",
      "cpt_fantasy_pts": 45.053,
      "own_cpt_gpp": 6.8,
-     "own_flex_gpp": 43.35,
+     "own_flex_gpp": 43.2,
      "own_cpt_cash": 1.95,
-     "own_flex_cash": 49.45,
+     "own_flex_cash": 49.4,
      "salary": 10600,
      "export_id": "138717-228131",
      "fantasy_pts": 30.035,
@@ -22796,9 +22796,9 @@
      "cpt_export_id": "45566710",
      "cpt_fantasy_pts": 45.943,
      "own_cpt_gpp": 7.65,
-     "own_flex_gpp": 47.85,
-     "own_cpt_cash": 2.3,
-     "own_flex_cash": 64.35,
+     "own_flex_gpp": 47.7,
+     "own_cpt_cash": 2.35,
+     "own_flex_cash": 64.15,
      "salary": 8200,
      "export_id": "45566674",
      "fantasy_pts": 30.628,
@@ -22844,17 +22844,17 @@
    "ownership_gpp_dk": 4.5,
    "ownership_cash_dk": 0.65,
    "ownership_cpt_gpp_dk": 7.65,
-   "ownership_flex_gpp_dk": 47.85,
-   "ownership_cpt_cash_dk": 2.3,
-   "ownership_flex_cash_dk": 64.35,
+   "ownership_flex_gpp_dk": 47.7,
+   "ownership_cpt_cash_dk": 2.35,
+   "ownership_flex_cash_dk": 64.15,
    "dk_salary": 6600,
    "dk_export_id": "45563337",
    "ownership_gpp_fd": 9.6,
    "ownership_cash_fd": 5.0,
    "ownership_cpt_gpp_fd": 6.8,
-   "ownership_flex_gpp_fd": 43.35,
+   "ownership_flex_gpp_fd": 43.2,
    "ownership_cpt_cash_fd": 1.95,
-   "ownership_flex_cash_fd": 49.45,
+   "ownership_flex_cash_fd": 49.4,
    "fd_salary": 6200,
    "fd_export_id": "138724-228131",
    "salary": 6600,
@@ -22878,7 +22878,7 @@
      "export_id": "45563419",
      "fantasy_pts": 28.929,
      "position": "C",
-     "own_gpp": 48.65,
+     "own_gpp": 48.75,
      "own_cash": 71.1
     },
     "showdown": {
@@ -22887,8 +22887,8 @@
      "cpt_export_id": "45566716",
      "cpt_fantasy_pts": 43.393,
      "own_cpt_gpp": 11.95,
-     "own_flex_gpp": 46.95,
-     "own_cpt_cash": 38.6,
+     "own_flex_gpp": 47.05,
+     "own_cpt_cash": 38.75,
      "own_flex_cash": 38.45,
      "salary": 6600,
      "export_id": "45566680",
@@ -22903,7 +22903,7 @@
      "export_id": "138724-145329",
      "fantasy_pts": 29.562,
      "position": "C",
-     "own_gpp": 24.65,
+     "own_gpp": 24.7,
      "own_cash": 27.9
     },
     "showdown": {
@@ -22911,10 +22911,10 @@
      "cpt_salary": 12300,
      "cpt_export_id": "138717-145329",
      "cpt_fantasy_pts": 44.343,
-     "own_cpt_gpp": 9.2,
+     "own_cpt_gpp": 9.15,
      "own_flex_gpp": 45.3,
      "own_cpt_cash": 5.3,
-     "own_flex_cash": 55.5,
+     "own_flex_cash": 55.6,
      "salary": 8200,
      "export_id": "138717-145329",
      "fantasy_pts": 29.562,
@@ -22927,10 +22927,10 @@
      "cpt_salary": 12300,
      "cpt_export_id": "138717-145329",
      "cpt_fantasy_pts": 44.343,
-     "own_cpt_gpp": 9.2,
+     "own_cpt_gpp": 9.15,
      "own_flex_gpp": 45.3,
      "own_cpt_cash": 5.3,
-     "own_flex_cash": 55.5,
+     "own_flex_cash": 55.6,
      "salary": 8200,
      "export_id": "138717-145329",
      "fantasy_pts": 29.562,
@@ -22942,8 +22942,8 @@
      "cpt_export_id": "45566716",
      "cpt_fantasy_pts": 43.393,
      "own_cpt_gpp": 11.95,
-     "own_flex_gpp": 46.95,
-     "own_cpt_cash": 38.6,
+     "own_flex_gpp": 47.05,
+     "own_cpt_cash": 38.75,
      "own_flex_cash": 38.45,
      "salary": 6600,
      "export_id": "45566680",
@@ -22956,7 +22956,7 @@
      "export_id": "45563419",
      "fantasy_pts": 28.929,
      "position": "C",
-     "own_gpp": 48.65,
+     "own_gpp": 48.75,
      "own_cash": 71.1
     },
     "1945948": {
@@ -22965,7 +22965,7 @@
      "export_id": "138724-145329",
      "fantasy_pts": 29.562,
      "position": "C",
-     "own_gpp": 24.65,
+     "own_gpp": 24.7,
      "own_cash": 27.9
     }
    },
@@ -22987,20 +22987,20 @@
    "fg3m": 0.3354,
    "dd_prob": 0.2096,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 48.65,
+   "ownership_gpp_dk": 48.75,
    "ownership_cash_dk": 71.1,
    "ownership_cpt_gpp_dk": 11.95,
-   "ownership_flex_gpp_dk": 46.95,
-   "ownership_cpt_cash_dk": 38.6,
+   "ownership_flex_gpp_dk": 47.05,
+   "ownership_cpt_cash_dk": 38.75,
    "ownership_flex_cash_dk": 38.45,
    "dk_salary": 5100,
    "dk_export_id": "45563419",
-   "ownership_gpp_fd": 24.65,
+   "ownership_gpp_fd": 24.7,
    "ownership_cash_fd": 27.9,
-   "ownership_cpt_gpp_fd": 9.2,
+   "ownership_cpt_gpp_fd": 9.15,
    "ownership_flex_gpp_fd": 45.3,
    "ownership_cpt_cash_fd": 5.3,
-   "ownership_flex_cash_fd": 55.5,
+   "ownership_flex_cash_fd": 55.6,
    "fd_salary": 5700,
    "fd_export_id": "138724-145329",
    "salary": 5100,
@@ -23024,7 +23024,7 @@
      "export_id": "45563362",
      "fantasy_pts": 29.684,
      "position": "PG/SG",
-     "own_gpp": 13.35,
+     "own_gpp": 13.65,
      "own_cash": 6.5
     },
     "showdown": {
@@ -23033,9 +23033,9 @@
      "cpt_export_id": "45566711",
      "cpt_fantasy_pts": 44.526,
      "own_cpt_gpp": 5.8,
-     "own_flex_gpp": 44.25,
-     "own_cpt_cash": 3.0,
-     "own_flex_cash": 34.7,
+     "own_flex_gpp": 44.3,
+     "own_cpt_cash": 3.05,
+     "own_flex_cash": 34.85,
      "salary": 7800,
      "export_id": "45566675",
      "fantasy_pts": 29.684,
@@ -23049,8 +23049,8 @@
      "export_id": "138724-203812",
      "fantasy_pts": 28.52,
      "position": "PG",
-     "own_gpp": 12.55,
-     "own_cash": 11.45
+     "own_gpp": 12.65,
+     "own_cash": 11.5
     },
     "showdown": {
      "slate_id": "1947267",
@@ -23058,8 +23058,8 @@
      "cpt_export_id": "138717-203812",
      "cpt_fantasy_pts": 42.78,
      "own_cpt_gpp": 5.25,
-     "own_flex_gpp": 42.85,
-     "own_cpt_cash": 2.6,
+     "own_flex_gpp": 42.95,
+     "own_cpt_cash": 2.7,
      "own_flex_cash": 36.55,
      "salary": 8800,
      "export_id": "138717-203812",
@@ -23074,8 +23074,8 @@
      "cpt_export_id": "138717-203812",
      "cpt_fantasy_pts": 42.78,
      "own_cpt_gpp": 5.25,
-     "own_flex_gpp": 42.85,
-     "own_cpt_cash": 2.6,
+     "own_flex_gpp": 42.95,
+     "own_cpt_cash": 2.7,
      "own_flex_cash": 36.55,
      "salary": 8800,
      "export_id": "138717-203812",
@@ -23088,9 +23088,9 @@
      "cpt_export_id": "45566711",
      "cpt_fantasy_pts": 44.526,
      "own_cpt_gpp": 5.8,
-     "own_flex_gpp": 44.25,
-     "own_cpt_cash": 3.0,
-     "own_flex_cash": 34.7,
+     "own_flex_gpp": 44.3,
+     "own_cpt_cash": 3.05,
+     "own_flex_cash": 34.85,
      "salary": 7800,
      "export_id": "45566675",
      "fantasy_pts": 29.684,
@@ -23102,7 +23102,7 @@
      "export_id": "45563362",
      "fantasy_pts": 29.684,
      "position": "PG/SG",
-     "own_gpp": 13.35,
+     "own_gpp": 13.65,
      "own_cash": 6.5
     },
     "1945948": {
@@ -23111,8 +23111,8 @@
      "export_id": "138724-203812",
      "fantasy_pts": 28.52,
      "position": "PG",
-     "own_gpp": 12.55,
-     "own_cash": 11.45
+     "own_gpp": 12.65,
+     "own_cash": 11.5
     }
    },
    "minutes": 32.6471,
@@ -23133,19 +23133,19 @@
    "fg3m": 2.3394,
    "dd_prob": 0.0426,
    "td_prob": 0.0004,
-   "ownership_gpp_dk": 13.35,
+   "ownership_gpp_dk": 13.65,
    "ownership_cash_dk": 6.5,
    "ownership_cpt_gpp_dk": 5.8,
-   "ownership_flex_gpp_dk": 44.25,
-   "ownership_cpt_cash_dk": 3.0,
-   "ownership_flex_cash_dk": 34.7,
+   "ownership_flex_gpp_dk": 44.3,
+   "ownership_cpt_cash_dk": 3.05,
+   "ownership_flex_cash_dk": 34.85,
    "dk_salary": 6000,
    "dk_export_id": "45563362",
-   "ownership_gpp_fd": 12.55,
-   "ownership_cash_fd": 11.45,
+   "ownership_gpp_fd": 12.65,
+   "ownership_cash_fd": 11.5,
    "ownership_cpt_gpp_fd": 5.25,
-   "ownership_flex_gpp_fd": 42.85,
-   "ownership_cpt_cash_fd": 2.6,
+   "ownership_flex_gpp_fd": 42.95,
+   "ownership_cpt_cash_fd": 2.7,
    "ownership_flex_cash_fd": 36.55,
    "fd_salary": 5700,
    "fd_export_id": "138724-203812",
@@ -23170,8 +23170,8 @@
      "export_id": "45563402",
      "fantasy_pts": 29.325,
      "position": "SG/SF",
-     "own_gpp": 29.25,
-     "own_cash": 32.15
+     "own_gpp": 29.2,
+     "own_cash": 32.2
     },
     "showdown": {
      "slate_id": "1947172",
@@ -23180,8 +23180,8 @@
      "cpt_fantasy_pts": 43.988,
      "own_cpt_gpp": 5.75,
      "own_flex_gpp": 45.0,
-     "own_cpt_cash": 7.0,
-     "own_flex_cash": 62.65,
+     "own_cpt_cash": 7.05,
+     "own_flex_cash": 62.6,
      "salary": 7400,
      "export_id": "45566677",
      "fantasy_pts": 29.325,
@@ -23204,8 +23204,8 @@
      "cpt_export_id": "138717-145330",
      "cpt_fantasy_pts": 42.661,
      "own_cpt_gpp": 5.35,
-     "own_flex_gpp": 48.25,
-     "own_cpt_cash": 2.7,
+     "own_flex_gpp": 48.2,
+     "own_cpt_cash": 2.75,
      "own_flex_cash": 51.7,
      "salary": 7400,
      "export_id": "138717-145330",
@@ -23220,8 +23220,8 @@
      "cpt_export_id": "138717-145330",
      "cpt_fantasy_pts": 42.661,
      "own_cpt_gpp": 5.35,
-     "own_flex_gpp": 48.25,
-     "own_cpt_cash": 2.7,
+     "own_flex_gpp": 48.2,
+     "own_cpt_cash": 2.75,
      "own_flex_cash": 51.7,
      "salary": 7400,
      "export_id": "138717-145330",
@@ -23235,8 +23235,8 @@
      "cpt_fantasy_pts": 43.988,
      "own_cpt_gpp": 5.75,
      "own_flex_gpp": 45.0,
-     "own_cpt_cash": 7.0,
-     "own_flex_cash": 62.65,
+     "own_cpt_cash": 7.05,
+     "own_flex_cash": 62.6,
      "salary": 7400,
      "export_id": "45566677",
      "fantasy_pts": 29.325,
@@ -23248,8 +23248,8 @@
      "export_id": "45563402",
      "fantasy_pts": 29.325,
      "position": "SG/SF",
-     "own_gpp": 29.25,
-     "own_cash": 32.15
+     "own_gpp": 29.2,
+     "own_cash": 32.2
     },
     "1945948": {
      "slate_id": "1945948",
@@ -23279,19 +23279,19 @@
    "fg3m": 3.236,
    "dd_prob": 0.005,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 29.25,
-   "ownership_cash_dk": 32.15,
+   "ownership_gpp_dk": 29.2,
+   "ownership_cash_dk": 32.2,
    "ownership_cpt_gpp_dk": 5.75,
    "ownership_flex_gpp_dk": 45.0,
-   "ownership_cpt_cash_dk": 7.0,
-   "ownership_flex_cash_dk": 62.65,
+   "ownership_cpt_cash_dk": 7.05,
+   "ownership_flex_cash_dk": 62.6,
    "dk_salary": 5500,
    "dk_export_id": "45563402",
    "ownership_gpp_fd": 15.55,
    "ownership_cash_fd": 13.05,
    "ownership_cpt_gpp_fd": 5.35,
-   "ownership_flex_gpp_fd": 48.25,
-   "ownership_cpt_cash_fd": 2.7,
+   "ownership_flex_gpp_fd": 48.2,
+   "ownership_cpt_cash_fd": 2.75,
    "ownership_flex_cash_fd": 51.7,
    "fd_salary": 5500,
    "fd_export_id": "138724-145330",
@@ -23324,8 +23324,8 @@
      "cpt_salary": 12900,
      "cpt_export_id": "45566709",
      "cpt_fantasy_pts": 42.513,
-     "own_cpt_gpp": 7.9,
-     "own_flex_gpp": 23.0,
+     "own_cpt_gpp": 7.85,
+     "own_flex_gpp": 22.95,
      "own_cpt_cash": 3.15,
      "own_flex_cash": 12.95,
      "salary": 8600,
@@ -23350,9 +23350,9 @@
      "cpt_export_id": "138717-84682",
      "cpt_fantasy_pts": 40.338,
      "own_cpt_gpp": 5.6,
-     "own_flex_gpp": 19.05,
-     "own_cpt_cash": 3.25,
-     "own_flex_cash": 8.25,
+     "own_flex_gpp": 19.0,
+     "own_cpt_cash": 3.2,
+     "own_flex_cash": 8.2,
      "salary": 12000,
      "export_id": "138717-84682",
      "fantasy_pts": 26.892,
@@ -23366,9 +23366,9 @@
      "cpt_export_id": "138717-84682",
      "cpt_fantasy_pts": 40.338,
      "own_cpt_gpp": 5.6,
-     "own_flex_gpp": 19.05,
-     "own_cpt_cash": 3.25,
-     "own_flex_cash": 8.25,
+     "own_flex_gpp": 19.0,
+     "own_cpt_cash": 3.2,
+     "own_flex_cash": 8.2,
      "salary": 12000,
      "export_id": "138717-84682",
      "fantasy_pts": 26.892,
@@ -23379,8 +23379,8 @@
      "cpt_salary": 12900,
      "cpt_export_id": "45566709",
      "cpt_fantasy_pts": 42.513,
-     "own_cpt_gpp": 7.9,
-     "own_flex_gpp": 23.0,
+     "own_cpt_gpp": 7.85,
+     "own_flex_gpp": 22.95,
      "own_cpt_cash": 3.15,
      "own_flex_cash": 12.95,
      "salary": 8600,
@@ -23427,8 +23427,8 @@
    "td_prob": 0.0,
    "ownership_gpp_dk": 4.0,
    "ownership_cash_dk": 0.75,
-   "ownership_cpt_gpp_dk": 7.9,
-   "ownership_flex_gpp_dk": 23.0,
+   "ownership_cpt_gpp_dk": 7.85,
+   "ownership_flex_gpp_dk": 22.95,
    "ownership_cpt_cash_dk": 3.15,
    "ownership_flex_cash_dk": 12.95,
    "dk_salary": 6700,
@@ -23436,9 +23436,9 @@
    "ownership_gpp_fd": 2.55,
    "ownership_cash_fd": 0.75,
    "ownership_cpt_gpp_fd": 5.6,
-   "ownership_flex_gpp_fd": 19.05,
-   "ownership_cpt_cash_fd": 3.25,
-   "ownership_flex_cash_fd": 8.25,
+   "ownership_flex_gpp_fd": 19.0,
+   "ownership_cpt_cash_fd": 3.2,
+   "ownership_flex_cash_fd": 8.2,
    "fd_salary": 6800,
    "fd_export_id": "138724-84682",
    "salary": 6700,
@@ -23470,8 +23470,8 @@
      "cpt_salary": 10800,
      "cpt_export_id": "45566714",
      "cpt_fantasy_pts": 40.88,
-     "own_cpt_gpp": 3.7,
-     "own_flex_gpp": 28.0,
+     "own_cpt_gpp": 3.75,
+     "own_flex_gpp": 28.05,
      "own_cpt_cash": 1.8,
      "own_flex_cash": 6.8,
      "salary": 7200,
@@ -23488,7 +23488,7 @@
      "fantasy_pts": 26.284,
      "position": "SG",
      "own_gpp": 9.95,
-     "own_cash": 9.65
+     "own_cash": 9.75
     },
     "showdown": {
      "slate_id": "1947267",
@@ -23496,9 +23496,9 @@
      "cpt_export_id": "138717-157907",
      "cpt_fantasy_pts": 39.426,
      "own_cpt_gpp": 4.35,
-     "own_flex_gpp": 45.7,
-     "own_cpt_cash": 2.85,
-     "own_flex_cash": 73.2,
+     "own_flex_gpp": 45.8,
+     "own_cpt_cash": 2.8,
+     "own_flex_cash": 73.25,
      "salary": 3800,
      "export_id": "138717-157907",
      "fantasy_pts": 26.284,
@@ -23512,9 +23512,9 @@
      "cpt_export_id": "138717-157907",
      "cpt_fantasy_pts": 39.426,
      "own_cpt_gpp": 4.35,
-     "own_flex_gpp": 45.7,
-     "own_cpt_cash": 2.85,
-     "own_flex_cash": 73.2,
+     "own_flex_gpp": 45.8,
+     "own_cpt_cash": 2.8,
+     "own_flex_cash": 73.25,
      "salary": 3800,
      "export_id": "138717-157907",
      "fantasy_pts": 26.284,
@@ -23525,8 +23525,8 @@
      "cpt_salary": 10800,
      "cpt_export_id": "45566714",
      "cpt_fantasy_pts": 40.88,
-     "own_cpt_gpp": 3.7,
-     "own_flex_gpp": 28.0,
+     "own_cpt_gpp": 3.75,
+     "own_flex_gpp": 28.05,
      "own_cpt_cash": 1.8,
      "own_flex_cash": 6.8,
      "salary": 7200,
@@ -23550,7 +23550,7 @@
      "fantasy_pts": 26.284,
      "position": "SG",
      "own_gpp": 9.95,
-     "own_cash": 9.65
+     "own_cash": 9.75
     }
    },
    "minutes": 32.0693,
@@ -23573,18 +23573,18 @@
    "td_prob": 0.0,
    "ownership_gpp_dk": 6.2,
    "ownership_cash_dk": 1.6,
-   "ownership_cpt_gpp_dk": 3.7,
-   "ownership_flex_gpp_dk": 28.0,
+   "ownership_cpt_gpp_dk": 3.75,
+   "ownership_flex_gpp_dk": 28.05,
    "ownership_cpt_cash_dk": 1.8,
    "ownership_flex_cash_dk": 6.8,
    "dk_salary": 5500,
    "dk_export_id": "45563396",
    "ownership_gpp_fd": 9.95,
-   "ownership_cash_fd": 9.65,
+   "ownership_cash_fd": 9.75,
    "ownership_cpt_gpp_fd": 4.35,
-   "ownership_flex_gpp_fd": 45.7,
-   "ownership_cpt_cash_fd": 2.85,
-   "ownership_flex_cash_fd": 73.2,
+   "ownership_flex_gpp_fd": 45.8,
+   "ownership_cpt_cash_fd": 2.8,
+   "ownership_flex_cash_fd": 73.25,
    "fd_salary": 5000,
    "fd_export_id": "138724-157907",
    "salary": 5500,
@@ -23608,8 +23608,8 @@
      "export_id": "45563467",
      "fantasy_pts": 26.123,
      "position": "SG/SF",
-     "own_gpp": 46.5,
-     "own_cash": 76.8
+     "own_gpp": 46.55,
+     "own_cash": 76.75
     },
     "showdown": {
      "slate_id": "1947172",
@@ -23619,7 +23619,7 @@
      "own_cpt_gpp": 4.95,
      "own_flex_gpp": 44.25,
      "own_cpt_cash": 7.25,
-     "own_flex_cash": 75.9,
+     "own_flex_cash": 75.85,
      "salary": 5200,
      "export_id": "45566683",
      "fantasy_pts": 26.123,
@@ -23641,9 +23641,9 @@
      "cpt_salary": 6600,
      "cpt_export_id": "138717-85137",
      "cpt_fantasy_pts": 37.542,
-     "own_cpt_gpp": 2.75,
-     "own_flex_gpp": 38.15,
-     "own_cpt_cash": 2.35,
+     "own_cpt_gpp": 2.8,
+     "own_flex_gpp": 38.1,
+     "own_cpt_cash": 2.4,
      "own_flex_cash": 54.6,
      "salary": 4400,
      "export_id": "138717-85137",
@@ -23657,9 +23657,9 @@
      "cpt_salary": 6600,
      "cpt_export_id": "138717-85137",
      "cpt_fantasy_pts": 37.542,
-     "own_cpt_gpp": 2.75,
-     "own_flex_gpp": 38.15,
-     "own_cpt_cash": 2.35,
+     "own_cpt_gpp": 2.8,
+     "own_flex_gpp": 38.1,
+     "own_cpt_cash": 2.4,
      "own_flex_cash": 54.6,
      "salary": 4400,
      "export_id": "138717-85137",
@@ -23674,7 +23674,7 @@
      "own_cpt_gpp": 4.95,
      "own_flex_gpp": 44.25,
      "own_cpt_cash": 7.25,
-     "own_flex_cash": 75.9,
+     "own_flex_cash": 75.85,
      "salary": 5200,
      "export_id": "45566683",
      "fantasy_pts": 26.123,
@@ -23686,8 +23686,8 @@
      "export_id": "45563467",
      "fantasy_pts": 26.123,
      "position": "SG/SF",
-     "own_gpp": 46.5,
-     "own_cash": 76.8
+     "own_gpp": 46.55,
+     "own_cash": 76.75
     },
     "1945948": {
      "slate_id": "1945948",
@@ -23717,19 +23717,19 @@
    "fg3m": 3.2918,
    "dd_prob": 0.0016,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 46.5,
-   "ownership_cash_dk": 76.8,
+   "ownership_gpp_dk": 46.55,
+   "ownership_cash_dk": 76.75,
    "ownership_cpt_gpp_dk": 4.95,
    "ownership_flex_gpp_dk": 44.25,
    "ownership_cpt_cash_dk": 7.25,
-   "ownership_flex_cash_dk": 75.9,
+   "ownership_flex_cash_dk": 75.85,
    "dk_salary": 4500,
    "dk_export_id": "45563467",
    "ownership_gpp_fd": 6.6,
    "ownership_cash_fd": 2.65,
-   "ownership_cpt_gpp_fd": 2.75,
-   "ownership_flex_gpp_fd": 38.15,
-   "ownership_cpt_cash_fd": 2.35,
+   "ownership_cpt_gpp_fd": 2.8,
+   "ownership_flex_gpp_fd": 38.1,
+   "ownership_cpt_cash_fd": 2.4,
    "ownership_flex_cash_fd": 54.6,
    "fd_salary": 5000,
    "fd_export_id": "138724-85137",
@@ -23755,7 +23755,7 @@
      "fantasy_pts": 23.92,
      "position": "C",
      "own_gpp": 3.95,
-     "own_cash": 2.2
+     "own_cash": 2.25
     },
     "showdown": {
      "slate_id": "1947172",
@@ -23763,9 +23763,9 @@
      "cpt_export_id": "45566712",
      "cpt_fantasy_pts": 35.88,
      "own_cpt_gpp": 4.3,
-     "own_flex_gpp": 17.5,
-     "own_cpt_cash": 2.25,
-     "own_flex_cash": 6.4,
+     "own_flex_gpp": 17.4,
+     "own_cpt_cash": 2.2,
+     "own_flex_cash": 6.45,
      "salary": 7600,
      "export_id": "45566676",
      "fantasy_pts": 23.92,
@@ -23789,7 +23789,7 @@
      "cpt_fantasy_pts": 36.136,
      "own_cpt_gpp": 3.85,
      "own_flex_gpp": 17.7,
-     "own_cpt_cash": 2.25,
+     "own_cpt_cash": 2.2,
      "own_flex_cash": 8.3,
      "salary": 9600,
      "export_id": "138717-171779",
@@ -23805,7 +23805,7 @@
      "cpt_fantasy_pts": 36.136,
      "own_cpt_gpp": 3.85,
      "own_flex_gpp": 17.7,
-     "own_cpt_cash": 2.25,
+     "own_cpt_cash": 2.2,
      "own_flex_cash": 8.3,
      "salary": 9600,
      "export_id": "138717-171779",
@@ -23818,9 +23818,9 @@
      "cpt_export_id": "45566712",
      "cpt_fantasy_pts": 35.88,
      "own_cpt_gpp": 4.3,
-     "own_flex_gpp": 17.5,
-     "own_cpt_cash": 2.25,
-     "own_flex_cash": 6.4,
+     "own_flex_gpp": 17.4,
+     "own_cpt_cash": 2.2,
+     "own_flex_cash": 6.45,
      "salary": 7600,
      "export_id": "45566676",
      "fantasy_pts": 23.92,
@@ -23833,7 +23833,7 @@
      "fantasy_pts": 23.92,
      "position": "C",
      "own_gpp": 3.95,
-     "own_cash": 2.2
+     "own_cash": 2.25
     },
     "1945948": {
      "slate_id": "1945948",
@@ -23864,18 +23864,18 @@
    "dd_prob": 0.1716,
    "td_prob": 0.0,
    "ownership_gpp_dk": 3.95,
-   "ownership_cash_dk": 2.2,
+   "ownership_cash_dk": 2.25,
    "ownership_cpt_gpp_dk": 4.3,
-   "ownership_flex_gpp_dk": 17.5,
-   "ownership_cpt_cash_dk": 2.25,
-   "ownership_flex_cash_dk": 6.4,
+   "ownership_flex_gpp_dk": 17.4,
+   "ownership_cpt_cash_dk": 2.2,
+   "ownership_flex_cash_dk": 6.45,
    "dk_salary": 5600,
    "dk_export_id": "45563391",
    "ownership_gpp_fd": 2.7,
    "ownership_cash_fd": 1.6,
    "ownership_cpt_gpp_fd": 3.85,
    "ownership_flex_gpp_fd": 17.7,
-   "ownership_cpt_cash_fd": 2.25,
+   "ownership_cpt_cash_fd": 2.2,
    "ownership_flex_cash_fd": 8.3,
    "fd_salary": 6000,
    "fd_export_id": "138724-171779",
@@ -23900,7 +23900,7 @@
      "export_id": "45563472",
      "fantasy_pts": 23.84,
      "position": "SG",
-     "own_gpp": 24.95,
+     "own_gpp": 24.8,
      "own_cash": 25.9
     },
     "showdown": {
@@ -23909,9 +23909,9 @@
      "cpt_export_id": "45566720",
      "cpt_fantasy_pts": 35.76,
      "own_cpt_gpp": 3.35,
-     "own_flex_gpp": 36.2,
+     "own_flex_gpp": 36.15,
      "own_cpt_cash": 1.0,
-     "own_flex_cash": 24.15,
+     "own_flex_cash": 24.0,
      "salary": 5000,
      "export_id": "45566684",
      "fantasy_pts": 23.84,
@@ -23926,7 +23926,7 @@
      "fantasy_pts": 23.837,
      "position": "SG",
      "own_gpp": 5.0,
-     "own_cash": 1.45
+     "own_cash": 1.4
     },
     "showdown": {
      "slate_id": "1947267",
@@ -23934,7 +23934,7 @@
      "cpt_export_id": "138717-84704",
      "cpt_fantasy_pts": 35.756,
      "own_cpt_gpp": 1.75,
-     "own_flex_gpp": 41.4,
+     "own_flex_gpp": 41.35,
      "own_cpt_cash": 0.75,
      "own_flex_cash": 32.9,
      "salary": 3600,
@@ -23950,7 +23950,7 @@
      "cpt_export_id": "138717-84704",
      "cpt_fantasy_pts": 35.756,
      "own_cpt_gpp": 1.75,
-     "own_flex_gpp": 41.4,
+     "own_flex_gpp": 41.35,
      "own_cpt_cash": 0.75,
      "own_flex_cash": 32.9,
      "salary": 3600,
@@ -23964,9 +23964,9 @@
      "cpt_export_id": "45566720",
      "cpt_fantasy_pts": 35.76,
      "own_cpt_gpp": 3.35,
-     "own_flex_gpp": 36.2,
+     "own_flex_gpp": 36.15,
      "own_cpt_cash": 1.0,
-     "own_flex_cash": 24.15,
+     "own_flex_cash": 24.0,
      "salary": 5000,
      "export_id": "45566684",
      "fantasy_pts": 23.84,
@@ -23978,7 +23978,7 @@
      "export_id": "45563472",
      "fantasy_pts": 23.84,
      "position": "SG",
-     "own_gpp": 24.95,
+     "own_gpp": 24.8,
      "own_cash": 25.9
     },
     "1945948": {
@@ -23988,7 +23988,7 @@
      "fantasy_pts": 23.837,
      "position": "SG",
      "own_gpp": 5.0,
-     "own_cash": 1.45
+     "own_cash": 1.4
     }
    },
    "minutes": 25.4792,
@@ -24009,18 +24009,18 @@
    "fg3m": 1.5008,
    "dd_prob": 0.0086,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 24.95,
+   "ownership_gpp_dk": 24.8,
    "ownership_cash_dk": 25.9,
    "ownership_cpt_gpp_dk": 3.35,
-   "ownership_flex_gpp_dk": 36.2,
+   "ownership_flex_gpp_dk": 36.15,
    "ownership_cpt_cash_dk": 1.0,
-   "ownership_flex_cash_dk": 24.15,
+   "ownership_flex_cash_dk": 24.0,
    "dk_salary": 4400,
    "dk_export_id": "45563472",
    "ownership_gpp_fd": 5.0,
-   "ownership_cash_fd": 1.45,
+   "ownership_cash_fd": 1.4,
    "ownership_cpt_gpp_fd": 1.75,
-   "ownership_flex_gpp_fd": 41.4,
+   "ownership_flex_gpp_fd": 41.35,
    "ownership_cpt_cash_fd": 0.75,
    "ownership_flex_cash_fd": 32.9,
    "fd_salary": 4800,
@@ -24047,7 +24047,7 @@
      "fantasy_pts": 23.689,
      "position": "PF/C",
      "own_gpp": 10.05,
-     "own_cash": 1.8
+     "own_cash": 1.9
     },
     "showdown": {
      "slate_id": "1947172",
@@ -24055,9 +24055,9 @@
      "cpt_export_id": "45566718",
      "cpt_fantasy_pts": 35.533,
      "own_cpt_gpp": 1.85,
-     "own_flex_gpp": 22.9,
-     "own_cpt_cash": 0.9,
-     "own_flex_cash": 9.85,
+     "own_flex_gpp": 23.1,
+     "own_cpt_cash": 1.0,
+     "own_flex_cash": 9.8,
      "salary": 5600,
      "export_id": "45566682",
      "fantasy_pts": 23.689,
@@ -24079,9 +24079,9 @@
      "cpt_salary": 8400,
      "cpt_export_id": "138717-228132",
      "cpt_fantasy_pts": 35.492,
-     "own_cpt_gpp": 2.3,
-     "own_flex_gpp": 24.65,
-     "own_cpt_cash": 1.1,
+     "own_cpt_gpp": 2.35,
+     "own_flex_gpp": 24.85,
+     "own_cpt_cash": 1.05,
      "own_flex_cash": 8.2,
      "salary": 5600,
      "export_id": "138717-228132",
@@ -24095,9 +24095,9 @@
      "cpt_salary": 8400,
      "cpt_export_id": "138717-228132",
      "cpt_fantasy_pts": 35.492,
-     "own_cpt_gpp": 2.3,
-     "own_flex_gpp": 24.65,
-     "own_cpt_cash": 1.1,
+     "own_cpt_gpp": 2.35,
+     "own_flex_gpp": 24.85,
+     "own_cpt_cash": 1.05,
      "own_flex_cash": 8.2,
      "salary": 5600,
      "export_id": "138717-228132",
@@ -24110,9 +24110,9 @@
      "cpt_export_id": "45566718",
      "cpt_fantasy_pts": 35.533,
      "own_cpt_gpp": 1.85,
-     "own_flex_gpp": 22.9,
-     "own_cpt_cash": 0.9,
-     "own_flex_cash": 9.85,
+     "own_flex_gpp": 23.1,
+     "own_cpt_cash": 1.0,
+     "own_flex_cash": 9.8,
      "salary": 5600,
      "export_id": "45566682",
      "fantasy_pts": 23.689,
@@ -24125,7 +24125,7 @@
      "fantasy_pts": 23.689,
      "position": "PF/C",
      "own_gpp": 10.05,
-     "own_cash": 1.8
+     "own_cash": 1.9
     },
     "1945948": {
      "slate_id": "1945948",
@@ -24156,18 +24156,18 @@
    "dd_prob": 0.1008,
    "td_prob": 0.0002,
    "ownership_gpp_dk": 10.05,
-   "ownership_cash_dk": 1.8,
+   "ownership_cash_dk": 1.9,
    "ownership_cpt_gpp_dk": 1.85,
-   "ownership_flex_gpp_dk": 22.9,
-   "ownership_cpt_cash_dk": 0.9,
-   "ownership_flex_cash_dk": 9.85,
+   "ownership_flex_gpp_dk": 23.1,
+   "ownership_cpt_cash_dk": 1.0,
+   "ownership_flex_cash_dk": 9.8,
    "dk_salary": 4800,
    "dk_export_id": "45563446",
    "ownership_gpp_fd": 2.65,
    "ownership_cash_fd": 0.6,
-   "ownership_cpt_gpp_fd": 2.3,
-   "ownership_flex_gpp_fd": 24.65,
-   "ownership_cpt_cash_fd": 1.1,
+   "ownership_cpt_gpp_fd": 2.35,
+   "ownership_flex_gpp_fd": 24.85,
+   "ownership_cpt_cash_fd": 1.05,
    "ownership_flex_cash_fd": 8.2,
    "fd_salary": 5200,
    "fd_export_id": "138724-228132",
@@ -24192,7 +24192,7 @@
      "export_id": "45563590",
      "fantasy_pts": 16.374,
      "position": "PF",
-     "own_gpp": 5.3,
+     "own_gpp": 5.25,
      "own_cash": 1.05
     },
     "showdown": {
@@ -24201,7 +24201,7 @@
      "cpt_export_id": "45566723",
      "cpt_fantasy_pts": 24.561,
      "own_cpt_gpp": 0.0,
-     "own_flex_gpp": 9.25,
+     "own_flex_gpp": 9.2,
      "own_cpt_cash": 0.0,
      "own_flex_cash": 3.6,
      "salary": 3400,
@@ -24217,7 +24217,7 @@
      "export_id": "138724-203762",
      "fantasy_pts": 16.696,
      "position": "SF",
-     "own_gpp": 0.35,
+     "own_gpp": 0.25,
      "own_cash": 0.0
     },
     "showdown": {
@@ -24225,10 +24225,10 @@
      "cpt_salary": 4200,
      "cpt_export_id": "138717-203762",
      "cpt_fantasy_pts": 25.044,
-     "own_cpt_gpp": 0.2,
-     "own_flex_gpp": 5.95,
+     "own_cpt_gpp": 0.15,
+     "own_flex_gpp": 5.9,
      "own_cpt_cash": 0.2,
-     "own_flex_cash": 1.85,
+     "own_flex_cash": 1.8,
      "salary": 2800,
      "export_id": "138717-203762",
      "fantasy_pts": 16.696,
@@ -24241,10 +24241,10 @@
      "cpt_salary": 4200,
      "cpt_export_id": "138717-203762",
      "cpt_fantasy_pts": 25.044,
-     "own_cpt_gpp": 0.2,
-     "own_flex_gpp": 5.95,
+     "own_cpt_gpp": 0.15,
+     "own_flex_gpp": 5.9,
      "own_cpt_cash": 0.2,
-     "own_flex_cash": 1.85,
+     "own_flex_cash": 1.8,
      "salary": 2800,
      "export_id": "138717-203762",
      "fantasy_pts": 16.696,
@@ -24256,7 +24256,7 @@
      "cpt_export_id": "45566723",
      "cpt_fantasy_pts": 24.561,
      "own_cpt_gpp": 0.0,
-     "own_flex_gpp": 9.25,
+     "own_flex_gpp": 9.2,
      "own_cpt_cash": 0.0,
      "own_flex_cash": 3.6,
      "salary": 3400,
@@ -24270,7 +24270,7 @@
      "export_id": "45563590",
      "fantasy_pts": 16.374,
      "position": "PF",
-     "own_gpp": 5.3,
+     "own_gpp": 5.25,
      "own_cash": 1.05
     },
     "1945948": {
@@ -24279,7 +24279,7 @@
      "export_id": "138724-203762",
      "fantasy_pts": 16.696,
      "position": "SF",
-     "own_gpp": 0.35,
+     "own_gpp": 0.25,
      "own_cash": 0.0
     }
    },
@@ -24301,20 +24301,20 @@
    "fg3m": 0.6884,
    "dd_prob": 0.0086,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 5.3,
+   "ownership_gpp_dk": 5.25,
    "ownership_cash_dk": 1.05,
    "ownership_cpt_gpp_dk": 0,
-   "ownership_flex_gpp_dk": 9.25,
+   "ownership_flex_gpp_dk": 9.2,
    "ownership_cpt_cash_dk": 0,
    "ownership_flex_cash_dk": 3.6,
    "dk_salary": 3500,
    "dk_export_id": "45563590",
-   "ownership_gpp_fd": 0.35,
+   "ownership_gpp_fd": 0.25,
    "ownership_cash_fd": 0,
-   "ownership_cpt_gpp_fd": 0.2,
-   "ownership_flex_gpp_fd": 5.95,
+   "ownership_cpt_gpp_fd": 0.15,
+   "ownership_flex_gpp_fd": 5.9,
    "ownership_cpt_cash_fd": 0.2,
-   "ownership_flex_cash_fd": 1.85,
+   "ownership_flex_cash_fd": 1.8,
    "fd_salary": 4300,
    "fd_export_id": "138724-203762",
    "salary": 3500,
@@ -24347,7 +24347,7 @@
      "cpt_export_id": "45566725",
      "cpt_fantasy_pts": 22.697,
      "own_cpt_gpp": 0.0,
-     "own_flex_gpp": 2.4,
+     "own_flex_gpp": 2.35,
      "own_cpt_cash": 0.0,
      "own_flex_cash": 1.15,
      "salary": 3000,
@@ -24363,8 +24363,8 @@
      "export_id": "138724-9561",
      "fantasy_pts": 15.676,
      "position": "C",
-     "own_gpp": 0.15,
-     "own_cash": 0.05
+     "own_gpp": 0.1,
+     "own_cash": 0.0
     },
     "showdown": {
      "slate_id": "1947267",
@@ -24402,7 +24402,7 @@
      "cpt_export_id": "45566725",
      "cpt_fantasy_pts": 22.697,
      "own_cpt_gpp": 0.0,
-     "own_flex_gpp": 2.4,
+     "own_flex_gpp": 2.35,
      "own_cpt_cash": 0.0,
      "own_flex_cash": 1.15,
      "salary": 3000,
@@ -24425,8 +24425,8 @@
      "export_id": "138724-9561",
      "fantasy_pts": 15.676,
      "position": "C",
-     "own_gpp": 0.15,
-     "own_cash": 0.05
+     "own_gpp": 0.1,
+     "own_cash": 0.0
     }
    },
    "minutes": 20.6042,
@@ -24450,13 +24450,13 @@
    "ownership_gpp_dk": 0.05,
    "ownership_cash_dk": 0,
    "ownership_cpt_gpp_dk": 0,
-   "ownership_flex_gpp_dk": 2.4,
+   "ownership_flex_gpp_dk": 2.35,
    "ownership_cpt_cash_dk": 0,
    "ownership_flex_cash_dk": 1.15,
    "dk_salary": 3400,
    "dk_export_id": "45563614",
-   "ownership_gpp_fd": 0.15,
-   "ownership_cash_fd": 0.05,
+   "ownership_gpp_fd": 0.1,
+   "ownership_cash_fd": 0,
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 1.65,
    "ownership_cpt_cash_fd": 0,
@@ -24484,7 +24484,7 @@
      "export_id": "45563664",
      "fantasy_pts": 14.294,
      "position": "PG",
-     "own_gpp": 1.2,
+     "own_gpp": 1.15,
      "own_cash": 0.2
     },
     "showdown": {
@@ -24493,9 +24493,9 @@
      "cpt_export_id": "45566729",
      "cpt_fantasy_pts": 21.441,
      "own_cpt_gpp": 0.0,
-     "own_flex_gpp": 4.0,
+     "own_flex_gpp": 3.95,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 2.1,
+     "own_flex_cash": 2.15,
      "salary": 1800,
      "export_id": "45566693",
      "fantasy_pts": 14.294,
@@ -24520,7 +24520,7 @@
      "own_cpt_gpp": 0.0,
      "own_flex_gpp": 2.4,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 2.5,
+     "own_flex_cash": 2.55,
      "salary": 2000,
      "export_id": "138717-248953",
      "fantasy_pts": 14.242,
@@ -24536,7 +24536,7 @@
      "own_cpt_gpp": 0.0,
      "own_flex_gpp": 2.4,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 2.5,
+     "own_flex_cash": 2.55,
      "salary": 2000,
      "export_id": "138717-248953",
      "fantasy_pts": 14.242,
@@ -24548,9 +24548,9 @@
      "cpt_export_id": "45566729",
      "cpt_fantasy_pts": 21.441,
      "own_cpt_gpp": 0.0,
-     "own_flex_gpp": 4.0,
+     "own_flex_gpp": 3.95,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 2.1,
+     "own_flex_cash": 2.15,
      "salary": 1800,
      "export_id": "45566693",
      "fantasy_pts": 14.294,
@@ -24562,7 +24562,7 @@
      "export_id": "45563664",
      "fantasy_pts": 14.294,
      "position": "PG",
-     "own_gpp": 1.2,
+     "own_gpp": 1.15,
      "own_cash": 0.2
     },
     "1945948": {
@@ -24593,12 +24593,12 @@
    "fg3m": 0.718,
    "dd_prob": 0.0,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 1.2,
+   "ownership_gpp_dk": 1.15,
    "ownership_cash_dk": 0.2,
    "ownership_cpt_gpp_dk": 0,
-   "ownership_flex_gpp_dk": 4.0,
+   "ownership_flex_gpp_dk": 3.95,
    "ownership_cpt_cash_dk": 0,
-   "ownership_flex_cash_dk": 2.1,
+   "ownership_flex_cash_dk": 2.15,
    "dk_salary": 3100,
    "dk_export_id": "45563664",
    "ownership_gpp_fd": 0.1,
@@ -24606,7 +24606,7 @@
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 2.4,
    "ownership_cpt_cash_fd": 0,
-   "ownership_flex_cash_fd": 2.5,
+   "ownership_flex_cash_fd": 2.55,
    "fd_salary": 3900,
    "fd_export_id": "138724-248953",
    "salary": 3100,
@@ -24630,7 +24630,7 @@
      "export_id": "45563561",
      "fantasy_pts": 13.083,
      "position": "C",
-     "own_gpp": 0.65,
+     "own_gpp": 0.55,
      "own_cash": 0.0
     },
     "showdown": {
@@ -24655,8 +24655,8 @@
      "export_id": "138724-203729",
      "fantasy_pts": 13.75,
      "position": "C",
-     "own_gpp": 0.4,
-     "own_cash": 0.05
+     "own_gpp": 0.5,
+     "own_cash": 0.0
     },
     "showdown": {
      "slate_id": "1947267",
@@ -24666,7 +24666,7 @@
      "own_cpt_gpp": 0.05,
      "own_flex_gpp": 3.6,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 1.15,
+     "own_flex_cash": 1.1,
      "salary": 1800,
      "export_id": "138717-203729",
      "fantasy_pts": 13.75,
@@ -24682,7 +24682,7 @@
      "own_cpt_gpp": 0.05,
      "own_flex_gpp": 3.6,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 1.15,
+     "own_flex_cash": 1.1,
      "salary": 1800,
      "export_id": "138717-203729",
      "fantasy_pts": 13.75,
@@ -24708,7 +24708,7 @@
      "export_id": "45563561",
      "fantasy_pts": 13.083,
      "position": "C",
-     "own_gpp": 0.65,
+     "own_gpp": 0.55,
      "own_cash": 0.0
     },
     "1945948": {
@@ -24717,8 +24717,8 @@
      "export_id": "138724-203729",
      "fantasy_pts": 13.75,
      "position": "C",
-     "own_gpp": 0.4,
-     "own_cash": 0.05
+     "own_gpp": 0.5,
+     "own_cash": 0.0
     }
    },
    "minutes": 14.8755,
@@ -24739,7 +24739,7 @@
    "fg3m": 0.0086,
    "dd_prob": 0.0178,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.65,
+   "ownership_gpp_dk": 0.55,
    "ownership_cash_dk": 0,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 2.45,
@@ -24747,12 +24747,12 @@
    "ownership_flex_cash_dk": 0.8,
    "dk_salary": 3700,
    "dk_export_id": "45563561",
-   "ownership_gpp_fd": 0.4,
-   "ownership_cash_fd": 0.05,
+   "ownership_gpp_fd": 0.5,
+   "ownership_cash_fd": 0,
    "ownership_cpt_gpp_fd": 0.05,
    "ownership_flex_gpp_fd": 3.6,
    "ownership_cpt_cash_fd": 0,
-   "ownership_flex_cash_fd": 1.15,
+   "ownership_flex_cash_fd": 1.1,
    "fd_salary": 3900,
    "fd_export_id": "138724-203729",
    "salary": 3700,
@@ -24933,7 +24933,7 @@
      "own_cpt_gpp": 0.0,
      "own_flex_gpp": 0.35,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 0.15,
+     "own_flex_cash": 0.1,
      "salary": 3200,
      "export_id": "45566688",
      "fantasy_pts": 8.337,
@@ -24988,7 +24988,7 @@
      "own_cpt_gpp": 0.0,
      "own_flex_gpp": 0.35,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 0.15,
+     "own_flex_cash": 0.1,
      "salary": 3200,
      "export_id": "45566688",
      "fantasy_pts": 8.337,
@@ -25036,7 +25036,7 @@
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0.35,
    "ownership_cpt_cash_dk": 0,
-   "ownership_flex_cash_dk": 0.15,
+   "ownership_flex_cash_dk": 0.1,
    "dk_salary": 3500,
    "dk_export_id": "45563599",
    "ownership_gpp_fd": 0,
@@ -25068,8 +25068,8 @@
      "export_id": "45563684",
      "fantasy_pts": 8.264,
      "position": "PG/SG",
-     "own_gpp": 0.1,
-     "own_cash": 0.0
+     "own_gpp": 0.15,
+     "own_cash": 0.05
     },
     "showdown": {
      "slate_id": "1947172",
@@ -25077,9 +25077,9 @@
      "cpt_export_id": "45566730",
      "cpt_fantasy_pts": 12.396,
      "own_cpt_gpp": 0.0,
-     "own_flex_gpp": 0.75,
+     "own_flex_gpp": 0.8,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 0.45,
+     "own_flex_cash": 0.35,
      "salary": 1400,
      "export_id": "45566694",
      "fantasy_pts": 8.264,
@@ -25102,9 +25102,9 @@
      "cpt_export_id": "138717-171785",
      "cpt_fantasy_pts": 12.426,
      "own_cpt_gpp": 0.0,
-     "own_flex_gpp": 0.0,
+     "own_flex_gpp": 0.05,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 0.0,
+     "own_flex_cash": 0.05,
      "salary": 1200,
      "export_id": "138717-171785",
      "fantasy_pts": 8.284,
@@ -25118,9 +25118,9 @@
      "cpt_export_id": "138717-171785",
      "cpt_fantasy_pts": 12.426,
      "own_cpt_gpp": 0.0,
-     "own_flex_gpp": 0.0,
+     "own_flex_gpp": 0.05,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 0.0,
+     "own_flex_cash": 0.05,
      "salary": 1200,
      "export_id": "138717-171785",
      "fantasy_pts": 8.284,
@@ -25132,9 +25132,9 @@
      "cpt_export_id": "45566730",
      "cpt_fantasy_pts": 12.396,
      "own_cpt_gpp": 0.0,
-     "own_flex_gpp": 0.75,
+     "own_flex_gpp": 0.8,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 0.45,
+     "own_flex_cash": 0.35,
      "salary": 1400,
      "export_id": "45566694",
      "fantasy_pts": 8.264,
@@ -25146,8 +25146,8 @@
      "export_id": "45563684",
      "fantasy_pts": 8.264,
      "position": "PG/SG",
-     "own_gpp": 0.1,
-     "own_cash": 0.0
+     "own_gpp": 0.15,
+     "own_cash": 0.05
     },
     "1945948": {
      "slate_id": "1945948",
@@ -25177,20 +25177,20 @@
    "fg3m": 0.4928,
    "dd_prob": 0.0,
    "td_prob": 0.0,
-   "ownership_gpp_dk": 0.1,
-   "ownership_cash_dk": 0,
+   "ownership_gpp_dk": 0.15,
+   "ownership_cash_dk": 0.05,
    "ownership_cpt_gpp_dk": 0,
-   "ownership_flex_gpp_dk": 0.75,
+   "ownership_flex_gpp_dk": 0.8,
    "ownership_cpt_cash_dk": 0,
-   "ownership_flex_cash_dk": 0.45,
+   "ownership_flex_cash_dk": 0.35,
    "dk_salary": 3000,
    "dk_export_id": "45563684",
    "ownership_gpp_fd": 0,
    "ownership_cash_fd": 0,
    "ownership_cpt_gpp_fd": 0,
-   "ownership_flex_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0.05,
    "ownership_cpt_cash_fd": 0,
-   "ownership_flex_cash_fd": 0,
+   "ownership_flex_cash_fd": 0.05,
    "fd_salary": 3600,
    "fd_export_id": "138724-171785",
    "salary": 3000,
@@ -25396,7 +25396,7 @@
      "own_cpt_gpp": 0.0,
      "own_flex_gpp": 0.05,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 0.05,
+     "own_flex_cash": 0.0,
      "salary": 1400,
      "export_id": "138717-112709",
      "fantasy_pts": 5.365,
@@ -25412,7 +25412,7 @@
      "own_cpt_gpp": 0.0,
      "own_flex_gpp": 0.05,
      "own_cpt_cash": 0.0,
-     "own_flex_cash": 0.05,
+     "own_flex_cash": 0.0,
      "salary": 1400,
      "export_id": "138717-112709",
      "fantasy_pts": 5.365,
@@ -25482,7 +25482,7 @@
    "ownership_cpt_gpp_fd": 0,
    "ownership_flex_gpp_fd": 0.05,
    "ownership_cpt_cash_fd": 0,
-   "ownership_flex_cash_fd": 0.05,
+   "ownership_flex_cash_fd": 0,
    "fd_salary": 3600,
    "fd_export_id": "138724-112709",
    "salary": 3200,
@@ -27749,7 +27749,7 @@
      "fantasy_pts": 32.602,
      "position": "C",
      "own_gpp": 34.75,
-     "own_cash": 71.85
+     "own_cash": 71.8
     }
    },
    "fd": {},
@@ -27770,7 +27770,7 @@
      "fantasy_pts": 32.602,
      "position": "C",
      "own_gpp": 34.75,
-     "own_cash": 71.85
+     "own_cash": 71.8
     }
    },
    "minutes": 31.9259,
@@ -27792,7 +27792,7 @@
    "dd_prob": 0.2258,
    "td_prob": 0.0002,
    "ownership_gpp_dk": 34.75,
-   "ownership_cash_dk": 71.85,
+   "ownership_cash_dk": 71.8,
    "ownership_cpt_gpp_dk": 0,
    "ownership_flex_gpp_dk": 0,
    "ownership_cpt_cash_dk": 0,

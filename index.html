@@ -3917,6 +3917,9 @@ const ODDS_FALLBACK_URLS = [
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYY3lCP1jiJ3x4cHr87LhcNraa7KGZRKFo1jOa9EoS5VuUEehS2faNZTTM0mhKutJ-t1CDeZF0leXh/pub?gid=485904050&single=true&output=csv",
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vRYY3lCP1jiJ3x4cHr87LhcNraa7KGZRKFo1jOa9EoS5VuUEehS2faNZTTM0mhKutJ-t1CDeZF0leXh/pub?gid=281565639&single=true&output=csv",
 ];
+// Book-level game lines for the current slate. Used when the projections sheet
+// leaves Fav / Spread / O/U blank, or still carries the previous day's opponent.
+const GAME_LINES_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT4xBjgmY-B5sFIFEp8LeNGl2NthvW_WHa-Dbx5CBN0WJI8xv2Cor54mERu_HujGRitJkYAT0BCmNlk/pub?gid=0&single=true&output=csv";
 const TEAM_FULL = {
   "Atlanta Hawks": "ATL", "Boston Celtics": "BOS", "Brooklyn Nets": "BKN",
   "Charlotte Hornets": "CHA", "Chicago Bulls": "CHI", "Cleveland Cavaliers": "CLE",
@@ -6229,7 +6232,106 @@ function parseOddsDate(text) {
   return 0;
 }
 let oddsFallbackUsed = false;
+function ctDayFromIso(text) {
+  const d = new Date(text);
+  if (isNaN(d.getTime())) return "";
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+function ctDayFromStart(text) {
+  const m = String(text || "").match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (!m) return "";
+  return m[3] + "-" + m[1].padStart(2, "0") + "-" + m[2].padStart(2, "0");
+}
+function roundLine(n) {
+  return Math.round(n * 10) / 10;
+}
+async function loadCurrentGameLines() {
+  const lines = new Map();
+  try {
+    const res = await fetch(GAME_LINES_URL, typeof AbortSignal !== "undefined" && AbortSignal.timeout ? { signal: AbortSignal.timeout(12000) } : undefined);
+    if (!res.ok) return lines;
+    const parsed = Papa.parse(await res.text(), { header: false, skipEmptyLines: false });
+    const rows = parsed.data || [];
+    let head = -1;
+    for (let i = 0; i < Math.min(rows.length, 8); i++) {
+      const row = rows[i] || [];
+      if (String(row[0] || "").trim() === "id" && String(row[1] || "").trim() === "commence_time") { head = i; break; }
+    }
+    if (head < 0) return lines;
+    const totals = new Map();
+    const spreads = new Map();
+    for (let i = head + 1; i < rows.length; i++) {
+      const row = rows[i] || [];
+      const day = ctDayFromIso(row[1]);
+      const home = TEAM_FULL[String(row[4] || "").trim()];
+      const away = TEAM_FULL[String(row[5] || "").trim()];
+      const market = String(row[6] || "").trim();
+      const label = String(row[7] || "").trim();
+      const point = parseFloat(row[10]);
+      if (!day || !home || !away || !isFinite(point)) continue;
+      if (market === "totals" && point > 100) {
+        const gk = day + "|" + away + "|" + home;
+        const bucket = totals.get(gk) || [];
+        bucket.push(point);
+        totals.set(gk, bucket);
+      } else if (market === "spreads" && Math.abs(point) < 50) {
+        const team = TEAM_FULL[label];
+        if (!team || (team !== home && team !== away)) continue;
+        const opp = team === home ? away : home;
+        const key = day + "|" + team + "|" + opp;
+        const bucket = spreads.get(key) || [];
+        bucket.push(point);
+        spreads.set(key, bucket);
+      }
+    }
+    const avg = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
+    totals.forEach((pts, gk) => {
+      const [day, away, home] = gk.split("|");
+      const ou = roundLine(avg(pts));
+      [[away, home], [home, away]].forEach(([team, opp]) => {
+        const key = day + "|" + team + "|" + opp;
+        const sprPts = spreads.get(key) || [];
+        const spread = sprPts.length ? roundLine(avg(sprPts)) : 0;
+        lines.set(key, { ou, spread, opp, day });
+      });
+    });
+    spreads.forEach((pts, key) => {
+      if (lines.has(key) || !pts.length) return;
+      const parts = key.split("|");
+      lines.set(key, { ou: 0, spread: roundLine(avg(pts)), opp: parts[2], day: parts[0] });
+    });
+  } catch (e) {}
+  return lines;
+}
+function applyCurrentGameLines(lines) {
+  if (!lines || !lines.size) return;
+  allRows.forEach((p) => {
+    const team = canonTeam(p.team);
+    const opp = canonTeam(p.opp);
+    const day = ctDayFromStart(p.start);
+    if (!team || !opp || !day) return;
+    const hit = lines.get(day + "|" + team + "|" + opp);
+    const sheetOpp = canonTeam(p.sheetOpp || "");
+    const stale = !!(sheetOpp && opp && sheetOpp !== opp);
+    if (hit && (hit.ou || hit.spread)) {
+      if (hit.ou) p.ou = hit.ou;
+      if (hit.spread) {
+        p.spread = hit.spread;
+        p.fav = hit.spread < 0;
+      }
+      oddsFallbackUsed = true;
+      return;
+    }
+    if (stale) {
+      p.ou = 0;
+      p.spread = 0;
+      p.fav = false;
+    }
+  });
+}
 async function loadOddsFallback() {
+  const currentLines = await loadCurrentGameLines();
+  applyCurrentGameLines(currentLines);
   if (!allRows.some((p) => !p.ou && p.team && p.opp)) return;
   const odds = new Map();
   for (const url of ODDS_FALLBACK_URLS) {
@@ -6266,7 +6368,8 @@ async function loadOddsFallback() {
   if (!odds.size) return;
   allRows.forEach((p) => {
     if (p.ou && p.spread) return;
-    const list = odds.get(p.team + "|" + p.opp);
+    const opp = canonTeam(p.opp);
+    const list = odds.get(canonTeam(p.team) + "|" + opp) || odds.get(p.team + "|" + p.opp);
     if (!list || !list.length) return;
     const want = parseOddsDate(p.start);
     const o = want ? list.slice().sort((a, b) => Math.abs(a.when - want) - Math.abs(b.when - want))[0] : list[0];
@@ -6350,6 +6453,7 @@ async function loadData() {
         pos,
         team: r.Team || "",
         opp: r.Opponent || "",
+        sheetOpp: canonTeam(s.Opp || ""),
         slate: r.Slate || "",
         salary,
         proj,

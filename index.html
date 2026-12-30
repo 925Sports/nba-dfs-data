@@ -2501,6 +2501,7 @@ function fdSlotOk(pos, slot) {
   return hit;
 }
 function fdSlotOkRaw(pos, slot) {
+  slot = String(slot || "").replace(/2$/, "");
   const t = new Set(posTokens(pos));
   if (slot === "U1" || slot === "U2" || slot === "UTIL") return true;
   const guard = t.has("PG") || t.has("SG") || t.has("G");
@@ -2533,7 +2534,8 @@ function canPlay(p, slot, isShowdown) {
 const CLASSIC = ["C", "PF", "SF", "PG", "SG", "G", "F", "UTIL"];
 const DK_UPLOAD = ["PG", "SG", "SF", "PF", "C", "G", "F", "UTIL"];
 const SHOWDOWN = ["CPT", "U1", "U2", "U3", "U4", "U5"];
-const FD_CLASSIC = ["C", "PF", "SF", "PG", "SG", "FC", "GF", "U1", "U2"];
+// FanDuel NBA classic: 2 PG, 2 SG, 2 SF, 2 PF, 1 C. The second spot of a position is keyed PG2, SG2, SF2, PF2.
+const FD_CLASSIC = ["PG", "PG2", "SG", "SG2", "SF", "SF2", "PF", "PF2", "C"];
 const FD_SHOWDOWN = ["MVP", "U1", "U2", "U3", "U4", "U5"];
 
 const EXP_BANDS = {
@@ -4249,7 +4251,7 @@ function rememberPos(name, pos, team) {
 // trailing generational suffix is dropped, so "Terrence Shannon Jr." and "Terrence Shannon"
 // (and "Jr", "III", "II" ...) land on the same key. Known first-name spelling variants are
 // joined through NAME_KEY_ALIASES.
-const NAME_KEY_ALIASES = { alexandresarr: "alexsarr" };
+const NAME_KEY_ALIASES = { alexandresarr: "alexsarr", ejharkless: "elijahharkless" };
 function foldName(s) {
   const words = String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
     .replace(/[.'\u2019\u02bc`]/g, "").split(/[^a-z0-9]+/).filter(Boolean);
@@ -6693,6 +6695,11 @@ function withFdPrice(src, salary, exportId, pos, price) {
 function fdShowdownBaseSalary(base) {
   const sal = Math.round(Number(base.fdSalary) || 0);
   const dkUtil = Number(base.dkSalary) || 0;
+  // The feed lists the base salary and the MVP salary side by side: when the MVP price is
+  // 1.5x the base price, the base price is already right even if it happens to be ~1.5x
+  // the DraftKings salary.
+  const mvp = Math.round(Number(base.fdMvpSalary) || 0);
+  if (sal > 0 && mvp > 0 && Math.abs(mvp / sal - 1.5) <= 0.02) return sal;
   if (sal > 0 && dkUtil > 0 && sal / dkUtil >= 1.45 && sal / dkUtil <= 1.55) return Math.round(sal / 1.5);
   return sal;
 }
@@ -6713,7 +6720,192 @@ function showdownCopies(base) {
     fdExportId: pos === "MVP" && base.fdMvpExportId ? base.fdMvpExportId : base.fdExportId,
   }));
 }
+
+// FanDuel slates are built from FanDuel's own slate lists in the projections feed: every
+// FanDuel slate posted for the slate date, with every player FanDuel lists on it, at
+// FanDuel's salary, position and upload id. Projections, minutes, injury status, game lines
+// and stats come from the matching DraftKings player-list row (same normalized name + team,
+// spelling aliases included), or from the feed record itself when the player is on no
+// DraftKings list. Nothing here depends on which DraftKings slate a player sits on.
+function fdEasternStart(iso) {
+  try {
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: true }).formatToParts(d);
+    const get = (t) => (parts.find((x) => x.type === t) || {}).value || "";
+    let hh = get("hour");
+    if (hh === "24") hh = "12";
+    return get("month") + "/" + get("day") + "/" + get("year") + " " + hh + ":" + get("minute") + get("dayPeriod").toUpperCase();
+  } catch (e) { return ""; }
+}
+function fdFeedStatusText(status) {
+  const s = String(status || "");
+  if (/out|inactive|suspend/i.test(s)) return "OUT";
+  if (/doubt/i.test(s)) return "Doubtful";
+  if (/question|gtd|game.?time/i.test(s)) return "Questionable";
+  return "";
+}
+function fdFeedSourceIndex() {
+  const classic = new Map();
+  const showdown = new Map();
+  const teamLines = new Map();
+  (sourceRows || []).forEach((p) => {
+    const key = foldName(p.name) + "|" + canonTeam(p.team || "");
+    const sd = String(p.slate || "").startsWith("Showdown");
+    if (sd) {
+      if (p.pos === "UTIL" && !showdown.has(key)) showdown.set(key, p);
+    } else if (p.pos !== "CPT" && p.pos !== "UTIL") {
+      const prev = classic.get(key);
+      if (!prev || (!(prev.baseProj > 0) && p.baseProj > 0)) classic.set(key, p);
+    }
+    const tk = canonTeam(p.team || "") + "|" + canonTeam(p.opp || "");
+    if (p.team && p.opp && !teamLines.has(tk) && (p.ou || p.spread)) teamLines.set(tk, p);
+  });
+  return { classic, showdown, teamLines };
+}
+function fdBlankRow(name, team, opp) {
+  return {
+    id: "", name, pos: "", team, opp, sheetOpp: "", slate: "", salary: 0, proj: 0, baseProj: 0, minutes: 0, ppm: 0,
+    start: "", image: "", headshot: "", dkId: "", injury: "", starter: "", feedAnchored: false, game: "",
+    ou: 0, spread: 0, fav: false, fd: 0, dk: 0, pts: 0, reb: 0, ast: 0, stl: 0, blk: 0, tov: 0,
+    pPts: 0, pReb: 0, pAst: 0, p3pm: 0, pStl: 0, pBlk: 0, pTo: 0, pPra: 0,
+    dvpRank: "", dvpProj: 0, avgProj: 0, dvpAdjSheet: 0, totalProj: 0, implied: 0, oppPm: 0,
+    minAvg: 0, projMin: 0, news: "", returnDate: "", injuryFeed: "", phantom: false, rawProj: 0,
+    own: 0, ownFeed: false, use: "play", exp: "play", weight: "play", minExp: 0, maxExp: 100,
+  };
+}
+function fdShowdownLabelFor(sl, away, home) {
+  const games = new Set((sourceRows || []).filter((p) => String(p.slate || "").startsWith("Showdown")).map((p) => p.slate));
+  const want = (away + "@" + home).replace(/\s+/g, "").toUpperCase();
+  for (const g of games) {
+    const m = String(g).match(/Showdown Captain Mode\s+(\S+)/i);
+    if (!m) continue;
+    const parts = m[1].toUpperCase().split("@");
+    if (parts.length === 2 && (canonTeam(parts[0]) + "@" + canonTeam(parts[1])) === want) return g;
+  }
+  let day = "";
+  let clock = "";
+  try {
+    const d = new Date(sl.start_time);
+    if (!isNaN(d.getTime())) {
+      day = d.toLocaleDateString("en-US", { timeZone: "America/New_York", month: "numeric", day: "numeric" });
+      clock = easternClock(sl.start_time);
+    }
+  } catch (e) {}
+  return "Showdown Captain Mode " + away + "@" + home + (day ? " " + day : "") + (clock ? " " + clock : "");
+}
+function buildFanDuelRowsFromFeed() {
+  const meta = (liveFeedMeta && liveFeedMeta.slates) || [];
+  if (!meta.length || !liveFeedPlayers) return null;
+  const dates = new Set((sourceRows || []).map((p) => liveFeedRowDate(p)).filter(Boolean));
+  const slates = meta.filter((sl) => sl.site === "fd" && (!dates.size || !sl.date || dates.has(sl.date)));
+  if (!slates.some((sl) => sl.game_type === "classic" || sl.game_type === "showdown")) return null;
+  const idx = fdFeedSourceIndex();
+  const hint = (sourceRows || []).find((r) => !String(r.slate || "").startsWith("Showdown")) || {};
+  const dm = String(hint.slate || "").match(/\b(\d{1,2}\/\d{1,2})\b/);
+  const out = [];
+  const usedLabels = new Map();
+  const ordered = slates.slice().sort((a, b) => String(a.start_time || "").localeCompare(String(b.start_time || "")) || String(a.id).localeCompare(String(b.id)));
+  ordered.forEach((sl) => {
+    const sid = String(sl.id);
+    const showdown = sl.game_type === "showdown";
+    const games = (sl.games || []).map((g) => ({ away: canonTeam(g.away), home: canonTeam(g.home), start: g.start || "" }));
+    let label;
+    if (showdown) {
+      const g0 = games[0] || { away: "", home: "" };
+      label = fdShowdownLabelFor(sl, g0.away, g0.home);
+    } else {
+      label = fdClassicSlateLabel(sl, dm ? dm[1] : "");
+    }
+    // Two FanDuel slates can share a game and lock time (e.g. two single-game slates for
+    // the same matchup); number the later ones so each stays selectable.
+    if (usedLabels.has(label)) {
+      const n = usedLabels.get(label) + 1;
+      usedLabels.set(label, n);
+      label += " (" + n + ")";
+    } else usedLabels.set(label, 1);
+    const oppOf = new Map();
+    const startOf = new Map();
+    const gameOf = new Map();
+    games.forEach((g) => {
+      oppOf.set(g.away, g.home); oppOf.set(g.home, g.away);
+      startOf.set(g.away, g.start); startOf.set(g.home, g.start);
+      gameOf.set(g.away, g.away + " @ " + g.home); gameOf.set(g.home, g.away + " @ " + g.home);
+    });
+    const seen = new Set();
+    Object.values(liveFeedPlayers || {}).forEach((e) => {
+      if (!e || typeof e !== "object") return;
+      const blk = (e.slates || {})[sid];
+      if (!blk) return;
+      if (sl.date && e.slate_date && e.slate_date !== sl.date) return;
+      const salary = Math.round(Number(blk.salary) || 0);
+      if (!(salary > 0)) return;
+      const name = String(e.name || "").trim();
+      const team = canonTeam(e.team || "");
+      if (!name || !team) return;
+      const key = foldName(name) + "|" + team;
+      if (seen.has(key)) return;
+      seen.add(key);
+      const src = (showdown && idx.showdown.get(key)) || idx.classic.get(key) || idx.showdown.get(key) || null;
+      const opp = oppOf.get(team) || canonTeam(e.opponent || "") || (src ? canonTeam(src.opp || "") : "");
+      let row;
+      if (src) {
+        row = { ...src };
+        if (!(row.baseProj > 0) && Number(e.fantasy_pts) > 0) row.baseProj = Math.round(Number(e.fantasy_pts) * 100) / 100;
+      } else {
+        row = fdBlankRow(name, team, opp);
+        const fp = Number(blk.fantasy_pts) > 0 ? Number(blk.fantasy_pts) : Number(e.fantasy_pts) || 0;
+        row.baseProj = Math.round(fp * 100) / 100;
+        row.rawProj = row.baseProj;
+        const mins = Number(e.minutes) > 0 && Number(e.minutes) <= 48 ? Math.round(Number(e.minutes) * 10) / 10 : 0;
+        row.minutes = mins;
+        row.projMin = mins;
+        row.starter = Number(e.start_probability) >= 0.7 ? "Yes" : "";
+        row.feedAnchored = fp > 0 && mins > 0;
+        row.injury = fdFeedStatusText(e.status);
+        row.pPts = Number(e.pts) || 0; row.pReb = Number(e.reb) || 0; row.pAst = Number(e.ast) || 0;
+        row.p3pm = Number(e.fg3m) || 0; row.pStl = Number(e.stl) || 0; row.pBlk = Number(e.blk) || 0; row.pTo = Number(e.tov) || 0;
+        const lines = idx.teamLines.get(team + "|" + opp);
+        if (lines) { row.ou = lines.ou; row.spread = lines.spread; row.fav = lines.fav; }
+        row.phantom = !(row.baseProj > 0) && !(mins > 0);
+      }
+      row.name = name;
+      row.team = team;
+      row.opp = opp;
+      row.game = gameOf.get(team) || (src && src.game) || [team, opp].filter(Boolean).join(" @ ");
+      const st = fdEasternStart(startOf.get(team) || sl.start_time);
+      if (st) row.start = st;
+      else if (src && src.start) row.start = src.start;
+      const fdPos = String(blk.position || "").toUpperCase().trim();
+      row.dkSalary = src ? (src.dkSalary || src.salary || 0) : 0;
+      row.fdSalary = salary;
+      row.salary = salary;
+      row.fdExportId = String(blk.export_id || "").trim();
+      row.fdSrc = "feed";
+      row.fdSlateId = sid;
+      row.fdFromCsv = false;
+      row.fdMvpSalary = showdown && Number(blk.cpt_salary) > 0 ? Math.round(Number(blk.cpt_salary)) : 0;
+      row.fdMvpExportId = showdown ? String(blk.cpt_export_id || "").trim() : "";
+      row.slate = label;
+      row.id = String(row.fdExportId || key) + "|fd" + sid;
+      if (fdPos) row.pos = fdPos;
+      row.proj = row.baseProj || 0;
+      row.ppm = row.minutes > 0 ? row.proj / row.minutes : 0;
+      if (isOutStatus(row.injury)) { row.use = "fade"; row.exp = "fade"; row.weight = "fade"; row.maxExp = 0; }
+      if (showdown) showdownCopies(row).forEach((copy) => out.push(copy));
+      else out.push(row);
+    });
+  });
+  return out;
+}
 function buildFanDuelRows() {
+  if (!(fdCsv && fdCsv.players.length)) {
+    const fromFeed = buildFanDuelRowsFromFeed();
+    if (fromFeed && fromFeed.length) return fromFeed;
+  }
+  return buildFanDuelRowsFromDraftKings();
+}
+function buildFanDuelRowsFromDraftKings() {
   if (fdCsv && fdCsv.players.length) {
     const slate = fdCsv.showdown ? "Showdown FanDuel" : "FanDuel Classic";
     const out = [];
@@ -6971,7 +7163,7 @@ function paintSiteChrome() {
   if (siteIsFd()) {
     if (btn) btn.textContent = "FD upload CSV";
     if (head) head.textContent = "FanDuel · 9 spots · $60,000";
-    if (runNote) runNote.textContent = "FanDuel file is ID:Name. Classic columns are PG, SG, SF, PF, C, G/F, F/C, UTIL, UTIL. Showdown is MVP (1.5x points and salary), then five UTIL.";
+    if (runNote) runNote.textContent = "FanDuel file is ID:Name. Classic columns are PG, PG, SG, SG, SF, SF, PF, PF, C. Showdown is MVP (1.5x points and salary), then five UTIL.";
     if (upload) upload.textContent = "FanDuel upload ids look like 136655-188414 and load with the slate. The download uses ID:Name. Upload the FanDuel player-list CSV to override them.";
     if (note) note.textContent = fdStatusText();
   } else {
@@ -6987,7 +7179,7 @@ function paintSiteChrome() {
   if (puntOpt) puntOpt.textContent = siteIsFd() ? "Punts $5.2k or less" : "Punts $4.5k or less";
   const varBlurb = document.getElementById("varBlurb");
   if (varBlurb) varBlurb.textContent = siteIsFd()
-    ? "Load a lineup. On FanDuel, G/F, F/C, and both UTIL spots start checked for late swap."
+    ? "Load a lineup. On FanDuel, the second PG, SG, SF and PF spots start checked for late swap."
     : "Load a lineup. On DraftKings, G, F, and UTIL start checked for late swap.";
   paintCtxPill();
   const badge = document.getElementById("varCountBadge");
@@ -7171,14 +7363,16 @@ function buildSlatePicker() {
     const o = document.createElement("option");
     o.value = r;
     const copy = slateChoiceCopy(r);
-    o.textContent = `${copy.title} — ${copy.detail}`;
+    const dupOpt = siteIsFd() ? String(r).match(/ \((\d+)\)$/) : null;
+    o.textContent = `${copy.title} — ${copy.detail}${dupOpt ? ` · Slate ${dupOpt[1]}` : ""}`;
     sel.appendChild(o);
     if (!box) return;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "slate-choice";
     btn.dataset.slate = r;
-    btn.innerHTML = `<b>${esc(copy.title)}</b><small>${esc(copy.detail)}</small>`;
+    const dupTag = siteIsFd() ? String(r).match(/ \((\d+)\)$/) : null;
+    btn.innerHTML = `<b>${esc(copy.title)}</b><small>${esc(copy.detail + (dupTag ? ` · Slate ${dupTag[1]}` : ""))}</small>`;
     btn.onclick = () => {
       sel.value = r;
       loadSlate(r);
@@ -8094,7 +8288,7 @@ function renderSlatePreview() {
       ? `<p class="note">1 MVP (1.5× points and salary) and five UTIL, under $60,000. Those multipliers are already on the salary and the projection. Pair the MVP with a teammate. Bring-back is a bonus, not a rule.</p>`
       : `<p class="note">Captain plus five utility spots, under $50,000. The captain salary in the pool is already 1.5×, and the projection is scaled to match. Pair the captain with a teammate. Bring-back is a bonus, not a rule.</p>`)
     : (siteIsFd()
-      ? `<p class="note">Nine spots: PG, SG, SF, PF, C, G/F, F/C, UTIL, UTIL, under $60,000. One point-guard stack, two or three from that team.</p>`
+      ? `<p class="note">Nine spots: PG, PG, SG, SG, SF, SF, PF, PF, C, under $60,000. One point-guard stack, two or three from that team.</p>`
       : `<p class="note">Eight spots: PG, SG, SF, PF, C, G, F, UTIL, under $50,000. One point-guard stack, two or three from that team. A five-man stack is not the edge.</p>`);
   const seenTop = new Set();
   const tagged = [];
@@ -11471,7 +11665,7 @@ function loadHandFromLineup(base, note) {
   if (keys[0] === "CPT" || keys[0] === "MVP") {
     keys.filter((k) => k !== keys[0] && handRoster[k]).sort((a, b) => gameTime(handRoster[b]) - gameTime(handRoster[a])).slice(0, 2).forEach((k) => handSwap.add(k));
   } else if (siteIsFd()) {
-    ["GF", "FC", "U1", "U2"].forEach((k) => { if (handRoster[k]) handSwap.add(k); });
+    ["PG2", "SG2", "SF2", "PF2"].forEach((k) => { if (handRoster[k]) handSwap.add(k); });
   } else {
     ["G", "F", "UTIL"].forEach((k) => { if (handRoster[k]) handSwap.add(k); });
   }
@@ -11756,7 +11950,7 @@ function renderVariations() {
     // Nothing checked: fall back to the default late-swap spots for this site.
     const defs = isShowdown
       ? keys.filter((k) => k !== keys[0] && handRoster[k]).sort((a, b) => gameTime(handRoster[b]) - gameTime(handRoster[a])).slice(0, 2)
-      : (siteIsFd() ? ["GF", "FC", "U1", "U2"] : ["G", "F", "UTIL"]);
+      : (siteIsFd() ? ["PG2", "SG2", "SF2", "PF2"] : ["G", "F", "UTIL"]);
     defs.forEach((k) => { if (handRoster[k] && handRoster[k].use !== "lock") handSwap.add(k); });
     marked = keys.filter((k) => handSwap.has(k));
     if (marked.length) { autoNote += "No spots were checked, so the usual swap spots were checked. "; renderHand(); }
@@ -11852,6 +12046,7 @@ function varCandidates(isShowdown) {
 function slotLabel(k) {
   if (k === "GF") return "G/F";
   if (k === "MVP" && siteIsFd()) return "MVP - 1.5X Points";
+  if (/^(PG|SG|SF|PF)2$/.test(k)) return k.slice(0, 2);
   if (k === "FC") return "F/C";
   if (/^U\d+$/.test(k)) return "UTIL";
   return k;
@@ -12986,6 +13181,10 @@ function feedSlateOverlap(sl, role) {
   return (sl.games || []).filter((g) => games.has(feedGameKey(g.away, g.home))).length;
 }
 function liveFeedSlateFor(p, site, gt) {
+  if (site === "fd" && p && p.fdSlateId && !p.fdFromCsv && liveFeedMeta.slateById && liveFeedMeta.slateById.has(String(p.fdSlateId))) {
+    const own = liveFeedMeta.slateById.get(String(p.fdSlateId));
+    if (own && own.site === "fd" && own.game_type === gt) return String(p.fdSlateId);
+  }
   const role = String((p && p.slate) || "");
   const date = liveFeedRowDate(p);
   const ck = site + "|" + gt + "|" + role + "|" + date;

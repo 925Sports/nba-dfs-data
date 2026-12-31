@@ -9,11 +9,11 @@ BKN,C,Day'Ron Sharpe,STAT-API
 BKN,SF,Danny Wolf,STAT-API
 BKN,PF,Julius Randle,STAT-API
 BKN,PG,Mikel Brown Jr.,STAT-API
-CHA,SG,Brandon Miller,STAT-API
-CHA,PF,Naz Reid,STAT-API
-CHA,C,Moussa Diabate,STAT-API
-CHA,PG,Dennis Schroder,STAT-API
-CHA,SF,Grayson Allen,STAT-API
+CHA,PG,Dennis Schroder,RotoWire
+CHA,SG,Grayson Allen,RotoWire
+CHA,SF,Brandon Miller,RotoWire
+CHA,PF,Naz Reid,RotoWire
+CHA,C,Moussa Diabate,RotoWire
 CLE,C,Jarrett Allen,STAT-API
 CLE,SF,Sam Merrill,STAT-API
 CLE,PG,James Harden,STAT-API
@@ -69,8 +69,8 @@ OKC,C,Isaiah Hartenstein,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,STAT-API
 OKC,SG,Jared McCain,STAT-API
 OKC,PF,Kenrich Williams,STAT-API
-ORL,PF,Nikola Vucevic,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
+ORL,PF,Nikola Vucevic,STAT-API
 ORL,SF,Tristan da Silva,STAT-API
 ORL,C,Wendell Carter Jr.,STAT-API
 ORL,SG,Desmond Bane,STAT-API
@@ -84,8 +84,8 @@ SAC,PG,Darius Acuff Jr.,STAT-API
 SAC,C,Domantas Sabonis,STAT-API
 SAC,PF,Precious Achiuwa,STAT-API
 SAC,SF,Keegan Murray,STAT-API
-SAS,SG,Stephon Castle,STAT-API
-SAS,SF,Julian Champagnie,STAT-API
-SAS,PG,Dylan Harper,STAT-API
-SAS,C,Victor Wembanyama,STAT-API
-SAS,PF,Devin Vassell,STAT-API
+SAS,PG,Dylan Harper,RotoWire
+SAS,SG,Stephon Castle,RotoWire
+SAS,SF,Julian Champagnie,RotoWire
+SAS,PF,Devin Vassell,RotoWire
+SAS,C,Victor Wembanyama,RotoWire

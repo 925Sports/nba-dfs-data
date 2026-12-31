@@ -29,8 +29,8 @@ CLE,SF,Sam Merrill,STAT-API
 CLE,PF,Evan Mobley,STAT-API
 CLE,SG,Donovan Mitchell,STAT-API
 CLE,PG,James Harden,STAT-API
-DEN,SG,Cameron Johnson,STAT-API
-DEN,SF,Christian Braun,STAT-API
+DEN,SG,Christian Braun,STAT-API
+DEN,SF,Cameron Johnson,STAT-API
 DEN,PG,Kris Dunn,STAT-API
 DEN,C,Nikola Jokic,STAT-API
 DEN,PF,Jamal Murray,STAT-API
@@ -84,11 +84,11 @@ NOP,PF,Zion Williamson,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API
 NOP,C,DeAndre Jordan,STAT-API
 NOP,SF,Michael Porter Jr.,STAT-API
-NYK,PG,Jalen Brunson,RotoWire
-NYK,SG,Josh Hart,RotoWire
-NYK,SF,Mikal Bridges,RotoWire
-NYK,PF,OG Anunoby,RotoWire
-NYK,C,Karl-Anthony Towns,RotoWire
+NYK,C,Karl-Anthony Towns,STAT-API
+NYK,PG,Jalen Brunson,STAT-API
+NYK,PF,OG Anunoby,STAT-API
+NYK,SG,Josh Hart,STAT-API
+NYK,SF,Mikal Bridges,STAT-API
 OKC,SF,Alex Caruso,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,STAT-API
@@ -104,11 +104,11 @@ PHI,SG,VJ Edgecombe,RotoWire
 PHI,SF,Jaylen Brown,RotoWire
 PHI,PF,Dominick Barlow,RotoWire
 PHI,C,Adem Bona,RotoWire
-PHX,PG,Dejounte Murray,RotoWire
-PHX,SG,Devin Booker,RotoWire
-PHX,SF,Ryan Dunn,RotoWire
-PHX,PF,Miles Bridges,RotoWire
-PHX,C,Khaman Maluach,RotoWire
+PHX,PF,Miles Bridges,STAT-API
+PHX,PG,Dejounte Murray,STAT-API
+PHX,SG,Devin Booker,STAT-API
+PHX,C,Khaman Maluach,STAT-API
+PHX,SF,Ryan Dunn,STAT-API
 SAC,PG,Darius Acuff Jr.,STAT-API
 SAC,C,Domantas Sabonis,STAT-API
 SAC,SG,Zach LaVine,STAT-API

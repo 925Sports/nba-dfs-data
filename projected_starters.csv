@@ -4,6 +4,11 @@ ATL,SG,Dyson Daniels,STAT-API
 ATL,PG,Kingston Flemings,STAT-API
 ATL,SF,Luguentz Dort,STAT-API
 ATL,PF,Nickeil Alexander-Walker,STAT-API
+BKN,PG,Mikel Brown Jr.,STAT-API
+BKN,SG,Trey Murphy III,STAT-API
+BKN,C,Day'Ron Sharpe,STAT-API
+BKN,SF,Danny Wolf,STAT-API
+BKN,PF,Julius Randle,STAT-API
 BOS,PG,Derrick White,RotoWire
 BOS,SG,Jordan Walsh,RotoWire
 BOS,SF,Jayson Tatum,RotoWire
@@ -79,11 +84,11 @@ NOP,C,DeAndre Jordan,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API
 NOP,SF,Yves Missi,STAT-API
 NOP,PF,Zion Williamson,STAT-API
-NYK,C,Karl-Anthony Towns,STAT-API
-NYK,SG,Josh Hart,STAT-API
-NYK,SF,Mikal Bridges,STAT-API
-NYK,PG,Jalen Brunson,STAT-API
-NYK,PF,OG Anunoby,STAT-API
+NYK,PG,Jalen Brunson,RotoWire
+NYK,SG,Josh Hart,RotoWire
+NYK,SF,Mikal Bridges,RotoWire
+NYK,PF,OG Anunoby,RotoWire
+NYK,C,Karl-Anthony Towns,RotoWire
 OKC,SF,Alex Caruso,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,STAT-API
@@ -94,16 +99,21 @@ ORL,PF,Nikola Vucevic,STAT-API
 ORL,SF,Tristan da Silva,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
 ORL,C,Wendell Carter Jr.,STAT-API
-PHI,PG,Tyrese Maxey,STAT-API
-PHI,SG,Jaylen Brown,STAT-API
-PHI,PF,Dominick Barlow,STAT-API
-PHI,SF,VJ Edgecombe,STAT-API
-PHI,C,Adem Bona,STAT-API
-PHX,PF,Miles Bridges,STAT-API
-PHX,SF,Ryan Dunn,STAT-API
-PHX,PG,Dejounte Murray,STAT-API
-PHX,C,Khaman Maluach,STAT-API
-PHX,SG,Devin Booker,STAT-API
+PHI,PG,Tyrese Maxey,RotoWire
+PHI,SG,VJ Edgecombe,RotoWire
+PHI,SF,Jaylen Brown,RotoWire
+PHI,PF,Dominick Barlow,RotoWire
+PHI,C,Adem Bona,RotoWire
+PHX,PG,Dejounte Murray,RotoWire
+PHX,SG,Devin Booker,RotoWire
+PHX,SF,Ryan Dunn,RotoWire
+PHX,PF,Miles Bridges,RotoWire
+PHX,C,Khaman Maluach,RotoWire
+SAC,PG,Darius Acuff Jr.,STAT-API
+SAC,C,Domantas Sabonis,STAT-API
+SAC,SG,Zach LaVine,STAT-API
+SAC,SF,Keegan Murray,STAT-API
+SAC,PF,De'Andre Hunter,STAT-API
 SAS,C,Victor Wembanyama,STAT-API
 SAS,SG,Stephon Castle,STAT-API
 SAS,PG,Dylan Harper,STAT-API
@@ -114,11 +124,11 @@ TOR,SG,Ja'Kobe Walter,RotoWire
 TOR,SF,RJ Barrett,RotoWire
 TOR,PF,Collin Murray-Boyles,RotoWire
 TOR,C,Jakob Poeltl,RotoWire
-UTA,PF,Jaren Jackson Jr.,STAT-API
-UTA,SG,Svi Mykhailiuk,STAT-API
-UTA,SF,Ace Bailey,STAT-API
-UTA,PG,Keyonte George,STAT-API
-UTA,C,Lauri Markkanen,STAT-API
+UTA,PG,Keyonte George,RotoWire
+UTA,SG,Svi Mykhailiuk,RotoWire
+UTA,SF,Ace Bailey,RotoWire
+UTA,PF,Lauri Markkanen,RotoWire
+UTA,C,Jaren Jackson,RotoWire
 WAS,PG,Trae Young,RotoWire
 WAS,SG,Tre Johnson,RotoWire
 WAS,SF,AJ Dybantsa,RotoWire

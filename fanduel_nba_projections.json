@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-31T05:51:37.899429Z",
+  "updated": "2026-12-31T06:06:38.911019Z",
   "slates": [
     {
       "slateId": "1075720",
-      "count": 110
+      "count": 109
     },
     {
       "slateId": "1075715",
@@ -27,7 +27,7 @@
     },
     {
       "slateId": "1075563",
-      "count": 36
+      "count": 35
     },
     {
       "slateId": "1075562",
@@ -35,7 +35,7 @@
     },
     {
       "slateId": "1075541",
-      "count": 219
+      "count": 218
     },
     {
       "slateId": "1075540",
@@ -707,36 +707,6 @@
         "to": 0.1,
         "salary": 3500.0,
         "value": 0.6,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "isaiah crawford": {
-      "info": {
-        "player": "Isaiah Crawford",
-        "position": "SF",
-        "team": "HOU",
-        "opp": "",
-        "slateId": "1075720",
-        "fdId": "3366",
-        "numberFireId": "3366",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 3.25,
-        "fpts": 2.9,
-        "pts": 1.4,
-        "reb": 0.6,
-        "ast": 0.2,
-        "stl": 0.1,
-        "blk": 0.1,
-        "to": 0.1,
-        "salary": 3500.0,
-        "value": 0.83,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0
@@ -5561,6 +5531,36 @@
         "fpts": 2.4,
         "pts": 1.0,
         "reb": 0.5,
+        "ast": 0.2,
+        "stl": 0.1,
+        "blk": 0.1,
+        "to": 0.1,
+        "salary": 0.0,
+        "value": 0.0,
+        "ceiling": 0.0,
+        "floor": 0.0,
+        "ownership": 0.0
+      }
+    },
+    "isaiah crawford": {
+      "info": {
+        "player": "Isaiah Crawford",
+        "position": "SF",
+        "team": "HOU",
+        "opp": "",
+        "slateId": "1075566",
+        "fdId": "3366",
+        "numberFireId": "3366",
+        "injury": "",
+        "injuryDetails": "",
+        "homeAway": "",
+        "startTime": ""
+      },
+      "stats": {
+        "min": 3.25,
+        "fpts": 2.9,
+        "pts": 1.4,
+        "reb": 0.6,
         "ast": 0.2,
         "stl": 0.1,
         "blk": 0.1,

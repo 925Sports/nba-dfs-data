@@ -1,38 +1,6 @@
 {
- "updated": "2026-12-31T04:52:11.567904+00:00",
+ "updated": "2026-12-31T05:06:45.253507+00:00",
  "days": {
-  "2026-12-23": [
-   "ATL",
-   "BKN",
-   "BOS",
-   "CHA",
-   "CHI",
-   "CLE",
-   "DAL",
-   "DEN",
-   "DET",
-   "GSW",
-   "HOU",
-   "IND",
-   "LAC",
-   "LAL",
-   "MEM",
-   "MIA",
-   "MIL",
-   "MIN",
-   "NOP",
-   "NYK",
-   "OKC",
-   "ORL",
-   "PHI",
-   "PHX",
-   "POR",
-   "SAC",
-   "SAS",
-   "TOR",
-   "UTA",
-   "WAS"
-  ],
   "2026-12-24": [],
   "2026-12-25": [
    "BOS",
@@ -189,6 +157,24 @@
    "POR",
    "SAC",
    "UTA"
+  ],
+  "2027-01-03": [
+   "CHA",
+   "CLE",
+   "DEN",
+   "DET",
+   "HOU",
+   "LAC",
+   "LAL",
+   "MEM",
+   "MIL",
+   "MIN",
+   "OKC",
+   "ORL",
+   "SAC",
+   "SAS",
+   "TOR",
+   "WAS"
   ]
  }
 }

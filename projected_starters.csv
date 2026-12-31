@@ -19,11 +19,11 @@ CLE,SG,Donovan Mitchell,RotoWire
 CLE,SF,Sam Merrill,RotoWire
 CLE,PF,Evan Mobley,RotoWire
 CLE,C,Jarrett Allen,RotoWire
-DEN,SG,Christian Braun,STAT-API
-DEN,PG,Jamal Murray,STAT-API
-DEN,C,Nikola Jokic,STAT-API
-DEN,SF,Cameron Johnson,STAT-API
-DEN,PF,Kris Dunn,STAT-API
+DEN,PG,Jamal Murray,RotoWire
+DEN,SG,Kris Dunn,RotoWire
+DEN,SF,Christian Braun,RotoWire
+DEN,PF,Cameron Johnson,RotoWire
+DEN,C,Nikola Jokic,RotoWire
 IND,PG,Andrew Nembhard,RotoWire
 IND,SG,Aaron Nesmith,RotoWire
 IND,SF,Kelly Oubre,RotoWire
@@ -38,7 +38,7 @@ LAL,SG,Austin Reaves,STAT-API
 LAL,PG,Luka Doncic,STAT-API
 LAL,PF,Jake LaRavia,STAT-API
 LAL,SF,Matisse Thybulle,STAT-API
-LAL,C,Walker Kessler,STAT-API
+LAL,C,Quentin Grimes,STAT-API
 MIA,PG,Davion Mitchell,STAT-API
 MIA,PF,Giannis Antetokounmpo,STAT-API
 MIA,C,Bam Adebayo,STAT-API
@@ -49,14 +49,14 @@ MIL,SG,Tyler Herro,RotoWire
 MIL,SF,AJ Green,RotoWire
 MIL,PF,Pete Nance,RotoWire
 MIL,C,Kel'el Ware,RotoWire
-MIN,PG,LaMelo Ball,STAT-API
-MIN,C,Rudy Gobert,STAT-API
-MIN,SF,Cody Williams,STAT-API
-MIN,PF,Jaden McDaniels,STAT-API
-MIN,SG,Ayo Dosunmu,STAT-API
+MIN,PG,LaMelo Ball,RotoWire
+MIN,SG,Ayo Dosunmu,RotoWire
+MIN,SF,Cody Williams,RotoWire
+MIN,PF,Jaden McDaniels,RotoWire
+MIN,C,Rudy Gobert,RotoWire
 NOP,PG,Jeremiah Fears,STAT-API
-NOP,C,DeAndre Jordan,STAT-API
 NOP,SG,Jalen Green,STAT-API
+NOP,C,DeAndre Jordan,STAT-API
 NOP,PF,Saddiq Bey,STAT-API
 NOP,SF,Michael Porter Jr.,STAT-API
 NYK,C,Karl-Anthony Towns,STAT-API

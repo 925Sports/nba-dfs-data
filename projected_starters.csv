@@ -45,10 +45,10 @@ LAC,SF,Kobe Sanders,RotoWire
 LAC,PF,Aaron Gordon,RotoWire
 LAC,C,Brook Lopez,RotoWire
 LAL,C,Sandro Mamukelashvili,STAT-API
-LAL,PF,Jake LaRavia,STAT-API
-LAL,SG,Austin Reaves,STAT-API
-LAL,SF,Matisse Thybulle,STAT-API
 LAL,PG,Luka Doncic,STAT-API
+LAL,SG,Austin Reaves,STAT-API
+LAL,PF,Jake LaRavia,STAT-API
+LAL,SF,Matisse Thybulle,STAT-API
 MIA,PF,Giannis Antetokounmpo,STAT-API
 MIA,C,Bam Adebayo,STAT-API
 MIA,SF,Pelle Larsson,STAT-API
@@ -65,15 +65,15 @@ MIN,SF,Cody Williams,RotoWire
 MIN,PF,Jaden McDaniels,RotoWire
 MIN,C,Rudy Gobert,RotoWire
 NOP,PG,Jeremiah Fears,STAT-API
-NOP,SG,Jalen Green,STAT-API
 NOP,C,DeAndre Jordan,STAT-API
-NOP,PF,Saddiq Bey,STAT-API
-NOP,SF,Michael Porter Jr.,STAT-API
-NYK,C,Karl-Anthony Towns,STAT-API
-NYK,PG,Jalen Brunson,STAT-API
+NOP,SG,Jalen Green,STAT-API
+NOP,PF,Bryce McGowens,STAT-API
+NOP,SF,Saddiq Bey,STAT-API
 NYK,SG,Josh Hart,STAT-API
-NYK,SF,Mikal Bridges,STAT-API
+NYK,C,Karl-Anthony Towns,STAT-API
 NYK,PF,Jordan Clarkson,STAT-API
+NYK,SF,Mikal Bridges,STAT-API
+NYK,PG,Jalen Brunson,STAT-API
 OKC,SG,Jared McCain,STAT-API
 OKC,SF,Alex Caruso,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
@@ -84,11 +84,11 @@ ORL,SG,Desmond Bane,RotoWire
 ORL,SF,Tristan da Silva,RotoWire
 ORL,PF,Wendell Carter,RotoWire
 ORL,C,Nikola Vucevic,RotoWire
-PHX,PF,Miles Bridges,STAT-API
-PHX,PG,Dejounte Murray,STAT-API
-PHX,SG,Devin Booker,STAT-API
-PHX,C,Khaman Maluach,STAT-API
 PHX,SF,Ryan Dunn,STAT-API
+PHX,SG,Devin Booker,STAT-API
+PHX,PF,Miles Bridges,STAT-API
+PHX,C,Khaman Maluach,STAT-API
+PHX,PG,Collin Gillespie,STAT-API
 SAC,PG,Darius Acuff,RotoWire
 SAC,SG,Zach LaVine,RotoWire
 SAC,SF,Keegan Murray,RotoWire

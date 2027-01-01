@@ -59,11 +59,11 @@ MIA,SG,Klay Thompson,RotoWire
 MIA,SF,Myron Gardner,RotoWire
 MIA,PF,Giannis Antetokounmpo,RotoWire
 MIA,C,Bam Adebayo,RotoWire
-MIL,PG,Brayden Burries,RotoWire
-MIL,SG,Tyler Herro,RotoWire
-MIL,SF,AJ Green,RotoWire
-MIL,PF,Pete Nance,RotoWire
-MIL,C,Kel'el Ware,RotoWire
+MIL,SF,AJ Green,STAT-API
+MIL,C,Kel'el Ware,STAT-API
+MIL,SG,Tyler Herro,STAT-API
+MIL,PG,Brayden Burries,STAT-API
+MIL,PF,Kyle Kuzma,STAT-API
 MIN,PG,LaMelo Ball,RotoWire
 MIN,SG,Ayo Dosunmu,RotoWire
 MIN,SF,Cody Williams,RotoWire
@@ -89,6 +89,11 @@ ORL,SG,Desmond Bane,RotoWire
 ORL,SF,Tristan da Silva,RotoWire
 ORL,PF,Wendell Carter,RotoWire
 ORL,C,Nikola Vucevic,RotoWire
+PHI,SG,Jaylen Brown,STAT-API
+PHI,SF,LeBron James,STAT-API
+PHI,C,Joel Embiid,STAT-API
+PHI,PG,Tyrese Maxey,STAT-API
+PHI,PF,VJ Edgecombe,STAT-API
 PHX,PG,Collin Gillespie,RotoWire
 PHX,SG,Devin Booker,RotoWire
 PHX,SF,Ryan Dunn,RotoWire

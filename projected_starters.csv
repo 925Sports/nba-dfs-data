@@ -9,11 +9,6 @@ BKN,SG,Trey Murphy,RotoWire
 BKN,SF,Danny Wolf,RotoWire
 BKN,PF,Julius Randle,RotoWire
 BKN,C,Day'Ron Sharpe,RotoWire
-BOS,C,Neemias Queta,STAT-API
-BOS,SG,Jordan Walsh,STAT-API
-BOS,SF,Paul George,STAT-API
-BOS,PG,Derrick White,STAT-API
-BOS,PF,Payton Pritchard,STAT-API
 CHA,PG,Dennis Schroder,RotoWire
 CHA,SG,Grayson Allen,RotoWire
 CHA,SF,Brandon Miller,RotoWire
@@ -24,18 +19,18 @@ CLE,SG,Donovan Mitchell,RotoWire
 CLE,SF,Sam Merrill,RotoWire
 CLE,PF,Evan Mobley,RotoWire
 CLE,C,Jarrett Allen,RotoWire
-DAL,PF,Santi Aldama,STAT-API
+DAL,PG,Walter Clayton Jr.,STAT-API
 DAL,SG,Zaccharie Risacher,STAT-API
 DAL,SF,Max Christie,STAT-API
+DAL,PF,Santi Aldama,STAT-API
 DAL,C,Morez Johnson,STAT-API
-DAL,PG,Walter Clayton Jr.,STAT-API
 DEN,PG,Jamal Murray,RotoWire
 DEN,SG,Kris Dunn,RotoWire
 DEN,SF,Christian Braun,RotoWire
 DEN,PF,Cameron Johnson,RotoWire
 DEN,C,Nikola Jokic,RotoWire
-HOU,PF,Alperen Sengun,STAT-API
-HOU,C,Jabari Smith Jr.,STAT-API
+HOU,PF,Jabari Smith Jr.,STAT-API
+HOU,C,Alperen Sengun,STAT-API
 HOU,SF,Kevin Durant,STAT-API
 HOU,PG,Fred VanVleet,STAT-API
 HOU,SG,Amen Thompson,STAT-API
@@ -59,11 +54,11 @@ MIA,SG,Klay Thompson,RotoWire
 MIA,SF,Myron Gardner,RotoWire
 MIA,PF,Giannis Antetokounmpo,RotoWire
 MIA,C,Bam Adebayo,RotoWire
-MIL,SF,AJ Green,STAT-API
-MIL,C,Kel'el Ware,STAT-API
 MIL,SG,Tyler Herro,STAT-API
-MIL,PG,Brayden Burries,STAT-API
+MIL,C,Kel'el Ware,STAT-API
+MIL,SF,AJ Green,STAT-API
 MIL,PF,Kyle Kuzma,STAT-API
+MIL,PG,Ryan Rollins,STAT-API
 MIN,PG,LaMelo Ball,RotoWire
 MIN,SG,Ayo Dosunmu,RotoWire
 MIN,SF,Cody Williams,RotoWire
@@ -89,10 +84,10 @@ ORL,SG,Desmond Bane,RotoWire
 ORL,SF,Tristan da Silva,RotoWire
 ORL,PF,Wendell Carter,RotoWire
 ORL,C,Nikola Vucevic,RotoWire
-PHI,SG,Jaylen Brown,STAT-API
-PHI,SF,LeBron James,STAT-API
 PHI,C,Joel Embiid,STAT-API
+PHI,SG,Jaylen Brown,STAT-API
 PHI,PG,Tyrese Maxey,STAT-API
+PHI,SF,LeBron James,STAT-API
 PHI,PF,VJ Edgecombe,STAT-API
 PHX,PG,Collin Gillespie,RotoWire
 PHX,SG,Devin Booker,RotoWire
@@ -109,8 +104,8 @@ SAS,SG,Stephon Castle,RotoWire
 SAS,SF,Julian Champagnie,RotoWire
 SAS,PF,Devin Vassell,RotoWire
 SAS,C,Victor Wembanyama,RotoWire
-UTA,PF,Jaren Jackson Jr.,STAT-API
-UTA,C,Mo Bamba,STAT-API
-UTA,SF,Lauri Markkanen,STAT-API
-UTA,SG,Svi Mykhailiuk,STAT-API
 UTA,PG,Keyonte George,STAT-API
+UTA,C,Mo Bamba,STAT-API
+UTA,SG,Svi Mykhailiuk,STAT-API
+UTA,PF,Jaren Jackson Jr.,STAT-API
+UTA,SF,Lauri Markkanen,STAT-API

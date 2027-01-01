@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T06:21:36.633102Z",
+  "updated": "2027-01-01T06:36:46.920664Z",
   "slates": [
     {
       "slateId": "1076219",
@@ -50,7 +50,7 @@
       "count": 148
     }
   ],
-  "playerCount": 261,
+  "playerCount": 260,
   "players": {
     "deandre jordan": {
       "info": {
@@ -4365,36 +4365,6 @@
         "stl": 0.2,
         "blk": 0.1,
         "to": 0.3,
-        "salary": 0.0,
-        "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "jordan clarkson": {
-      "info": {
-        "player": "Jordan Clarkson",
-        "position": "SG",
-        "team": "NY",
-        "opp": "",
-        "slateId": "1075953",
-        "fdId": "2289",
-        "numberFireId": "2289",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 7.33,
-        "fpts": 5.6,
-        "pts": 3.4,
-        "reb": 0.8,
-        "ast": 0.5,
-        "stl": 0.2,
-        "blk": 0.1,
-        "to": 0.4,
         "salary": 0.0,
         "value": 0.0,
         "ceiling": 0.0,

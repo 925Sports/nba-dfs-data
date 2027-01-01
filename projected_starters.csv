@@ -24,10 +24,10 @@ CLE,SG,Donovan Mitchell,RotoWire
 CLE,SF,Sam Merrill,RotoWire
 CLE,PF,Evan Mobley,RotoWire
 CLE,C,Jarrett Allen,RotoWire
-DAL,SG,Max Christie,STAT-API
-DAL,SF,Zaccharie Risacher,STAT-API
-DAL,PF,Morez Johnson,STAT-API
-DAL,C,Santi Aldama,STAT-API
+DAL,PF,Santi Aldama,STAT-API
+DAL,SG,Zaccharie Risacher,STAT-API
+DAL,SF,Max Christie,STAT-API
+DAL,C,Morez Johnson,STAT-API
 DAL,PG,Walter Clayton Jr.,STAT-API
 DEN,PG,Jamal Murray,RotoWire
 DEN,SG,Kris Dunn,RotoWire
@@ -74,11 +74,11 @@ NOP,SG,Jalen Green,RotoWire
 NOP,SF,Bryce McGowens,RotoWire
 NOP,PF,Trendon Watford,RotoWire
 NOP,C,Derik Queen,RotoWire
-NYK,SF,Mikal Bridges,STAT-API
-NYK,PG,Jalen Brunson,STAT-API
-NYK,SG,Josh Hart,STAT-API
-NYK,PF,Pacome Dadiet,STAT-API
-NYK,C,Karl-Anthony Towns,STAT-API
+NYK,PG,Jalen Brunson,RotoWire
+NYK,SG,Mikal Bridges,RotoWire
+NYK,SF,Pacome Dadiet,RotoWire
+NYK,PF,Josh Hart,RotoWire
+NYK,C,Karl-Anthony Towns,RotoWire
 OKC,PG,Shai Gilgeous-Alexander,RotoWire
 OKC,SG,Jared McCain,RotoWire
 OKC,SF,Alex Caruso,RotoWire
@@ -89,11 +89,11 @@ ORL,SG,Desmond Bane,RotoWire
 ORL,SF,Tristan da Silva,RotoWire
 ORL,PF,Wendell Carter,RotoWire
 ORL,C,Nikola Vucevic,RotoWire
-PHX,PF,Miles Bridges,STAT-API
-PHX,SG,Devin Booker,STAT-API
-PHX,PG,Collin Gillespie,STAT-API
-PHX,C,Khaman Maluach,STAT-API
-PHX,SF,Ryan Dunn,STAT-API
+PHX,PG,Collin Gillespie,RotoWire
+PHX,SG,Devin Booker,RotoWire
+PHX,SF,Ryan Dunn,RotoWire
+PHX,PF,Miles Bridges,RotoWire
+PHX,C,Khaman Maluach,RotoWire
 SAC,PG,Darius Acuff,RotoWire
 SAC,SG,Zach LaVine,RotoWire
 SAC,SF,Keegan Murray,RotoWire

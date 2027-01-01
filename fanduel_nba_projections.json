@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T18:06:40.179319Z",
+  "updated": "2027-01-01T18:07:47.209150Z",
   "slates": [
     {
       "slateId": "1076601",
@@ -3140,7 +3140,7 @@
         "position": "SF",
         "team": "SA",
         "opp": "",
-        "slateId": "1076397",
+        "slateId": "1076424",
         "fdId": "2875",
         "numberFireId": "2875",
         "injury": "",
@@ -3157,8 +3157,8 @@
         "stl": 1.1,
         "blk": 0.4,
         "to": 0.9,
-        "salary": 5600.0,
-        "value": 4.61,
+        "salary": 0.0,
+        "value": 0.0,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0
@@ -3500,7 +3500,7 @@
         "position": "SG",
         "team": "SA",
         "opp": "",
-        "slateId": "1076397",
+        "slateId": "1076424",
         "fdId": "3414",
         "numberFireId": "3414",
         "injury": "",
@@ -3517,8 +3517,8 @@
         "stl": 1.0,
         "blk": 0.3,
         "to": 1.9,
-        "salary": 7400.0,
-        "value": 4.32,
+        "salary": 0.0,
+        "value": 0.0,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0

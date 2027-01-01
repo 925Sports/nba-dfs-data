@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "updated": "2027-01-01T03:21:53.218542+00:00",
+ "updated": "2027-01-01T03:36:57.414430+00:00",
  "dates": [
   "2026-12-31",
   "2027-01-01"
@@ -473,6 +473,26 @@
      "away": "SA",
      "home": "WAS",
      "start": "2027-01-01T22:00:00.000Z"
+    }
+   ]
+  },
+  {
+   "id": "1971080",
+   "site": "dk",
+   "game_type": "showdown",
+   "raw_game_type": "showdown",
+   "date": "2027-01-01",
+   "name": "ORL @ DET Showdown",
+   "main": false,
+   "start_time": "2027-01-02T00:30:00+00:00",
+   "game_count": 1,
+   "operator_slate_id": "159177",
+   "status": "Upcoming",
+   "games": [
+    {
+     "away": "ORL",
+     "home": "DET",
+     "start": "2027-01-02T00:30:00.000Z"
     }
    ]
   },
@@ -38880,8 +38900,8 @@
      "export_id": "45580856",
      "fantasy_pts": 50.618,
      "position": "SF/PF",
-     "own_gpp": 52.6,
-     "own_cash": 89.1
+     "own_gpp": 53.2,
+     "own_cash": 89.25
     },
     "1971074": {
      "slate_id": "1971074",
@@ -38988,8 +39008,8 @@
      "export_id": "45580936",
      "fantasy_pts": 47.257,
      "position": "PF/C",
-     "own_gpp": 49.75,
-     "own_cash": 15.95
+     "own_gpp": 49.05,
+     "own_cash": 15.8
     },
     "1971074": {
      "slate_id": "1971074",
@@ -39251,8 +39271,8 @@
      "export_id": "45580814",
      "fantasy_pts": 38.571,
      "position": "SF/PF",
-     "own_gpp": 63.2,
-     "own_cash": 82.2
+     "own_gpp": 63.35,
+     "own_cash": 82.3
     },
     "1971074": {
      "slate_id": "1971074",
@@ -39387,7 +39407,7 @@
      "export_id": "45580980",
      "fantasy_pts": 39.233,
      "position": "PG",
-     "own_gpp": 45.4,
+     "own_gpp": 45.5,
      "own_cash": 48.7
     },
     "1971074": {
@@ -39692,6 +39712,133 @@
    "export_id": "45579264",
    "game_type": "classic"
   },
+  "2027-01-01|ausar thompson": {
+   "name": "Ausar Thompson",
+   "key": "ausar thompson",
+   "base": "ausar thompson",
+   "team": "DET",
+   "position": "SF/PF",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 7500,
+     "export_id": "45579272",
+     "fantasy_pts": 33.921,
+     "position": "SF/PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 15000,
+     "cpt_export_id": "45580704",
+     "cpt_fantasy_pts": 50.882,
+     "own_cpt_gpp": 18.15,
+     "own_flex_gpp": 52.15,
+     "own_cpt_cash": 19.55,
+     "own_flex_cash": 65.05,
+     "salary": 10000,
+     "export_id": "45580668",
+     "fantasy_pts": 33.921,
+     "position": "SF/PF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 8100,
+     "export_id": "138807-188426",
+     "fantasy_pts": 34.723,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 8100,
+     "export_id": "138807-188426",
+     "fantasy_pts": 34.723,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 8100,
+     "export_id": "138808-188426",
+     "fantasy_pts": 34.723,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 15000,
+     "cpt_export_id": "45580704",
+     "cpt_fantasy_pts": 50.882,
+     "own_cpt_gpp": 18.15,
+     "own_flex_gpp": 52.15,
+     "own_cpt_cash": 19.55,
+     "own_flex_cash": 65.05,
+     "salary": 10000,
+     "export_id": "45580668",
+     "fantasy_pts": 33.921,
+     "position": "SF/PF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 7500,
+     "export_id": "45579272",
+     "fantasy_pts": 33.921,
+     "position": "SF/PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 29.359,
+   "minutes_p10": 21.918,
+   "minutes_p90": 36.1003,
+   "play_probability": 1.0,
+   "start_probability": 1.0,
+   "usage_rate": 17.0377,
+   "fantasy_pts": 33.9213,
+   "floor": 23.5,
+   "ceiling": 44.7875,
+   "pts": 10.6336,
+   "reb": 7.978,
+   "ast": 5.7032,
+   "stl": 1.7258,
+   "blk": 0.8768,
+   "tov": 1.8466,
+   "fg3m": 0.1152,
+   "dd_prob": 0.235,
+   "td_prob": 0.0228,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 18.15,
+   "ownership_flex_gpp_dk": 52.15,
+   "ownership_cpt_cash_dk": 19.55,
+   "ownership_flex_cash_dk": 65.05,
+   "dk_salary": 7500,
+   "dk_export_id": "45579272",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 8100,
+   "fd_export_id": "138807-188426",
+   "salary": 7500,
+   "export_id": "45579272",
+   "game_type": "classic"
+  },
   "2027-01-01|kevin durant": {
    "name": "Kevin Durant",
    "key": "kevin durant",
@@ -39749,7 +39896,7 @@
      "export_id": "45580811",
      "fantasy_pts": 35.219,
      "position": "SF",
-     "own_gpp": 14.35,
+     "own_gpp": 14.05,
      "own_cash": 2.65
     },
     "1971074": {
@@ -40012,7 +40159,7 @@
      "export_id": "45580868",
      "fantasy_pts": 35.417,
      "position": "SF/PF",
-     "own_gpp": 44.45,
+     "own_gpp": 44.55,
      "own_cash": 39.45
     },
     "1971074": {
@@ -40148,8 +40295,8 @@
      "export_id": "45580830",
      "fantasy_pts": 34.475,
      "position": "PG",
-     "own_gpp": 60.65,
-     "own_cash": 85.25
+     "own_gpp": 60.7,
+     "own_cash": 85.3
     },
     "1971074": {
      "slate_id": "1971074",
@@ -40256,8 +40403,8 @@
      "export_id": "45580999",
      "fantasy_pts": 33.305,
      "position": "PG/SG",
-     "own_gpp": 22.55,
-     "own_cash": 5.1
+     "own_gpp": 22.65,
+     "own_cash": 5.15
     },
     "1971074": {
      "slate_id": "1971074",
@@ -40519,8 +40666,8 @@
      "export_id": "45580864",
      "fantasy_pts": 32.481,
      "position": "PG/SG",
-     "own_gpp": 60.05,
-     "own_cash": 77.8
+     "own_gpp": 60.1,
+     "own_cash": 77.85
     },
     "1971074": {
      "slate_id": "1971074",
@@ -40568,6 +40715,133 @@
    "fd_export_id": "138807-145335",
    "salary": 5800,
    "export_id": "45579349",
+   "game_type": "classic"
+  },
+  "2027-01-01|jalen suggs": {
+   "name": "Jalen Suggs",
+   "key": "jalen suggs",
+   "base": "jalen suggs",
+   "team": "ORL",
+   "position": "PG",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 7200,
+     "export_id": "45579289",
+     "fantasy_pts": 31.65,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 14400,
+     "cpt_export_id": "45580705",
+     "cpt_fantasy_pts": 47.475,
+     "own_cpt_gpp": 11.65,
+     "own_flex_gpp": 48.3,
+     "own_cpt_cash": 4.4,
+     "own_flex_cash": 59.6,
+     "salary": 9600,
+     "export_id": "45580669",
+     "fantasy_pts": 31.65,
+     "position": "PG"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 6800,
+     "export_id": "138807-157850",
+     "fantasy_pts": 30.55,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 6800,
+     "export_id": "138807-157850",
+     "fantasy_pts": 30.55,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 6800,
+     "export_id": "138808-157850",
+     "fantasy_pts": 30.55,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 14400,
+     "cpt_export_id": "45580705",
+     "cpt_fantasy_pts": 47.475,
+     "own_cpt_gpp": 11.65,
+     "own_flex_gpp": 48.3,
+     "own_cpt_cash": 4.4,
+     "own_flex_cash": 59.6,
+     "salary": 9600,
+     "export_id": "45580669",
+     "fantasy_pts": 31.65,
+     "position": "PG"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 7200,
+     "export_id": "45579289",
+     "fantasy_pts": 31.65,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 30.2807,
+   "minutes_p10": 23.6181,
+   "minutes_p90": 36.5167,
+   "play_probability": 0.9998,
+   "start_probability": 0.9998,
+   "usage_rate": 27.0702,
+   "fantasy_pts": 31.6502,
+   "floor": 21.0,
+   "ceiling": 42.5,
+   "pts": 13.192,
+   "reb": 5.2662,
+   "ast": 5.7306,
+   "stl": 1.5614,
+   "blk": 0.4194,
+   "tov": 3.4994,
+   "fg3m": 1.809,
+   "dd_prob": 0.0972,
+   "td_prob": 0.0058,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 11.65,
+   "ownership_flex_gpp_dk": 48.3,
+   "ownership_cpt_cash_dk": 4.4,
+   "ownership_flex_cash_dk": 59.6,
+   "dk_salary": 7200,
+   "dk_export_id": "45579289",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 6800,
+   "fd_export_id": "138807-157850",
+   "salary": 7200,
+   "export_id": "45579289",
    "game_type": "classic"
   },
   "2027-01-01|santi aldama": {
@@ -40627,7 +40901,7 @@
      "export_id": "45580910",
      "fantasy_pts": 31.053,
      "position": "PF/C",
-     "own_gpp": 59.45,
+     "own_gpp": 59.6,
      "own_cash": 86.65
     },
     "1971074": {
@@ -40735,7 +41009,7 @@
      "export_id": "45581023",
      "fantasy_pts": 30.266,
      "position": "PF/C",
-     "own_gpp": 33.95,
+     "own_gpp": 34.0,
      "own_cash": 32.6
     },
     "1971074": {
@@ -40913,6 +41187,387 @@
    "export_id": "45579312",
    "game_type": "classic"
   },
+  "2027-01-01|desmond bane": {
+   "name": "Desmond Bane",
+   "key": "desmond bane",
+   "base": "desmond bane",
+   "team": "ORL",
+   "position": "SG/SF",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 6800,
+     "export_id": "45579307",
+     "fantasy_pts": 31.138,
+     "position": "SG/SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 13500,
+     "cpt_export_id": "45580706",
+     "cpt_fantasy_pts": 46.707,
+     "own_cpt_gpp": 9.15,
+     "own_flex_gpp": 38.7,
+     "own_cpt_cash": 5.5,
+     "own_flex_cash": 29.85,
+     "salary": 9000,
+     "export_id": "45580670",
+     "fantasy_pts": 31.138,
+     "position": "SG/SF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 6400,
+     "export_id": "138807-145334",
+     "fantasy_pts": 29.49,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 6400,
+     "export_id": "138807-145334",
+     "fantasy_pts": 29.49,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 6400,
+     "export_id": "138808-145334",
+     "fantasy_pts": 29.49,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 13500,
+     "cpt_export_id": "45580706",
+     "cpt_fantasy_pts": 46.707,
+     "own_cpt_gpp": 9.15,
+     "own_flex_gpp": 38.7,
+     "own_cpt_cash": 5.5,
+     "own_flex_cash": 29.85,
+     "salary": 9000,
+     "export_id": "45580670",
+     "fantasy_pts": 31.138,
+     "position": "SG/SF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 6800,
+     "export_id": "45579307",
+     "fantasy_pts": 31.138,
+     "position": "SG/SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 33.0074,
+   "minutes_p10": 26.5652,
+   "minutes_p90": 39.2833,
+   "play_probability": 0.9998,
+   "start_probability": 0.9998,
+   "usage_rate": 24.827,
+   "fantasy_pts": 31.1378,
+   "floor": 20.5,
+   "ceiling": 41.75,
+   "pts": 17.995,
+   "reb": 3.5868,
+   "ast": 3.5164,
+   "stl": 1.0108,
+   "blk": 0.3222,
+   "tov": 2.083,
+   "fg3m": 3.4892,
+   "dd_prob": 0.0104,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 9.15,
+   "ownership_flex_gpp_dk": 38.7,
+   "ownership_cpt_cash_dk": 5.5,
+   "ownership_flex_cash_dk": 29.85,
+   "dk_salary": 6800,
+   "dk_export_id": "45579307",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 6400,
+   "fd_export_id": "138807-145334",
+   "salary": 6800,
+   "export_id": "45579307",
+   "game_type": "classic"
+  },
+  "2027-01-01|daniss jenkins": {
+   "name": "Daniss Jenkins",
+   "key": "daniss jenkins",
+   "base": "daniss jenkins",
+   "team": "DET",
+   "position": "PG/SG",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 5900,
+     "export_id": "45579340",
+     "fantasy_pts": 30.284,
+     "position": "PG/SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 12000,
+     "cpt_export_id": "45580708",
+     "cpt_fantasy_pts": 45.425,
+     "own_cpt_gpp": 9.3,
+     "own_flex_gpp": 44.7,
+     "own_cpt_cash": 7.85,
+     "own_flex_cash": 41.35,
+     "salary": 8000,
+     "export_id": "45580672",
+     "fantasy_pts": 30.284,
+     "position": "PG/SG"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 5800,
+     "export_id": "138807-203812",
+     "fantasy_pts": 28.933,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 5800,
+     "export_id": "138807-203812",
+     "fantasy_pts": 28.933,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 5800,
+     "export_id": "138808-203812",
+     "fantasy_pts": 28.933,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 12000,
+     "cpt_export_id": "45580708",
+     "cpt_fantasy_pts": 45.425,
+     "own_cpt_gpp": 9.3,
+     "own_flex_gpp": 44.7,
+     "own_cpt_cash": 7.85,
+     "own_flex_cash": 41.35,
+     "salary": 8000,
+     "export_id": "45580672",
+     "fantasy_pts": 30.284,
+     "position": "PG/SG"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 5900,
+     "export_id": "45579340",
+     "fantasy_pts": 30.284,
+     "position": "PG/SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 32.5118,
+   "minutes_p10": 26.8468,
+   "minutes_p90": 38.15,
+   "play_probability": 0.9998,
+   "start_probability": 0.9998,
+   "usage_rate": 22.5388,
+   "fantasy_pts": 30.2836,
+   "floor": 21.0,
+   "ceiling": 39.75,
+   "pts": 14.2372,
+   "reb": 3.7034,
+   "ast": 5.844,
+   "stl": 1.0348,
+   "blk": 0.1834,
+   "tov": 2.1686,
+   "fg3m": 2.4108,
+   "dd_prob": 0.0608,
+   "td_prob": 0.0008,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 9.3,
+   "ownership_flex_gpp_dk": 44.7,
+   "ownership_cpt_cash_dk": 7.85,
+   "ownership_flex_cash_dk": 41.35,
+   "dk_salary": 5900,
+   "dk_export_id": "45579340",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 5800,
+   "fd_export_id": "138807-203812",
+   "salary": 5900,
+   "export_id": "45579340",
+   "game_type": "classic"
+  },
+  "2027-01-01|anthony black": {
+   "name": "Anthony Black",
+   "key": "anthony black",
+   "base": "anthony black",
+   "team": "ORL",
+   "position": "SG/SF",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 6300,
+     "export_id": "45579332",
+     "fantasy_pts": 28.777,
+     "position": "SG/SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 12900,
+     "cpt_export_id": "45580707",
+     "cpt_fantasy_pts": 43.166,
+     "own_cpt_gpp": 9.65,
+     "own_flex_gpp": 44.3,
+     "own_cpt_cash": 4.25,
+     "own_flex_cash": 31.55,
+     "salary": 8600,
+     "export_id": "45580671",
+     "fantasy_pts": 28.777,
+     "position": "SG/SF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 6500,
+     "export_id": "138807-188408",
+     "fantasy_pts": 28.55,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 6500,
+     "export_id": "138807-188408",
+     "fantasy_pts": 28.55,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 6500,
+     "export_id": "138808-188408",
+     "fantasy_pts": 28.55,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 12900,
+     "cpt_export_id": "45580707",
+     "cpt_fantasy_pts": 43.166,
+     "own_cpt_gpp": 9.65,
+     "own_flex_gpp": 44.3,
+     "own_cpt_cash": 4.25,
+     "own_flex_cash": 31.55,
+     "salary": 8600,
+     "export_id": "45580671",
+     "fantasy_pts": 28.777,
+     "position": "SG/SF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 6300,
+     "export_id": "45579332",
+     "fantasy_pts": 28.777,
+     "position": "SG/SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 29.9045,
+   "minutes_p10": 24.5332,
+   "minutes_p90": 34.3522,
+   "play_probability": 0.9968,
+   "start_probability": 0.0014,
+   "usage_rate": 22.618,
+   "fantasy_pts": 28.7772,
+   "floor": 19.7125,
+   "ceiling": 38.0,
+   "pts": 12.4792,
+   "reb": 4.6154,
+   "ast": 4.5494,
+   "stl": 1.4132,
+   "blk": 0.6212,
+   "tov": 2.3952,
+   "fg3m": 1.5522,
+   "dd_prob": 0.0378,
+   "td_prob": 0.0002,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 9.65,
+   "ownership_flex_gpp_dk": 44.3,
+   "ownership_cpt_cash_dk": 4.25,
+   "ownership_flex_cash_dk": 31.55,
+   "dk_salary": 6300,
+   "dk_export_id": "45579332",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 6500,
+   "fd_export_id": "138807-188408",
+   "salary": 6300,
+   "export_id": "45579332",
+   "game_type": "classic"
+  },
   "2027-01-01|neemias queta": {
    "name": "Neemias Queta",
    "key": "neemias queta",
@@ -40998,7 +41653,7 @@
      "export_id": "45580899",
      "fantasy_pts": 28.481,
      "position": "C",
-     "own_gpp": 40.3,
+     "own_gpp": 40.35,
      "own_cash": 31.9
     },
     "1971074": {
@@ -41234,7 +41889,7 @@
      "fantasy_pts": 28.412,
      "position": "SF/PF",
      "own_gpp": 49.0,
-     "own_cash": 72.15
+     "own_cash": 72.2
     },
     "1971074": {
      "slate_id": "1971074",
@@ -41341,8 +41996,8 @@
      "export_id": "45581003",
      "fantasy_pts": 27.515,
      "position": "SG/SF",
-     "own_gpp": 26.75,
-     "own_cash": 20.15
+     "own_gpp": 26.7,
+     "own_cash": 20.1
     },
     "1971074": {
      "slate_id": "1971074",
@@ -41449,7 +42104,7 @@
      "export_id": "45580959",
      "fantasy_pts": 27.71,
      "position": "SF/PF",
-     "own_gpp": 17.4,
+     "own_gpp": 17.45,
      "own_cash": 3.65
     },
     "1971074": {
@@ -41627,6 +42282,260 @@
    "export_id": "45579316",
    "game_type": "classic"
   },
+  "2027-01-01|jalen duren": {
+   "name": "Jalen Duren",
+   "key": "jalen duren",
+   "base": "jalen duren",
+   "team": "DET",
+   "position": "C",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 5500,
+     "export_id": "45579379",
+     "fantasy_pts": 26.98,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 10500,
+     "cpt_export_id": "45580711",
+     "cpt_fantasy_pts": 40.471,
+     "own_cpt_gpp": 12.95,
+     "own_flex_gpp": 34.95,
+     "own_cpt_cash": 40.25,
+     "own_flex_cash": 31.95,
+     "salary": 7000,
+     "export_id": "45580675",
+     "fantasy_pts": 26.98,
+     "position": "C"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 6100,
+     "export_id": "138807-171779",
+     "fantasy_pts": 26.677,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 6100,
+     "export_id": "138807-171779",
+     "fantasy_pts": 26.677,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 6100,
+     "export_id": "138808-171779",
+     "fantasy_pts": 26.677,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 10500,
+     "cpt_export_id": "45580711",
+     "cpt_fantasy_pts": 40.471,
+     "own_cpt_gpp": 12.95,
+     "own_flex_gpp": 34.95,
+     "own_cpt_cash": 40.25,
+     "own_flex_cash": 31.95,
+     "salary": 7000,
+     "export_id": "45580675",
+     "fantasy_pts": 26.98,
+     "position": "C"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 5500,
+     "export_id": "45579379",
+     "fantasy_pts": 26.98,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 23.8644,
+   "minutes_p10": 16.531,
+   "minutes_p90": 30.57,
+   "play_probability": 1.0,
+   "start_probability": 1.0,
+   "usage_rate": 20.8428,
+   "fantasy_pts": 26.9803,
+   "floor": 17.25,
+   "ceiling": 37.25,
+   "pts": 12.0144,
+   "reb": 8.162,
+   "ast": 1.7346,
+   "stl": 0.7242,
+   "blk": 0.5294,
+   "tov": 1.4946,
+   "fg3m": 0.022,
+   "dd_prob": 0.2604,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 12.95,
+   "ownership_flex_gpp_dk": 34.95,
+   "ownership_cpt_cash_dk": 40.25,
+   "ownership_flex_cash_dk": 31.95,
+   "dk_salary": 5500,
+   "dk_export_id": "45579379",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 6100,
+   "fd_export_id": "138807-171779",
+   "salary": 5500,
+   "export_id": "45579379",
+   "game_type": "classic"
+  },
+  "2027-01-01|isaiah joe": {
+   "name": "Isaiah Joe",
+   "key": "isaiah joe",
+   "base": "isaiah joe",
+   "team": "DET",
+   "position": "SG/SF",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 5700,
+     "export_id": "45579367",
+     "fantasy_pts": 26.984,
+     "position": "SG/SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 11100,
+     "cpt_export_id": "45580710",
+     "cpt_fantasy_pts": 40.475,
+     "own_cpt_gpp": 6.9,
+     "own_flex_gpp": 37.15,
+     "own_cpt_cash": 3.05,
+     "own_flex_cash": 51.65,
+     "salary": 7400,
+     "export_id": "45580674",
+     "fantasy_pts": 26.984,
+     "position": "SG/SF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 5700,
+     "export_id": "138807-145330",
+     "fantasy_pts": 26.299,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 5700,
+     "export_id": "138807-145330",
+     "fantasy_pts": 26.299,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 5700,
+     "export_id": "138808-145330",
+     "fantasy_pts": 26.299,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 11100,
+     "cpt_export_id": "45580710",
+     "cpt_fantasy_pts": 40.475,
+     "own_cpt_gpp": 6.9,
+     "own_flex_gpp": 37.15,
+     "own_cpt_cash": 3.05,
+     "own_flex_cash": 51.65,
+     "salary": 7400,
+     "export_id": "45580674",
+     "fantasy_pts": 26.984,
+     "position": "SG/SF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 5700,
+     "export_id": "45579367",
+     "fantasy_pts": 26.984,
+     "position": "SG/SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 28.5245,
+   "minutes_p10": 22.097,
+   "minutes_p90": 34.4814,
+   "play_probability": 1.0,
+   "start_probability": 1.0,
+   "usage_rate": 21.9752,
+   "fantasy_pts": 26.9837,
+   "floor": 17.5,
+   "ceiling": 36.5,
+   "pts": 14.276,
+   "reb": 2.806,
+   "ast": 3.5494,
+   "stl": 1.437,
+   "blk": 0.155,
+   "tov": 1.4438,
+   "fg3m": 2.81,
+   "dd_prob": 0.006,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 6.9,
+   "ownership_flex_gpp_dk": 37.15,
+   "ownership_cpt_cash_dk": 3.05,
+   "ownership_flex_cash_dk": 51.65,
+   "dk_salary": 5700,
+   "dk_export_id": "45579367",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 5700,
+   "fd_export_id": "138807-145330",
+   "salary": 5700,
+   "export_id": "45579367",
+   "game_type": "classic"
+  },
   "2027-01-01|walter clayton": {
    "name": "Walter Clayton",
    "key": "walter clayton",
@@ -41685,7 +42594,7 @@
      "fantasy_pts": 27.875,
      "position": "PG",
      "own_gpp": 26.65,
-     "own_cash": 37.95
+     "own_cash": 37.9
     },
     "1971074": {
      "slate_id": "1971074",
@@ -41862,6 +42771,387 @@
    "export_id": "45579319",
    "game_type": "classic"
   },
+  "2027-01-01|paul reed": {
+   "name": "Paul Reed",
+   "key": "paul reed",
+   "base": "paul reed",
+   "team": "DET",
+   "position": "C",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 5400,
+     "export_id": "45579389",
+     "fantasy_pts": 25.151,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 9600,
+     "cpt_export_id": "45580713",
+     "cpt_fantasy_pts": 37.726,
+     "own_cpt_gpp": 6.1,
+     "own_flex_gpp": 31.7,
+     "own_cpt_cash": 3.15,
+     "own_flex_cash": 31.2,
+     "salary": 6400,
+     "export_id": "45580677",
+     "fantasy_pts": 25.151,
+     "position": "C"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 6000,
+     "export_id": "138807-145329",
+     "fantasy_pts": 25.681,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 6000,
+     "export_id": "138807-145329",
+     "fantasy_pts": 25.681,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 6000,
+     "export_id": "138808-145329",
+     "fantasy_pts": 25.681,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 9600,
+     "cpt_export_id": "45580713",
+     "cpt_fantasy_pts": 37.726,
+     "own_cpt_gpp": 6.1,
+     "own_flex_gpp": 31.7,
+     "own_cpt_cash": 3.15,
+     "own_flex_cash": 31.2,
+     "salary": 6400,
+     "export_id": "45580677",
+     "fantasy_pts": 25.151,
+     "position": "C"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 5400,
+     "export_id": "45579389",
+     "fantasy_pts": 25.151,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 20.9149,
+   "minutes_p10": 13.4499,
+   "minutes_p90": 27.9353,
+   "play_probability": 0.992,
+   "start_probability": 0.0,
+   "usage_rate": 20.1124,
+   "fantasy_pts": 25.1505,
+   "floor": 15.25,
+   "ceiling": 35.5,
+   "pts": 10.4412,
+   "reb": 6.8384,
+   "ast": 1.7344,
+   "stl": 1.096,
+   "blk": 0.7702,
+   "tov": 1.1666,
+   "fg3m": 0.3946,
+   "dd_prob": 0.1422,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 6.1,
+   "ownership_flex_gpp_dk": 31.7,
+   "ownership_cpt_cash_dk": 3.15,
+   "ownership_flex_cash_dk": 31.2,
+   "dk_salary": 5400,
+   "dk_export_id": "45579389",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 6000,
+   "fd_export_id": "138807-145329",
+   "salary": 5400,
+   "export_id": "45579389",
+   "game_type": "classic"
+  },
+  "2027-01-01|wendell carter": {
+   "name": "Wendell Carter",
+   "key": "wendell carter",
+   "base": "wendell carter",
+   "team": "ORL",
+   "position": "PF/C",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 5800,
+     "export_id": "45579353",
+     "fantasy_pts": 25.46,
+     "position": "PF/C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 11700,
+     "cpt_export_id": "45580709",
+     "cpt_fantasy_pts": 38.19,
+     "own_cpt_gpp": 2.3,
+     "own_flex_gpp": 20.5,
+     "own_cpt_cash": 1.9,
+     "own_flex_cash": 8.75,
+     "salary": 7800,
+     "export_id": "45580673",
+     "fantasy_pts": 25.46,
+     "position": "PF/C"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 5500,
+     "export_id": "138807-84676",
+     "fantasy_pts": 25.17,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 5500,
+     "export_id": "138807-84676",
+     "fantasy_pts": 25.17,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 5500,
+     "export_id": "138808-84676",
+     "fantasy_pts": 25.17,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 11700,
+     "cpt_export_id": "45580709",
+     "cpt_fantasy_pts": 38.19,
+     "own_cpt_gpp": 2.3,
+     "own_flex_gpp": 20.5,
+     "own_cpt_cash": 1.9,
+     "own_flex_cash": 8.75,
+     "salary": 7800,
+     "export_id": "45580673",
+     "fantasy_pts": 25.46,
+     "position": "PF/C"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 5800,
+     "export_id": "45579353",
+     "fantasy_pts": 25.46,
+     "position": "PF/C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 30.5429,
+   "minutes_p10": 23.1333,
+   "minutes_p90": 37.3787,
+   "play_probability": 1.0,
+   "start_probability": 1.0,
+   "usage_rate": 12.3147,
+   "fantasy_pts": 25.4602,
+   "floor": 16.5,
+   "ceiling": 34.5,
+   "pts": 10.0772,
+   "reb": 8.039,
+   "ast": 1.7024,
+   "stl": 0.6624,
+   "blk": 0.6634,
+   "tov": 1.0846,
+   "fg3m": 0.7864,
+   "dd_prob": 0.1854,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 2.3,
+   "ownership_flex_gpp_dk": 20.5,
+   "ownership_cpt_cash_dk": 1.9,
+   "ownership_flex_cash_dk": 8.75,
+   "dk_salary": 5800,
+   "dk_export_id": "45579353",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 5500,
+   "fd_export_id": "138807-84676",
+   "salary": 5800,
+   "export_id": "45579353",
+   "game_type": "classic"
+  },
+  "2027-01-01|nikola vucevic": {
+   "name": "Nikola Vučević",
+   "key": "nikola vučević",
+   "base": "nikola vucevic",
+   "team": "ORL",
+   "position": "PF/C",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 5500,
+     "export_id": "45579375",
+     "fantasy_pts": 24.917,
+     "position": "PF/C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 9900,
+     "cpt_export_id": "45580712",
+     "cpt_fantasy_pts": 37.376,
+     "own_cpt_gpp": 2.8,
+     "own_flex_gpp": 27.4,
+     "own_cpt_cash": 2.6,
+     "own_flex_cash": 35.05,
+     "salary": 6600,
+     "export_id": "45580676",
+     "fantasy_pts": 24.917,
+     "position": "PF/C"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 5100,
+     "export_id": "138807-14514",
+     "fantasy_pts": 24.278,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 5100,
+     "export_id": "138807-14514",
+     "fantasy_pts": 24.278,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 5100,
+     "export_id": "138808-14514",
+     "fantasy_pts": 24.278,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 9900,
+     "cpt_export_id": "45580712",
+     "cpt_fantasy_pts": 37.376,
+     "own_cpt_gpp": 2.8,
+     "own_flex_gpp": 27.4,
+     "own_cpt_cash": 2.6,
+     "own_flex_cash": 35.05,
+     "salary": 6600,
+     "export_id": "45580676",
+     "fantasy_pts": 24.917,
+     "position": "PF/C"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 5500,
+     "export_id": "45579375",
+     "fantasy_pts": 24.917,
+     "position": "PF/C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 24.8691,
+   "minutes_p10": 17.8333,
+   "minutes_p90": 31.6836,
+   "play_probability": 0.9998,
+   "start_probability": 0.9996,
+   "usage_rate": 14.7786,
+   "fantasy_pts": 24.9172,
+   "floor": 15.5,
+   "ceiling": 34.5,
+   "pts": 8.5598,
+   "reb": 7.7326,
+   "ast": 2.5698,
+   "stl": 0.5254,
+   "blk": 0.621,
+   "tov": 0.8546,
+   "fg3m": 1.545,
+   "dd_prob": 0.1326,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 2.8,
+   "ownership_flex_gpp_dk": 27.4,
+   "ownership_cpt_cash_dk": 2.6,
+   "ownership_flex_cash_dk": 35.05,
+   "dk_salary": 5500,
+   "dk_export_id": "45579375",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 5100,
+   "fd_export_id": "138807-14514",
+   "salary": 5500,
+   "export_id": "45579375",
+   "game_type": "classic"
+  },
   "2027-01-01|fred vanvleet": {
    "name": "Fred VanVleet",
    "key": "fred vanvleet",
@@ -41970,6 +43260,133 @@
    "export_id": "45579360",
    "game_type": "classic"
   },
+  "2027-01-01|kevin porter": {
+   "name": "Kevin Porter",
+   "key": "kevin porter",
+   "base": "kevin porter",
+   "team": "ORL",
+   "position": "PG/SG",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 4600,
+     "export_id": "45579460",
+     "fantasy_pts": 23.605,
+     "position": "PG/SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 7500,
+     "cpt_export_id": "45580716",
+     "cpt_fantasy_pts": 35.408,
+     "own_cpt_gpp": 3.75,
+     "own_flex_gpp": 29.7,
+     "own_cpt_cash": 1.95,
+     "own_flex_cash": 18.85,
+     "salary": 5000,
+     "export_id": "45580680",
+     "fantasy_pts": 23.605,
+     "position": "PG/SG"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 4400,
+     "export_id": "138807-110345",
+     "fantasy_pts": 23.088,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 4400,
+     "export_id": "138807-110345",
+     "fantasy_pts": 23.088,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 4400,
+     "export_id": "138808-110345",
+     "fantasy_pts": 23.088,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 7500,
+     "cpt_export_id": "45580716",
+     "cpt_fantasy_pts": 35.408,
+     "own_cpt_gpp": 3.75,
+     "own_flex_gpp": 29.7,
+     "own_cpt_cash": 1.95,
+     "own_flex_cash": 18.85,
+     "salary": 5000,
+     "export_id": "45580680",
+     "fantasy_pts": 23.605,
+     "position": "PG/SG"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 4600,
+     "export_id": "45579460",
+     "fantasy_pts": 23.605,
+     "position": "PG/SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 21.1284,
+   "minutes_p10": 13.7332,
+   "minutes_p90": 28.5536,
+   "play_probability": 0.9908,
+   "start_probability": 0.0,
+   "usage_rate": 30.2319,
+   "fantasy_pts": 23.6054,
+   "floor": 13.75,
+   "ceiling": 33.75,
+   "pts": 11.8384,
+   "reb": 3.6916,
+   "ast": 3.649,
+   "stl": 0.9836,
+   "blk": 0.1896,
+   "tov": 2.1734,
+   "fg3m": 0.784,
+   "dd_prob": 0.0174,
+   "td_prob": 0.0004,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 3.75,
+   "ownership_flex_gpp_dk": 29.7,
+   "ownership_cpt_cash_dk": 1.95,
+   "ownership_flex_cash_dk": 18.85,
+   "dk_salary": 4600,
+   "dk_export_id": "45579460",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 4400,
+   "fd_export_id": "138807-110345",
+   "salary": 4600,
+   "export_id": "45579460",
+   "game_type": "classic"
+  },
   "2027-01-01|cam thomas": {
    "name": "Cam Thomas",
    "key": "cam thomas",
@@ -42055,8 +43472,8 @@
      "export_id": "45580926",
      "fantasy_pts": 24.327,
      "position": "PG/SG",
-     "own_gpp": 34.3,
-     "own_cash": 34.25
+     "own_gpp": 34.2,
+     "own_cash": 34.2
     },
     "1971074": {
      "slate_id": "1971074",
@@ -42104,6 +43521,260 @@
    "fd_export_id": "138807-157838",
    "salary": 3900,
    "export_id": "45579532",
+   "game_type": "classic"
+  },
+  "2027-01-01|duncan robinson": {
+   "name": "Duncan Robinson",
+   "key": "duncan robinson",
+   "base": "duncan robinson",
+   "team": "DET",
+   "position": "SG/SF",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 4700,
+     "export_id": "45579445",
+     "fantasy_pts": 24.055,
+     "position": "SG/SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 8100,
+     "cpt_export_id": "45580715",
+     "cpt_fantasy_pts": 36.083,
+     "own_cpt_gpp": 3.3,
+     "own_flex_gpp": 29.55,
+     "own_cpt_cash": 2.95,
+     "own_flex_cash": 65.7,
+     "salary": 5400,
+     "export_id": "45580679",
+     "fantasy_pts": 24.055,
+     "position": "SG/SF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 5400,
+     "export_id": "138807-85137",
+     "fantasy_pts": 22.834,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 5400,
+     "export_id": "138807-85137",
+     "fantasy_pts": 22.834,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 5400,
+     "export_id": "138808-85137",
+     "fantasy_pts": 22.834,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 8100,
+     "cpt_export_id": "45580715",
+     "cpt_fantasy_pts": 36.083,
+     "own_cpt_gpp": 3.3,
+     "own_flex_gpp": 29.55,
+     "own_cpt_cash": 2.95,
+     "own_flex_cash": 65.7,
+     "salary": 5400,
+     "export_id": "45580679",
+     "fantasy_pts": 24.055,
+     "position": "SG/SF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 4700,
+     "export_id": "45579445",
+     "fantasy_pts": 24.055,
+     "position": "SG/SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 29.5474,
+   "minutes_p10": 22.1318,
+   "minutes_p90": 36.2475,
+   "play_probability": 0.9998,
+   "start_probability": 0.9998,
+   "usage_rate": 17.6563,
+   "fantasy_pts": 24.0554,
+   "floor": 15.0,
+   "ceiling": 33.25,
+   "pts": 13.2336,
+   "reb": 2.616,
+   "ast": 2.6604,
+   "stl": 1.0178,
+   "blk": 0.1926,
+   "tov": 1.1604,
+   "fg3m": 3.4376,
+   "dd_prob": 0.0012,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 3.3,
+   "ownership_flex_gpp_dk": 29.55,
+   "ownership_cpt_cash_dk": 2.95,
+   "ownership_flex_cash_dk": 65.7,
+   "dk_salary": 4700,
+   "dk_export_id": "45579445",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 5400,
+   "fd_export_id": "138807-85137",
+   "salary": 4700,
+   "export_id": "45579445",
+   "game_type": "classic"
+  },
+  "2027-01-01|kevin huerter": {
+   "name": "Kevin Huerter",
+   "key": "kevin huerter",
+   "base": "kevin huerter",
+   "team": "DET",
+   "position": "SG",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 4500,
+     "export_id": "45579464",
+     "fantasy_pts": 23.051,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 6900,
+     "cpt_export_id": "45580717",
+     "cpt_fantasy_pts": 34.576,
+     "own_cpt_gpp": 1.95,
+     "own_flex_gpp": 24.7,
+     "own_cpt_cash": 1.5,
+     "own_flex_cash": 13.2,
+     "salary": 4600,
+     "export_id": "45580681",
+     "fantasy_pts": 23.051,
+     "position": "SG"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 4800,
+     "export_id": "138807-84704",
+     "fantasy_pts": 22.766,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 4800,
+     "export_id": "138807-84704",
+     "fantasy_pts": 22.766,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 4800,
+     "export_id": "138808-84704",
+     "fantasy_pts": 22.766,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 6900,
+     "cpt_export_id": "45580717",
+     "cpt_fantasy_pts": 34.576,
+     "own_cpt_gpp": 1.95,
+     "own_flex_gpp": 24.7,
+     "own_cpt_cash": 1.5,
+     "own_flex_cash": 13.2,
+     "salary": 4600,
+     "export_id": "45580681",
+     "fantasy_pts": 23.051,
+     "position": "SG"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 4500,
+     "export_id": "45579464",
+     "fantasy_pts": 23.051,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 25.5774,
+   "minutes_p10": 19.0358,
+   "minutes_p90": 30.8532,
+   "play_probability": 0.9956,
+   "start_probability": 0.0004,
+   "usage_rate": 18.1083,
+   "fantasy_pts": 23.0508,
+   "floor": 14.5,
+   "ceiling": 31.75,
+   "pts": 10.057,
+   "reb": 3.5754,
+   "ast": 3.6644,
+   "stl": 1.0472,
+   "blk": 0.3822,
+   "tov": 1.3666,
+   "fg3m": 1.6808,
+   "dd_prob": 0.008,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 1.95,
+   "ownership_flex_gpp_dk": 24.7,
+   "ownership_cpt_cash_dk": 1.5,
+   "ownership_flex_cash_dk": 13.2,
+   "dk_salary": 4500,
+   "dk_export_id": "45579464",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 4800,
+   "fd_export_id": "138807-84704",
+   "salary": 4500,
+   "export_id": "45579464",
    "game_type": "classic"
   },
   "2027-01-01|jaren jackson": {
@@ -42426,7 +44097,7 @@
      "export_id": "45580951",
      "fantasy_pts": 23.185,
      "position": "SG/SF",
-     "own_gpp": 20.1,
+     "own_gpp": 20.05,
      "own_cash": 11.95
     },
     "1971074": {
@@ -42563,7 +44234,7 @@
      "fantasy_pts": 20.616,
      "position": "C",
      "own_gpp": 7.9,
-     "own_cash": 1.9
+     "own_cash": 1.95
     },
     "1971074": {
      "slate_id": "1971074",
@@ -42670,7 +44341,7 @@
      "export_id": "45580932",
      "fantasy_pts": 21.018,
      "position": "SF/PF",
-     "own_gpp": 3.45,
+     "own_gpp": 3.5,
      "own_cash": 1.7
     },
     "1971074": {
@@ -42719,6 +44390,260 @@
    "fd_export_id": "138807-171769",
    "salary": 5400,
    "export_id": "45579385",
+   "game_type": "classic"
+  },
+  "2027-01-01|tristan da silva": {
+   "name": "Tristan da Silva",
+   "key": "tristan da silva",
+   "base": "tristan da silva",
+   "team": "ORL",
+   "position": "SF/PF",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 5000,
+     "export_id": "45579421",
+     "fantasy_pts": 22.06,
+     "position": "SF/PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 9000,
+     "cpt_export_id": "45580714",
+     "cpt_fantasy_pts": 33.09,
+     "own_cpt_gpp": 1.45,
+     "own_flex_gpp": 17.75,
+     "own_cpt_cash": 0.85,
+     "own_flex_cash": 6.75,
+     "salary": 6000,
+     "export_id": "45580678",
+     "fantasy_pts": 22.06,
+     "position": "SF/PF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 4700,
+     "export_id": "138807-203716",
+     "fantasy_pts": 20.837,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 4700,
+     "export_id": "138807-203716",
+     "fantasy_pts": 20.837,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 4700,
+     "export_id": "138808-203716",
+     "fantasy_pts": 20.837,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 9000,
+     "cpt_export_id": "45580714",
+     "cpt_fantasy_pts": 33.09,
+     "own_cpt_gpp": 1.45,
+     "own_flex_gpp": 17.75,
+     "own_cpt_cash": 0.85,
+     "own_flex_cash": 6.75,
+     "salary": 6000,
+     "export_id": "45580678",
+     "fantasy_pts": 22.06,
+     "position": "SF/PF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 5000,
+     "export_id": "45579421",
+     "fantasy_pts": 22.06,
+     "position": "SF/PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 32.1256,
+   "minutes_p10": 25.4969,
+   "minutes_p90": 38.4449,
+   "play_probability": 0.9994,
+   "start_probability": 0.9994,
+   "usage_rate": 15.8988,
+   "fantasy_pts": 22.0599,
+   "floor": 13.5,
+   "ceiling": 30.75,
+   "pts": 12.055,
+   "reb": 3.8892,
+   "ast": 1.635,
+   "stl": 0.7842,
+   "blk": 0.215,
+   "tov": 1.3348,
+   "fg3m": 2.6922,
+   "dd_prob": 0.0092,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 1.45,
+   "ownership_flex_gpp_dk": 17.75,
+   "ownership_cpt_cash_dk": 0.85,
+   "ownership_flex_cash_dk": 6.75,
+   "dk_salary": 5000,
+   "dk_export_id": "45579421",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 4700,
+   "fd_export_id": "138807-203716",
+   "salary": 5000,
+   "export_id": "45579421",
+   "game_type": "classic"
+  },
+  "2027-01-01|ronald holland": {
+   "name": "Ronald Holland",
+   "key": "ronald holland",
+   "base": "ronald holland",
+   "team": "DET",
+   "position": "PF",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3600,
+     "export_id": "45579561",
+     "fantasy_pts": 18.225,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 5400,
+     "cpt_export_id": "45580718",
+     "cpt_fantasy_pts": 27.337,
+     "own_cpt_gpp": 0.6,
+     "own_flex_gpp": 10.3,
+     "own_cpt_cash": 0.25,
+     "own_flex_cash": 4.2,
+     "salary": 3600,
+     "export_id": "45580682",
+     "fantasy_pts": 18.225,
+     "position": "PF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 4300,
+     "export_id": "138807-203762",
+     "fantasy_pts": 18.308,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 4300,
+     "export_id": "138807-203762",
+     "fantasy_pts": 18.308,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 4300,
+     "export_id": "138808-203762",
+     "fantasy_pts": 18.308,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 5400,
+     "cpt_export_id": "45580718",
+     "cpt_fantasy_pts": 27.337,
+     "own_cpt_gpp": 0.6,
+     "own_flex_gpp": 10.3,
+     "own_cpt_cash": 0.25,
+     "own_flex_cash": 4.2,
+     "salary": 3600,
+     "export_id": "45580682",
+     "fantasy_pts": 18.225,
+     "position": "PF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3600,
+     "export_id": "45579561",
+     "fantasy_pts": 18.225,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 18.84,
+   "minutes_p10": 11.5476,
+   "minutes_p90": 26.1714,
+   "play_probability": 0.9914,
+   "start_probability": 0.0,
+   "usage_rate": 21.394,
+   "fantasy_pts": 18.2248,
+   "floor": 9.75,
+   "ceiling": 26.75,
+   "pts": 9.1138,
+   "reb": 3.8028,
+   "ast": 1.36,
+   "stl": 0.8594,
+   "blk": 0.3366,
+   "tov": 0.9976,
+   "fg3m": 0.8192,
+   "dd_prob": 0.0098,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0.6,
+   "ownership_flex_gpp_dk": 10.3,
+   "ownership_cpt_cash_dk": 0.25,
+   "ownership_flex_cash_dk": 4.2,
+   "dk_salary": 3600,
+   "dk_export_id": "45579561",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 4300,
+   "fd_export_id": "138807-203762",
+   "salary": 3600,
+   "export_id": "45579561",
    "game_type": "classic"
   },
   "2027-01-01|svi mykhailiuk": {
@@ -42806,7 +44731,7 @@
      "export_id": "45580843",
      "fantasy_pts": 18.707,
      "position": "SG/SF",
-     "own_gpp": 5.0,
+     "own_gpp": 4.9,
      "own_cash": 2.1
     },
     "1971074": {
@@ -43041,7 +44966,7 @@
      "export_id": "45581011",
      "fantasy_pts": 16.384,
      "position": "PG/SG",
-     "own_gpp": 7.4,
+     "own_gpp": 7.25,
      "own_cash": 0.7
     },
     "1971074": {
@@ -43177,7 +45102,7 @@
      "export_id": "45580993",
      "fantasy_pts": 17.173,
      "position": "PF",
-     "own_gpp": 1.1,
+     "own_gpp": 1.15,
      "own_cash": 0.2
     },
     "1971074": {
@@ -43313,8 +45238,8 @@
      "export_id": "45580886",
      "fantasy_pts": 15.236,
      "position": "C",
-     "own_gpp": 2.05,
-     "own_cash": 0.25
+     "own_gpp": 2.0,
+     "own_cash": 0.1
     },
     "1971074": {
      "slate_id": "1971074",
@@ -43665,8 +45590,8 @@
      "export_id": "45580823",
      "fantasy_pts": 15.244,
      "position": "PG/SG",
-     "own_gpp": 3.2,
-     "own_cash": 0.7
+     "own_gpp": 3.1,
+     "own_cash": 0.75
     },
     "1971074": {
      "slate_id": "1971074",
@@ -43774,7 +45699,7 @@
      "fantasy_pts": 14.377,
      "position": "C",
      "own_gpp": 5.6,
-     "own_cash": 1.1
+     "own_cash": 1.05
     },
     "1971074": {
      "slate_id": "1971074",
@@ -43909,8 +45834,8 @@
      "export_id": "45581008",
      "fantasy_pts": 15.075,
      "position": "PG",
-     "own_gpp": 7.95,
-     "own_cash": 3.0
+     "own_gpp": 7.85,
+     "own_cash": 2.9
     },
     "1971074": {
      "slate_id": "1971074",
@@ -44595,6 +46520,133 @@
    "export_id": "45579518",
    "game_type": "classic"
   },
+  "2027-01-01|ebuka okorie": {
+   "name": "Ebuka Okorie",
+   "key": "ebuka okorie",
+   "base": "ebuka okorie",
+   "team": "DET",
+   "position": "PG",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3500,
+     "export_id": "45579578",
+     "fantasy_pts": 12.784,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 4800,
+     "cpt_export_id": "45580719",
+     "cpt_fantasy_pts": 19.176,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 3.25,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 2.95,
+     "salary": 3200,
+     "export_id": "45580683",
+     "fantasy_pts": 12.784,
+     "position": "PG"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3900,
+     "export_id": "138807-248953",
+     "fantasy_pts": 12.703,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3900,
+     "export_id": "138807-248953",
+     "fantasy_pts": 12.703,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3900,
+     "export_id": "138808-248953",
+     "fantasy_pts": 12.703,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 4800,
+     "cpt_export_id": "45580719",
+     "cpt_fantasy_pts": 19.176,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 3.25,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 2.95,
+     "salary": 3200,
+     "export_id": "45580683",
+     "fantasy_pts": 12.784,
+     "position": "PG"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3500,
+     "export_id": "45579578",
+     "fantasy_pts": 12.784,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 14.4315,
+   "minutes_p10": 6.7838,
+   "minutes_p90": 21.4653,
+   "play_probability": 0.981,
+   "start_probability": 0.0,
+   "usage_rate": 26.7094,
+   "fantasy_pts": 12.7838,
+   "floor": 5.25,
+   "ceiling": 20.25,
+   "pts": 7.2816,
+   "reb": 1.2018,
+   "ast": 1.8122,
+   "stl": 0.652,
+   "blk": 0.0824,
+   "tov": 0.9426,
+   "fg3m": 0.5682,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 3.25,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 2.95,
+   "dk_salary": 3500,
+   "dk_export_id": "45579578",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3900,
+   "fd_export_id": "138807-248953",
+   "salary": 3500,
+   "export_id": "45579578",
+   "game_type": "classic"
+  },
   "2027-01-01|baylor scheierman": {
    "name": "Baylor Scheierman",
    "key": "baylor scheierman",
@@ -44680,7 +46732,7 @@
      "export_id": "45580914",
      "fantasy_pts": 12.446,
      "position": "SG/SF",
-     "own_gpp": 1.6,
+     "own_gpp": 1.55,
      "own_cash": 0.05
     },
     "1971074": {
@@ -44729,6 +46781,133 @@
    "fd_export_id": "138807-203715",
    "salary": 4400,
    "export_id": "45579471",
+   "game_type": "classic"
+  },
+  "2027-01-01|jamal cain": {
+   "name": "Jamal Cain",
+   "key": "jamal cain",
+   "base": "jamal cain",
+   "team": "ORL",
+   "position": "SF/PF",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3300,
+     "export_id": "45579602",
+     "fantasy_pts": 13.247,
+     "position": "SF/PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 4200,
+     "cpt_export_id": "45580721",
+     "cpt_fantasy_pts": 19.87,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 2.95,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 1.15,
+     "salary": 2800,
+     "export_id": "45580685",
+     "fantasy_pts": 13.247,
+     "position": "SF/PF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3600,
+     "export_id": "138807-180555",
+     "fantasy_pts": 12.472,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3600,
+     "export_id": "138807-180555",
+     "fantasy_pts": 12.472,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3600,
+     "export_id": "138808-180555",
+     "fantasy_pts": 12.472,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 4200,
+     "cpt_export_id": "45580721",
+     "cpt_fantasy_pts": 19.87,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 2.95,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 1.15,
+     "salary": 2800,
+     "export_id": "45580685",
+     "fantasy_pts": 13.247,
+     "position": "SF/PF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3300,
+     "export_id": "45579602",
+     "fantasy_pts": 13.247,
+     "position": "SF/PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 14.736,
+   "minutes_p10": 5.8813,
+   "minutes_p90": 21.718,
+   "play_probability": 0.9466,
+   "start_probability": 0.0,
+   "usage_rate": 16.7302,
+   "fantasy_pts": 13.2468,
+   "floor": 4.75,
+   "ceiling": 21.25,
+   "pts": 6.4628,
+   "reb": 3.5474,
+   "ast": 0.6338,
+   "stl": 0.329,
+   "blk": 0.1546,
+   "tov": 0.6494,
+   "fg3m": 1.494,
+   "dd_prob": 0.0064,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 2.95,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 1.15,
+   "dk_salary": 3300,
+   "dk_export_id": "45579602",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3600,
+   "fd_export_id": "138807-180555",
+   "salary": 3300,
+   "export_id": "45579602",
    "game_type": "classic"
   },
   "2027-01-01|nate ament": {
@@ -45305,8 +47484,8 @@
      "export_id": "45580963",
      "fantasy_pts": 9.376,
      "position": "SG",
-     "own_gpp": 0.25,
-     "own_cash": 0.05
+     "own_gpp": 0.35,
+     "own_cash": 0.1
     },
     "1971074": {
      "slate_id": "1971074",
@@ -45414,7 +47593,7 @@
      "fantasy_pts": 9.392,
      "position": "PG",
      "own_gpp": 0.1,
-     "own_cash": 0.1
+     "own_cash": 0.05
     },
     "1971074": {
      "slate_id": "1971074",
@@ -45550,7 +47729,7 @@
      "fantasy_pts": 9.127,
      "position": "C",
      "own_gpp": 1.25,
-     "own_cash": 0.6
+     "own_cash": 0.65
     },
     "1971074": {
      "slate_id": "1971074",
@@ -45598,6 +47777,133 @@
    "fd_export_id": "138807-203778",
    "salary": 3000,
    "export_id": "45579665",
+   "game_type": "classic"
+  },
+  "2027-01-01|jevon carter": {
+   "name": "Jevon Carter",
+   "key": "jevon carter",
+   "base": "jevon carter",
+   "team": "ORL",
+   "position": "PG/SG",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579655",
+     "fantasy_pts": 9.343,
+     "position": "PG/SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580728",
+     "cpt_fantasy_pts": 14.014,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.5,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.65,
+     "salary": 1000,
+     "export_id": "45580692",
+     "fantasy_pts": 9.343,
+     "position": "PG/SG"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3600,
+     "export_id": "138807-84696",
+     "fantasy_pts": 8.997,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3600,
+     "export_id": "138807-84696",
+     "fantasy_pts": 8.997,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3600,
+     "export_id": "138808-84696",
+     "fantasy_pts": 8.997,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580728",
+     "cpt_fantasy_pts": 14.014,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.5,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.65,
+     "salary": 1000,
+     "export_id": "45580692",
+     "fantasy_pts": 9.343,
+     "position": "PG/SG"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579655",
+     "fantasy_pts": 9.343,
+     "position": "PG/SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 12.2471,
+   "minutes_p10": 1.4332,
+   "minutes_p90": 21.1375,
+   "play_probability": 0.9084,
+   "start_probability": 0.0,
+   "usage_rate": 14.2604,
+   "fantasy_pts": 9.343,
+   "floor": 1.25,
+   "ceiling": 17.0,
+   "pts": 4.5574,
+   "reb": 1.137,
+   "ast": 1.1212,
+   "stl": 0.4596,
+   "blk": 0.1472,
+   "tov": 0.427,
+   "fg3m": 1.3648,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0.5,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0.65,
+   "dk_salary": 3000,
+   "dk_export_id": "45579655",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3600,
+   "fd_export_id": "138807-84696",
+   "salary": 3000,
+   "export_id": "45579655",
    "game_type": "classic"
   },
   "2027-01-01|steven adams": {
@@ -45657,7 +47963,7 @@
      "export_id": "45580821",
      "fantasy_pts": 8.758,
      "position": "C",
-     "own_gpp": 0.45,
+     "own_gpp": 0.55,
      "own_cash": 0.05
     },
     "1971074": {
@@ -45706,6 +48012,133 @@
    "fd_export_id": "138807-23169",
    "salary": 3500,
    "export_id": "45579581",
+   "game_type": "classic"
+  },
+  "2027-01-01|tolu smith": {
+   "name": "Tolu Smith",
+   "key": "tolu smith",
+   "base": "tolu smith",
+   "team": "DET",
+   "position": "C",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3200,
+     "export_id": "45579622",
+     "fantasy_pts": 8.205,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 3000,
+     "cpt_export_id": "45580723",
+     "cpt_fantasy_pts": 12.308,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 1.25,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.45,
+     "salary": 2000,
+     "export_id": "45580687",
+     "fantasy_pts": 8.205,
+     "position": "C"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3600,
+     "export_id": "138807-213259",
+     "fantasy_pts": 8.171,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3600,
+     "export_id": "138807-213259",
+     "fantasy_pts": 8.171,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3600,
+     "export_id": "138808-213259",
+     "fantasy_pts": 8.171,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 3000,
+     "cpt_export_id": "45580723",
+     "cpt_fantasy_pts": 12.308,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 1.25,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.45,
+     "salary": 2000,
+     "export_id": "45580687",
+     "fantasy_pts": 8.205,
+     "position": "C"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3200,
+     "export_id": "45579622",
+     "fantasy_pts": 8.205,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 6.8728,
+   "minutes_p10": 0.0,
+   "minutes_p90": 17.4989,
+   "play_probability": 0.6518,
+   "start_probability": 0.0,
+   "usage_rate": 16.1113,
+   "fantasy_pts": 8.2054,
+   "floor": 0.0,
+   "ceiling": 19.0,
+   "pts": 3.038,
+   "reb": 3.1566,
+   "ast": 0.4294,
+   "stl": 0.1736,
+   "blk": 0.182,
+   "tov": 0.3656,
+   "fg3m": 0.03,
+   "dd_prob": 0.0228,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 1.25,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0.45,
+   "dk_salary": 3200,
+   "dk_export_id": "45579622",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3600,
+   "fd_export_id": "138807-213259",
+   "salary": 3200,
+   "export_id": "45579622",
    "game_type": "classic"
   },
   "2027-01-01|sam hauser": {
@@ -46098,6 +48531,133 @@
    "export_id": "45579568",
    "game_type": "classic"
   },
+  "2027-01-01|jase richardson": {
+   "name": "Jase Richardson",
+   "key": "jase richardson",
+   "base": "jase richardson",
+   "team": "ORL",
+   "position": "PG/SG",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579672",
+     "fantasy_pts": 6.594,
+     "position": "PG/SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580729",
+     "cpt_fantasy_pts": 9.891,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.2,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.1,
+     "salary": 1000,
+     "export_id": "45580693",
+     "fantasy_pts": 6.594,
+     "position": "PG/SG"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-228128",
+     "fantasy_pts": 6.207,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-228128",
+     "fantasy_pts": 6.207,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3500,
+     "export_id": "138808-228128",
+     "fantasy_pts": 6.207,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580729",
+     "cpt_fantasy_pts": 9.891,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.2,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.1,
+     "salary": 1000,
+     "export_id": "45580693",
+     "fantasy_pts": 6.594,
+     "position": "PG/SG"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579672",
+     "fantasy_pts": 6.594,
+     "position": "PG/SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 5.1983,
+   "minutes_p10": 0.0,
+   "minutes_p90": 15.2025,
+   "play_probability": 0.5916,
+   "start_probability": 0.0,
+   "usage_rate": 28.2108,
+   "fantasy_pts": 6.5942,
+   "floor": 0.0,
+   "ceiling": 16.2875,
+   "pts": 3.8218,
+   "reb": 0.8138,
+   "ast": 0.7452,
+   "stl": 0.161,
+   "blk": 0.0712,
+   "tov": 0.4062,
+   "fg3m": 0.7496,
+   "dd_prob": 0.0008,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0.2,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0.1,
+   "dk_salary": 3000,
+   "dk_export_id": "45579672",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3500,
+   "fd_export_id": "138807-228128",
+   "salary": 3000,
+   "export_id": "45579672",
+   "game_type": "classic"
+  },
   "2027-01-01|bogdan bogdanovic": {
    "name": "Bogdan Bogdanović",
    "key": "bogdan bogdanović",
@@ -46204,6 +48764,133 @@
    "fd_export_id": "138807-55060",
    "salary": 3500,
    "export_id": "45579575",
+   "game_type": "classic"
+  },
+  "2027-01-01|javonte green": {
+   "name": "Javonte Green",
+   "key": "javonte green",
+   "base": "javonte green",
+   "team": "DET",
+   "position": "SF/PF",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3200,
+     "export_id": "45579618",
+     "fantasy_pts": 5.333,
+     "position": "SF/PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 3600,
+     "cpt_export_id": "45580722",
+     "cpt_fantasy_pts": 7.999,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 2400,
+     "export_id": "45580686",
+     "fantasy_pts": 5.333,
+     "position": "SF/PF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3600,
+     "export_id": "138807-112709",
+     "fantasy_pts": 5.195,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3600,
+     "export_id": "138807-112709",
+     "fantasy_pts": 5.195,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3600,
+     "export_id": "138808-112709",
+     "fantasy_pts": 5.195,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 3600,
+     "cpt_export_id": "45580722",
+     "cpt_fantasy_pts": 7.999,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 2400,
+     "export_id": "45580686",
+     "fantasy_pts": 5.333,
+     "position": "SF/PF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3200,
+     "export_id": "45579618",
+     "fantasy_pts": 5.333,
+     "position": "SF/PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 5.5329,
+   "minutes_p10": 0.0,
+   "minutes_p90": 15.0026,
+   "play_probability": 0.6326,
+   "start_probability": 0.0,
+   "usage_rate": 15.9172,
+   "fantasy_pts": 5.3328,
+   "floor": 0.0,
+   "ceiling": 12.75,
+   "pts": 2.6094,
+   "reb": 1.1042,
+   "ast": 0.2448,
+   "stl": 0.2684,
+   "blk": 0.0798,
+   "tov": 0.1516,
+   "fg3m": 0.7108,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3200,
+   "dk_export_id": "45579618",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3600,
+   "fd_export_id": "138807-112709",
+   "salary": 3200,
+   "export_id": "45579618",
    "game_type": "classic"
   },
   "2027-01-01|hugo gonzalez": {
@@ -46467,6 +49154,133 @@
    "fd_export_id": "138807-171764",
    "salary": 3300,
    "export_id": "45579600",
+   "game_type": "classic"
+  },
+  "2027-01-01|colin castleton": {
+   "name": "Colin Castleton",
+   "key": "colin castleton",
+   "base": "colin castleton",
+   "team": "ORL",
+   "position": "C",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3400,
+     "export_id": "45579595",
+     "fantasy_pts": 3.683,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 4500,
+     "cpt_export_id": "45580720",
+     "cpt_fantasy_pts": 5.525,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 3000,
+     "export_id": "45580684",
+     "fantasy_pts": 3.683,
+     "position": "C"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-189468",
+     "fantasy_pts": 3.756,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-189468",
+     "fantasy_pts": 3.756,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3500,
+     "export_id": "138808-189468",
+     "fantasy_pts": 3.756,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 4500,
+     "cpt_export_id": "45580720",
+     "cpt_fantasy_pts": 5.525,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 3000,
+     "export_id": "45580684",
+     "fantasy_pts": 3.683,
+     "position": "C"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3400,
+     "export_id": "45579595",
+     "fantasy_pts": 3.683,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 4.9685,
+   "minutes_p10": 0.0,
+   "minutes_p90": 14.3192,
+   "play_probability": 0.599,
+   "start_probability": 0.0,
+   "usage_rate": 7.6421,
+   "fantasy_pts": 3.6835,
+   "floor": 0.0,
+   "ceiling": 9.25,
+   "pts": 0.8386,
+   "reb": 1.5788,
+   "ast": 0.3238,
+   "stl": 0.1126,
+   "blk": 0.1008,
+   "tov": 0.1032,
+   "fg3m": 0.0192,
+   "dd_prob": 0.0006,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3400,
+   "dk_export_id": "45579595",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3500,
+   "fd_export_id": "138807-189468",
+   "salary": 3400,
+   "export_id": "45579595",
    "game_type": "classic"
   },
   "2027-01-01|jonas aidoo": {
@@ -48216,6 +51030,86 @@
    "export_id": "45579661",
    "game_type": "classic"
   },
+  "2027-01-01|elijah harkless": {
+   "name": "Elijah Harkless",
+   "key": "elijah harkless",
+   "base": "elijah harkless",
+   "team": "DET",
+   "position": "SG",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {},
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-213508",
+     "fantasy_pts": 1.441,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-213508",
+     "fantasy_pts": 1.441,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3500,
+     "export_id": "138808-213508",
+     "fantasy_pts": 1.441,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 1.8798,
+   "minutes_p10": 0.0,
+   "minutes_p90": 7.0496,
+   "play_probability": 0.3432,
+   "start_probability": 0.0,
+   "usage_rate": 16.4034,
+   "fantasy_pts": 1.4412,
+   "floor": 0.0,
+   "ceiling": 3.5,
+   "pts": 0.6178,
+   "reb": 0.1786,
+   "ast": 0.2522,
+   "stl": 0.0942,
+   "blk": 0.0168,
+   "tov": 0.1022,
+   "fg3m": 0.0818,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 0,
+   "dk_export_id": "",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3500,
+   "fd_export_id": "138807-213508",
+   "salary": 3500,
+   "export_id": "138807-213508",
+   "game_type": "classic"
+  },
   "2027-01-01|amari williams": {
    "name": "Amari Williams",
    "key": "amari williams",
@@ -48479,6 +51373,133 @@
    "export_id": "45579696",
    "game_type": "classic"
   },
+  "2027-01-01|alex morales": {
+   "name": "Alex Morales",
+   "key": "alex morales",
+   "base": "alex morales",
+   "team": "ORL",
+   "position": "PG/SG",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579689",
+     "fantasy_pts": 1.266,
+     "position": "PG/SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580730",
+     "cpt_fantasy_pts": 1.899,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580694",
+     "fantasy_pts": 1.266,
+     "position": "PG/SG"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-194881",
+     "fantasy_pts": 1.277,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-194881",
+     "fantasy_pts": 1.277,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3500,
+     "export_id": "138808-194881",
+     "fantasy_pts": 1.277,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580730",
+     "cpt_fantasy_pts": 1.899,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580694",
+     "fantasy_pts": 1.266,
+     "position": "PG/SG"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579689",
+     "fantasy_pts": 1.266,
+     "position": "PG/SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 2.5266,
+   "minutes_p10": 0.0,
+   "minutes_p90": 8.6,
+   "play_probability": 0.4382,
+   "start_probability": 0.0,
+   "usage_rate": 8.3285,
+   "fantasy_pts": 1.2656,
+   "floor": 0.0,
+   "ceiling": 3.25,
+   "pts": 0.4488,
+   "reb": 0.3206,
+   "ast": 0.1616,
+   "stl": 0.07,
+   "blk": 0.0154,
+   "tov": 0.055,
+   "fg3m": 0.0608,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3000,
+   "dk_export_id": "45579689",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3500,
+   "fd_export_id": "138807-194881",
+   "salary": 3000,
+   "export_id": "45579689",
+   "game_type": "classic"
+  },
   "2027-01-01|chris cenac": {
    "name": "Chris Cenac",
    "key": "chris cenac",
@@ -48613,6 +51634,133 @@
    "fd_export_id": "138807-248943",
    "salary": 3000,
    "export_id": "45579720",
+   "game_type": "classic"
+  },
+  "2027-01-01|chaz lanier": {
+   "name": "Chaz Lanier",
+   "key": "chaz lanier",
+   "base": "chaz lanier",
+   "team": "DET",
+   "position": "SG",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579681",
+     "fantasy_pts": 1.279,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580727",
+     "cpt_fantasy_pts": 1.919,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580691",
+     "fantasy_pts": 1.279,
+     "position": "SG"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3600,
+     "export_id": "138807-228145",
+     "fantasy_pts": 1.226,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3600,
+     "export_id": "138807-228145",
+     "fantasy_pts": 1.226,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3600,
+     "export_id": "138808-228145",
+     "fantasy_pts": 1.226,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580727",
+     "cpt_fantasy_pts": 1.919,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580691",
+     "fantasy_pts": 1.279,
+     "position": "SG"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579681",
+     "fantasy_pts": 1.279,
+     "position": "SG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 2.0873,
+   "minutes_p10": 0.0,
+   "minutes_p90": 7.6,
+   "play_probability": 0.376,
+   "start_probability": 0.0,
+   "usage_rate": 15.4138,
+   "fantasy_pts": 1.2794,
+   "floor": 0.0,
+   "ceiling": 3.5,
+   "pts": 0.7146,
+   "reb": 0.177,
+   "ast": 0.1078,
+   "stl": 0.0576,
+   "blk": 0.0118,
+   "tov": 0.0704,
+   "fg3m": 0.1564,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3000,
+   "dk_export_id": "45579681",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3600,
+   "fd_export_id": "138807-228145",
+   "salary": 3000,
+   "export_id": "45579681",
    "game_type": "classic"
   },
   "2027-01-01|tacko fall": {
@@ -48956,6 +52104,133 @@
    "fd_export_id": "138807-249002",
    "salary": 3000,
    "export_id": "45579700",
+   "game_type": "classic"
+  },
+  "2027-01-01|isaac jones": {
+   "name": "Isaac Jones",
+   "key": "isaac jones",
+   "base": "isaac jones",
+   "team": "DET",
+   "position": "PF/C",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579726",
+     "fantasy_pts": 1.073,
+     "position": "PF/C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580725",
+     "cpt_fantasy_pts": 1.609,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580689",
+     "fantasy_pts": 1.073,
+     "position": "PF/C"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-203785",
+     "fantasy_pts": 1.095,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-203785",
+     "fantasy_pts": 1.095,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3500,
+     "export_id": "138808-203785",
+     "fantasy_pts": 1.095,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580725",
+     "cpt_fantasy_pts": 1.609,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580689",
+     "fantasy_pts": 1.073,
+     "position": "PF/C"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579726",
+     "fantasy_pts": 1.073,
+     "position": "PF/C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 1.5914,
+   "minutes_p10": 0.0,
+   "minutes_p90": 6.1167,
+   "play_probability": 0.3286,
+   "start_probability": 0.0,
+   "usage_rate": 12.7672,
+   "fantasy_pts": 1.0726,
+   "floor": 0.0,
+   "ceiling": 2.5,
+   "pts": 0.4986,
+   "reb": 0.2678,
+   "ast": 0.073,
+   "stl": 0.046,
+   "blk": 0.0266,
+   "tov": 0.0524,
+   "fg3m": 0.0216,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3000,
+   "dk_export_id": "45579726",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3500,
+   "fd_export_id": "138807-203785",
+   "salary": 3000,
+   "export_id": "45579726",
    "game_type": "classic"
   },
   "2027-01-01|ron harper": {
@@ -49592,6 +52867,387 @@
    "export_id": "45579210",
    "game_type": "classic"
   },
+  "2027-01-01|cade cunningham": {
+   "name": "Cade Cunningham",
+   "key": "cade cunningham",
+   "base": "cade cunningham",
+   "team": "DET",
+   "position": "PG",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "out",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 9500,
+     "export_id": "45579227",
+     "fantasy_pts": 0.0,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 17400,
+     "cpt_export_id": "45580731",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 11600,
+     "export_id": "45580695",
+     "fantasy_pts": 0.0,
+     "position": "PG"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 9000,
+     "export_id": "138807-157808",
+     "fantasy_pts": 0.0,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 9000,
+     "export_id": "138807-157808",
+     "fantasy_pts": 0.0,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 9000,
+     "export_id": "138808-157808",
+     "fantasy_pts": 0.0,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 17400,
+     "cpt_export_id": "45580731",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 11600,
+     "export_id": "45580695",
+     "fantasy_pts": 0.0,
+     "position": "PG"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 9500,
+     "export_id": "45579227",
+     "fantasy_pts": 0.0,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 0.0,
+   "minutes_p10": 0.0,
+   "minutes_p90": 0.0,
+   "play_probability": 0.0,
+   "start_probability": 0.0,
+   "usage_rate": 0.0,
+   "fantasy_pts": 0.0,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "pts": 0.0,
+   "reb": 0.0,
+   "ast": 0.0,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 0.0,
+   "fg3m": 0.0,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 9500,
+   "dk_export_id": "45579227",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 9000,
+   "fd_export_id": "138807-157808",
+   "salary": 9500,
+   "export_id": "45579227",
+   "game_type": "classic"
+  },
+  "2027-01-01|franz wagner": {
+   "name": "Franz Wagner",
+   "key": "franz wagner",
+   "base": "franz wagner",
+   "team": "ORL",
+   "position": "SF/PF",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "out",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 8800,
+     "export_id": "45579230",
+     "fantasy_pts": 0.0,
+     "position": "SF/PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 16200,
+     "cpt_export_id": "45580732",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 10800,
+     "export_id": "45580696",
+     "fantasy_pts": 0.0,
+     "position": "SF/PF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 7000,
+     "export_id": "138807-157851",
+     "fantasy_pts": 0.0,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 7000,
+     "export_id": "138807-157851",
+     "fantasy_pts": 0.0,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 7000,
+     "export_id": "138808-157851",
+     "fantasy_pts": 0.0,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 16200,
+     "cpt_export_id": "45580732",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 10800,
+     "export_id": "45580696",
+     "fantasy_pts": 0.0,
+     "position": "SF/PF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 8800,
+     "export_id": "45579230",
+     "fantasy_pts": 0.0,
+     "position": "SF/PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 0.0,
+   "minutes_p10": 0.0,
+   "minutes_p90": 0.0,
+   "play_probability": 0.0,
+   "start_probability": 0.0,
+   "usage_rate": 0.0,
+   "fantasy_pts": 0.0,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "pts": 0.0,
+   "reb": 0.0,
+   "ast": 0.0,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 0.0,
+   "fg3m": 0.0,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 8800,
+   "dk_export_id": "45579230",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 7000,
+   "fd_export_id": "138807-157851",
+   "salary": 8800,
+   "export_id": "45579230",
+   "game_type": "classic"
+  },
+  "2027-01-01|paolo banchero": {
+   "name": "Paolo Banchero",
+   "key": "paolo banchero",
+   "base": "paolo banchero",
+   "team": "ORL",
+   "position": "PF",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "out",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 8600,
+     "export_id": "45579237",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 15900,
+     "cpt_export_id": "45580733",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 10600,
+     "export_id": "45580697",
+     "fantasy_pts": 0.0,
+     "position": "PF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 7000,
+     "export_id": "138807-171770",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 7000,
+     "export_id": "138807-171770",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 7000,
+     "export_id": "138808-171770",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 15900,
+     "cpt_export_id": "45580733",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 10600,
+     "export_id": "45580697",
+     "fantasy_pts": 0.0,
+     "position": "PF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 8600,
+     "export_id": "45579237",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 0.0,
+   "minutes_p10": 0.0,
+   "minutes_p90": 0.0,
+   "play_probability": 0.0,
+   "start_probability": 0.0,
+   "usage_rate": 0.0,
+   "fantasy_pts": 0.0,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "pts": 0.0,
+   "reb": 0.0,
+   "ast": 0.0,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 0.0,
+   "fg3m": 0.0,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 8600,
+   "dk_export_id": "45579237",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 7000,
+   "fd_export_id": "138807-171770",
+   "salary": 8600,
+   "export_id": "45579237",
+   "game_type": "classic"
+  },
   "2027-01-01|kyrie irving": {
    "name": "Kyrie Irving",
    "key": "kyrie irving",
@@ -50186,6 +53842,133 @@
    "fd_export_id": "138807-110352",
    "salary": 5700,
    "export_id": "45579363",
+   "game_type": "classic"
+  },
+  "2027-01-01|john collins": {
+   "name": "John Collins",
+   "key": "john collins",
+   "base": "john collins",
+   "team": "DET",
+   "position": "PF/C",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "out",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 5200,
+     "export_id": "45579400",
+     "fantasy_pts": 0.0,
+     "position": "PF/C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 9300,
+     "cpt_export_id": "45580734",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 6200,
+     "export_id": "45580698",
+     "fantasy_pts": 0.0,
+     "position": "PF/C"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 5300,
+     "export_id": "138807-66236",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 5300,
+     "export_id": "138807-66236",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 5300,
+     "export_id": "138808-66236",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 9300,
+     "cpt_export_id": "45580734",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 6200,
+     "export_id": "45580698",
+     "fantasy_pts": 0.0,
+     "position": "PF/C"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 5200,
+     "export_id": "45579400",
+     "fantasy_pts": 0.0,
+     "position": "PF/C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 0.0,
+   "minutes_p10": 0.0,
+   "minutes_p90": 0.0,
+   "play_probability": 0.0,
+   "start_probability": 0.0,
+   "usage_rate": 0.0,
+   "fantasy_pts": 0.0,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "pts": 0.0,
+   "reb": 0.0,
+   "ast": 0.0,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 0.0,
+   "fg3m": 0.0,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 5200,
+   "dk_export_id": "45579400",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 5300,
+   "fd_export_id": "138807-66236",
+   "salary": 5200,
+   "export_id": "45579400",
    "game_type": "classic"
   },
   "2027-01-01|jaxson hayes": {
@@ -51057,6 +54840,260 @@
    "export_id": "45579794",
    "game_type": "classic"
   },
+  "2027-01-01|taurean prince": {
+   "name": "Taurean Prince",
+   "key": "taurean prince",
+   "base": "taurean prince",
+   "team": "DET",
+   "position": "PF",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "out",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579750",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580736",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580700",
+     "fantasy_pts": 0.0,
+     "position": "PF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-23572",
+     "fantasy_pts": 0.0,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-23572",
+     "fantasy_pts": 0.0,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3500,
+     "export_id": "138808-23572",
+     "fantasy_pts": 0.0,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580736",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580700",
+     "fantasy_pts": 0.0,
+     "position": "PF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579750",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 0.0,
+   "minutes_p10": 0.0,
+   "minutes_p90": 0.0,
+   "play_probability": 0.0,
+   "start_probability": 0.0,
+   "usage_rate": 0.0,
+   "fantasy_pts": 0.0,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "pts": 0.0,
+   "reb": 0.0,
+   "ast": 0.0,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 0.0,
+   "fg3m": 0.0,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3000,
+   "dk_export_id": "45579750",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3500,
+   "fd_export_id": "138807-23572",
+   "salary": 3000,
+   "export_id": "45579750",
+   "game_type": "classic"
+  },
+  "2027-01-01|goga bitadze": {
+   "name": "Goga Bitadze",
+   "key": "goga bitadze",
+   "base": "goga bitadze",
+   "team": "ORL",
+   "position": "C",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "out",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579659",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580735",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580699",
+     "fantasy_pts": 0.0,
+     "position": "C"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-110359",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-110359",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3500,
+     "export_id": "138808-110359",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580735",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580699",
+     "fantasy_pts": 0.0,
+     "position": "C"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579659",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 0.0,
+   "minutes_p10": 0.0,
+   "minutes_p90": 0.0,
+   "play_probability": 0.0,
+   "start_probability": 0.0,
+   "usage_rate": 0.0,
+   "fantasy_pts": 0.0,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "pts": 0.0,
+   "reb": 0.0,
+   "ast": 0.0,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 0.0,
+   "fg3m": 0.0,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3000,
+   "dk_export_id": "45579659",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3500,
+   "fd_export_id": "138807-110359",
+   "salary": 3000,
+   "export_id": "45579659",
+   "game_type": "classic"
+  },
   "2027-01-01|julian phillips": {
    "name": "Julian Phillips",
    "key": "julian phillips",
@@ -51165,6 +55202,387 @@
    "export_id": "45579763",
    "game_type": "classic"
   },
+  "2027-01-01|noah penda": {
+   "name": "Noah Penda",
+   "key": "noah penda",
+   "base": "noah penda",
+   "team": "ORL",
+   "position": "SF",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "out",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579783",
+     "fantasy_pts": 0.0,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580737",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580701",
+     "fantasy_pts": 0.0,
+     "position": "SF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-228164",
+     "fantasy_pts": 0.0,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-228164",
+     "fantasy_pts": 0.0,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3500,
+     "export_id": "138808-228164",
+     "fantasy_pts": 0.0,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580737",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580701",
+     "fantasy_pts": 0.0,
+     "position": "SF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579783",
+     "fantasy_pts": 0.0,
+     "position": "SF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 0.0,
+   "minutes_p10": 0.0,
+   "minutes_p90": 0.0,
+   "play_probability": 0.0,
+   "start_probability": 0.0,
+   "usage_rate": 0.0,
+   "fantasy_pts": 0.0,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "pts": 0.0,
+   "reb": 0.0,
+   "ast": 0.0,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 0.0,
+   "fg3m": 0.0,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3000,
+   "dk_export_id": "45579783",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3500,
+   "fd_export_id": "138807-228164",
+   "salary": 3000,
+   "export_id": "45579783",
+   "game_type": "classic"
+  },
+  "2027-01-01|ugonna onyenso": {
+   "name": "Ugonna Onyenso",
+   "key": "ugonna onyenso",
+   "base": "ugonna onyenso",
+   "team": "DET",
+   "position": "C",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "out",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579778",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580726",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580690",
+     "fantasy_pts": 0.0,
+     "position": "C"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-248986",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-248986",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3500,
+     "export_id": "138808-248986",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580726",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580690",
+     "fantasy_pts": 0.0,
+     "position": "C"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579778",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 0.0,
+   "minutes_p10": 0.0,
+   "minutes_p90": 0.0,
+   "play_probability": 0.0,
+   "start_probability": 0.0,
+   "usage_rate": 0.0,
+   "fantasy_pts": 0.0,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "pts": 0.0,
+   "reb": 0.0,
+   "ast": 0.0,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 0.0,
+   "fg3m": 0.0,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3000,
+   "dk_export_id": "45579778",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3500,
+   "fd_export_id": "138807-248986",
+   "salary": 3000,
+   "export_id": "45579778",
+   "game_type": "classic"
+  },
+  "2027-01-01|izaiyah nelson": {
+   "name": "Izaiyah Nelson",
+   "key": "izaiyah nelson",
+   "base": "izaiyah nelson",
+   "team": "ORL",
+   "position": "C",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "out",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579786",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580739",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580703",
+     "fantasy_pts": 0.0,
+     "position": "C"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-248984",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-248984",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3500,
+     "export_id": "138808-248984",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580739",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580703",
+     "fantasy_pts": 0.0,
+     "position": "C"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579786",
+     "fantasy_pts": 0.0,
+     "position": "C",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 0.0,
+   "minutes_p10": 0.0,
+   "minutes_p90": 0.0,
+   "play_probability": 0.0,
+   "start_probability": 0.0,
+   "usage_rate": 0.0,
+   "fantasy_pts": 0.0,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "pts": 0.0,
+   "reb": 0.0,
+   "ast": 0.0,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 0.0,
+   "fg3m": 0.0,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3000,
+   "dk_export_id": "45579786",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3500,
+   "fd_export_id": "138807-248984",
+   "salary": 3000,
+   "export_id": "45579786",
+   "game_type": "classic"
+  },
   "2027-01-01|tobi lawal": {
    "name": "Tobi Lawal",
    "key": "tobi lawal",
@@ -51271,6 +55689,133 @@
    "fd_export_id": "138807-248996",
    "salary": 3000,
    "export_id": "45579730",
+   "game_type": "classic"
+  },
+  "2027-01-01|jonathan isaac": {
+   "name": "Jonathan Isaac",
+   "key": "jonathan isaac",
+   "base": "jonathan isaac",
+   "team": "ORL",
+   "position": "PF",
+   "opponent": "DET",
+   "slate_date": "2027-01-01",
+   "status": "out",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579788",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580738",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580702",
+     "fantasy_pts": 0.0,
+     "position": "PF"
+    }
+   },
+   "fd": {
+    "classic": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-80811",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "slates": {
+    "1972088": {
+     "slate_id": "1972088",
+     "salary": 3500,
+     "export_id": "138807-80811",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1972087": {
+     "slate_id": "1972087",
+     "salary": 3500,
+     "export_id": "138808-80811",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 1500,
+     "cpt_export_id": "45580738",
+     "cpt_fantasy_pts": 0.0,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1000,
+     "export_id": "45580702",
+     "fantasy_pts": 0.0,
+     "position": "PF"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579788",
+     "fantasy_pts": 0.0,
+     "position": "PF",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 0.0,
+   "minutes_p10": 0.0,
+   "minutes_p90": 0.0,
+   "play_probability": 0.0,
+   "start_probability": 0.0,
+   "usage_rate": 0.0,
+   "fantasy_pts": 0.0,
+   "floor": 0.0,
+   "ceiling": 0.0,
+   "pts": 0.0,
+   "reb": 0.0,
+   "ast": 0.0,
+   "stl": 0.0,
+   "blk": 0.0,
+   "tov": 0.0,
+   "fg3m": 0.0,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3000,
+   "dk_export_id": "45579788",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 3500,
+   "fd_export_id": "138807-80811",
+   "salary": 3000,
+   "export_id": "45579788",
    "game_type": "classic"
   },
   "2027-01-01|josh green": {
@@ -51651,6 +56196,105 @@
    "fd_export_id": "138807-188407",
    "salary": 3000,
    "export_id": "45579733",
+   "game_type": "classic"
+  },
+  "2027-01-01|ej harkless": {
+   "name": "EJ Harkless",
+   "key": "ej harkless",
+   "base": "ej harkless",
+   "team": "DET",
+   "position": "PG",
+   "opponent": "ORL",
+   "slate_date": "2027-01-01",
+   "status": "available",
+   "zero_reason": "",
+   "dk": {
+    "classic": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579706",
+     "fantasy_pts": 1.431,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    },
+    "showdown": {
+     "slate_id": "1971080",
+     "cpt_salary": 2400,
+     "cpt_export_id": "45580724",
+     "cpt_fantasy_pts": 2.147,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1600,
+     "export_id": "45580688",
+     "fantasy_pts": 1.431,
+     "position": "PG"
+    }
+   },
+   "fd": {},
+   "slates": {
+    "1971080": {
+     "slate_id": "1971080",
+     "cpt_salary": 2400,
+     "cpt_export_id": "45580724",
+     "cpt_fantasy_pts": 2.147,
+     "own_cpt_gpp": 0.0,
+     "own_flex_gpp": 0.0,
+     "own_cpt_cash": 0.0,
+     "own_flex_cash": 0.0,
+     "salary": 1600,
+     "export_id": "45580688",
+     "fantasy_pts": 1.431,
+     "position": "PG"
+    },
+    "1971074": {
+     "slate_id": "1971074",
+     "salary": 3000,
+     "export_id": "45579706",
+     "fantasy_pts": 1.431,
+     "position": "PG",
+     "own_gpp": 0.0,
+     "own_cash": 0.0
+    }
+   },
+   "minutes": 1.8798,
+   "minutes_p10": 0.0,
+   "minutes_p90": 7.0496,
+   "play_probability": 0.3432,
+   "start_probability": 0.0,
+   "usage_rate": 16.4034,
+   "fantasy_pts": 1.4312,
+   "floor": 0.0,
+   "ceiling": 3.5,
+   "pts": 0.6178,
+   "reb": 0.1786,
+   "ast": 0.2522,
+   "stl": 0.0942,
+   "blk": 0.0168,
+   "tov": 0.1022,
+   "fg3m": 0.0818,
+   "dd_prob": 0.0,
+   "td_prob": 0.0,
+   "ownership_gpp_dk": 0,
+   "ownership_cash_dk": 0,
+   "ownership_cpt_gpp_dk": 0,
+   "ownership_flex_gpp_dk": 0,
+   "ownership_cpt_cash_dk": 0,
+   "ownership_flex_cash_dk": 0,
+   "dk_salary": 3000,
+   "dk_export_id": "45579706",
+   "ownership_gpp_fd": 0,
+   "ownership_cash_fd": 0,
+   "ownership_cpt_gpp_fd": 0,
+   "ownership_flex_gpp_fd": 0,
+   "ownership_cpt_cash_fd": 0,
+   "ownership_flex_cash_fd": 0,
+   "fd_salary": 0,
+   "fd_export_id": "",
+   "salary": 3000,
+   "export_id": "45579706",
    "game_type": "classic"
   }
  },
@@ -52316,10 +56960,12 @@
    "2026-12-31|pascal siakam"
   ],
   "desmond bane": [
-   "2026-12-31|desmond bane"
+   "2026-12-31|desmond bane",
+   "2027-01-01|desmond bane"
   ],
   "jalen suggs": [
-   "2026-12-31|jalen suggs"
+   "2026-12-31|jalen suggs",
+   "2027-01-01|jalen suggs"
   ],
   "brandon ingram": [
    "2026-12-31|brandon ingram"
@@ -52328,7 +56974,8 @@
    "2026-12-31|jarrett allen"
   ],
   "anthony black": [
-   "2026-12-31|anthony black"
+   "2026-12-31|anthony black",
+   "2027-01-01|anthony black"
   ],
   "andrew nembhard": [
    "2026-12-31|andrew nembhard"
@@ -52346,10 +56993,12 @@
    "2026-12-31|aaron gordon"
   ],
   "wendell carter": [
-   "2026-12-31|wendell carter"
+   "2026-12-31|wendell carter",
+   "2027-01-01|wendell carter"
   ],
   "nikola vucevic": [
-   "2026-12-31|nikola vucevic"
+   "2026-12-31|nikola vucevic",
+   "2027-01-01|nikola vucevic"
   ],
   "kelly oubre": [
    "2026-12-31|kelly oubre"
@@ -52361,10 +57010,12 @@
    "2026-12-31|brook lopez"
   ],
   "tristan da silva": [
-   "2026-12-31|tristan da silva"
+   "2026-12-31|tristan da silva",
+   "2027-01-01|tristan da silva"
   ],
   "kevin porter": [
-   "2026-12-31|kevin porter"
+   "2026-12-31|kevin porter",
+   "2027-01-01|kevin porter"
   ],
   "peyton watson": [
    "2026-12-31|peyton watson"
@@ -52451,16 +57102,19 @@
    "2026-12-31|rayj dennis"
   ],
   "jamal cain": [
-   "2026-12-31|jamal cain"
+   "2026-12-31|jamal cain",
+   "2027-01-01|jamal cain"
   ],
   "jevon carter": [
-   "2026-12-31|jevon carter"
+   "2026-12-31|jevon carter",
+   "2027-01-01|jevon carter"
   ],
   "larry nance": [
    "2026-12-31|larry nance"
   ],
   "colin castleton": [
-   "2026-12-31|colin castleton"
+   "2026-12-31|colin castleton",
+   "2027-01-01|colin castleton"
   ],
   "johnny furphy": [
    "2026-12-31|johnny furphy"
@@ -52498,7 +57152,8 @@
    "2027-01-01|cormac ryan"
   ],
   "jase richardson": [
-   "2026-12-31|jase richardson"
+   "2026-12-31|jase richardson",
+   "2027-01-01|jase richardson"
   ],
   "bogoljub markovic": [
    "2026-12-31|bogoljub markovic",
@@ -52517,19 +57172,22 @@
    "2026-12-31|zeke nnaji"
   ],
   "alex morales": [
-   "2026-12-31|alex morales"
+   "2026-12-31|alex morales",
+   "2027-01-01|alex morales"
   ],
   "jalen johnson": [
    "2026-12-31|jalen johnson"
   ],
   "franz wagner": [
-   "2026-12-31|franz wagner"
+   "2026-12-31|franz wagner",
+   "2027-01-01|franz wagner"
   ],
   "tyrese haliburton": [
    "2026-12-31|tyrese haliburton"
   ],
   "paolo banchero": [
-   "2026-12-31|paolo banchero"
+   "2026-12-31|paolo banchero",
+   "2027-01-01|paolo banchero"
   ],
   "ryan rollins": [
    "2026-12-31|ryan rollins",
@@ -52566,7 +57224,8 @@
    "2026-12-31|kobe brown"
   ],
   "goga bitadze": [
-   "2026-12-31|goga bitadze"
+   "2026-12-31|goga bitadze",
+   "2027-01-01|goga bitadze"
   ],
   "asa newell": [
    "2026-12-31|asa newell"
@@ -52585,7 +57244,8 @@
    "2027-01-01|kam jones"
   ],
   "noah penda": [
-   "2026-12-31|noah penda"
+   "2026-12-31|noah penda",
+   "2027-01-01|noah penda"
   ],
   "norchad omier": [
    "2026-12-31|norchad omier"
@@ -52594,10 +57254,12 @@
    "2026-12-31|zack austin"
   ],
   "izaiyah nelson": [
-   "2026-12-31|izaiyah nelson"
+   "2026-12-31|izaiyah nelson",
+   "2027-01-01|izaiyah nelson"
   ],
   "jonathan isaac": [
-   "2026-12-31|jonathan isaac"
+   "2026-12-31|jonathan isaac",
+   "2027-01-01|jonathan isaac"
   ],
   "nick martinelli": [
    "2026-12-31|nick martinelli"
@@ -52635,6 +57297,9 @@
   "lebron james": [
    "2027-01-01|lebron james"
   ],
+  "ausar thompson": [
+   "2027-01-01|ausar thompson"
+  ],
   "kevin durant": [
    "2027-01-01|kevin durant"
   ],
@@ -52662,6 +57327,9 @@
   "vj edgecombe": [
    "2027-01-01|vj edgecombe"
   ],
+  "daniss jenkins": [
+   "2027-01-01|daniss jenkins"
+  ],
   "neemias queta": [
    "2027-01-01|neemias queta"
   ],
@@ -52674,14 +57342,29 @@
   "jabari smith": [
    "2027-01-01|jabari smith"
   ],
+  "jalen duren": [
+   "2027-01-01|jalen duren"
+  ],
+  "isaiah joe": [
+   "2027-01-01|isaiah joe"
+  ],
   "walter clayton": [
    "2027-01-01|walter clayton"
+  ],
+  "paul reed": [
+   "2027-01-01|paul reed"
   ],
   "fred vanvleet": [
    "2027-01-01|fred vanvleet"
   ],
   "cam thomas": [
    "2027-01-01|cam thomas"
+  ],
+  "duncan robinson": [
+   "2027-01-01|duncan robinson"
+  ],
+  "kevin huerter": [
+   "2027-01-01|kevin huerter"
   ],
   "jaren jackson": [
    "2027-01-01|jaren jackson"
@@ -52694,6 +57377,9 @@
   ],
   "tari eason": [
    "2027-01-01|tari eason"
+  ],
+  "ronald holland": [
+   "2027-01-01|ronald holland"
   ],
   "svi mykhailiuk": [
    "2027-01-01|svi mykhailiuk"
@@ -52731,6 +57417,9 @@
   "anfernee simons": [
    "2027-01-01|anfernee simons"
   ],
+  "ebuka okorie": [
+   "2027-01-01|ebuka okorie"
+  ],
   "baylor scheierman": [
    "2027-01-01|baylor scheierman"
   ],
@@ -52755,11 +57444,17 @@
   "steven adams": [
    "2027-01-01|steven adams"
   ],
+  "tolu smith": [
+   "2027-01-01|tolu smith"
+  ],
   "sam hauser": [
    "2027-01-01|sam hauser"
   ],
   "bogdan bogdanovic": [
    "2027-01-01|bogdan bogdanovic"
+  ],
+  "javonte green": [
+   "2027-01-01|javonte green"
   ],
   "hugo gonzalez": [
    "2027-01-01|hugo gonzalez"
@@ -52797,6 +57492,9 @@
   "labaron philon": [
    "2027-01-01|labaron philon"
   ],
+  "elijah harkless": [
+   "2027-01-01|elijah harkless"
+  ],
   "amari williams": [
    "2027-01-01|amari williams"
   ],
@@ -52806,6 +57504,9 @@
   "chris cenac": [
    "2027-01-01|chris cenac"
   ],
+  "chaz lanier": [
+   "2027-01-01|chaz lanier"
+  ],
   "tacko fall": [
    "2027-01-01|tacko fall"
   ],
@@ -52814,6 +57515,9 @@
   ],
   "bruce thornton": [
    "2027-01-01|bruce thornton"
+  ],
+  "isaac jones": [
+   "2027-01-01|isaac jones"
   ],
   "ron harper": [
    "2027-01-01|ron harper"
@@ -52830,6 +57534,9 @@
   "cooper flagg": [
    "2027-01-01|cooper flagg"
   ],
+  "cade cunningham": [
+   "2027-01-01|cade cunningham"
+  ],
   "kyrie irving": [
    "2027-01-01|kyrie irving"
   ],
@@ -52844,6 +57551,9 @@
   ],
   "pj washington": [
    "2027-01-01|pj washington"
+  ],
+  "john collins": [
+   "2027-01-01|john collins"
   ],
   "jaxson hayes": [
    "2027-01-01|jaxson hayes"
@@ -52860,8 +57570,14 @@
   "ariel hukporti": [
    "2027-01-01|ariel hukporti"
   ],
+  "taurean prince": [
+   "2027-01-01|taurean prince"
+  ],
   "julian phillips": [
    "2027-01-01|julian phillips"
+  ],
+  "ugonna onyenso": [
+   "2027-01-01|ugonna onyenso"
   ],
   "tobi lawal": [
    "2027-01-01|tobi lawal"
@@ -52874,6 +57590,9 @@
   ],
   "jett howard": [
    "2027-01-01|jett howard"
+  ],
+  "ej harkless": [
+   "2027-01-01|ej harkless"
   ]
  }
 }

@@ -9,6 +9,11 @@ BKN,SG,Trey Murphy,RotoWire
 BKN,SF,Danny Wolf,RotoWire
 BKN,PF,Julius Randle,RotoWire
 BKN,C,Day'Ron Sharpe,RotoWire
+BOS,C,Neemias Queta,STAT-API
+BOS,SG,Jordan Walsh,STAT-API
+BOS,SF,Paul George,STAT-API
+BOS,PG,Derrick White,STAT-API
+BOS,PF,Payton Pritchard,STAT-API
 CHA,PG,Dennis Schroder,RotoWire
 CHA,SG,Grayson Allen,RotoWire
 CHA,SF,Brandon Miller,RotoWire
@@ -47,8 +52,8 @@ LAC,C,Brook Lopez,RotoWire
 LAL,PG,Luka Doncic,STAT-API
 LAL,SG,Austin Reaves,STAT-API
 LAL,PF,Jake LaRavia,STAT-API
-LAL,C,Carson Cooper,STAT-API
 LAL,SF,Matisse Thybulle,STAT-API
+LAL,C,Carson Cooper,STAT-API
 MIA,PF,Giannis Antetokounmpo,STAT-API
 MIA,C,Bam Adebayo,STAT-API
 MIA,PG,Davion Mitchell,STAT-API
@@ -64,11 +69,11 @@ MIN,SG,Ayo Dosunmu,RotoWire
 MIN,SF,Cody Williams,RotoWire
 MIN,PF,Jaden McDaniels,RotoWire
 MIN,C,Rudy Gobert,RotoWire
+NOP,PF,Trendon Watford,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API
-NOP,C,DeAndre Jordan,STAT-API
+NOP,C,Derik Queen,STAT-API
 NOP,SG,Jalen Green,STAT-API
-NOP,PF,Bryce McGowens,STAT-API
-NOP,SF,Saddiq Bey,STAT-API
+NOP,SF,Bryce McGowens,STAT-API
 NYK,SG,Josh Hart,STAT-API
 NYK,C,Karl-Anthony Towns,STAT-API
 NYK,SF,Mikal Bridges,STAT-API
@@ -99,3 +104,8 @@ SAS,SG,Stephon Castle,RotoWire
 SAS,SF,Julian Champagnie,RotoWire
 SAS,PF,Devin Vassell,RotoWire
 SAS,C,Victor Wembanyama,RotoWire
+UTA,SF,Lauri Markkanen,STAT-API
+UTA,C,Mo Bamba,STAT-API
+UTA,PF,Jaren Jackson Jr.,STAT-API
+UTA,SG,Svi Mykhailiuk,STAT-API
+UTA,PG,Keyonte George,STAT-API

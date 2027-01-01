@@ -1,9 +1,9 @@
 Team,Position,Player Name,Source
 BOS,PG,Derrick White,STAT-API
 BOS,SF,Sam Hauser,STAT-API
+BOS,SG,Jordan Walsh,STAT-API
 BOS,C,Neemias Queta,STAT-API
 BOS,PF,Paul George,STAT-API
-BOS,SG,Jordan Walsh,STAT-API
 DAL,SG,Zaccharie Risacher,STAT-API
 DAL,SF,Max Christie,STAT-API
 DAL,PF,Santi Aldama,STAT-API
@@ -30,8 +30,8 @@ MIL,C,Kel'el Ware,STAT-API
 MIL,SF,AJ Green,STAT-API
 MIL,PG,Ryan Rollins,STAT-API
 ORL,PG,Jalen Suggs,STAT-API
-ORL,PF,Nikola Vucevic,STAT-API
-ORL,C,Wendell Carter Jr.,STAT-API
+ORL,PF,Wendell Carter Jr.,STAT-API
+ORL,C,Nikola Vucevic,STAT-API
 ORL,SF,Tristan da Silva,STAT-API
 ORL,SG,Desmond Bane,STAT-API
 PHI,SF,LeBron James,STAT-API
@@ -52,8 +52,8 @@ TOR,C,Jakob Poeltl,STAT-API
 UTA,PG,Keyonte George,STAT-API
 UTA,C,Mo Bamba,STAT-API
 UTA,SG,Svi Mykhailiuk,STAT-API
-UTA,SF,Lauri Markkanen,STAT-API
 UTA,PF,Jaren Jackson Jr.,STAT-API
+UTA,SF,Lauri Markkanen,STAT-API
 WAS,PG,Trae Young,STAT-API
 WAS,SG,Tre Johnson,STAT-API
 WAS,SF,AJ Dybantsa,STAT-API

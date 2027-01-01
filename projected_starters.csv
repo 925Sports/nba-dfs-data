@@ -19,11 +19,21 @@ CLE,SG,Donovan Mitchell,RotoWire
 CLE,SF,Sam Merrill,RotoWire
 CLE,PF,Evan Mobley,RotoWire
 CLE,C,Jarrett Allen,RotoWire
+DAL,PG,Walter Clayton Jr.,STAT-API
+DAL,SG,Zaccharie Risacher,STAT-API
+DAL,SF,Max Christie,STAT-API
+DAL,PF,Santi Aldama,STAT-API
+DAL,C,Morez Johnson,STAT-API
 DEN,PG,Jamal Murray,RotoWire
 DEN,SG,Kris Dunn,RotoWire
 DEN,SF,Christian Braun,RotoWire
 DEN,PF,Cameron Johnson,RotoWire
 DEN,C,Nikola Jokic,RotoWire
+HOU,PF,Jabari Smith Jr.,STAT-API
+HOU,C,Alperen Sengun,STAT-API
+HOU,SF,Kevin Durant,STAT-API
+HOU,SG,Amen Thompson,STAT-API
+HOU,PG,Fred VanVleet,STAT-API
 IND,PG,Andrew Nembhard,RotoWire
 IND,SG,Aaron Nesmith,RotoWire
 IND,SF,Kelly Oubre,RotoWire
@@ -34,15 +44,15 @@ LAC,SG,Brandon Ingram,RotoWire
 LAC,SF,Kobe Sanders,RotoWire
 LAC,PF,Aaron Gordon,RotoWire
 LAC,C,Brook Lopez,RotoWire
-LAL,PF,Jake LaRavia,STAT-API
 LAL,C,Sandro Mamukelashvili,STAT-API
+LAL,PF,Jake LaRavia,STAT-API
 LAL,SG,Austin Reaves,STAT-API
 LAL,SF,Matisse Thybulle,STAT-API
 LAL,PG,Luka Doncic,STAT-API
-MIA,PG,Davion Mitchell,STAT-API
 MIA,PF,Giannis Antetokounmpo,STAT-API
 MIA,C,Bam Adebayo,STAT-API
 MIA,SF,Pelle Larsson,STAT-API
+MIA,PG,Davion Mitchell,STAT-API
 MIA,SG,Klay Thompson,STAT-API
 MIL,PG,Brayden Burries,RotoWire
 MIL,SG,Tyler Herro,RotoWire
@@ -54,20 +64,20 @@ MIN,SG,Ayo Dosunmu,RotoWire
 MIN,SF,Cody Williams,RotoWire
 MIN,PF,Jaden McDaniels,RotoWire
 MIN,C,Rudy Gobert,RotoWire
-NOP,SG,Jalen Green,STAT-API
 NOP,PG,Jeremiah Fears,STAT-API
+NOP,SG,Jalen Green,STAT-API
 NOP,C,DeAndre Jordan,STAT-API
 NOP,PF,Saddiq Bey,STAT-API
 NOP,SF,Michael Porter Jr.,STAT-API
 NYK,C,Karl-Anthony Towns,STAT-API
+NYK,PG,Jalen Brunson,STAT-API
 NYK,SG,Josh Hart,STAT-API
 NYK,SF,Mikal Bridges,STAT-API
 NYK,PF,Jordan Clarkson,STAT-API
-NYK,PG,Jalen Brunson,STAT-API
+OKC,SG,Jared McCain,STAT-API
 OKC,SF,Alex Caruso,STAT-API
 OKC,C,Isaiah Hartenstein,STAT-API
 OKC,PG,Shai Gilgeous-Alexander,STAT-API
-OKC,SG,Jared McCain,STAT-API
 OKC,PF,Kenrich Williams,STAT-API
 ORL,PG,Jalen Suggs,RotoWire
 ORL,SG,Desmond Bane,RotoWire

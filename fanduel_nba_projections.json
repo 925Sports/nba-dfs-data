@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T04:06:29.697617Z",
+  "updated": "2027-01-01T04:21:36.166482Z",
   "slates": [
     {
       "slateId": "1076219",
@@ -23,7 +23,7 @@
     },
     {
       "slateId": "1075953",
-      "count": 106
+      "count": 107
     },
     {
       "slateId": "1075937",
@@ -31,7 +31,7 @@
     },
     {
       "slateId": "1075935",
-      "count": 141
+      "count": 142
     },
     {
       "slateId": "1075934",
@@ -4402,6 +4402,36 @@
         "ownership": 0.0
       }
     },
+    "trendon watford": {
+      "info": {
+        "player": "Trendon Watford",
+        "position": "PF",
+        "team": "NO",
+        "opp": "",
+        "slateId": "1075953",
+        "fdId": "3041",
+        "numberFireId": "3041",
+        "injury": "",
+        "injuryDetails": "",
+        "homeAway": "",
+        "startTime": ""
+      },
+      "stats": {
+        "min": 26.0,
+        "fpts": 22.5,
+        "pts": 9.5,
+        "reb": 5.0,
+        "ast": 3.2,
+        "stl": 0.7,
+        "blk": 0.6,
+        "to": 1.7,
+        "salary": 0.0,
+        "value": 0.0,
+        "ceiling": 0.0,
+        "floor": 0.0,
+        "ownership": 0.0
+      }
+    },
     "james harden": {
       "info": {
         "player": "James Harden",
@@ -7877,36 +7907,6 @@
         "to": 0.2,
         "salary": 0.0,
         "value": 0.0,
-        "ceiling": 0.0,
-        "floor": 0.0,
-        "ownership": 0.0
-      }
-    },
-    "trendon watford": {
-      "info": {
-        "player": "Trendon Watford",
-        "position": "PF",
-        "team": "NO",
-        "opp": "",
-        "slateId": "1075934",
-        "fdId": "3041",
-        "numberFireId": "3041",
-        "injury": "",
-        "injuryDetails": "",
-        "homeAway": "",
-        "startTime": ""
-      },
-      "stats": {
-        "min": 26.0,
-        "fpts": 22.5,
-        "pts": 9.5,
-        "reb": 5.0,
-        "ast": 3.2,
-        "stl": 0.7,
-        "blk": 0.6,
-        "to": 1.7,
-        "salary": 3700.0,
-        "value": 6.08,
         "ceiling": 0.0,
         "floor": 0.0,
         "ownership": 0.0

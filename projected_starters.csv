@@ -1,9 +1,9 @@
 Team,Position,Player Name,Source
-BOS,PG,Derrick White,RotoWire
-BOS,SG,Jordan Walsh,RotoWire
-BOS,SF,Jayson Tatum,RotoWire
-BOS,PF,Paul George,RotoWire
-BOS,C,Neemias Queta,RotoWire
+BOS,PG,Derrick White,STAT-API
+BOS,C,Neemias Queta,STAT-API
+BOS,SF,Paul George,STAT-API
+BOS,SG,Jordan Walsh,STAT-API
+BOS,PF,Jayson Tatum,STAT-API
 DAL,PG,Walter Clayton Jr.,STAT-API
 DAL,SG,Max Christie,STAT-API
 DAL,PF,Santi Aldama,STAT-API

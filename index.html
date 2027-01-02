@@ -1863,6 +1863,72 @@ img.shot-pending { opacity:0.85; }
   .oo-subnav button { flex:1 1 45%; font-size:0.76rem; padding:0.44rem 0.45rem; }
 }
 
+
+/* ---- Slate Preview: Game Plan ---- */
+.gp-wrap { margin-bottom:1rem; }
+.gp-top { display:flex; justify-content:space-between; align-items:center; gap:0.65rem; flex-wrap:wrap; margin-bottom:0.7rem; }
+.gp-top-left h3 { margin:0; font-size:1.08rem; font-weight:800; letter-spacing:-0.015em; display:flex; align-items:center; gap:0.45rem; }
+.gp-top-left p { margin:0.15rem 0 0; font-size:0.76rem; color:var(--muted); }
+.gp-mode-toggle { display:inline-flex; background:var(--card2); border:1px solid var(--border); border-radius:9px; padding:0.2rem; gap:0.2rem; }
+.gp-mode-toggle button { padding:0.38rem 0.85rem; border:1px solid transparent; border-radius:7px; background:transparent; color:var(--muted); font-size:0.8rem; font-weight:750; cursor:pointer; }
+.gp-mode-toggle button.on { background:var(--brand); border-color:var(--aqua); color:#fff; }
+.gp-read-card { background:linear-gradient(135deg, rgba(35,115,116,0.16), rgba(16,22,40,0.92)); border:1px solid var(--aqua); border-radius:12px; padding:0.85rem 0.95rem; margin-bottom:0.8rem; }
+.gp-read-text { font-size:0.88rem; line-height:1.5; color:var(--text); margin:0 0 0.55rem; }
+.gp-verdict { display:inline-flex; align-items:center; gap:0.45rem; flex-wrap:wrap; font-size:0.82rem; font-weight:750; color:var(--accent); background:rgba(0,210,170,0.11); border:1px solid rgba(0,210,170,0.35); border-radius:8px; padding:0.35rem 0.65rem; }
+.gp-verdict .lbl { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--aqua); }
+.gp-note-warn { font-size:0.75rem; color:#fbbf24; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.3); border-radius:8px; padding:0.45rem 0.65rem; margin-bottom:0.7rem; }
+.gp-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.75rem; margin-bottom:0.8rem; }
+.gp-card { background:var(--card2); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+.gp-card.chalk { border-top:3px solid var(--aqua); }
+.gp-card.value { border-top:3px solid var(--good); }
+.gp-card.pivot { border-top:3px solid #a78bfa; }
+.gp-card.fade { border-top:3px solid var(--bad); }
+.gp-card-hd { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding:0.62rem 0.8rem; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+.gp-card-hd b { font-size:0.88rem; font-weight:750; }
+.gp-rule-badge { font-size:0.72rem; font-weight:750; padding:0.16rem 0.52rem; border-radius:999px; background:rgba(71,198,200,0.15); color:var(--aqua); border:1px solid rgba(71,198,200,0.35); }
+.gp-card.value .gp-rule-badge { background:rgba(0,210,170,0.14); color:var(--good); border-color:rgba(0,210,170,0.35); }
+.gp-card.pivot .gp-rule-badge { background:rgba(167,139,250,0.15); color:#c4b5fd; border-color:rgba(167,139,250,0.38); }
+.gp-card.fade .gp-rule-badge { background:rgba(239,68,68,0.14); color:#fca5a5; border-color:rgba(239,68,68,0.38); }
+.gp-list { padding:0.2rem 0; }
+.gp-item { padding:0.55rem 0.8rem; border-bottom:1px solid rgba(42,51,80,0.5); }
+.gp-item:last-child { border-bottom:none; }
+.gp-item-top { display:flex; justify-content:space-between; align-items:center; gap:0.45rem; flex-wrap:wrap; }
+.gp-item-who { display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap; font-weight:700; font-size:0.85rem; }
+.gp-item-nums { font-size:0.76rem; font-weight:700; color:var(--text); white-space:nowrap; }
+.gp-item-nums span { color:var(--muted); font-weight:500; }
+.gp-item-why { font-size:0.74rem; color:var(--muted); margin-top:0.18rem; line-height:1.38; }
+
+.gp-base-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:0.75rem; margin-bottom:0.85rem; }
+.gp-base-card { background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:0.8rem 0.9rem; }
+.gp-base-card h4 { margin:0 0 0.35rem; font-size:0.9rem; font-weight:750; display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; }
+.gp-struct-pill { font-size:0.72rem; font-weight:750; padding:0.18rem 0.55rem; border-radius:999px; background:rgba(71,198,200,0.14); color:var(--aqua); border:1px solid rgba(71,198,200,0.35); }
+.gp-lu-table { width:100%; border-collapse:collapse; font-size:0.76rem; margin-top:0.45rem; }
+.gp-lu-table th, .gp-lu-table td { padding:0.3rem 0.35rem; border-bottom:1px solid rgba(42,51,80,0.5); text-align:left; }
+.gp-lu-table th { font-size:0.68rem; color:var(--muted); text-transform:uppercase; }
+.gp-lu-table td.r, .gp-lu-table th.r { text-align:right; white-space:nowrap; }
+.gp-lu-foot { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-top:0.5rem; padding-top:0.45rem; border-top:1px solid var(--border); font-size:0.78rem; font-weight:750; flex-wrap:wrap; }
+
+.gp-build-card { background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:0.85rem 0.95rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.7rem; }
+.gp-build-btns { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.55rem; }
+.gp-btn-cash, .gp-btn-gpp { padding:0.72rem 0.85rem; border-radius:10px; font-size:0.86rem; font-weight:800; border:none; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:0.12rem; transition:transform .12s ease, filter .15s ease; }
+.gp-btn-cash { background:linear-gradient(135deg, #00D2AA, #237374); color:#041e1a; }
+.gp-btn-gpp { background:linear-gradient(135deg, #47C6C8, #1d5d7a); color:#fff; border:1px solid rgba(71,198,200,0.45); }
+.gp-btn-cash:hover, .gp-btn-gpp:hover { filter:brightness(1.08); transform:translateY(-1px); }
+.gp-btn-cash small, .gp-btn-gpp small { font-size:0.68rem; font-weight:600; opacity:0.88; }
+.gp-checklist { margin:0; padding-left:1.05rem; font-size:0.76rem; color:var(--muted); line-height:1.5; }
+.gp-checklist li b { color:var(--text); }
+.gp-undo-bar { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; font-size:0.75rem; color:var(--aqua); background:rgba(71,198,200,0.09); border:1px solid rgba(71,198,200,0.3); border-radius:8px; padding:0.42rem 0.65rem; }
+
+@media (max-width: 860px) {
+  .gp-grid, .gp-base-grid { grid-template-columns:1fr; }
+}
+@media (max-width: 520px) {
+  .gp-build-btns { grid-template-columns:1fr; }
+  .gp-read-card, .gp-base-card, .gp-build-card { padding:0.7rem 0.72rem; }
+  .gp-item { padding:0.5rem 0.65rem; }
+  .gp-lu-table { font-size:0.72rem; }
+}
+
 </style>
 </head>
 <body>
@@ -9700,6 +9766,489 @@ function openListedGame(key) {
 function sec(title, body, open) {
   return `<details class="sp-sec"${open ? " open" : ""}><summary>${title}</summary><div class="body">${body}</div></details>`;
 }
+
+// ---- Slate Preview: Data-Driven Game Plan ----
+let gpPlanModeOverride = null; // null = follow global contestMode, else "cash" | "gpp"
+let gpUndoSnapshot = null; // saved exposures + settings before Game Plan build
+let gpActiveBanner = "";
+
+function gpCurrentMode() {
+  return gpPlanModeOverride || (contestMode === "cash" ? "cash" : "gpp");
+}
+function gpOwnVal(p, mode) {
+  const site = siteIsFd() ? "fd" : "dk";
+  const v = getOwnership(p, site, mode);
+  if (Number.isFinite(Number(v)) && Number(v) > 0) return { val: Number(v), live: true };
+  if (p && Number.isFinite(Number(p.own)) && Number(p.own) > 0) return { val: Number(p.own), live: !!p.ownFeed };
+  return { val: 0, live: false };
+}
+function gpBestSlotKey(p) {
+  return String((p && p.pos) || "").toUpperCase();
+}
+function gpPlayerImpactNote(p) {
+  if (!p) return "";
+  const t = canonTeam(p.team);
+  if (p.onOffDelta && p.onOffDelta >= 1.5) return "+" + p.onOffDelta.toFixed(1) + " proj bump from teammates out";
+  if (typeof ooTeamPlayers === "function" && typeof ooImpactForMate === "function") {
+    const outs = ooTeamPlayers(t, true).filter((o) => ooIsConfirmedOut(o) && ooIsRegular(o) && !samePlayer(o.name, p.name));
+    if (outs.length) {
+      const imp = ooImpactForMate(p, t, outs);
+      if (imp && imp.minOff >= 40 && imp.minOn >= 40) {
+        const st = ooPickStat(imp, "fpts");
+        if (st.gain >= 2.5) return "+" + st.gain.toFixed(1) + " " + ooSiteLabel() + "/36 with " + outs.slice(0, 2).map((o) => ooShortName(o.name)).join(" & ") + " out";
+      }
+    }
+  }
+  return "";
+}
+function buildGamePlanData(mode) {
+  const isShowdown = (document.getElementById("slateSelect")?.value || "").startsWith("Showdown");
+  const isFd = siteIsFd();
+  const siteName = isFd ? "FanDuel" : "DraftKings";
+  const cap = salaryCap();
+  const games = gameList().sort((a, b) => b.ou - a.ou || b.proj - a.proj);
+
+  // Deduplicate active playable rows
+  const seen = new Set();
+  const active = [];
+  const cptRows = [];
+  pool.forEach((p) => {
+    if (!p || !p.name || !(p.proj > 0) || isOutStatus(p.injury)) return;
+    const isCpt = p.pos === "CPT" || p.pos === "MVP";
+    if (isShowdown && isCpt) {
+      cptRows.push(p);
+      return;
+    }
+    if (!isShowdown && isCpt) return;
+    if (seen.has(p.name)) return;
+    seen.add(p.name);
+    active.push(p);
+  });
+
+  const enrich = (p) => {
+    const rng = playerRange(p);
+    const ownObj = gpOwnVal(p, mode);
+    const mins = shownMinutes(p).proj || normalMinutes(p) || p.minutes || 0;
+    const val = valueOf(p);
+    const impNote = gpPlayerImpactNote(p);
+    return { p, proj: p.proj, sal: p.salary || 0, val, own: ownObj.val, ownLive: ownObj.live, mins, floor: rng.floor, ceil: rng.ceil, impNote, ou: Number(p.ou) || 0, spr: Math.abs(Number(p.spread) || 0) };
+  };
+
+  const rows = active.map(enrich);
+  const cpts = cptRows.map(enrich);
+  const hasAnyOwn = rows.some((r) => r.own > 0);
+  const hasLiveOwn = rows.some((r) => r.ownLive);
+
+  // 1. Concentration & injury context
+  const byOwn = [...rows].sort((a, b) => b.own - a.own || b.val - a.val);
+  const top5OwnSum = byOwn.slice(0, 5).reduce((s, r) => s + r.own, 0);
+  const heavyChalkCount = byOwn.filter((r) => r.own >= 28).length;
+  const concentration = !hasAnyOwn ? "unknown"
+    : (top5OwnSum >= 135 || heavyChalkCount >= 3) ? "concentrated"
+    : top5OwnSum <= 90 ? "spread" : "moderate";
+
+  // Teams missing regulars on this slate
+  const slateTeams = [...new Set(active.map((p) => canonTeam(p.team)).filter(Boolean))];
+  const teamsMissing = [];
+  if (typeof ooTeamPlayers === "function") {
+    slateTeams.forEach((t) => {
+      const outs = ooTeamPlayers(t, true).filter((o) => ooIsConfirmedOut(o) && ooIsRegular(o));
+      if (outs.length) teamsMissing.push({ team: t, count: outs.length, names: outs.slice(0, 2).map((o) => ooShortName(o.name)) });
+    });
+    teamsMissing.sort((a, b) => b.count - a.count || a.team.localeCompare(b.team));
+  }
+
+  // Best game environments
+  const rankedGames = [...games].filter((g) => g.ou > 0).sort((a, b) => {
+    const sa = Math.abs(Number(a.players.find((p) => p.spread)?.spread) || 5);
+    const sb = Math.abs(Number(b.players.find((p) => p.spread)?.spread) || 5);
+    return (b.ou - sb * 0.45) - (a.ou - sa * 0.45);
+  });
+  const topGame = rankedGames[0] || games[0] || null;
+  const topGameSpr = topGame ? Math.abs(Number(topGame.players.find((p) => p.spread)?.spread) || 0) : 0;
+
+  // 2. Core Chalk (top ~5 high-owned strong-value plays; or top 3-4 CPT/MVP on Showdown)
+  const minValBar = isFd ? 4.4 : 4.6;
+  const chalkPool = (isShowdown && cpts.length ? cpts : rows).filter((r) => r.mins >= 16 || isShowdown);
+  const scoredChalk = chalkPool.map((r) => ({
+    ...r,
+    chalkScore: (hasAnyOwn ? r.own * 0.72 : 0) + r.val * 4.8 + (r.mins >= 28 ? 3 : 0) + (r.impNote ? 3.5 : 0) + (mode === "cash" ? (r.floor / Math.max(r.proj, 1)) * 6 : (r.ceil / Math.max(r.proj, 1)) * 3),
+  })).sort((a, b) => b.chalkScore - a.chalkScore);
+
+  const coreChalk = (scoredChalk.filter((r) => r.val >= minValBar).length >= 3
+    ? scoredChalk.filter((r) => r.val >= minValBar)
+    : scoredChalk).slice(0, isShowdown ? 4 : 5);
+
+  const coreN = isShowdown ? 1
+    : mode === "cash" ? (concentration === "concentrated" ? Math.min(5, coreChalk.length) : Math.min(4, coreChalk.length))
+    : (concentration === "concentrated" ? Math.min(2, coreChalk.length) : Math.min(3, coreChalk.length));
+
+  const coreNames = new Set(coreChalk.map((r) => r.p.name));
+
+  // 3. Best Values (2-3 cheap plays with best value per $1k and solid minutes)
+  const cheapCap = isShowdown ? 5200 : (isFd ? 5800 : 5400);
+  let valCands = rows.filter((r) => r.sal > 0 && r.sal <= cheapCap && r.mins >= 18 && !coreNames.has(r.p.name));
+  if (valCands.length < 2) valCands = rows.filter((r) => r.sal > 0 && r.sal <= cheapCap + 800 && r.mins >= 14 && !coreNames.has(r.p.name));
+  if (valCands.length < 2) valCands = rows.filter((r) => r.sal > 0 && r.sal <= cheapCap && r.mins >= 16);
+  const bestValues = valCands
+    .sort((a, b) => (b.val + (b.mins >= 24 ? 0.5 : 0) + (b.impNote ? 0.6 : 0)) - (a.val + (a.mins >= 24 ? 0.5 : 0) + (a.impNote ? 0.6 : 0)))
+    .slice(0, 3);
+  const valNames = new Set(bestValues.map((r) => r.p.name));
+
+  // 4. GPP Pivots / Leverage (2-3 lower-owned high-ceiling plays)
+  const ownCut = hasAnyOwn ? Math.max(15, Math.min(20, (byOwn[Math.floor(byOwn.length * 0.35)]?.own || 15))) : 100;
+  const chalkPosSet = new Set(coreChalk.map((r) => r.p.pos));
+  const chalkTeamSet = new Set(coreChalk.map((r) => canonTeam(r.p.team)));
+  const pivotCands = rows.filter((r) => !coreNames.has(r.p.name) && !valNames.has(r.p.name) && r.mins >= 22 && (!hasAnyOwn || r.own <= ownCut));
+  const gppPivots = pivotCands.map((r) => {
+    const ceilVal = r.sal > 0 ? r.ceil / (r.sal / 1000) : 0;
+    const levRatio = r.ceil / Math.max(r.own, 5);
+    const samePosChalk = coreChalk.find((c) => c.p.pos === r.p.pos && Math.abs(c.sal - r.sal) <= 1400);
+    const sameTeamChalk = coreChalk.find((c) => canonTeam(c.p.team) === canonTeam(r.p.team));
+    const hiTotal = r.ou >= 228;
+    const pivScore = ceilVal * 3.2 + Math.min(levRatio, 12) * 1.1 + (samePosChalk ? 2.5 : 0) + (sameTeamChalk ? 1.8 : 0) + (hiTotal ? 1.8 : 0);
+    return { ...r, ceilVal, samePosChalk, sameTeamChalk, hiTotal, pivScore };
+  }).sort((a, b) => b.pivScore - a.pivScore).slice(0, 3);
+
+  // 5. Optional Fades (1-2 chalk plays over-owned relative to value/ceiling)
+  const fadeValBar = isFd ? 4.35 : 4.65;
+  const fades = hasAnyOwn ? rows.filter((r) => !coreNames.has(r.p.name) && r.own >= 17 && (r.val < fadeValBar || (r.ceil / Math.max(r.sal / 1000, 1)) < 6.4))
+    .sort((a, b) => (b.own - b.val * 3.5) - (a.own - a.val * 3.5))
+    .slice(0, 2) : [];
+
+  // 6. Base build salary structure + sample core lineup via existing generateLineups()
+  const studCap = isFd ? 9800 : 9200;
+  const strongCheap = rows.filter((r) => r.sal <= cheapCap && r.val >= (isFd ? 5.2 : 5.5) && r.mins >= 18).length;
+  const strongStuds = rows.filter((r) => r.sal >= studCap && r.proj >= 46).length;
+  let structLabel, structWhy;
+  if (isShowdown) {
+    const topCpt = coreChalk[0];
+    if (topCpt && topCpt.sal >= (isFd ? 14000 : 13500)) {
+      structLabel = "Stud " + (isFd ? "MVP" : "Captain") + " + Value UTIL";
+      structWhy = "Pay up at " + (isFd ? "MVP" : "CPT") + " for the highest ceiling (" + topCpt.p.name + ") and use cheap bench/starter minutes in UTIL to stay under $" + (cap / 1000) + "k.";
+    } else {
+      structLabel = "Balanced Showdown";
+      structWhy = "Mid-range " + (isFd ? "MVP" : "CPT") + " unlocks 3+ high-minute scorers across the UTIL spots.";
+    }
+  } else if (strongCheap >= 3 && strongStuds >= 2) {
+    structLabel = "Stars & Value";
+    structWhy = strongCheap + " strong value plays under $" + cheapCap.toLocaleString() + " let you pay up for 2+ studs ($" + (studCap / 1000).toFixed(1) + "k+) under the $" + (cap / 1000) + "k cap.";
+  } else {
+    structLabel = "Balanced Build";
+    structWhy = "Cheap value is tighter (" + strongCheap + " plays under $" + cheapCap.toLocaleString() + "), so spread salary across $6k–$8.5k core plays with 1 stud anchor.";
+  }
+
+  // Generate 1 legal sample core lineup using a cloned pool (zero mutation of user's live pool)
+  let sampleLineup = null;
+  try {
+    const clonedPool = pool.map((p) => {
+      const c = { ...p, exp: "play", weight: "play", use: "play", minExp: 0, maxExp: 100 };
+      if (isOutStatus(c.injury)) return c;
+      if (coreNames.has(c.name) && (!isShowdown || c.pos === "CPT" || c.pos === "MVP")) { c.exp = "core"; c.weight = "core"; }
+      else if (valNames.has(c.name)) { c.exp = "high"; c.weight = "high"; }
+      else if (mode === "gpp" && gppPivots.some((x) => x.p.name === c.name)) { c.exp = "high"; c.weight = "high"; }
+      else if (fades.some((x) => x.p.name === c.name)) { c.exp = "fade"; c.use = "fade"; c.maxExp = 0; }
+      return c;
+    }).filter((p) => passesInjury(p) && p.proj > 0);
+    const s = currentSettings();
+    const sampleSet = {
+      ...s,
+      num: 1,
+      randomness: 0,
+      globalMax: 100,
+      leverage: mode === "gpp" ? 28 : 0,
+      ceiling: mode === "gpp" ? 18 : 0,
+      ownBand: mode === "gpp" ? "gpp" : "cash",
+      shape: isShowdown ? (mode === "cash" ? "sd_cash" : "sd_gpp") : (mode === "cash" ? "cash" : "gpp"),
+      minSalary: Math.max(0, cap - 1200),
+      maxLeft: 1200,
+      minUnique: 0,
+    };
+    const res = generateLineups(clonedPool, sampleSet, [], []);
+    if (res && res.lineups && res.lineups.length) sampleLineup = res.lineups[0];
+  } catch (e) {}
+
+  // Slate read sentences + approach verdict
+  const gameCountLabel = isShowdown ? (topGame ? topGame.label + " Showdown" : "Showdown slate") : (games.length + "-game " + siteName + " Classic slate");
+  const concPhrase = concentration === "concentrated" ? "chalk is concentrated on a handful of plays"
+    : concentration === "spread" ? "ownership is spread out with no runaway chalk"
+    : concentration === "moderate" ? "chalk is moderately concentrated"
+    : "ownership projections are not loaded yet (using value & minutes)";
+  const outPhrase = teamsMissing.length
+    ? "Key outs on " + teamsMissing.slice(0, 2).map((x) => x.team + " (" + x.names.join(", ") + ")").join(" and ") + " open up value."
+    : "No major confirmed regular outs are distorting rotations yet.";
+  const envPhrase = topGame && topGame.ou
+    ? "Top game environment: " + topGame.label + " (" + topGame.ou.toFixed(1) + " O/U" + (topGameSpr ? ", " + topGameSpr.toFixed(1) + " spread" : "") + ")."
+    : "";
+  const readText = "On this " + gameCountLabel + ", " + concPhrase + ". " + outPhrase + (envPhrase ? " " + envPhrase : "");
+
+  let verdict = "";
+  if (isShowdown) {
+    verdict = mode === "cash"
+      ? "Lock the highest-floor " + (isFd ? "MVP" : "CPT") + " and play the safest high-minute UTILs."
+      : "Anchor " + (isFd ? "MVP" : "CPT") + " on upside, eat 1–2 chalk values, and get different in your last 2 UTIL spots.";
+  } else if (mode === "cash") {
+    verdict = concentration === "concentrated"
+      ? "Eat the concentrated chalk value (" + coreN + " of 5) and pay up for high-floor minutes."
+      : "Anchor around the safest 32+ minute studs and plug in the 2–3 cleanest cheap values.";
+  } else {
+    verdict = strongCheap >= 3
+      ? "Eat the chalk value to unlock studs, then differentiate at the top with 1–2 low-owned ceiling pivots."
+      : "Keep core chalk to " + coreN + " of 5, stack the " + (topGame ? topGame.label : "top") + " environment, and lean into sub-15% ceiling plays.";
+  }
+
+  // Plain-English why generators
+  const chalkWhy = (r) => {
+    const bits = [];
+    if (r.mins > 0) bits.push(Math.round(r.mins) + " min");
+    bits.push(r.val.toFixed(1) + "x value");
+    if (r.impNote) bits.push(r.impNote);
+    else if (mode === "cash") bits.push(r.floor.toFixed(1) + " floor");
+    else bits.push(r.ceil.toFixed(1) + " ceiling");
+    if (r.ou >= 228) bits.push(r.ou.toFixed(1) + " O/U");
+    return bits.join(" · ");
+  };
+  const valWhy = (r) => {
+    const bits = ["$" + r.sal.toLocaleString() + " for " + Math.round(r.mins) + " min (" + r.val.toFixed(1) + "x)"];
+    if (r.impNote) bits.push(r.impNote);
+    else if (r.ou >= 226) bits.push("in " + r.ou.toFixed(1) + " O/U game");
+    else bits.push(r.proj.toFixed(1) + " proj");
+    return bits.join(" · ");
+  };
+  const pivWhy = (r) => {
+    const bits = [];
+    if (r.samePosChalk) bits.push("Direct " + r.p.pos + " pivot off " + ooShortName(r.samePosChalk.p.name) + (hasAnyOwn ? " (" + r.own.toFixed(0) + "% vs " + r.samePosChalk.own.toFixed(0) + "%)" : ""));
+    else if (r.sameTeamChalk) bits.push("Lower-owned " + r.p.team + " ceiling pivot off " + ooShortName(r.sameTeamChalk.p.name));
+    else if (hasAnyOwn) bits.push(r.own.toFixed(0) + "% owned leverage");
+    bits.push(r.ceil.toFixed(1) + " ceiling");
+    if (r.hiTotal) bits.push(r.ou.toFixed(1) + " O/U");
+    return bits.join(" · ");
+  };
+  const fadeWhy = (r) => {
+    return r.own.toFixed(0) + "% owned at $" + r.sal.toLocaleString() + " (" + r.val.toFixed(1) + "x value, " + r.ceil.toFixed(1) + " ceiling) — over-owned for the price.";
+  };
+
+  return {
+    mode, isShowdown, isFd, siteName, cap, games, hasAnyOwn, hasLiveOwn,
+    readText, verdict, coreChalk, coreN, bestValues, gppPivots, fades,
+    structLabel, structWhy, sampleLineup,
+    chalkWhy, valWhy, pivWhy, fadeWhy,
+  };
+}
+
+function gpSaveUndoSnapshot() {
+  if (gpUndoSnapshot) return; // keep original pre-plan state if user clicks both buttons
+  const ids = ["numLineups", "maxExposure", "minSalary", "maxLeft", "randomness", "leverage", "minUnique", "maxTeam", "pgStack", "bringBack", "ceiling", "ownBand", "totalLean", "sdSplit", "cptMate"];
+  const inputs = {};
+  ids.forEach((id) => { const el = document.getElementById(id); if (el) inputs[id] = el.value; });
+  const exps = new Map();
+  pool.forEach((p) => exps.set(p.name + "|" + p.pos, { exp: p.exp, weight: p.weight, use: p.use, minExp: p.minExp, maxExp: p.maxExp, tagOverride: p.tagOverride || "" }));
+  gpUndoSnapshot = { inputs, exps, contestMode, activeShape };
+}
+function gpUndoPlan() {
+  if (!gpUndoSnapshot) return;
+  const snap = gpUndoSnapshot;
+  gpUndoSnapshot = null;
+  gpActiveBanner = "";
+  Object.entries(snap.inputs).forEach(([id, val]) => { const el = document.getElementById(id); if (el) el.value = val; });
+  contestMode = snap.contestMode;
+  activeShape = snap.activeShape;
+  document.querySelectorAll("[data-contest]").forEach((x) => x.classList.toggle("on", x.dataset.contest === contestMode));
+  pool.forEach((p) => {
+    const saved = snap.exps.get(p.name + "|" + p.pos);
+    if (saved) Object.assign(p, saved);
+  });
+  applyFeedOwnership(pool);
+  paintGlobalMax();
+  refreshBoards();
+  flash("Game Plan cleared. Restored your previous exposures and optimizer settings.");
+}
+function gpCanLockSafe(locks, candidate, isShowdown, isFd) {
+  if (locks.some((x) => x.name === candidate.name)) return false;
+  if (isShowdown) {
+    const cpts = locks.filter((x) => x.pos === "CPT" || x.pos === "MVP").length;
+    if ((candidate.pos === "CPT" || candidate.pos === "MVP") && cpts >= 1) return false;
+    return locks.length < 3;
+  }
+  if (isFd && candidate.pos === "C" && locks.some((x) => x.pos === "C")) return false;
+  const totalSal = locks.reduce((s, x) => s + (x.salary || 0), 0) + (candidate.salary || 0);
+  if (totalSal > salaryCap() * 0.65) return false;
+  return locks.length < 3;
+}
+function gpApplyAndBuild(targetMode) {
+  if (!pool.length) return;
+  gpSaveUndoSnapshot();
+  const plan = buildGamePlanData(targetMode);
+  const isSd = plan.isShowdown;
+  const isFd = plan.isFd;
+  const cap = salaryCap();
+
+  // Switch contest mode & base preset cleanly
+  const presetKey = isSd ? (targetMode === "cash" ? "sd_cash" : "sd_gpp") : (targetMode === "cash" ? "cash" : "gpp");
+  const pBtn = document.querySelector('.preset[data-preset="' + presetKey + '"]');
+  if (pBtn) pBtn.click();
+
+  // Clear previous exposures on pool before applying plan
+  pool.forEach((p) => applyExp(p, "play"));
+
+  const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+
+  if (targetMode === "cash") {
+    setVal("numLineups", 1);
+    setVal("maxExposure", 100);
+    setVal("leverage", 0);
+    setVal("ceiling", 0);
+    setVal("randomness", 3);
+    setVal("ownBand", "cash");
+    setVal("minSalary", Math.max(0, cap - 400));
+    setVal("maxLeft", 400);
+
+    const locked = [];
+    plan.coreChalk.forEach((r) => {
+      if (gpCanLockSafe(locked, r.p, isSd, isFd)) {
+        applyExp(r.p, "lock");
+        locked.push(r.p);
+      } else {
+        applyExp(r.p, "core");
+      }
+    });
+    plan.bestValues.forEach((r) => { if (r.p.use !== "lock") applyExp(r.p, "core"); });
+    plan.fades.forEach((r) => applyExp(r.p, "fade"));
+    gpActiveBanner = "Cash Game Plan applied (" + locked.length + " locked core chalk, 1 lineup).";
+  } else {
+    setVal("numLineups", 20);
+    setVal("maxExposure", 40);
+    setVal("leverage", 35);
+    setVal("ceiling", 20);
+    setVal("randomness", 15);
+    setVal("minUnique", 2);
+    setVal("ownBand", "gpp");
+    setVal("totalLean", "high");
+    setVal("minSalary", Math.max(0, cap - 500));
+    setVal("maxLeft", 500);
+
+    plan.coreChalk.slice(0, Math.max(2, plan.coreN)).forEach((r) => applyExp(r.p, "core"));
+    plan.bestValues.forEach((r) => applyExp(r.p, "high"));
+    plan.gppPivots.forEach((r) => applyExp(r.p, "high"));
+    plan.fades.forEach((r) => applyExp(r.p, "limit"));
+    gpActiveBanner = "GPP Game Plan applied (20 lineups, 40% global max, core chalk + low-owned pivots boosted).";
+  }
+
+  paintGlobalMax();
+  renderPool();
+  renderSlatePreview();
+
+  // Switch to Builder tab, run optimizer, and scroll to lineups
+  const bTab = document.querySelector('.tab[data-tab="builder"]');
+  if (bTab) bTab.click();
+  runOptimizer();
+  setTimeout(() => {
+    const out = document.getElementById("lineups") || document.getElementById("optStatus");
+    if (out && out.scrollIntoView) out.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 350);
+}
+
+function renderGamePlanHtml() {
+  if (!pool.length) return "";
+  const mode = gpCurrentMode();
+  const d = buildGamePlanData(mode);
+
+  const renderItem = (r, whyFn) => {
+    const qTag = ooIsQD(r.p) ? " " + injuryTag(r.p.injury) : "";
+    const ownStr = d.hasAnyOwn ? " · " + r.own.toFixed(0) + "% own" : "";
+    return '<div class="gp-item">' +
+      '<div class="gp-item-top"><div class="gp-item-who">' + nameBtn(r.p.name) + qTag + ' <span class="cs-sub">' + esc(r.p.team) + ' · ' + esc(r.p.pos) + ' · ' + money(r.sal) + '</span></div>' +
+      '<div class="gp-item-nums">' + r.proj.toFixed(1) + ' <span>(' + r.val.toFixed(1) + 'x' + ownStr + ')</span></div></div>' +
+      '<div class="gp-item-why">' + esc(whyFn(r)) + '</div></div>';
+  };
+
+  const ownWarn = !d.hasAnyOwn
+    ? '<div class="gp-note-warn">Ownership projections are not loaded for this slate yet — Core Chalk and Pivots are ranked using value, minutes, and ceiling until ownership arrives.</div>'
+    : (!d.hasLiveOwn ? '<div class="gp-note-warn">Using model-estimated ownership until live contest ownership updates.</div>' : "");
+
+  const chalkBadge = d.isShowdown ? ("Target 1 of " + d.coreChalk.length + " at " + (d.isFd ? "MVP" : "CPT")) : ("Play " + d.coreN + " of these " + d.coreChalk.length);
+  const chalkCard = '<div class="gp-card chalk"><div class="gp-card-hd"><b>' + (d.isShowdown ? (d.isFd ? "Core MVP Targets" : "Core Captain Targets") : "Core Chalk") + '</b><span class="gp-rule-badge">' + esc(chalkBadge) + '</span></div>' +
+    '<div class="gp-list">' + (d.coreChalk.length ? d.coreChalk.map((r) => renderItem(r, d.chalkWhy)).join("") : '<div class="gp-item note">No chalk plays meet the bar yet.</div>') + '</div></div>';
+
+  const valCard = '<div class="gp-card value"><div class="gp-card-hd"><b>Best Values</b><span class="gp-rule-badge">Top ' + d.bestValues.length + ' cheap plays</span></div>' +
+    '<div class="gp-list">' + (d.bestValues.length ? d.bestValues.map((r) => renderItem(r, d.valWhy)).join("") : '<div class="gp-item note">No cheap high-minute values on this slate.</div>') + '</div></div>';
+
+  const pivCard = (mode === "gpp" && d.gppPivots.length)
+    ? '<div class="gp-card pivot"><div class="gp-card-hd"><b>GPP Pivots &amp; Leverage</b><span class="gp-rule-badge">Low-owned ceiling</span></div>' +
+      '<div class="gp-list">' + d.gppPivots.map((r) => renderItem(r, d.pivWhy)).join("") + '</div></div>'
+    : "";
+
+  const fadeCard = d.fades.length
+    ? '<div class="gp-card fade"><div class="gp-card-hd"><b>Potential Fades</b><span class="gp-rule-badge">Over-owned for price</span></div>' +
+      '<div class="gp-list">' + d.fades.map((r) => renderItem(r, d.fadeWhy)).join("") + '</div></div>'
+    : "";
+
+  const luHtml = d.sampleLineup
+    ? '<table class="gp-lu-table"><thead><tr><th>Slot</th><th>Player</th><th class="r">Sal</th><th class="r">Proj</th>' + (d.hasAnyOwn ? '<th class="r">Own</th>' : '') + '</tr></thead><tbody>' +
+      d.sampleLineup.players.map((p, idx) => {
+        const sl = (d.sampleLineup.slots && d.sampleLineup.slots[idx]) || p.pos;
+        const ov = gpOwnVal(p, mode);
+        return '<tr><td><b>' + esc(sl) + '</b></td><td>' + nameBtn(p.name) + ' <span class="cs-sub">' + esc(p.team) + '</span></td><td class="r">' + money(p.salary) + '</td><td class="r">' + p.proj.toFixed(1) + '</td>' + (d.hasAnyOwn ? '<td class="r">' + ov.val.toFixed(0) + '%</td>' : '') + '</tr>';
+      }).join("") +
+      '</tbody></table><div class="gp-lu-foot"><span>Salary: ' + money(d.sampleLineup.salary) + ' / ' + money(d.cap) + '</span><span style="color:var(--good);">Proj: ' + d.sampleLineup.proj.toFixed(1) + ' pts</span></div>'
+    : '<div class="note" style="margin-top:0.4rem;">Run the Builder to generate a custom lineup for this slate.</div>';
+
+  const cashLocksPreview = d.coreChalk.slice(0, d.isShowdown ? 1 : Math.min(3, d.coreChalk.length)).map((r) => ooShortName(r.p.name)).join(", ");
+  const checklistHtml = mode === "cash"
+    ? '<ul class="gp-checklist">' +
+        '<li><b>Locks top core chalk</b> (' + esc(cashLocksPreview || "top plays") + ') and boosts top cheap values to Core</li>' +
+        '<li><b>Sets Cash optimizer rules:</b> 1 lineup, Cash ownership lean, 0% ceiling bias, spends within $400 of cap</li>' +
+        (d.fades.length ? '<li><b>Fades ' + d.fades.length + ' overpriced chalk</b> (' + esc(d.fades.map((r) => ooShortName(r.p.name)).join(", ")) + ')</li>' : '<li><b>Keeps floor priority</b> on high-minute starters with safe rotations</li>') +
+      '</ul>'
+    : '<ul class="gp-checklist">' +
+        '<li><b>Core chalk (' + d.coreN + ' of ' + d.coreChalk.length + ')</b> set to 30–40% Core; global max capped at 40%</li>' +
+        '<li><b>Boosts ' + d.bestValues.length + ' values &amp; ' + d.gppPivots.length + ' low-owned pivots</b> to 20–30% High exposure</li>' +
+        '<li><b>Sets GPP optimizer rules:</b> 20 lineups, 2+ min uniques, 35 leverage, 20% ceiling bias, prefers high O/U games</li>' +
+        (d.fades.length ? '<li><b>Caps ' + d.fades.length + ' overpriced chalk</b> at 12% max exposure</li>' : '') +
+      '</ul>';
+
+  const undoHtml = gpUndoSnapshot
+    ? '<div class="gp-undo-bar"><span>' + esc(gpActiveBanner || "Game Plan settings active in Builder.") + '</span><button type="button" class="secondary" id="gpUndoBtn" style="font-size:0.74rem;padding:0.28rem 0.6rem;">Undo / Clear plan</button></div>'
+    : "";
+
+  return '<div class="gp-wrap" id="gpSection">' +
+    '<div class="gp-top"><div class="gp-top-left"><h3>Slate Game Plan</h3><p>Simple, data-driven lineup path for ' + esc(d.siteName) + ' · updates live with injuries and ownership.</p></div>' +
+    '<div class="gp-mode-toggle" id="gpModeToggle" role="group" aria-label="Game Plan contest mode">' +
+      '<button type="button" data-gpmode="cash" class="' + (mode === "cash" ? 'on' : '') + '">Cash</button>' +
+      '<button type="button" data-gpmode="gpp" class="' + (mode === "gpp" ? 'on' : '') + '">GPP</button>' +
+    '</div></div>' +
+    ownWarn +
+    '<div class="gp-read-card"><p class="gp-read-text">' + esc(d.readText) + '</p>' +
+      '<div class="gp-verdict"><span class="lbl">Approach</span><span>' + esc(d.verdict) + '</span></div></div>' +
+    '<div class="gp-grid">' + chalkCard + valCard + pivCard + fadeCard + '</div>' +
+    '<div class="gp-base-grid">' +
+      '<div class="gp-base-card"><h4>Base Build <span class="gp-struct-pill">' + esc(d.structLabel) + '</span></h4>' +
+        '<div class="note">' + esc(d.structWhy) + '</div>' + luHtml + '</div>' +
+      '<div class="gp-build-card"><div><h4 style="margin:0 0 0.45rem;font-size:0.9rem;font-weight:750;">Build It</h4>' +
+        '<div class="gp-build-btns">' +
+          '<button type="button" class="gp-btn-cash" id="gpBuildCashBtn">Build Cash lineups<small>1 lineup · safe floor &amp; core chalk</small></button>' +
+          '<button type="button" class="gp-btn-gpp" id="gpBuildGppBtn">Build GPP lineups<small>20 lineups · leverage &amp; ceiling</small></button>' +
+        '</div></div>' +
+        '<div><div style="font-size:0.7rem;font-weight:750;text-transform:uppercase;letter-spacing:0.04em;color:var(--aqua);margin-bottom:0.25rem;">What this does (' + (mode === "cash" ? "Cash" : "GPP") + ')</div>' + checklistHtml + '</div>' +
+        undoHtml +
+      '</div>' +
+    '</div>' +
+    '</div>';
+}
+
+function bindGamePlan(host) {
+  if (!host) return;
+  host.querySelectorAll("#gpModeToggle [data-gpmode]").forEach((b) => {
+    b.onclick = () => { gpPlanModeOverride = b.dataset.gpmode; renderSlatePreview(); };
+  });
+  const bc = host.querySelector("#gpBuildCashBtn");
+  if (bc) bc.onclick = () => gpApplyAndBuild("cash");
+  const bg = host.querySelector("#gpBuildGppBtn");
+  if (bg) bg.onclick = () => gpApplyAndBuild("gpp");
+  const un = host.querySelector("#gpUndoBtn");
+  if (un) un.onclick = gpUndoPlan;
+}
+
 function renderSlatePreview() {
   const host = document.getElementById("slatePreview");
   const lab = document.getElementById("spLabel");
@@ -9776,8 +10325,8 @@ function renderSlatePreview() {
   news.sort((a, b) => b.salary - a.salary);
   const newsRows = news.slice(0, 8).map((p) => `<div class="sp-row"><span>${nameBtn(p.name)} ${injuryTag(p.injury)} <span class="cs-sub">${esc(p.team)} · ${money(p.salary)}</span></span><span>${esc((p.news || p.injuryFeed || "Status only. No written note in the feed.").slice(0, 160))}</span></div>`).join("") || `<div class="sp-row">No injury note that changes a real rotation.</div>`;
   const overview = `<p class="note">Top plays are 7x. Extreme Core also needs 30 minutes, a high total, and a good matchup. A blowout is a spread of 7.5 or more.</p><div class="subhead">Top plays</div>${topRows}<div class="subhead">Blowouts</div>${blowRows}<div class="subhead">Injury news</div>${newsRows}`;
-  host.innerHTML = [
-    sec("Overview", overview, true),
+  host.innerHTML = renderGamePlanHtml() + [
+    sec("Overview", overview, false),
     sec(isShowdown ? "Showdown rules" : "Classic rules", rules, false),
     sec("Games by total", `<p class="note">Highest total is the first place the points are. Lineups opens that game.</p>${gameRows}`, true),
     sec("Wide spreads", `<p class="note">A number of 7.5 or more. The favorite can sit, and the bench minutes matter more.</p>${riskRows}`, false),
@@ -9787,6 +10336,7 @@ function renderSlatePreview() {
     sec(isShowdown ? "Best game stacks" : "Best point-guard stacks", stackRows, false),
   ].join("");
   bindNames(host);
+  bindGamePlan(host);
   host.querySelectorAll(".open-game").forEach((btn) => {
     btn.onclick = () => openListedGame(btn.dataset.game);
   });
@@ -14542,6 +15092,7 @@ document.getElementById("loadBuild").onclick = () => {
     }
   });
   contestMode = (activeShape === "cash" || activeShape === "chalk" || activeShape === "sd_cash") ? "cash" : "gpp";
+  gpPlanModeOverride = null;
   document.querySelectorAll("[data-contest]").forEach((x) => x.classList.toggle("on", x.dataset.contest === contestMode));
   applyFeedOwnership(pool);
   if (Array.isArray(data.stacks)) stacks = data.stacks;

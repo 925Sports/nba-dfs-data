@@ -1929,6 +1929,56 @@ img.shot-pending { opacity:0.85; }
   .gp-lu-table { font-size:0.72rem; }
 }
 
+
+/* ---- Lineup Grade, Late News Alerts & Auto-Update Controls ---- */
+.lu-news-banner { display:none; margin-bottom:0.65rem; padding:0.7rem 0.85rem; border-radius:10px; background:rgba(239,68,68,0.13); border:1px solid rgba(239,68,68,0.5); }
+.lu-news-banner.show { display:block; }
+.lu-news-hd { display:flex; justify-content:space-between; align-items:center; gap:0.55rem; flex-wrap:wrap; }
+.lu-news-title { font-size:0.86rem; font-weight:750; color:#fecaca; display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; }
+.lu-news-sub { font-size:0.76rem; color:var(--text); margin-top:0.2rem; }
+.lu-news-acts { display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center; }
+.lu-news-review { margin-top:0.6rem; padding-top:0.55rem; border-top:1px solid rgba(239,68,68,0.3); display:flex; flex-direction:column; gap:0.38rem; }
+.lu-news-rev-row { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; font-size:0.76rem; background:var(--card2); padding:0.42rem 0.6rem; border-radius:7px; border:1px solid var(--border); }
+
+.lu-grade-bar { display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; padding:0.6rem 0.75rem; margin-bottom:0.55rem; background:var(--card2); border:1px solid var(--border); border-radius:10px; }
+.lu-grade-summary { display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; font-size:0.8rem; font-weight:700; }
+.lu-grade-controls { display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; }
+.lu-grade-controls select { font-size:0.76rem; padding:0.32rem 0.45rem; }
+.lu-grade-controls button { font-size:0.76rem; padding:0.36rem 0.65rem; }
+
+.lu-auto-bar { display:flex; justify-content:space-between; align-items:center; gap:0.65rem; flex-wrap:wrap; padding:0.5rem 0.75rem; margin-bottom:0.55rem; background:rgba(16,22,40,0.7); border:1px solid var(--border); border-radius:9px; font-size:0.76rem; }
+.lu-auto-opts { display:flex; align-items:center; gap:0.85rem; flex-wrap:wrap; }
+.lu-auto-opts label.check { padding-bottom:0; font-size:0.76rem; color:var(--text); }
+.lu-auto-opts select { font-size:0.73rem; padding:0.2rem 0.35rem; margin-left:0.25rem; }
+
+.lu-gbadge { display:inline-grid; place-items:center; min-width:24px; height:24px; padding:0 0.35rem; border-radius:6px; font-weight:800; font-size:0.78rem; line-height:1; }
+.lu-gbadge.gA { background:rgba(0,210,170,0.18); color:#00D2AA; border:1px solid rgba(0,210,170,0.45); }
+.lu-gbadge.gB { background:rgba(71,198,200,0.18); color:#47C6C8; border:1px solid rgba(71,198,200,0.45); }
+.lu-gbadge.gC { background:rgba(245,158,11,0.18); color:#fbbf24; border:1px solid rgba(245,158,11,0.45); }
+.lu-gbadge.gD { background:rgba(249,115,22,0.18); color:#fb923c; border:1px solid rgba(249,115,22,0.45); }
+.lu-gbadge.gF { background:rgba(239,68,68,0.2); color:#f87171; border:1px solid rgba(239,68,68,0.5); }
+
+tr.lu-grade-detail-row td { background:rgba(16,22,40,0.72) !important; padding:0.42rem 0.65rem 0.5rem !important; border-bottom:2px solid var(--border); }
+.lu-gd-wrap { display:flex; justify-content:flex-start; align-items:center; gap:0.75rem; flex-wrap:wrap; font-size:0.75rem; }
+.lu-gd-reasons { display:flex; gap:0.35rem; flex-wrap:wrap; align-items:center; }
+.lu-gd-chip { padding:0.15rem 0.48rem; border-radius:5px; background:var(--card); border:1px solid var(--border); color:var(--muted); font-size:0.71rem; }
+.lu-gd-chip.good { color:var(--good); border-color:rgba(0,210,170,0.35); background:rgba(0,210,170,0.08); }
+.lu-gd-chip.bad { color:#fca5a5; border-color:rgba(239,68,68,0.4); background:rgba(239,68,68,0.1); }
+.lu-gd-swap { display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap; }
+.lu-gd-swap-txt { color:var(--text); font-size:0.73rem; }
+.lu-gd-swap-txt b { color:var(--aqua); }
+.lu-gd-btn { font-size:0.72rem; padding:0.24rem 0.55rem; border-radius:6px; }
+
+.lu-changelog { margin-bottom:0.55rem; background:var(--card2); border:1px solid var(--border); border-radius:9px; padding:0.5rem 0.7rem; font-size:0.75rem; }
+.lu-changelog summary { cursor:pointer; font-weight:700; color:var(--aqua); }
+.lu-chg-item { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; padding:0.35rem 0; border-top:1px solid rgba(42,51,80,0.5); margin-top:0.3rem; }
+.lu-chg-time { color:var(--muted); font-size:0.68rem; }
+
+@media (max-width: 640px) {
+  .lu-grade-bar, .lu-auto-bar { padding:0.5rem 0.55rem; }
+  .lu-gd-wrap { flex-direction:column; align-items:flex-start; }
+}
+
 </style>
 </head>
 <body>
@@ -2257,6 +2307,22 @@ img.shot-pending { opacity:0.85; }
         <div id="optStatus" class="note" style="margin-bottom:0.4rem;"></div>
         <div id="review" class="review"></div>
         <div id="teamExposure" class="note" style="margin-bottom:0.4rem;"></div>
+        <div id="luNewsBanner" class="lu-news-banner" role="alert"></div>
+        <div id="luGradeBar" class="lu-grade-bar" style="display:none;"></div>
+        <div id="luAutoBar" class="lu-auto-bar">
+          <div class="lu-auto-opts">
+            <label class="check" title="When a player in your built lineups is ruled OUT before lock, automatically swap in the best legal replacement."><input type="checkbox" id="autoSwapOutChk"> Auto-swap OUT players</label>
+            <label class="check" title="After building lineups, automatically apply the best legal swap to any lineup graded below the chosen letter."><input type="checkbox" id="autoFixGradeChk"> Auto-fix lineups below grade
+              <select id="autoFixGradeSel" aria-label="Auto-fix grade threshold">
+                <option value="B">B</option>
+                <option value="C" selected>C</option>
+                <option value="D">D</option>
+              </select>
+            </label>
+          </div>
+          <span class="note" id="luNewsRefreshNote" style="font-size:0.71rem;">News check: every 2.5 min</span>
+        </div>
+        <div id="luChangeLogHost"></div>
         <div class="lineups-wrap"><table id="lineupsTable"><thead><tr id="lineupsHead"></tr></thead><tbody></tbody></table></div>
 
         <div id="exposureBlock" hidden>
@@ -13554,9 +13620,13 @@ function runOptimizer() {
         notes.push(`${s.pg} + ${need.slice(1).join(" + ")} landed in ${hit} of ${lineups.length} (target ${expect}). Check fades, salary, and group rules.`);
       }
     });
+    luSingleUndo.clear();
+    luBatchUndoStack = [];
     renderLineups();
     renderTeamExposure();
     populateVarBase();
+    runAutoGradeFixIfEnabled();
+    checkLateNewsAlerts();
     setLineupExports(lineups.length > 0);
     document.getElementById("runMeta").textContent = lineups.length ? `${lineups.length} lineups` : "";
     if (!lineups.length) {
@@ -13716,19 +13786,630 @@ function sortedLineups() {
   return arr;
 }
 
+
+// ---- Lineup Grade (A-F), Late News Alerts & Auto-Update Controls ----
+const AUTO_PREFS_KEY = "nba925_auto_prefs_v1";
+const GRADE_RANK = { A: 5, B: 4, C: 3, D: 2, F: 1 };
+let luSingleUndo = new Map(); // idx -> cloned lineup before last fix/swap
+let luBatchUndoStack = []; // [{ label, time, prevLineups }]
+let luChangeHistory = []; // [{ id, time, text, prevLineups }]
+let luNewsAlerts = []; // [{ playerName, team, status, affectedIdx, bestByIdx, lockedCount }]
+let luNewsDismissed = new Set();
+let luNewsReviewOpen = false;
+let luFixTargetGrade = "C";
+let luNewsTimer = null;
+
+function loadAutoPrefs() {
+  try {
+    const raw = localStorage.getItem(AUTO_PREFS_KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      return {
+        autoSwapOut: !!d.autoSwapOut,
+        autoFixBelow: !!d.autoFixBelow,
+        autoFixGrade: ["B", "C", "D"].includes(d.autoFixGrade) ? d.autoFixGrade : "C",
+      };
+    }
+  } catch (e) {}
+  return { autoSwapOut: false, autoFixBelow: false, autoFixGrade: "C" };
+}
+function saveAutoPrefs(prefs) {
+  try { localStorage.setItem(AUTO_PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+}
+function wireAutoPrefsUI() {
+  const sw = document.getElementById("autoSwapOutChk");
+  const fx = document.getElementById("autoFixGradeChk");
+  const sel = document.getElementById("autoFixGradeSel");
+  if (!sw || sw.dataset.wired) return;
+  sw.dataset.wired = "1";
+  const p = loadAutoPrefs();
+  sw.checked = p.autoSwapOut;
+  if (fx) fx.checked = p.autoFixBelow;
+  if (sel) sel.value = p.autoFixGrade;
+  const sync = () => {
+    const next = {
+      autoSwapOut: !!sw.checked,
+      autoFixBelow: !!(fx && fx.checked),
+      autoFixGrade: (sel && sel.value) || "C",
+    };
+    saveAutoPrefs(next);
+    if (next.autoSwapOut && lineups.length) checkLateNewsAlerts();
+    if (next.autoFixBelow && lineups.length) runAutoGradeFixIfEnabled();
+  };
+  sw.onchange = sync;
+  if (fx) fx.onchange = sync;
+  if (sel) sel.onchange = sync;
+}
+function cloneLineupObj(lu) {
+  const slots = {};
+  Object.entries(lu.slots || {}).forEach(([k, v]) => { slots[k] = v; });
+  return { ...lu, slots, players: Object.values(slots) };
+}
+function recalcLineupObj(lu) {
+  const players = Object.values(lu.slots || {});
+  lu.players = players;
+  lu.salary = players.reduce((s, p) => s + (Number(p && p.salary) || 0), 0);
+  lu.proj = players.reduce((s, p) => s + (Number(p && p.proj) || 0), 0);
+  lu.own = players.reduce((s, p) => s + (Number(p && p.own) || 0), 0);
+  return lu;
+}
+function tipUtcForPlayer(p) {
+  const raw = String((p && p.start) || "");
+  const m = raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  if (!m) return 0;
+  let h = (+m[4] % 12) + (m[6].toUpperCase() === "PM" ? 12 : 0);
+  // players.csv tip times are ET (UTC-5 in winter / UTC-4 in summer)
+  const mon = +m[1];
+  const etOffset = (mon >= 3 && mon <= 10) ? 4 : 5;
+  return Date.UTC(+m[3], mon - 1, +m[2], h + etOffset, +m[5]);
+}
+function gameHasStarted(p) {
+  const tip = tipUtcForPlayer(p);
+  if (!tip) return false;
+  return Date.now() > tip;
+}
+function gameNearLock(p) {
+  const tip = tipUtcForPlayer(p);
+  if (!tip) return false;
+  const diff = tip - Date.now();
+  return diff > 0 && diff <= 45 * 60 * 1000;
+}
+function buildLuGradeContext() {
+  const mode = contestMode === "cash" ? "cash" : "gpp";
+  const isShowdown = (document.getElementById("slateSelect")?.value || "").startsWith("Showdown");
+  const cap = salaryCap();
+  const plan = typeof buildGamePlanData === "function" ? buildGamePlanData(mode) : null;
+  const optProj = Math.max(
+    lineups.reduce((m, l) => Math.max(m, l.proj || 0), 0),
+    (plan && plan.sampleLineup && plan.sampleLineup.proj) || 0
+  );
+  const coreSet = new Set((plan && plan.coreChalk || []).map((r) => r.p.name));
+  const valSet = new Set((plan && plan.bestValues || []).map((r) => r.p.name));
+  const pivSet = new Set((plan && plan.gppPivots || []).map((r) => r.p.name));
+  const fadeSet = new Set((plan && plan.fades || []).map((r) => r.p.name));
+  const activeCands = pool.filter((p) => p && p.proj > 0 && !isOutStatus(p.injury) && p.use !== "fade");
+  return { mode, isShowdown, cap, plan, optProj, coreSet, valSet, pivSet, fadeSet, activeCands, settings: currentSettings() };
+}
+function scoreToGrade(score) {
+  if (score >= 88) return "A";
+  if (score >= 76) return "B";
+  if (score >= 64) return "C";
+  if (score >= 52) return "D";
+  return "F";
+}
+function gradeLineup(lu, ctx) {
+  const c = ctx || buildLuGradeContext();
+  const players = Object.values(lu.slots || {});
+  const sal = players.reduce((s, p) => s + (p.salary || 0), 0);
+  const proj = players.reduce((s, p) => s + (p.proj || 0), 0);
+  const own = players.reduce((s, p) => s + (gpOwnVal ? gpOwnVal(p, c.mode).val : (p.own || 0)), 0);
+  const left = c.cap - sal;
+
+  let score = 100;
+  const reasons = [];
+
+  // 1. OUT / Doubtful / Q check
+  const outs = players.filter((p) => ooIsConfirmedOut(p));
+  const doubts = players.filter((p) => ooIsDoubtful(p));
+  const qs = players.filter((p) => !ooIsConfirmedOut(p) && !ooIsDoubtful(p) && isQStatus(p.injury));
+  if (outs.length) {
+    reasons.push({ tone: "bad", text: "OUT player: " + outs.map((p) => ooShortName(p.name)).join(", ") });
+    return { grade: "F", score: 25, reasons, own, left, proj, hasOut: true };
+  }
+  if (doubts.length) {
+    score -= 22 * doubts.length;
+    reasons.push({ tone: "bad", text: "Doubtful: " + doubts.map((p) => ooShortName(p.name)).join(", ") });
+  }
+  if (qs.length) {
+    score -= 5 * qs.length;
+    reasons.push({ tone: "", text: qs.length + " Questionable (" + qs.slice(0, 2).map((p) => ooShortName(p.name)).join(", ") + ")" });
+  }
+
+  // 2. Projection vs optimal
+  const projGap = Math.max(0, (c.optProj || proj) - proj);
+  score -= Math.min(26, projGap * 1.15);
+  if (projGap >= 9) reasons.push({ tone: "bad", text: projGap.toFixed(1) + " pts behind optimal" });
+  else if (projGap <= 4) reasons.push({ tone: "good", text: "Strong projection (" + proj.toFixed(1) + " pts)" });
+
+  // 3. Salary left
+  const leftLimit = c.mode === "cash" ? 500 : 1200;
+  if (left > leftLimit) {
+    score -= Math.min(18, ((left - leftLimit) / 100) * 1.3);
+    reasons.push({ tone: "bad", text: money(left) + " salary left" });
+  }
+
+  // 4. Total ownership vs mode target band
+  const hasOwn = own > 0;
+  if (hasOwn) {
+    if (c.mode === "gpp") {
+      const chalkCeil = c.isShowdown ? 175 : 185;
+      const lowOwnCount = players.filter((p) => (gpOwnVal ? gpOwnVal(p, "gpp").val : (p.own || 0)) <= 12).length;
+      if (own > chalkCeil) {
+        score -= Math.min(18, (own - chalkCeil) * 0.35);
+        reasons.push({ tone: "bad", text: "Total ownership " + Math.round(own) + "%, too chalky for GPP" });
+      }
+      if (lowOwnCount === 0) {
+        score -= 10;
+        reasons.push({ tone: "bad", text: "No leverage play under 12% owned" });
+      }
+    } else {
+      const cashFloor = c.isShowdown ? 95 : 110;
+      if (own < cashFloor) {
+        score -= Math.min(12, (cashFloor - own) * 0.25);
+        reasons.push({ tone: "", text: "Low Cash ownership (" + Math.round(own) + "%)" });
+      }
+    }
+  }
+
+  // 5. Core chalk, Value, Pivot & Fade coverage
+  const coreHit = players.filter((p) => c.coreSet.has(p.name)).length;
+  const valHit = players.filter((p) => c.valSet.has(p.name)).length;
+  const pivHit = players.filter((p) => c.pivSet.has(p.name)).length;
+  const fadeHits = players.filter((p) => c.fadeSet.has(p.name));
+
+  if (c.mode === "cash") {
+    if (coreHit >= 3) reasons.push({ tone: "good", text: "Strong: " + coreHit + " of " + Math.max(5, c.coreSet.size) + " core chalk (Cash)" });
+    else if (c.coreSet.size >= 3) { score -= 8; reasons.push({ tone: "", text: "Only " + coreHit + " of " + c.coreSet.size + " core chalk" }); }
+  } else {
+    if (coreHit >= 4 && c.coreSet.size >= 4) { score -= 8; reasons.push({ tone: "bad", text: "Heavy chalk (" + coreHit + " of 5 core) for GPP" }); }
+    else if (coreHit >= 1 && (pivHit >= 1 || valHit >= 1)) reasons.push({ tone: "good", text: "Balanced GPP: " + coreHit + " core · " + (pivHit + valHit) + " value/pivot" });
+  }
+  if (fadeHits.length) {
+    score -= 6 * fadeHits.length;
+    reasons.push({ tone: "bad", text: "Uses fade: " + fadeHits.map((p) => ooShortName(p.name)).join(", ") });
+  }
+
+  // 6. Floor / Ceiling fit
+  const totFloor = players.reduce((s, p) => s + playerRange(p).floor, 0);
+  const totCeil = players.reduce((s, p) => s + playerRange(p).ceil, 0);
+  if (c.mode === "cash" && proj > 0 && totFloor / proj < 0.68) {
+    score -= 6;
+    reasons.push({ tone: "", text: "Volatile floor for Cash" });
+  } else if (c.mode === "gpp" && proj > 0 && totCeil / proj >= 1.33 && reasons.length < 3) {
+    reasons.push({ tone: "good", text: "High ceiling (" + totCeil.toFixed(0) + " pts)" });
+  }
+
+  score = Math.max(0, Math.min(100, Math.round(score)));
+  const grade = scoreToGrade(score);
+  if (!reasons.length) reasons.push({ tone: "good", text: "Clean build (" + proj.toFixed(1) + " proj, " + money(left) + " left)" });
+  return { grade, score, reasons, own, left, proj, hasOut: false };
+}
+
+function findBestSwapForLineup(lu, luIdx, ctx, opts = {}) {
+  const c = ctx || buildLuGradeContext();
+  const curGrade = gradeLineup(lu, c);
+  const slots = Object.keys(lu.slots || {});
+  const onlySlot = opts.onlySlot || "";
+  const usedCounts = opts.usedCounts || null;
+  const maxUseCount = opts.maxUseCount || 9999;
+  const existingSigs = opts.existingSigs || null;
+  const outPlayerForImpact = opts.outPlayer || null;
+
+  let best = null;
+  for (const slot of slots) {
+    if (onlySlot && slot !== onlySlot) continue;
+    const cur = lu.slots[slot];
+    if (!cur) continue;
+    if (cur.use === "lock" && !ooIsConfirmedOut(cur)) continue;
+    if (opts.respectLockTime && gameHasStarted(cur)) continue;
+
+    const swCands = swapPool(lu.slots, slot, c.activeCands, c.settings)
+      .filter((p) => {
+        if (p.name === cur.name) return false;
+        if (ooIsConfirmedOut(p) || ooIsDoubtful(p)) return false;
+        if (opts.respectLockTime && gameHasStarted(p)) return false;
+        if (usedCounts && (usedCounts.get(p.name) || 0) >= maxUseCount) return false;
+        return true;
+      })
+      .sort((a, b) => (b.proj || 0) - (a.proj || 0))
+      .slice(0, 22);
+
+    for (const cand of swCands) {
+      const trialSlots = { ...lu.slots, [slot]: cand };
+      // Check FD max 4 per team & Showdown CPT/MVP rules explicitly
+      const tc = teamCounts(trialSlots);
+      const maxTm = siteIsFd() && !c.isShowdown ? 4 : (c.settings.teamCap || 4);
+      if (Object.values(tc).some((n) => n > maxTm)) continue;
+      if (existingSigs) {
+        const sig = Object.values(trialSlots).map((p) => p.name).sort().join("|");
+        if (existingSigs.has(sig)) continue;
+      }
+      const trialLu = recalcLineupObj({ ...lu, slots: trialSlots });
+      const newGrade = gradeLineup(trialLu, c);
+      const projDelta = trialLu.proj - lu.proj;
+      const gradeDelta = newGrade.score - curGrade.score;
+
+      // Impact bonus when replacing an OUT teammate
+      let impBonus = 0;
+      if (outPlayerForImpact && canonTeam(cand.team) === canonTeam(outPlayerForImpact.team) && typeof ooImpactForMate === "function") {
+        const imp = ooImpactForMate(cand, cand.team, [outPlayerForImpact]);
+        if (imp && imp.minOff >= 25 && imp.minOn >= 25) {
+          const g = ooPickStat(imp, "fpts").gain;
+          if (g > 0) impBonus = Math.min(6, g * 0.45);
+        }
+      }
+
+      if (!curGrade.hasOut && gradeDelta <= 0 && projDelta < 0.8) continue;
+      const rank = gradeDelta * 2.5 + projDelta * 1.2 + impBonus;
+      if (!best || rank > best.rank) {
+        let why = "";
+        if (curGrade.hasOut) why = impBonus > 1 ? "benefits from " + ooShortName(cur.name) + " out" : "replaces OUT player, salary fits";
+        else if (newGrade.own < curGrade.own - 8 && c.mode === "gpp") why = "cuts chalk (" + Math.round(newGrade.own) + "% own)";
+        else if (newGrade.left < curGrade.left - 300) why = "uses " + money(curGrade.left - newGrade.left) + " spare salary";
+        else why = "upgrades projection & grade";
+        best = { slot, out: cur, in: cand, newGrade, projDelta, gradeDelta, impBonus, rank, why };
+      }
+    }
+  }
+  return best;
+}
+
+function recordChangeHistory(text, prevLineups) {
+  const time = new Date().toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" }) + " CT";
+  luChangeHistory.unshift({ id: "chg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6), time, text, prevLineups });
+  if (luChangeHistory.length > 15) luChangeHistory.pop();
+}
+function applySingleLineupFix(idx) {
+  const lu = lineups[idx];
+  if (!lu) return;
+  const ctx = buildLuGradeContext();
+  const sw = findBestSwapForLineup(lu, idx, ctx);
+  if (!sw) { toast("No improving legal swap found for Lineup " + (idx + 1)); return; }
+  const prevAll = lineups.map(cloneLineupObj);
+  luSingleUndo.set(idx, cloneLineupObj(lu));
+  lu.slots[sw.slot] = sw.in;
+  recalcLineupObj(lu);
+  recordChangeHistory("Lineup #" + (idx + 1) + ": " + ooShortName(sw.out.name) + " → " + ooShortName(sw.in.name) + " (" + (sw.projDelta >= 0 ? "+" : "") + sw.projDelta.toFixed(1) + " proj, Grade " + sw.newGrade.grade + ")", prevAll);
+  renderLineups();
+  renderTeamExposure();
+  populateVarBase();
+  toast("Fixed Lineup #" + (idx + 1) + ": " + ooShortName(sw.out.name) + " → " + ooShortName(sw.in.name));
+}
+function undoSingleLineupFix(idx) {
+  const prev = luSingleUndo.get(idx);
+  if (!prev) return;
+  lineups[idx] = prev;
+  luSingleUndo.delete(idx);
+  renderLineups();
+  renderTeamExposure();
+  populateVarBase();
+  toast("Undid change on Lineup #" + (idx + 1));
+}
+function fixAllLineupsBelow(thresholdGrade, isAuto = false) {
+  if (!lineups.length) return 0;
+  const ctx = buildLuGradeContext();
+  const minRank = GRADE_RANK[thresholdGrade] || 3;
+  const prevAll = lineups.map(cloneLineupObj);
+  const usedCounts = new Map();
+  const existingSigs = new Set();
+  lineups.forEach((lu) => {
+    const names = Object.values(lu.slots || {}).map((p) => p.name);
+    existingSigs.add([...names].sort().join("|"));
+    names.forEach((n) => usedCounts.set(n, (usedCounts.get(n) || 0) + 1));
+  });
+  const gMax = ctx.mode === "gpp" ? Math.max(1, Math.ceil(((ctx.settings.globalMax || 40) / 100) * lineups.length)) : lineups.length;
+
+  let fixed = 0;
+  lineups.forEach((lu, idx) => {
+    const gr = gradeLineup(lu, ctx);
+    if ((GRADE_RANK[gr.grade] || 1) >= minRank) return;
+    const sw = findBestSwapForLineup(lu, idx, ctx, { usedCounts, maxUseCount: gMax, existingSigs });
+    if (!sw) return;
+    luSingleUndo.set(idx, cloneLineupObj(lu));
+    const oldSig = Object.values(lu.slots).map((p) => p.name).sort().join("|");
+    existingSigs.delete(oldSig);
+    usedCounts.set(sw.out.name, Math.max(0, (usedCounts.get(sw.out.name) || 1) - 1));
+    lu.slots[sw.slot] = sw.in;
+    recalcLineupObj(lu);
+    usedCounts.set(sw.in.name, (usedCounts.get(sw.in.name) || 0) + 1);
+    existingSigs.add(Object.values(lu.slots).map((p) => p.name).sort().join("|"));
+    fixed += 1;
+  });
+
+  if (fixed > 0) {
+    luBatchUndoStack.push({ label: (isAuto ? "Auto-fixed " : "Fixed ") + fixed + " lineup" + (fixed === 1 ? "" : "s") + " below " + thresholdGrade, prevLineups: prevAll });
+    recordChangeHistory((isAuto ? "Auto-fixed " : "Fixed ") + fixed + " lineup" + (fixed === 1 ? "" : "s") + " graded below " + thresholdGrade, prevAll);
+    renderLineups();
+    renderTeamExposure();
+    populateVarBase();
+    toast((isAuto ? "Auto-fixed " : "Fixed ") + fixed + " lineup" + (fixed === 1 ? "" : "s") + " below grade " + thresholdGrade);
+  } else if (!isAuto) {
+    toast("No lineups below grade " + thresholdGrade + " needed a swap.");
+  }
+  return fixed;
+}
+function undoAllFixes() {
+  const top = luBatchUndoStack.pop();
+  if (!top) {
+    if (luChangeHistory.length) {
+      const ch = luChangeHistory.shift();
+      lineups = ch.prevLineups.map(cloneLineupObj);
+    } else return;
+  } else {
+    lineups = top.prevLineups.map(cloneLineupObj);
+  }
+  luSingleUndo.clear();
+  renderLineups();
+  renderTeamExposure();
+  populateVarBase();
+  toast("Undid fixes and restored previous lineups.");
+}
+function runAutoGradeFixIfEnabled() {
+  const p = loadAutoPrefs();
+  if (!p.autoFixBelow || !lineups.length) return;
+  fixAllLineupsBelow(p.autoFixGrade, true);
+}
+
+function renderGradeSummaryBar(ctx) {
+  wireAutoPrefsUI();
+  const bar = document.getElementById("luGradeBar");
+  if (!bar) return;
+  if (!lineups.length) { bar.style.display = "none"; return; }
+  bar.style.display = "flex";
+  const counts = { A: 0, B: 0, C: 0, D: 0, F: 0 };
+  lineups.forEach((lu) => { const g = gradeLineup(lu, ctx).grade; counts[g] = (counts[g] || 0) + 1; });
+  const pills = ["A", "B", "C", "D", "F"].filter((g) => counts[g] > 0)
+    .map((g) => '<span class="lu-gbadge g' + g + '" style="min-width:auto;height:20px;font-size:0.72rem;">' + counts[g] + ' ' + g + '</span>').join(" · ");
+  const hasUndo = luBatchUndoStack.length > 0 || luSingleUndo.size > 0;
+  bar.innerHTML = '<div class="lu-grade-summary"><span>' + lineups.length + ' lineup' + (lineups.length === 1 ? '' : 's') + ':</span> ' + pills + ' <span class="note">(' + (ctx.mode === "cash" ? "Cash" : "GPP") + ' grading)</span></div>' +
+    '<div class="lu-grade-controls">' +
+      '<label style="flex-direction:row;align-items:center;gap:0.3rem;margin:0;">Fix below <select id="luFixBelowSel"><option value="B"' + (luFixTargetGrade === "B" ? " selected" : "") + '>B</option><option value="C"' + (luFixTargetGrade === "C" ? " selected" : "") + '>C</option><option value="D"' + (luFixTargetGrade === "D" ? " selected" : "") + '>D</option></select></label>' +
+      '<button type="button" class="primary" id="luFixAllBtn">Fix all lineups</button>' +
+      (hasUndo ? '<button type="button" class="secondary" id="luUndoAllBtn">Undo all fixes</button>' : '') +
+    '</div>';
+  const sel = document.getElementById("luFixBelowSel");
+  if (sel) sel.onchange = () => { luFixTargetGrade = sel.value; };
+  const fxBtn = document.getElementById("luFixAllBtn");
+  if (fxBtn) fxBtn.onclick = () => fixAllLineupsBelow(luFixTargetGrade, false);
+  const unBtn = document.getElementById("luUndoAllBtn");
+  if (unBtn) unBtn.onclick = undoAllFixes;
+}
+function renderChangeLog() {
+  const host = document.getElementById("luChangeLogHost");
+  if (!host) return;
+  if (!luChangeHistory.length) { host.innerHTML = ""; return; }
+  host.innerHTML = '<details class="lu-changelog"><summary>Changes made (' + luChangeHistory.length + ')</summary>' +
+    luChangeHistory.map((c, idx) => '<div class="lu-chg-item"><div><span>' + esc(c.text) + '</span> <span class="lu-chg-time">' + esc(c.time) + '</span></div>' +
+      '<button type="button" class="secondary lu-gd-btn" data-chg-undo="' + idx + '">Undo</button></div>').join("") +
+    '</details>';
+  host.querySelectorAll("[data-chg-undo]").forEach((b) => {
+    b.onclick = () => {
+      const idx = +b.dataset.chgUndo;
+      const item = luChangeHistory[idx];
+      if (!item) return;
+      lineups = item.prevLineups.map(cloneLineupObj);
+      luChangeHistory.splice(0, idx + 1);
+      luSingleUndo.clear();
+      luBatchUndoStack = [];
+      renderLineups();
+      renderTeamExposure();
+      populateVarBase();
+      toast("Restored lineups from before: " + item.text);
+    };
+  });
+}
+
+// ---- 2. Late News Alerts & Auto-Swap ----
+function applyNewsDocToPool(doc) {
+  if (!doc || !doc.players || typeof doc.players !== "object") return;
+  const idx = new Map();
+  const byName = new Map();
+  Object.entries(doc.players).forEach(([key, rec]) => {
+    if (!rec || typeof rec !== "object") return;
+    const cut = String(key).lastIndexOf("|");
+    if (cut < 0) return;
+    const nm = notesKeyName(String(key).slice(0, cut));
+    const tm = canonTeam(String(key).slice(cut + 1));
+    if (!nm) return;
+    idx.set(nm + "|" + tm, rec);
+    if (!byName.has(nm)) byName.set(nm, []);
+    byName.get(nm).push(rec);
+  });
+  if (idx.size) {
+    playerNotesIndex = idx;
+    playerNotesByName = byName;
+    playerNotesUpdated = doc.updated || playerNotesUpdated;
+  }
+  const syncStatus = (arr) => {
+    (arr || []).forEach((p) => {
+      const rec = playerNotesFor(p);
+      if (!rec) return;
+      const st = String(rec.status || rec.designation || "").trim();
+      if (!st) return;
+      const u = st.toUpperCase();
+      if (u.includes("OUT") || u === "O" || u.includes("SUSP")) p.injury = "OUT";
+      else if (u.includes("DOUBT")) p.injury = "Doubtful";
+      else if (u.includes("DAY-TO-DAY") || u.includes("QUESTION") || u === "Q" || u === "GTD") {
+        if (!ooIsConfirmedOut(p)) p.injury = "Q";
+      }
+    });
+  };
+  syncStatus(allRows);
+  syncStatus(pool);
+  lineups.forEach((lu) => syncStatus(Object.values(lu.slots || {})));
+}
+function checkLateNewsAlerts(injectedDoc) {
+  if (injectedDoc) { applyNewsDocToPool(injectedDoc); }
+  if (!lineups.length) { luNewsAlerts = []; renderLateNewsBanner(); return; }
+  const ctx = buildLuGradeContext();
+  const map = new Map(); // playerName -> { player, status, entries: [{ idx, slot, locked }] }
+  lineups.forEach((lu, idx) => {
+    Object.entries(lu.slots || {}).forEach(([slot, p]) => {
+      if (!p) return;
+      const isOut = ooIsConfirmedOut(p);
+      const isD = ooIsDoubtful(p);
+      const isQNear = !isOut && !isD && isQStatus(p.injury) && gameNearLock(p);
+      if (!isOut && !isD && !isQNear) return;
+      const st = isOut ? "OUT" : isD ? "Doubtful" : "Questionable (near lock)";
+      if (luNewsDismissed.has(p.name + "|" + st)) return;
+      if (!map.has(p.name)) map.set(p.name, { player: p, status: st, entries: [] });
+      map.get(p.name).entries.push({ idx, slot, locked: gameHasStarted(p) });
+    });
+  });
+
+  const alerts = [];
+  map.forEach((a) => {
+    const bestByIdx = new Map();
+    const candFreq = new Map();
+    let lockedCount = 0;
+    a.entries.forEach((e) => {
+      if (e.locked) { lockedCount += 1; return; }
+      const sw = findBestSwapForLineup(lineups[e.idx], e.idx, ctx, { onlySlot: e.slot, respectLockTime: true, outPlayer: a.player });
+      if (sw) {
+        bestByIdx.set(e.idx, sw);
+        candFreq.set(sw.in.name, (candFreq.get(sw.in.name) || 0) + 1);
+      }
+    });
+    // Pick headline swap
+    let topSwap = null;
+    for (const sw of bestByIdx.values()) {
+      if (!topSwap || (candFreq.get(sw.in.name) || 0) > (candFreq.get(topSwap.in.name) || 0)) topSwap = sw;
+    }
+    alerts.push({ ...a, bestByIdx, topSwap, lockedCount });
+  });
+  luNewsAlerts = alerts;
+
+  // If Auto-swap OUT players is enabled, apply immediately for OUT players whose games have not tipped
+  const prefs = loadAutoPrefs();
+  if (prefs.autoSwapOut) {
+    const outAlerts = luNewsAlerts.filter((a) => a.status === "OUT" && a.bestByIdx.size > 0);
+    if (outAlerts.length) {
+      outAlerts.forEach((a) => applyNewsSwapForAlert(a, true));
+      return;
+    }
+  }
+  if (injectedDoc && luNewsAlerts.length) renderLineups();
+  else renderLateNewsBanner();
+}
+function applyNewsSwapForAlert(alert, isAuto = false, onlyIdx = null) {
+  if (!alert || !alert.bestByIdx.size) return;
+  const prevAll = lineups.map(cloneLineupObj);
+  let swapped = 0;
+  let lastIn = "";
+  alert.bestByIdx.forEach((sw, idx) => {
+    if (onlyIdx !== null && idx !== onlyIdx) return;
+    const lu = lineups[idx];
+    if (!lu) return;
+    luSingleUndo.set(idx, cloneLineupObj(lu));
+    lu.slots[sw.slot] = sw.in;
+    recalcLineupObj(lu);
+    lastIn = sw.in.name;
+    swapped += 1;
+  });
+  if (swapped > 0) {
+    const verb = isAuto ? "Auto-swapped " : "Swapped ";
+    const msg = verb + ooShortName(alert.player.name) + " → " + ooShortName(lastIn) + " in " + swapped + " lineup" + (swapped === 1 ? "" : "s");
+    luBatchUndoStack.push({ label: msg, prevLineups: prevAll });
+    recordChangeHistory(msg, prevAll);
+    luNewsAlerts = luNewsAlerts.filter((x) => x.player.name !== alert.player.name);
+    renderLineups();
+    renderTeamExposure();
+    populateVarBase();
+    toast(msg);
+  }
+}
+function renderLateNewsBanner() {
+  const banner = document.getElementById("luNewsBanner");
+  if (!banner) return;
+  if (!luNewsAlerts.length || !lineups.length) {
+    banner.classList.remove("show");
+    banner.innerHTML = "";
+    return;
+  }
+  banner.classList.add("show");
+  const primary = luNewsAlerts[0];
+  const n = primary.entries.length;
+  const sw = primary.topSwap;
+  const swapDesc = sw
+    ? "Best swap: <b>" + esc(sw.in.name) + "</b> (" + (sw.projDelta >= 0 ? "+" : "") + sw.projDelta.toFixed(1) + " proj, salary fits" + (sw.impBonus > 1 ? ", benefits from out" : "") + ")"
+    : (primary.lockedCount === n ? "Game already tipped off — locked." : "No legal replacement fits the remaining salary cap.");
+
+  const reviewHtml = luNewsReviewOpen ? '<div class="lu-news-review">' + primary.entries.map((e) => {
+    const s = primary.bestByIdx.get(e.idx);
+    if (e.locked) return '<div class="lu-news-rev-row"><span>Lineup #' + (e.idx + 1) + ' (' + esc(e.slot) + '): <b>Game started — locked</b></span></div>';
+    if (!s) return '<div class="lu-news-rev-row"><span>Lineup #' + (e.idx + 1) + ' (' + esc(e.slot) + '): No legal swap under cap</span></div>';
+    return '<div class="lu-news-rev-row"><span>Lineup #' + (e.idx + 1) + ' (' + esc(e.slot) + '): ' + esc(ooShortName(primary.player.name)) + ' → <b>' + esc(s.in.name) + '</b> (' + (s.projDelta >= 0 ? '+' : '') + s.projDelta.toFixed(1) + ' proj, ' + money(s.in.salary) + ')</span>' +
+      '<button type="button" class="primary lu-gd-btn" data-news-one="' + e.idx + '">Apply</button></div>';
+  }).join("") + '</div>' : "";
+
+  banner.innerHTML = '<div class="lu-news-hd"><div>' +
+    '<div class="lu-news-title"><span class="tag o">' + esc(primary.status) + '</span> ' + esc(primary.player.name) + ' (' + esc(primary.player.team) + ') is ' + esc(primary.status) + ' — in ' + n + ' lineup' + (n === 1 ? '' : 's') + (luNewsAlerts.length > 1 ? ' <span class="note">(+' + (luNewsAlerts.length - 1) + ' more alert)</span>' : '') + '</div>' +
+    '<div class="lu-news-sub">' + swapDesc + '</div></div>' +
+    '<div class="lu-news-acts">' +
+      (primary.bestByIdx.size ? '<button type="button" class="primary" id="luNewsApplyAll" style="font-size:0.78rem;padding:0.4rem 0.72rem;">Apply swap (' + primary.bestByIdx.size + ')</button>' : '') +
+      '<button type="button" class="secondary" id="luNewsReviewBtn" style="font-size:0.78rem;padding:0.4rem 0.65rem;">' + (luNewsReviewOpen ? 'Hide review' : 'Review') + '</button>' +
+      '<button type="button" class="secondary" id="luNewsDismissBtn" style="font-size:0.75rem;padding:0.38rem 0.55rem;">Dismiss</button>' +
+    '</div></div>' + reviewHtml;
+
+  const ap = document.getElementById("luNewsApplyAll");
+  if (ap) ap.onclick = () => applyNewsSwapForAlert(primary, false, null);
+  const rv = document.getElementById("luNewsReviewBtn");
+  if (rv) rv.onclick = () => { luNewsReviewOpen = !luNewsReviewOpen; renderLateNewsBanner(); };
+  const dm = document.getElementById("luNewsDismissBtn");
+  if (dm) dm.onclick = () => { luNewsDismissed.add(primary.player.name + "|" + primary.status); luNewsAlerts.shift(); luNewsReviewOpen = false; renderLateNewsBanner(); };
+  banner.querySelectorAll("[data-news-one]").forEach((b) => {
+    b.onclick = () => applyNewsSwapForAlert(primary, false, +b.dataset.newsOne);
+  });
+}
+async function pollLateNews() {
+  if (!lineups.length) return;
+  const urls = [PLAYER_NOTES_URL, "/nba_player_news.json", "nba_player_news.json"];
+  for (const url of urls) {
+    try {
+      const res = await fetch(cacheBust(url), { cache: "no-store" });
+      if (!res.ok) continue;
+      const doc = await res.json();
+      if (doc && doc.players) {
+        checkLateNewsAlerts(doc);
+        const note = document.getElementById("luNewsRefreshNote");
+        if (note) note.textContent = "News checked " + new Date().toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" }) + " CT";
+        return;
+      }
+    } catch (e) {}
+  }
+}
+if (!luNewsTimer) {
+  luNewsTimer = setInterval(() => { if (!document.hidden && lineups.length) pollLateNews(); }, 150000);
+}
+
 function renderLineups() {
   const isShowdown = (document.getElementById("slateSelect").value || "").startsWith("Showdown");
   const slots = uploadKeys(isShowdown);
   const labels = slots.map(slotLabel);
   const mark = (key) => luSort.key === key ? (luSort.dir < 0 ? " ▼" : " ▲") : "";
-  document.getElementById("lineupsHead").innerHTML = `<th><input type="checkbox" id="luSelectAll" title="Select all lineups"></th><th data-lsort="num">#${mark("num")}</th>` + labels.map((s) => `<th>${s}</th>`).join("") + `<th data-lsort="proj">Proj${mark("proj")}</th><th data-lsort="salary">${siteIsFd() ? "FD $" : "DK $"}${mark("salary")}</th><th data-lsort="left">Left${mark("left")}</th><th data-lsort="own" title="Sum of each player's estimated ownership, not the average.">Own${mark("own")}</th><th>Teams</th>`;
+  document.getElementById("lineupsHead").innerHTML = `<th><input type="checkbox" id="luSelectAll" title="Select all lineups"></th><th data-lsort="num">#${mark("num")}</th><th>Grade</th>` + labels.map((s) => `<th>${s}</th>`).join("") + `<th data-lsort="proj">Proj${mark("proj")}</th><th data-lsort="salary">${siteIsFd() ? "FD $" : "DK $"}${mark("salary")}</th><th data-lsort="left">Left${mark("left")}</th><th data-lsort="own" title="Sum of each player's estimated ownership, not the average.">Own${mark("own")}</th><th>Teams</th>`;
   const capLeft = parseInt(document.getElementById("maxLeft").value, 10) || 400;
   const tbody = document.querySelector("#lineupsTable tbody");
   if (!lineups.length) {
     tbody.innerHTML = `<tr><td colspan="20" class="note">Run the optimizer. Downloads stay on this card.</td></tr>`;
+    const gb = document.getElementById("luGradeBar");
+    if (gb) gb.style.display = "none";
+    renderChangeLog();
+    renderLateNewsBanner();
     renderReview();
     return;
   }
+  const luGradeCtx = buildLuGradeContext();
   tbody.innerHTML = sortedLineups().map(({ lu, i }) => {
     const cells = slots.map((s) => {
       const p = lu.slots[s];
@@ -13739,7 +14420,17 @@ function renderLineups() {
     }).join("");
     const left = salaryCap() - lu.salary;
     const teams = Object.entries(teamCounts(lu.slots)).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([t, c]) => `${t} ${c}`).join(" · ");
-    return `<tr class="clickable" data-idx="${i}"><td><input type="checkbox" class="lu-check" data-idx="${i}" ${lineupChecked.has(i) ? "checked" : ""}></td><td class="lu-num">${i + 1}</td>${cells}<td class="lu-proj">${lu.proj.toFixed(1)}</td><td>${money(lu.salary)}</td><td class="lu-left ${left > capLeft ? "low-value" : ""}">${money(left)}</td><td title="Total estimated ownership">${Math.round(lu.own)}%</td><td class="lu-teams">${esc(teams)}</td></tr>`;
+    const gr = gradeLineup(lu, luGradeCtx);
+    const sw = gr.grade !== "A" ? findBestSwapForLineup(lu, i, luGradeCtx) : null;
+    const hasUndo = luSingleUndo.has(i);
+    const colSpan = slots.length + 8;
+    const reasonsHtml = gr.reasons.slice(0, 3).map((r) => `<span class="lu-gd-chip ${r.tone || ""}">${esc(r.text)}</span>`).join("");
+    const swapHtml = sw
+      ? `<span class="lu-gd-swap-txt">Best swap: <b>${esc(ooShortName(sw.out.name))} → ${esc(ooShortName(sw.in.name))}</b> (${sw.projDelta >= 0 ? "+" : ""}${sw.projDelta.toFixed(1)} proj, ${gr.grade} → <b>${sw.newGrade.grade}</b> · ${esc(sw.why)})</span><button type="button" class="primary lu-gd-btn" data-lufix="${i}">Fix it</button>`
+      : `<span class="lu-gd-swap-txt" style="color:var(--good);">Looks solid — no higher-grade single swap found.</span>`;
+    const undoBtnHtml = hasUndo ? `<button type="button" class="secondary lu-gd-btn" data-luundo="${i}">Undo</button>` : "";
+    return `<tr class="clickable" data-idx="${i}"><td><input type="checkbox" class="lu-check" data-idx="${i}" ${lineupChecked.has(i) ? "checked" : ""}></td><td class="lu-num">${i + 1}</td><td><span class="lu-gbadge g${gr.grade}" title="Score ${gr.score}/100">${gr.grade}</span></td>${cells}<td class="lu-proj">${lu.proj.toFixed(1)}</td><td>${money(lu.salary)}</td><td class="lu-left ${left > capLeft ? "low-value" : ""}">${money(left)}</td><td title="Total estimated ownership">${Math.round(lu.own)}%</td><td class="lu-teams">${esc(teams)}</td></tr>` +
+      `<tr class="lu-grade-detail-row" data-gidx="${i}"><td colspan="${colSpan}"><div class="lu-gd-wrap"><div class="lu-gd-reasons">${reasonsHtml}</div><div class="lu-gd-swap">${swapHtml}${undoBtnHtml}</div></div></td></tr>`;
   }).join("");
   bindNames(tbody);
   const allBox = document.getElementById("luSelectAll");
@@ -13763,6 +14454,15 @@ function renderLineups() {
       flash(`Lineup ${Number(tr.dataset.idx) + 1} is the variations base. Open Lineup Variations to swap spots.`);
     };
   });
+  tbody.querySelectorAll("[data-lufix]").forEach((b) => {
+    b.onclick = (e) => { e.stopPropagation(); applySingleLineupFix(+b.dataset.lufix); };
+  });
+  tbody.querySelectorAll("[data-luundo]").forEach((b) => {
+    b.onclick = (e) => { e.stopPropagation(); undoSingleLineupFix(+b.dataset.luundo); };
+  });
+  renderGradeSummaryBar(luGradeCtx);
+  renderChangeLog();
+  renderLateNewsBanner();
   updateCheckedCount();
   renderReview();
 }

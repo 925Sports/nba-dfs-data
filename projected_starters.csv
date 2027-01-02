@@ -4,8 +4,8 @@ BKN,PF,Julius Randle,STAT-API
 BKN,SG,Trey Murphy III,STAT-API
 BKN,PG,Mikel Brown Jr.,STAT-API
 BKN,C,Day'Ron Sharpe,STAT-API
+BOS,SF,Baylor Scheierman,STAT-API
 BOS,PG,Derrick White,STAT-API
-BOS,SF,Sam Hauser,STAT-API
 BOS,SG,Jordan Walsh,STAT-API
 BOS,C,Neemias Queta,STAT-API
 BOS,PF,Paul George,STAT-API
@@ -31,9 +31,9 @@ DAL,PF,Morez Johnson,RotoWire
 DAL,C,Moussa Cisse,RotoWire
 DEN,C,Nikola Jokic,STAT-API
 DEN,PG,Jamal Murray,STAT-API
-DEN,SG,Christian Braun,STAT-API
-DEN,PF,Kris Dunn,STAT-API
-DEN,SF,Cameron Johnson,STAT-API
+DEN,SG,Cameron Johnson,STAT-API
+DEN,SF,Julian Strawther,STAT-API
+DEN,PF,Christian Braun,STAT-API
 DET,PG,Daniss Jenkins,RotoWire
 DET,SG,Isaiah Joe,RotoWire
 DET,SF,Duncan Robinson,RotoWire
@@ -84,10 +84,10 @@ NOP,SG,Jalen Green,STAT-API
 NOP,C,DeAndre Jordan,STAT-API
 NOP,PF,Zion Williamson,STAT-API
 NOP,SF,Michael Porter Jr.,STAT-API
-NYK,SG,Josh Hart,STAT-API
 NYK,PG,Jalen Brunson,STAT-API
 NYK,SF,Mikal Bridges,STAT-API
 NYK,C,Karl-Anthony Towns,STAT-API
+NYK,SG,Josh Hart,STAT-API
 NYK,PF,OG Anunoby,STAT-API
 ORL,PG,Jalen Suggs,RotoWire
 ORL,SG,Desmond Bane,RotoWire
@@ -120,10 +120,10 @@ TOR,SF,RJ Barrett,RotoWire
 TOR,PF,Allen Graves,RotoWire
 TOR,C,Collin Murray-Boyles,RotoWire
 UTA,PG,Keyonte George,STAT-API
-UTA,C,Mo Bamba,STAT-API
 UTA,SG,Svi Mykhailiuk,STAT-API
 UTA,PF,Jaren Jackson Jr.,STAT-API
-UTA,SF,Lauri Markkanen,STAT-API
+UTA,SF,Josh Okogie,STAT-API
+UTA,C,Lauri Markkanen,STAT-API
 WAS,PG,Trae Young,RotoWire
 WAS,SG,Bub Carrington,RotoWire
 WAS,SF,AJ Dybantsa,RotoWire

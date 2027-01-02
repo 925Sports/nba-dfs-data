@@ -19,10 +19,10 @@ CLE,SG,Donovan Mitchell,STAT-API
 CLE,PG,James Harden,STAT-API
 CLE,SF,Sam Merrill,STAT-API
 CLE,C,Jarrett Allen,STAT-API
-DAL,PF,Santi Aldama,STAT-API
-DAL,C,Morez Johnson,STAT-API
+DAL,PF,Morez Johnson,STAT-API
+DAL,SF,Naji Marshall,STAT-API
+DAL,C,Moussa Cisse,STAT-API
 DAL,SG,Zaccharie Risacher,STAT-API
-DAL,SF,Max Christie,STAT-API
 DAL,PG,Walter Clayton Jr.,STAT-API
 DEN,C,Nikola Jokic,STAT-API
 DEN,PG,Jamal Murray,STAT-API
@@ -59,11 +59,11 @@ MIA,PG,Davion Mitchell,STAT-API
 MIA,SG,Klay Thompson,STAT-API
 MIA,PF,Giannis Antetokounmpo,STAT-API
 MIA,SF,Pelle Larsson,STAT-API
-MIL,PG,Brayden Burries,STAT-API
-MIL,SF,Nate Ament,STAT-API
-MIL,SG,Tyler Herro,STAT-API
-MIL,C,Kel'el Ware,STAT-API
-MIL,PF,AJ Green,STAT-API
+MIL,PG,Brayden Burries,RotoWire
+MIL,SG,Tyler Herro,RotoWire
+MIL,SF,AJ Green,RotoWire
+MIL,PF,Nate Ament,RotoWire
+MIL,C,Kel'el Ware,RotoWire
 MIN,SG,Ayo Dosunmu,STAT-API
 MIN,C,Rudy Gobert,STAT-API
 MIN,PF,Jaden McDaniels,STAT-API
@@ -84,11 +84,11 @@ ORL,SG,Desmond Bane,RotoWire
 ORL,SF,Tristan da Silva,RotoWire
 ORL,PF,Wendell Carter,RotoWire
 ORL,C,Nikola Vucevic,RotoWire
-PHI,PG,Tyrese Maxey,STAT-API
-PHI,SG,Jaylen Brown,STAT-API
-PHI,SF,Dean Wade,STAT-API
-PHI,C,Joel Embiid,STAT-API
-PHI,PF,LeBron James,STAT-API
+PHI,PG,Tyrese Maxey,RotoWire
+PHI,SG,Jaylen Brown,RotoWire
+PHI,SF,LeBron James,RotoWire
+PHI,PF,Dean Wade,RotoWire
+PHI,C,Joel Embiid,RotoWire
 PHX,PF,Miles Bridges,STAT-API
 PHX,PG,Dejounte Murray,STAT-API
 PHX,SF,Ryan Dunn,STAT-API

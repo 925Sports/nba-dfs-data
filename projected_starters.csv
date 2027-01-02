@@ -29,11 +29,11 @@ CLE,SG,Donovan Mitchell,STAT-API
 CLE,PG,James Harden,STAT-API
 CLE,SF,Sam Merrill,STAT-API
 CLE,C,Jarrett Allen,STAT-API
-DAL,SG,Max Christie,STAT-API
-DAL,PG,Walter Clayton Jr.,STAT-API
-DAL,SF,Zaccharie Risacher,STAT-API
-DAL,PF,Naji Marshall,STAT-API
-DAL,C,Morez Johnson,STAT-API
+DAL,PG,Walter Clayton,RotoWire
+DAL,SG,Zaccharie Risacher,RotoWire
+DAL,SF,Naji Marshall,RotoWire
+DAL,PF,Morez Johnson,RotoWire
+DAL,C,Moussa Cisse,RotoWire
 DEN,C,Nikola Jokic,STAT-API
 DEN,PG,Jamal Murray,STAT-API
 DEN,SG,Cameron Johnson,STAT-API
@@ -114,6 +114,11 @@ PHX,PG,Dejounte Murray,STAT-API
 PHX,SF,Ryan Dunn,STAT-API
 PHX,SG,Devin Booker,STAT-API
 PHX,C,Khaman Maluach,STAT-API
+POR,SF,Toumani Camara,STAT-API
+POR,C,Donovan Clingan,STAT-API
+POR,PF,Deni Avdija,STAT-API
+POR,SG,Jayson Kent,STAT-API
+POR,PG,Ja Morant,STAT-API
 SAC,PG,Darius Acuff Jr.,STAT-API
 SAC,C,Domantas Sabonis,STAT-API
 SAC,PF,Precious Achiuwa,STAT-API

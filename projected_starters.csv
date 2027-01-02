@@ -94,6 +94,11 @@ NYK,SF,Mikal Bridges,STAT-API
 NYK,C,Karl-Anthony Towns,STAT-API
 NYK,SG,Josh Hart,STAT-API
 NYK,PF,OG Anunoby,STAT-API
+OKC,SF,Kenrich Williams,STAT-API
+OKC,SG,Jared McCain,STAT-API
+OKC,C,Isaiah Hartenstein,STAT-API
+OKC,PG,Shai Gilgeous-Alexander,STAT-API
+OKC,PF,Alex Caruso,STAT-API
 ORL,PG,Jalen Suggs,RotoWire
 ORL,SG,Desmond Bane,RotoWire
 ORL,SF,Tristan da Silva,RotoWire
@@ -124,11 +129,11 @@ TOR,SG,Ja'Kobe Walter,RotoWire
 TOR,SF,RJ Barrett,RotoWire
 TOR,PF,Allen Graves,RotoWire
 TOR,C,Collin Murray-Boyles,RotoWire
-UTA,PG,Keyonte George,RotoWire
-UTA,SG,Svi Mykhailiuk,RotoWire
-UTA,SF,Josh Okogie,RotoWire
-UTA,PF,Lauri Markkanen,RotoWire
-UTA,C,Jaren Jackson,RotoWire
+UTA,SF,Lauri Markkanen,STAT-API
+UTA,PF,Jaren Jackson Jr.,STAT-API
+UTA,PG,Keyonte George,STAT-API
+UTA,SG,Svi Mykhailiuk,STAT-API
+UTA,C,Cam Thomas,STAT-API
 WAS,PG,Trae Young,RotoWire
 WAS,SG,Bub Carrington,RotoWire
 WAS,SF,AJ Dybantsa,RotoWire

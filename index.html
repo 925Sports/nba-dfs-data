@@ -1708,6 +1708,161 @@ img.shot-pending { opacity:0.85; }
   .gd-sec { padding:0.55rem 0.55rem; }
   .gd-head-card { padding:0.6rem 0.6rem; }
 }
+
+/* ---- On/Off Research (Impact Board, Team Scenarios, Correlations) & Injury Report ---- */
+.oo-subnav { display:flex; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.85rem; padding:0.3rem; background:var(--card2); border:1px solid var(--border); border-radius:10px; }
+.oo-subnav button { flex:1 1 135px; padding:0.5rem 0.75rem; border:1px solid transparent; border-radius:7px; background:transparent; color:var(--muted); font-weight:650; font-size:0.82rem; cursor:pointer; transition:all .15s ease; }
+.oo-subnav button:hover { color:var(--text); background:rgba(71,198,200,0.08); }
+.oo-subnav button.on { background:var(--brand); color:#fff; border-color:var(--aqua); box-shadow:0 2px 10px rgba(35,115,116,0.28); }
+.oo-filters { display:flex; gap:0.5rem; flex-wrap:wrap; align-items:flex-end; margin-bottom:0.75rem; }
+.oo-filters label { min-width:115px; }
+.oo-filters select, .oo-filters input[type="search"], .oo-filters input[type="text"] { font-size:0.8rem; padding:0.4rem 0.5rem; }
+.oo-head-bar { display:flex; justify-content:space-between; align-items:baseline; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.55rem; }
+.oo-head-bar h3 { margin:0; font-size:1rem; font-weight:750; letter-spacing:-0.01em; }
+.oo-meta-pill { font-size:0.73rem; color:var(--muted); background:var(--card2); border:1px solid var(--border); padding:0.2rem 0.55rem; border-radius:999px; }
+.oo-board-list { display:flex; flex-direction:column; gap:0.45rem; }
+.oo-board-row { display:grid; grid-template-columns:34px minmax(150px,1.2fr) minmax(150px,1.15fr) 128px 92px 20px; align-items:center; gap:0.55rem; padding:0.62rem 0.75rem; background:var(--card2); border:1px solid var(--border); border-radius:10px; cursor:pointer; transition:border-color .15s ease, background .15s ease; }
+.oo-board-row:hover { border-color:var(--aqua); background:rgba(71,198,200,0.06); }
+.oo-rank { width:26px; height:26px; border-radius:7px; background:rgba(71,198,200,0.14); color:var(--aqua); font-weight:750; font-size:0.78rem; display:grid; place-items:center; }
+.oo-p-main { min-width:0; }
+.oo-p-name { font-weight:700; font-size:0.88rem; display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap; }
+.oo-p-sub { font-size:0.72rem; color:var(--muted); margin-top:0.1rem; }
+.oo-off-col { min-width:0; }
+.oo-off-names { font-size:0.8rem; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.oo-off-min { font-size:0.7rem; color:var(--muted); margin-top:0.1rem; display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap; }
+.oo-split-nums { display:flex; align-items:center; justify-content:flex-end; gap:0.35rem; font-size:0.82rem; font-weight:650; white-space:nowrap; }
+.oo-split-nums .arr { color:var(--good); font-weight:800; }
+.oo-gain-box { text-align:right; }
+.oo-gain-val { font-size:0.96rem; font-weight:800; line-height:1.1; }
+.oo-gain-val.pos { color:var(--good); }
+.oo-gain-val.neg { color:var(--bad); }
+.oo-gain-unit { font-size:0.65rem; color:var(--muted); margin-top:0.1rem; }
+.oo-chev { color:var(--muted); font-weight:700; text-align:right; }
+.oo-pill-sm { display:inline-block; font-size:0.64rem; font-weight:700; padding:0.08rem 0.38rem; border-radius:4px; background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.35); }
+.oo-pill-est { display:inline-block; font-size:0.64rem; font-weight:700; padding:0.08rem 0.38rem; border-radius:4px; background:rgba(71,198,200,0.14); color:var(--aqua); border:1px solid rgba(71,198,200,0.3); }
+.oo-pill-combo { display:inline-block; font-size:0.64rem; font-weight:700; padding:0.08rem 0.38rem; border-radius:4px; background:rgba(0,210,170,0.14); color:var(--good); border:1px solid rgba(0,210,170,0.35); }
+
+/* Team Scenarios */
+.oo-team-strip { display:flex; gap:0.35rem; flex-wrap:wrap; margin-bottom:0.8rem; }
+.oo-tpill { display:inline-flex; align-items:center; gap:0.35rem; padding:0.38rem 0.65rem; border-radius:8px; background:var(--card2); border:1px solid var(--border); color:var(--text); font-size:0.78rem; font-weight:700; cursor:pointer; }
+.oo-tpill:hover { border-color:var(--aqua); }
+.oo-tpill.on { background:var(--brand); border-color:var(--aqua); color:#fff; }
+.oo-tpill .dot { width:7px; height:7px; border-radius:50%; background:var(--bad); display:inline-block; }
+.oo-tpill .dot.q { background:#f59e0b; }
+.oo-scen-card { background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:0.85rem 0.95rem; margin-bottom:0.85rem; }
+.oo-scen-head { display:flex; justify-content:space-between; align-items:flex-start; gap:0.6rem; flex-wrap:wrap; margin-bottom:0.7rem; }
+.oo-scen-title { font-size:1.05rem; font-weight:800; letter-spacing:-0.01em; }
+.oo-scen-sub { font-size:0.76rem; color:var(--muted); margin-top:0.15rem; }
+.oo-out-badge { font-size:0.72rem; font-weight:750; padding:0.2rem 0.6rem; border-radius:999px; background:rgba(239,68,68,0.16); color:#fca5a5; border:1px solid rgba(239,68,68,0.38); }
+.oo-chip-group-lbl { font-size:0.7rem; font-weight:750; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin:0.5rem 0 0.35rem; }
+.oo-chip-group-lbl.out { color:#fca5a5; }
+.oo-chip-group-lbl.q { color:#fbbf24; }
+.oo-chips { display:flex; gap:0.4rem; flex-wrap:wrap; align-items:center; }
+.oo-schip { display:inline-flex; align-items:center; gap:0.4rem; padding:0.38rem 0.68rem; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:0.8rem; font-weight:650; cursor:pointer; }
+.oo-schip:hover { border-color:var(--aqua); color:var(--text); }
+.oo-schip.active-out { background:rgba(239,68,68,0.16); border-color:rgba(239,68,68,0.55); color:#fee2e2; }
+.oo-schip.active-custom { background:rgba(71,198,200,0.18); border-color:var(--aqua); color:var(--text); }
+.oo-schip .chk { width:16px; height:16px; border-radius:50%; display:grid; place-items:center; font-size:0.68rem; border:1px solid var(--border); }
+.oo-schip.active-out .chk { background:var(--bad); border-color:var(--bad); color:#fff; }
+.oo-schip.active-custom .chk { background:var(--aqua); border-color:var(--aqua); color:#06221c; }
+.oo-schip .tag-ni { font-size:0.66rem; color:var(--muted); font-weight:500; }
+.oo-custom-add { position:relative; max-width:300px; margin-top:0.35rem; }
+.oo-custom-add input { width:100%; font-size:0.8rem; }
+.oo-custom-dd { position:absolute; left:0; right:0; top:100%; margin-top:2px; background:var(--card); border:1px solid var(--aqua); border-radius:8px; z-index:40; max-height:200px; overflow-y:auto; box-shadow:0 8px 24px rgba(0,0,0,0.45); }
+.oo-custom-opt { width:100%; text-align:left; background:transparent; border:none; border-bottom:1px solid var(--border); border-radius:0; padding:0.45rem 0.65rem; color:var(--text); font-size:0.78rem; display:flex; justify-content:space-between; }
+.oo-custom-opt:last-child { border-bottom:none; }
+.oo-custom-opt:hover { background:rgba(71,198,200,0.12); }
+
+.oo-ben-grid { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0.65rem; margin-bottom:0.9rem; }
+.oo-ben-card { background:var(--card2); border:1px solid var(--border); border-top:3px solid var(--good); border-radius:10px; padding:0.7rem 0.8rem; cursor:pointer; transition:border-color .15s ease; }
+.oo-ben-card:hover { border-color:var(--aqua); }
+.oo-ben-k { font-size:0.7rem; color:var(--muted); font-weight:650; }
+.oo-ben-name { font-size:0.9rem; font-weight:750; margin-top:0.15rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.oo-ben-gain { font-size:1.3rem; font-weight:800; color:var(--good); margin:0.15rem 0 0.35rem; line-height:1.1; }
+.oo-ben-split { display:flex; justify-content:space-between; align-items:center; font-size:0.76rem; color:var(--text); border-top:1px solid var(--border); padding-top:0.35rem; }
+.oo-ben-split small { display:block; font-size:0.64rem; color:var(--muted); }
+.oo-ben-foot { font-size:0.68rem; color:var(--muted); margin-top:0.3rem; display:flex; align-items:center; gap:0.3rem; flex-wrap:wrap; }
+.oo-stat-pills { display:flex; gap:0.3rem; flex-wrap:wrap; }
+.oo-stat-pills button { padding:0.32rem 0.62rem; font-size:0.76rem; border-radius:7px; background:var(--card2); border:1px solid var(--border); color:var(--muted); }
+.oo-stat-pills button.on { background:var(--brand); border-color:var(--aqua); color:#fff; }
+
+/* Correlations */
+.corr-subnav { display:flex; gap:0.35rem; margin-bottom:0.7rem; flex-wrap:wrap; }
+.corr-subnav button { flex:1 1 130px; padding:0.46rem 0.7rem; border-radius:8px; background:var(--card2); border:1px solid var(--border); color:var(--muted); font-weight:650; font-size:0.8rem; }
+.corr-subnav button.on { background:var(--brand); border-color:var(--aqua); color:#fff; }
+.corr-legend { display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; font-size:0.74rem; color:var(--muted); margin-bottom:0.65rem; padding:0.45rem 0.65rem; background:var(--card2); border:1px solid var(--border); border-radius:8px; }
+.corr-grad { display:inline-block; width:74px; height:8px; border-radius:999px; background:linear-gradient(90deg, #ef4444, rgba(139,147,167,0.25), #00D2AA); vertical-align:middle; margin:0 0.3rem; }
+.corr-cols { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.75rem; }
+.corr-panel { background:var(--card2); border:1px solid var(--border); border-radius:10px; overflow:hidden; }
+.corr-panel.pos { border-top:3px solid var(--good); }
+.corr-panel.neg { border-top:3px solid var(--bad); }
+.corr-panel-hd { display:flex; justify-content:space-between; align-items:baseline; padding:0.65rem 0.8rem; border-bottom:1px solid var(--border); }
+.corr-panel-hd b { font-size:0.9rem; }
+.corr-panel-hd span { font-size:0.72rem; color:var(--muted); }
+.corr-row { display:grid; grid-template-columns:24px minmax(0,1fr) 74px; align-items:center; gap:0.45rem; padding:0.55rem 0.75rem; border-bottom:1px solid rgba(42,51,80,0.55); }
+.corr-row:last-child { border-bottom:none; }
+.corr-star { background:transparent; border:none; padding:0; font-size:0.95rem; color:var(--muted); cursor:pointer; line-height:1; }
+.corr-star.on { color:#fbbf24; }
+.corr-pair-name { font-weight:700; font-size:0.83rem; display:flex; align-items:center; gap:0.3rem; flex-wrap:wrap; }
+.corr-pair-sub { font-size:0.7rem; color:var(--muted); margin-top:0.1rem; display:flex; align-items:center; gap:0.35rem; flex-wrap:wrap; }
+.corr-bar-track { height:5px; border-radius:999px; background:rgba(139,147,167,0.18); margin-top:0.28rem; overflow:hidden; max-width:210px; }
+.corr-bar-fill { height:100%; border-radius:999px; }
+.corr-bar-fill.pos { background:var(--good); }
+.corr-bar-fill.neg { background:var(--bad); }
+.corr-val { text-align:right; font-weight:800; font-size:0.92rem; white-space:nowrap; }
+.corr-val.pos { color:var(--good); }
+.corr-val.neg { color:var(--bad); }
+.corr-dot { display:inline-block; width:6px; height:6px; border-radius:50%; vertical-align:middle; margin-right:0.25rem; }
+.corr-dot.pos { background:var(--good); }
+.corr-dot.neg { background:var(--bad); }
+.corr-more { width:100%; background:transparent; border:none; border-top:1px solid var(--border); border-radius:0; padding:0.55rem; color:var(--aqua); font-size:0.78rem; font-weight:700; text-align:left; }
+.corr-more:hover { background:rgba(71,198,200,0.08); }
+.corr-mx-table { border-collapse:collapse; width:100%; font-size:0.74rem; }
+.corr-mx-table th, .corr-mx-table td { border:1px solid var(--border); padding:0.36rem 0.42rem; text-align:center; white-space:nowrap; }
+.corr-mx-table th.row-hd { text-align:left; position:sticky; left:0; background:var(--card2); z-index:2; }
+.corr-mx-cell { cursor:pointer; font-weight:700; }
+.corr-ci-bar { position:relative; height:10px; background:rgba(139,147,167,0.16); border-radius:999px; min-width:110px; }
+.corr-ci-zero { position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--muted); opacity:0.6; }
+.corr-ci-span { position:absolute; top:2px; bottom:2px; border-radius:999px; }
+.corr-ci-pt { position:absolute; top:1px; width:8px; height:8px; border-radius:50%; transform:translateX(-50%); background:#fff; border:1.5px solid var(--bg); }
+
+/* Injury Report Tab */
+.inj-kpis { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:0.55rem; margin-bottom:0.8rem; }
+.inj-kpi { background:var(--card2); border:1px solid var(--border); border-radius:10px; padding:0.6rem 0.75rem; }
+.inj-kpi .k { font-size:0.7rem; color:var(--muted); font-weight:650; }
+.inj-kpi .v { font-size:1.25rem; font-weight:800; margin-top:0.12rem; }
+.inj-team-card { background:var(--card2); border:1px solid var(--border); border-radius:12px; margin-bottom:0.75rem; overflow:hidden; }
+.inj-team-hd { display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; padding:0.65rem 0.85rem; background:rgba(35,115,116,0.1); border-bottom:1px solid var(--border); }
+.inj-team-title { font-weight:800; font-size:0.94rem; }
+.inj-team-meta { font-size:0.74rem; color:var(--muted); margin-top:0.1rem; }
+.inj-row { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:0.75rem; padding:0.68rem 0.85rem; border-bottom:1px solid rgba(42,51,80,0.55); align-items:start; }
+.inj-row:last-child { border-bottom:none; }
+.inj-row.q-row { grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+.inj-p-head { display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; font-weight:750; font-size:0.88rem; }
+.inj-p-sub { font-size:0.72rem; color:var(--muted); margin-top:0.15rem; }
+.inj-p-note { font-size:0.76rem; color:var(--text); opacity:0.9; margin-top:0.3rem; line-height:1.4; }
+.inj-ben-box { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.5rem 0.65rem; }
+.inj-ben-title { font-size:0.68rem; font-weight:750; text-transform:uppercase; letter-spacing:0.04em; color:var(--aqua); margin-bottom:0.35rem; }
+.inj-ben-item { display:flex; justify-content:space-between; align-items:center; gap:0.4rem; font-size:0.78rem; padding:0.22rem 0; border-bottom:1px solid rgba(42,51,80,0.4); }
+.inj-ben-item:last-child { border-bottom:none; }
+.inj-ben-gain { font-weight:800; color:var(--good); white-space:nowrap; }
+
+@media (max-width: 900px) {
+  .oo-ben-grid { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .corr-cols { grid-template-columns:1fr; }
+  .inj-row { grid-template-columns:1fr; }
+}
+@media (max-width: 640px) {
+  .oo-board-row { grid-template-columns:28px minmax(0,1fr) auto; gap:0.4rem; padding:0.55rem 0.6rem; }
+  .oo-off-col { grid-column:2 / 4; order:4; }
+  .oo-split-nums { display:none; }
+  .oo-chev { display:none; }
+  .oo-ben-grid { grid-template-columns:1fr; }
+  .inj-kpis { grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .inj-row.q-row { grid-template-columns:1fr; }
+  .oo-subnav button { flex:1 1 45%; font-size:0.76rem; padding:0.44rem 0.45rem; }
+}
+
 </style>
 </head>
 <body>
@@ -1790,6 +1945,7 @@ img.shot-pending { opacity:0.85; }
   <button class="tab" type="button" data-tab="game">Game Preview</button>
   <button class="tab" type="button" data-tab="dvp">DVP</button>
   <button class="tab" type="button" data-tab="onoff">On/Off</button>
+    <button class="tab" type="button" data-tab="injuries">Injury Report</button>
   <button class="tab" type="button" data-tab="stacks">Stacks Lab</button>
   <button class="tab" type="button" data-tab="leverage">Ownership Leverage</button>
   <button class="tab" type="button" data-tab="variations">Lineup Variations</button>
@@ -2198,7 +2354,100 @@ img.shot-pending { opacity:0.85; }
     </div>
     <div class="log-wrap dvp-wrap"><table id="dvpTable"></table></div>
   </div></div></div>
-  <div id="tab-onoff" style="display:none;"><div class="card"><div class="card-header">On / Off court</div><div class="card-body">
+  <div id="tab-onoff" style="display:none;"><div class="card"><div class="card-header">On / Off court <span class="head-meta" id="ooSiteMeta"></span></div><div class="card-body">
+    <div class="oo-subnav" id="onoffSectionNav" role="tablist" aria-label="On/Off research views">
+      <button type="button" data-oosec="board" class="on" aria-selected="true">Injury Impact Board</button>
+      <button type="button" data-oosec="scenarios" aria-selected="false">Team Scenarios</button>
+      <button type="button" data-oosec="corr" aria-selected="false">Correlations</button>
+      <button type="button" data-oosec="classic" aria-selected="false">Classic Splits</button>
+    </div>
+
+    <div id="ooSecBoard">
+      <div class="oo-filters">
+        <label>Stat
+          <select id="ooBoardStat">
+            <option value="fpts" selected>DFS points gain</option>
+            <option value="usg">Usage gain</option>
+            <option value="pts">Points gain</option>
+            <option value="reb">Rebounds gain</option>
+            <option value="ast">Assists gain</option>
+          </select>
+        </label>
+        <label>Team
+          <select id="ooBoardTeam"><option value="">All teams</option></select>
+        </label>
+        <label>Salary
+          <select id="ooBoardSalary">
+            <option value="any" selected>Any salary</option>
+            <option value="8000">$8,000+</option>
+            <option value="6000">$6,000–$7,900</option>
+            <option value="4500">$4,500–$5,900</option>
+            <option value="under4500">Under $4,500</option>
+          </select>
+        </label>
+        <label>Proj. minutes
+          <select id="ooBoardMinProj">
+            <option value="0">Any proj. min</option>
+            <option value="12">12+ proj. min</option>
+            <option value="20" selected>20+ proj. min</option>
+            <option value="28">28+ proj. min</option>
+          </select>
+        </label>
+        <label>Sample
+          <select id="ooBoardMinSample">
+            <option value="0">Any sample</option>
+            <option value="50">50+ min on &amp; off</option>
+            <option value="100">100+ min on &amp; off</option>
+            <option value="150" selected>150+ min on &amp; off</option>
+          </select>
+        </label>
+      </div>
+      <div id="ooBoardBody"></div>
+    </div>
+
+    <div id="ooSecScenarios" style="display:none;">
+      <div class="oo-team-strip" id="ooScenTeams"></div>
+      <div id="ooScenBody"></div>
+    </div>
+
+    <div id="ooSecCorr" style="display:none;">
+      <div class="oo-filters">
+        <label>Scope
+          <select id="ooCorrScope">
+            <option value="slate" selected>This slate</option>
+            <option value="all">All NBA teams</option>
+          </select>
+        </label>
+        <label>Min games
+          <select id="ooCorrMinGames">
+            <option value="8">Min. 8 games</option>
+            <option value="12" selected>Min. 12 games</option>
+            <option value="16">Min. 16 games</option>
+            <option value="20">Min. 20 games</option>
+          </select>
+        </label>
+        <label>Proj. minutes
+          <select id="ooCorrMinProj">
+            <option value="0">Any proj. min</option>
+            <option value="15">15+ proj. min</option>
+            <option value="20" selected>20+ proj. min</option>
+            <option value="25">25+ proj. min</option>
+          </select>
+        </label>
+        <label style="flex:1 1 170px;">Search
+          <input type="search" id="ooCorrSearch" placeholder="Search a player or team">
+        </label>
+        <button type="button" class="secondary" id="ooCorrSavedBtn" style="height:34px;">★ Saved pairs (0)</button>
+      </div>
+      <div class="corr-subnav" id="ooCorrSubnav" role="tablist">
+        <button type="button" data-corrview="leaders" class="on" aria-selected="true">Slate Leaders</button>
+        <button type="button" data-corrview="matrix" aria-selected="false">Team Matrix</button>
+        <button type="button" data-corrview="explorer" aria-selected="false">Player Explorer</button>
+      </div>
+      <div id="ooCorrBody"></div>
+    </div>
+
+    <div id="ooSecClassic" style="display:none;">
     <div class="ooc-layout" id="onoffLayout" role="group" aria-label="On/off layout">
       <button type="button" data-oolayout="combined" class="on" aria-pressed="true">Combined by team</button>
       <button type="button" data-oolayout="individual" aria-pressed="false">Individual players</button>
@@ -2226,6 +2475,24 @@ img.shot-pending { opacity:0.85; }
     <div id="onoffStatusNote" class="note" style="margin-bottom:0.45rem;"></div>
     <div id="onoffCombined"></div>
     <div class="log-wrap" id="onoffTableWrap"><table id="onoffTable"></table></div>
+    </div>
+  </div></div></div>
+  <div id="tab-injuries" style="display:none;"><div class="card"><div class="card-header">Injury Report &amp; Beneficiaries <span class="head-meta" id="injTabMeta"></span></div><div class="card-body">
+    <div class="oo-filters">
+      <label>Status
+        <select id="injFilterStatus">
+          <option value="all" selected>Out + Doubtful + Questionable</option>
+          <option value="out">Confirmed Out only</option>
+          <option value="qd">Doubtful &amp; Questionable only</option>
+        </select>
+      </label>
+      <label style="flex:1 1 180px;">Search player or team
+        <input type="search" id="injFilterSearch" placeholder="Filter by player, team, or injury">
+      </label>
+      <label class="check"><input type="checkbox" id="injSlateOnly" checked> This slate only</label>
+    </div>
+    <div id="injKpis" class="inj-kpis"></div>
+    <div id="injReportBody"></div>
   </div></div></div>
   <div id="tab-stacks" style="display:none;"><div class="card"><div class="card-header">Stacks lab</div><div class="card-body">
     <div class="note" id="stackBlurb" style="margin-bottom:0.5rem;">Point guard plus one or two teammates. Two or three from a team is the build. A five-man stack is not the edge. Bring-back stays off until you require it. A name opens the player card.</div>
@@ -4755,6 +5022,24 @@ async function loadOnOff() {
         playMin: numOrZero(r.PLAY_MIN),
         missGp: numOrZero(r.MISS_GP),
         missMin: numOrZero(r.MISS_MIN),
+        ptsOn: numOrZero(r.PTS_ON),
+        ptsOff: numOrZero(r.PTS_OFF),
+        rebOn: numOrZero(r.REB_ON),
+        rebOff: numOrZero(r.REB_OFF),
+        astOn: numOrZero(r.AST_ON),
+        astOff: numOrZero(r.AST_OFF),
+        stlOn: numOrZero(r.STL_ON),
+        stlOff: numOrZero(r.STL_OFF),
+        blkOn: numOrZero(r.BLK_ON),
+        blkOff: numOrZero(r.BLK_OFF),
+        tovOn: numOrZero(r.TOV_ON),
+        tovOff: numOrZero(r.TOV_OFF),
+        fg3mOn: numOrZero(r.FG3M_ON),
+        fg3mOff: numOrZero(r.FG3M_OFF),
+        fgaOn: numOrZero(r.FGA_ON),
+        fgaOff: numOrZero(r.FGA_OFF),
+        ftaOn: numOrZero(r.FTA_ON),
+        ftaOff: numOrZero(r.FTA_OFF),
       })).filter((r) => r.player && r.teammate);
       if (rows.length) {
         indexOnOff(rows);
@@ -5685,7 +5970,1083 @@ function shotAverages(name) {
     usg: ((tot.fga + 0.44 * tot.fta + tot.tov) / tot.min) * 40,
   };
 }
+
+// ---- On/Off Research (Impact Board, Team Scenarios, Correlations) & Injury Report Tab ----
+const OO_TEAM_FULL = {
+  ATL:"Atlanta Hawks", BOS:"Boston Celtics", BKN:"Brooklyn Nets", CHA:"Charlotte Hornets",
+  CHI:"Chicago Bulls", CLE:"Cleveland Cavaliers", DAL:"Dallas Mavericks", DEN:"Denver Nuggets",
+  DET:"Detroit Pistons", GSW:"Golden State Warriors", HOU:"Houston Rockets", IND:"Indiana Pacers",
+  LAC:"LA Clippers", LAL:"Los Angeles Lakers", MEM:"Memphis Grizzlies", MIA:"Miami Heat",
+  MIL:"Milwaukee Bucks", MIN:"Minnesota Timberwolves", NOP:"New Orleans Pelicans", NYK:"New York Knicks",
+  OKC:"Oklahoma City Thunder", ORL:"Orlando Magic", PHI:"Philadelphia 76ers", PHX:"Phoenix Suns",
+  POR:"Portland Trail Blazers", SAC:"Sacramento Kings", SAS:"San Antonio Spurs", TOR:"Toronto Raptors",
+  UTA:"Utah Jazz", WAS:"Washington Wizards"
+};
+let ooActiveSection = "board"; // board | scenarios | corr | classic
+let ooScenTeam = "";
+let ooScenOffKeys = new Map(); // team -> Set of foldName(player)
+let ooScenStat = "fpts";
+let corrSubView = "leaders"; // leaders | matrix | explorer
+let corrSortMode = "conf"; // conf | raw
+let corrShowTop25 = { pos: false, neg: false };
+let corrSavedOnly = false;
+let corrMatrixTeam = "";
+let corrExplorerKey = "";
+let corrCache = null; // { seasonKey, bySite: { dk, fd } }
+const CORR_SAVED_KEY = "nba925_saved_corr_pairs_v1";
+
+function fdFpts(g) {
+  return (g.pts || 0) + 1.2 * (g.reb || 0) + 1.5 * (g.ast || 0) + 3 * (g.stl || 0) + 3 * (g.blk || 0) - (g.tov || 0);
+}
+function ooSiteLabel() { return siteIsFd() ? "FD" : "DK"; }
+function ooStatUnit(stat) {
+  if (stat === "fpts") return ooSiteLabel() + "/36";
+  if (stat === "usg") return "USG";
+  if (stat === "pts") return "PTS/36";
+  if (stat === "reb") return "REB/36";
+  if (stat === "ast") return "AST/36";
+  return "";
+}
+function ooStatTitle(stat) {
+  if (stat === "fpts") return ooSiteLabel() + " points per 36";
+  if (stat === "usg") return "Usage";
+  if (stat === "pts") return "Points per 36";
+  if (stat === "reb") return "Rebounds per 36";
+  if (stat === "ast") return "Assists per 36";
+  return stat;
+}
+function ooFmtStat(val, stat) {
+  if (!Number.isFinite(val)) return "—";
+  return stat === "usg" ? val.toFixed(1) + "%" : val.toFixed(1);
+}
+function ooFmtGain(val, stat) {
+  if (!Number.isFinite(val)) return "—";
+  return (val >= 0 ? "+" : "") + val.toFixed(1);
+}
+function ooWireSectionNav() {
+  const nav = document.getElementById("onoffSectionNav");
+  if (!nav || nav.dataset.wired) return;
+  nav.dataset.wired = "1";
+  nav.querySelectorAll("[data-oosec]").forEach((btn) => {
+    btn.onclick = () => {
+      ooActiveSection = btn.dataset.oosec || "board";
+      renderOnOff();
+    };
+  });
+}
+function ooApplySection() {
+  const secs = { board: "ooSecBoard", scenarios: "ooSecScenarios", corr: "ooSecCorr", classic: "ooSecClassic" };
+  Object.entries(secs).forEach(([k, id]) => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = ooActiveSection === k ? "" : "none";
+  });
+  document.querySelectorAll("#onoffSectionNav [data-oosec]").forEach((btn) => {
+    const on = btn.dataset.oosec === ooActiveSection;
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-selected", on ? "true" : "false");
+  });
+}
+function openTeamScenario(team, extraOffName) {
+  const t = canonTeam(team);
+  if (!t) return;
+  ooActiveSection = "scenarios";
+  ooScenTeam = t;
+  ooEnsureScenState(t);
+  if (extraOffName) {
+    const set = ooScenOffKeys.get(t);
+    if (set) set.add(foldName(extraOffName));
+  }
+  const tabBtn = document.querySelector('.tab[data-tab="onoff"]');
+  if (tabBtn) tabBtn.click();
+  else renderOnOff();
+}
+function ooIsConfirmedOut(p) {
+  if (!p) return false;
+  const u = String(p.injury || "").toUpperCase();
+  if (!u) return false;
+  return (u.includes("OUT") || u === "O" || u.includes("IR") || u.includes("SUSP")) && !u.includes("DOUBT");
+}
+function ooIsDoubtful(p) {
+  return String(p && p.injury || "").toUpperCase().includes("DOUBT");
+}
+function ooIsQD(p) {
+  return ooIsDoubtful(p) || isQStatus(p && p.injury);
+}
+function ooIsRegular(p) {
+  if (!p) return false;
+  const nm = normalMinutes(p);
+  if (nm >= 14) return true;
+  if (p.starter === "Yes") return true;
+  if ((Number(p.salary) || 0) >= 4800) return true;
+  return rowsForStar(p.name, p.team).some((r) => r.minOn >= 80 && r.minOff >= 80);
+}
+function ooSlateTeamsSet() {
+  const s = new Set();
+  (pool && pool.length ? pool : allRows).forEach((p) => {
+    const t = canonTeam(p && p.team);
+    if (t) s.add(t);
+  });
+  return s;
+}
+function ooTeamPlayers(team, slateOnly = true) {
+  const t = canonTeam(team);
+  const src = slateOnly && pool && pool.length ? pool : allRows;
+  const byKey = new Map();
+  src.forEach((p) => {
+    if (!p || !p.name || canonTeam(p.team) !== t) return;
+    if (OO_CAPTAIN.has(p.pos)) return;
+    const k = foldName(p.name);
+    const prev = byKey.get(k);
+    const pClassic = p.pos && p.pos !== "UTIL";
+    const prevClassic = prev && prev.pos && prev.pos !== "UTIL";
+    if (!prev || (pClassic && !prevClassic) || (pClassic === prevClassic && ((p.ou && !prev.ou) || (!prev.proj && p.proj) || ((p.salary || 0) > (prev.salary || 0))))) byKey.set(k, p);
+  });
+  // Also pull in any confirmed-out players from allRows for this team who might be filtered out of pool
+  allRows.forEach((p) => {
+    if (!p || !p.name || canonTeam(p.team) !== t) return;
+    if (OO_CAPTAIN.has(p.pos)) return;
+    const k = foldName(p.name);
+    const prev = byKey.get(k);
+    const pClassic = p.pos && p.pos !== "UTIL";
+    const prevClassic = prev && prev.pos && prev.pos !== "UTIL";
+    if (!prev || (pClassic && !prevClassic)) byKey.set(k, p);
+  });
+  return [...byKey.values()];
+}
+function ooTeamMeta(team) {
+  const t = canonTeam(team);
+  const players = ooTeamPlayers(t, true);
+  const sample = players.find((p) => p.opp || p.ou || p.start) || players[0] || {};
+  const opp = canonTeam(sample.opp || "");
+  const gameStr = String(sample.game || "");
+  let vsAt = opp ? "vs. " + opp : "";
+  if (gameStr && opp) {
+    const bits = gameStr.split("@").map((s) => s.trim());
+    if (bits.length === 2) {
+      const away = canonTeam(bits[0].split(/\s+/).pop());
+      vsAt = away === t ? "@ " + opp : "vs. " + opp;
+    }
+  }
+  // Tip time in CT
+  let tipCt = "";
+  const startRaw = String(sample.start || "");
+  const m = startRaw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+  if (m) {
+    let h = (+m[4] % 12) + (m[6].toUpperCase() === "PM" ? 12 : 0);
+    // players.csv times are ET; Central is ET - 1 hour
+    h = (h + 23) % 24;
+    const ap = h >= 12 ? "PM" : "AM";
+    const h12 = (h % 12) || 12;
+    tipCt = h12 + ":" + m[5] + " " + ap + " CT";
+  }
+  // Implied team total
+  const ou = Number(sample.ou) || 0;
+  const spr = Number(sample.spread) || 0;
+  let teamTotal = 0;
+  if (ou > 0) {
+    if (sample.fav === "Yes" || sample.fav === true || spr < 0) teamTotal = (ou + Math.abs(spr)) / 2;
+    else if (spr > 0) teamTotal = (ou - Math.abs(spr)) / 2;
+    else teamTotal = ou / 2;
+  }
+  return {
+    team: t,
+    fullName: OO_TEAM_FULL[t] || t,
+    opp,
+    vsAt,
+    tipCt,
+    ou,
+    teamTotal,
+  };
+}
+function ooSinglePairRates(row) {
+  if (!row || !(row.minOn > 0) || !(row.minOff > 0)) return null;
+  const calcSide = (min, fp, pts, reb, ast, stl, blk, tov, fg3m, fga, fta) => {
+    const dk36 = (fp / min) * 36;
+    const dkComp = pts + 0.5 * fg3m + 1.25 * reb + 1.5 * ast + 2 * stl + 2 * blk - 0.5 * tov;
+    const fdComp = pts + 1.2 * reb + 1.5 * ast + 3 * stl + 3 * blk - tov;
+    const ratio = fp > 0 ? dkComp / fp : 0;
+    const effMin = ratio >= 0.25 && ratio < 0.95 ? min * ratio : min;
+    const hasComp = ratio >= 0.25 && effMin >= 25;
+    const fd36 = ratio >= 0.25 ? dk36 * (fdComp / dkComp) : dk36 * 0.96;
+    const pts36 = hasComp ? (pts / effMin) * 36 : 0;
+    const reb36 = hasComp ? (reb / effMin) * 36 : 0;
+    const ast36 = hasComp ? (ast / effMin) * 36 : 0;
+    const usg = hasComp ? Math.min(48, ((fga + 0.44 * fta + tov) / effMin) * 40) : 0;
+    return { dk36, fd36, fpts: siteIsFd() ? fd36 : dk36, pts36, reb36, ast36, usg, hasComp };
+  };
+  const on = calcSide(row.minOn, row.fpOn, row.ptsOn, row.rebOn, row.astOn, row.stlOn, row.blkOn, row.tovOn, row.fg3mOn, row.fgaOn, row.ftaOn);
+  const off = calcSide(row.minOff, row.fpOff, row.ptsOff, row.rebOff, row.astOff, row.stlOff, row.blkOff, row.tovOff, row.fg3mOff, row.fgaOff, row.ftaOff);
+  return {
+    minOn: row.minOn,
+    minOff: row.minOff,
+    on: { ...on, hasComp: on.hasComp && off.hasComp },
+    off: { ...off, hasComp: on.hasComp && off.hasComp },
+    source: "stints",
+    smallSample: row.minOn < 150 || row.minOff < 150,
+  };
+}
+function ooComboRatesFromLogs(mate, team, offPlayers) {
+  const idx = ooLogIndex();
+  if (!idx || offPlayers.length < 2) return null;
+  const t = canonTeam(team);
+  const dates = idx.teamDates.get(t);
+  const mine = ooPlayedMap(mate.name, t);
+  if (!dates || !mine) return null;
+  const maps = offPlayers.map((o) => ooPlayedMap(o.name, t) || new Map());
+  const acc = () => ({ min: 0, dk: 0, fd: 0, pts: 0, reb: 0, ast: 0, fga: 0, fta: 0, tov: 0, gp: 0 });
+  const onTot = acc(), offTot = acc();
+  dates.forEach((dt) => {
+    const g = mine.get(dt);
+    if (!g || !(g.min > 0)) return;
+    const absent = maps.filter((m) => !m.has(dt)).length;
+    const dst = absent === maps.length ? offTot : absent === 0 ? onTot : null;
+    if (!dst) return;
+    dst.gp += 1;
+    dst.min += g.min;
+    dst.dk += g.fpts || dkFpts(g);
+    dst.fd += fdFpts(g);
+    dst.pts += g.pts || 0;
+    dst.reb += g.reb || 0;
+    dst.ast += g.ast || 0;
+    dst.fga += g.fga || 0;
+    dst.fta += g.fta || 0;
+    dst.tov += g.tov || 0;
+  });
+  if (offTot.gp < 2 || onTot.gp < 2 || offTot.min < 20 || onTot.min < 20) return null;
+  const toSide = (d) => ({
+    dk36: (d.dk / d.min) * 36,
+    fd36: (d.fd / d.min) * 36,
+    fpts: ((siteIsFd() ? d.fd : d.dk) / d.min) * 36,
+    pts36: (d.pts / d.min) * 36,
+    reb36: (d.reb / d.min) * 36,
+    ast36: (d.ast / d.min) * 36,
+    usg: ((d.fga + 0.44 * d.fta + d.tov) / d.min) * 40,
+    hasComp: true,
+  });
+  return {
+    minOn: onTot.min,
+    minOff: offTot.min,
+    on: toSide(onTot),
+    off: toSide(offTot),
+    source: "combo",
+    comboGp: offTot.gp,
+    smallSample: offTot.min < 150 || onTot.min < 150 || offTot.gp < 5,
+  };
+}
+function ooImpactForMate(mate, team, offPlayers) {
+  if (!mate || !offPlayers || !offPlayers.length) return null;
+  const t = canonTeam(team || mate.team);
+  const activeOff = offPlayers.filter((o) => o && !samePlayer(o.name, mate.name));
+  if (!activeOff.length) return null;
+
+  if (activeOff.length === 1) {
+    const star = activeOff[0];
+    const row = rowsForStar(star.name, t).find((r) => samePlayer(r.teammate, mate.name) && (!r.team || r.team === t));
+    const res = ooSinglePairRates(row);
+    if (!res) return null;
+    res.offNames = [star.name];
+    return res;
+  }
+
+  // 2+ players off: prefer real combined game-log combo if >= 2 games with all out
+  const combo = ooComboRatesFromLogs(mate, t, activeOff);
+  if (combo) {
+    combo.offNames = activeOff.map((o) => o.name);
+    return combo;
+  }
+
+  // Fallback: diminishing-returns blend of individual on/off splits, labeled as estimate
+  const parts = [];
+  activeOff.forEach((star) => {
+    const row = rowsForStar(star.name, t).find((r) => samePlayer(r.teammate, mate.name) && (!r.team || r.team === t));
+    const r = ooSinglePairRates(row);
+    if (r) parts.push({ star: star.name, r });
+  });
+  if (!parts.length) return null;
+  const weights = [1.0, 0.65, 0.45, 0.3];
+  const blendMetric = (key) => {
+    const totalW = parts.reduce((s, x) => s + x.r.minOn, 0) || 1;
+    const base = parts.reduce((s, x) => s + x.r.on[key] * x.r.minOn, 0) / totalW;
+    const deltas = parts.map((x) => x.r.off[key] - x.r.on[key]).sort((a, b) => Math.abs(b) - Math.abs(a));
+    const delta = deltas.reduce((s, d, i) => s + d * (weights[i] ?? 0.25), 0);
+    const offVal = Math.max(0, base + delta);
+    return { on: base, off: key === "usg" ? Math.min(45, offVal) : offVal };
+  };
+  const keys = ["dk36", "fd36", "fpts", "pts36", "reb36", "ast36", "usg"];
+  const on = { hasComp: parts.every((x) => x.r.on.hasComp && x.r.off.hasComp) };
+  const off = { hasComp: on.hasComp };
+  keys.forEach((k) => {
+    const b = blendMetric(k);
+    on[k] = b.on;
+    off[k] = b.off;
+  });
+  const minOff = Math.min(...parts.map((x) => x.r.minOff));
+  const minOn = Math.min(...parts.map((x) => x.r.minOn));
+  return {
+    minOn,
+    minOff,
+    on,
+    off,
+    source: parts.length > 1 ? "est" : "stints",
+    offNames: parts.map((x) => x.star),
+    smallSample: minOff < 150 || minOn < 150,
+  };
+}
+function ooPickStat(impact, stat) {
+  const k = stat === "fpts" ? "fpts" : stat === "usg" ? "usg" : stat + "36";
+  const base = impact.on[k];
+  const off = impact.off[k];
+  return { base, off, gain: off - base };
+}
+function ooShortName(full) {
+  const parts = String(full || "").trim().split(/\s+/);
+  if (parts.length < 2) return full;
+  return parts[0][0] + ". " + parts.slice(1).join(" ");
+}
+function ooSampleBadges(impact) {
+  let out = "";
+  if (impact.source === "combo") out += '<span class="oo-pill-combo" title="Real game-log split from games where all selected players sat together">Combo log (' + impact.comboGp + 'g)</span>';
+  else if (impact.source === "est") out += '<span class="oo-pill-est" title="Blended estimate from individual on/off splits with diminishing returns">Est. combo</span>';
+  if (impact.smallSample) out += '<span class="oo-pill-sm">small sample</span>';
+  return out;
+}
+
+// ---- 1a. Injury Impact Board ----
+function ooWireBoardFilters() {
+  ["ooBoardStat", "ooBoardTeam", "ooBoardSalary", "ooBoardMinProj", "ooBoardMinSample"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && !el.dataset.wired) {
+      el.dataset.wired = "1";
+      el.onchange = renderOnOffBoard;
+    }
+  });
+}
+function renderOnOffBoard() {
+  ooWireBoardFilters();
+  const host = document.getElementById("ooBoardBody");
+  if (!host) return;
+  if (!logByName) ensureLogs().then(() => { if (ooActiveSection === "board") renderOnOffBoard(); });
+
+  const statSel = document.getElementById("ooBoardStat");
+  if (statSel && statSel.options[0]) statSel.options[0].textContent = ooSiteLabel() + " points gain";
+  const stat = statSel ? statSel.value : "fpts";
+  const teamSel = document.getElementById("ooBoardTeam");
+  const salFilter = document.getElementById("ooBoardSalary")?.value || "any";
+  const minProj = Number(document.getElementById("ooBoardMinProj")?.value || 0);
+  const minSample = Number(document.getElementById("ooBoardMinSample")?.value || 0);
+
+  const slateTeams = [...ooSlateTeamsSet()].sort();
+  const teamOutsMap = new Map();
+  let teamsMissingRegulars = 0;
+  slateTeams.forEach((t) => {
+    const players = ooTeamPlayers(t, true);
+    const outs = players.filter((p) => ooIsConfirmedOut(p) && ooIsRegular(p));
+    if (outs.length) {
+      teamsMissingRegulars += 1;
+      teamOutsMap.set(t, { players, outs });
+    }
+  });
+
+  if (teamSel) {
+    const prev = teamSel.value;
+    teamSel.innerHTML = '<option value="">All teams</option>' + slateTeams.map((t) => {
+      const cnt = teamOutsMap.has(t) ? " (" + teamOutsMap.get(t).outs.length + " out)" : "";
+      return '<option value="' + t + '">' + t + cnt + '</option>';
+    }).join("");
+    if (slateTeams.includes(prev)) teamSel.value = prev;
+  }
+  const teamFilter = canonTeam(teamSel?.value || "");
+
+  const rows = [];
+  teamOutsMap.forEach(({ players, outs }, t) => {
+    if (teamFilter && t !== teamFilter) return;
+    players.forEach((m) => {
+      if (ooIsConfirmedOut(m)) return;
+      const projMin = shownMinutes(m).proj || normalMinutes(m) || 0;
+      if (projMin < minProj) return;
+      const sal = Number(m.salary) || 0;
+      if (salFilter === "8000" && sal < 8000) return;
+      if (salFilter === "6000" && (sal < 6000 || sal >= 8000)) return;
+      if (salFilter === "4500" && (sal < 4500 || sal >= 6000)) return;
+      if (salFilter === "under4500" && (!sal || sal >= 4500)) return;
+      const impact = ooImpactForMate(m, t, outs);
+      if (!impact) return;
+      if (stat !== "fpts" && !impact.on.hasComp) return;
+      if (impact.minOn < minSample || impact.minOff < minSample) return;
+      const st = ooPickStat(impact, stat);
+      if (!(st.gain > 0)) return;
+      rows.push({ mate: m, team: t, projMin, sal, impact, ...st });
+    });
+  });
+
+  rows.sort((a, b) => b.gain - a.gain || b.projMin - a.projMin);
+
+  const unit = ooStatUnit(stat);
+  const headHtml = '<div class="oo-head-bar"><div><h3>Biggest gains on the slate</h3><div class="note">Who produces more, per 36 minutes, with tonight&#39;s confirmed outs off the court. Click a player for his team&#39;s full scenario.</div></div>' +
+    '<span class="oo-meta-pill">' + teamsMissingRegulars + ' team' + (teamsMissingRegulars === 1 ? '' : 's') + ' missing regulars · confirmed outs only</span></div>';
+
+  if (!rows.length) {
+    const hint = teamsMissingRegulars === 0
+      ? "No confirmed regular outs on the active slate right now. Switch to Team Scenarios to test custom outs or questionable players."
+      : "No players match these filters. Try lowering the minimum sample minutes or projected minutes filter.";
+    const relaxBtn = (teamsMissingRegulars > 0 && minSample > 50)
+      ? ' <button type="button" class="secondary" id="ooBoardRelaxBtn" style="margin-left:0.5rem;font-size:0.75rem;">Show 50+ min samples</button>'
+      : "";
+    host.innerHTML = headHtml + '<div class="note" style="padding:0.9rem;background:var(--card2);border:1px solid var(--border);border-radius:10px;">' + hint + relaxBtn + '</div>';
+    const rb = document.getElementById("ooBoardRelaxBtn");
+    if (rb) rb.onclick = () => { const s = document.getElementById("ooBoardMinSample"); if (s) { s.value = "50"; renderOnOffBoard(); } };
+    return;
+  }
+
+  host.innerHTML = headHtml + '<div class="oo-board-list">' + rows.slice(0, 40).map((r, i) => {
+    const pos = r.mate.pos && !OO_CAPTAIN.has(r.mate.pos) ? r.mate.pos : (r.mate.positions || "");
+    const salStr = r.sal ? "$" + r.sal.toLocaleString("en-US") : "n/a";
+    const offList = r.impact.offNames.map(ooShortName).join(" and ");
+    const qTag = ooIsQD(r.mate) ? " " + injuryTag(r.mate.injury) : "";
+    return '<div class="oo-board-row" data-open-scen="' + esc(r.team) + '" tabindex="0" role="button">' +
+      '<div class="oo-rank">' + (i + 1) + '</div>' +
+      '<div class="oo-p-main"><div class="oo-p-name">' + esc(r.mate.name) + qTag + '</div>' +
+      '<div class="oo-p-sub">' + esc(r.team) + (pos ? ' · ' + esc(pos) : '') + ' · ' + salStr + ' · ' + Math.round(r.projMin) + ' min</div></div>' +
+      '<div class="oo-off-col"><div class="oo-off-names" title="' + esc(r.impact.offNames.join(", ")) + '">' + esc(offList) + '</div>' +
+      '<div class="oo-off-min">' + Math.round(r.impact.minOff) + ' min off, ' + Math.round(r.impact.minOn) + ' on ' + ooSampleBadges(r.impact) + '</div></div>' +
+      '<div class="oo-split-nums"><span>' + ooFmtStat(r.base, stat) + '</span><span class="arr">→</span><span>' + ooFmtStat(r.off, stat) + '</span></div>' +
+      '<div class="oo-gain-box"><div class="oo-gain-val pos">' + ooFmtGain(r.gain, stat) + '</div><div class="oo-gain-unit">' + esc(unit) + '</div></div>' +
+      '<div class="oo-chev">›</div>' +
+      '</div>';
+  }).join("") + '</div>';
+
+  host.querySelectorAll("[data-open-scen]").forEach((el) => {
+    const go = () => openTeamScenario(el.dataset.openScen);
+    el.onclick = go;
+    el.onkeydown = (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+  });
+}
+
+// ---- 1b. Team Scenarios ----
+function ooEnsureScenState(team) {
+  const t = canonTeam(team);
+  if (!t || ooScenOffKeys.has(t)) return;
+  const players = ooTeamPlayers(t, true);
+  const def = new Set();
+  players.forEach((p) => {
+    if (ooIsConfirmedOut(p) && ooIsRegular(p)) def.add(foldName(p.name));
+  });
+  ooScenOffKeys.set(t, def);
+}
+function renderTeamScenario() {
+  const strip = document.getElementById("ooScenTeams");
+  const body = document.getElementById("ooScenBody");
+  if (!strip || !body) return;
+  if (!logByName) ensureLogs().then(() => { if (ooActiveSection === "scenarios") renderTeamScenario(); });
+
+  const slateTeams = [...ooSlateTeamsSet()].sort();
+  if (!slateTeams.length) {
+    strip.innerHTML = "";
+    body.innerHTML = '<div class="note">No teams loaded on the current slate yet.</div>';
+    return;
+  }
+
+  const teamInfo = slateTeams.map((t) => {
+    const players = ooTeamPlayers(t, true);
+    const regOuts = players.filter((p) => ooIsConfirmedOut(p) && ooIsRegular(p));
+    const qds = players.filter((p) => ooIsQD(p));
+    return { t, players, regOuts, qds };
+  });
+  teamInfo.sort((a, b) => b.regOuts.length - a.regOuts.length || b.qds.length - a.qds.length || a.t.localeCompare(b.t));
+
+  if (!ooScenTeam || !slateTeams.includes(ooScenTeam)) ooScenTeam = teamInfo[0].t;
+  ooEnsureScenState(ooScenTeam);
+
+  strip.innerHTML = teamInfo.map((x) => {
+    const dot = x.regOuts.length ? '<span class="dot" title="' + x.regOuts.length + ' confirmed regular out"></span>'
+      : x.qds.length ? '<span class="dot q" title="' + x.qds.length + ' questionable/doubtful"></span>' : "";
+    return '<button type="button" class="oo-tpill' + (x.t === ooScenTeam ? ' on' : '') + '" data-st="' + esc(x.t) + '">' + esc(x.t) + dot + '</button>';
+  }).join("");
+  strip.querySelectorAll("[data-st]").forEach((b) => {
+    b.onclick = () => { ooScenTeam = b.dataset.st; ooEnsureScenState(ooScenTeam); renderTeamScenario(); };
+  });
+
+  const cur = teamInfo.find((x) => x.t === ooScenTeam) || teamInfo[0];
+  const meta = ooTeamMeta(cur.t);
+  const offSet = ooScenOffKeys.get(cur.t) || new Set();
+  const confirmedOuts = cur.players.filter((p) => ooIsConfirmedOut(p)).sort((a, b) => normalMinutes(b) - normalMinutes(a));
+  const qdPlayers = cur.players.filter((p) => ooIsQD(p)).sort((a, b) => normalMinutes(b) - normalMinutes(a));
+  const activeRoster = cur.players.filter((p) => !ooIsConfirmedOut(p) && !ooIsQD(p)).sort((a, b) => (shownMinutes(b).proj || normalMinutes(b)) - (shownMinutes(a).proj || normalMinutes(a)));
+  const customSelected = activeRoster.filter((p) => offSet.has(foldName(p.name)));
+  const selectedOffPlayers = cur.players.filter((p) => offSet.has(foldName(p.name)));
+
+  const metaBits = [meta.vsAt, meta.tipCt, meta.teamTotal ? "team total " + meta.teamTotal.toFixed(1) : ""].filter(Boolean).join(" · ");
+  let scenHtml = '<div class="oo-scen-card">' +
+    '<div class="oo-scen-head"><div><div class="oo-scen-title">' + esc(meta.fullName) + '</div>' +
+    '<div class="oo-scen-sub">' + esc(metaBits || cur.t) + '</div></div>' +
+    '<span class="oo-out-badge">' + selectedOffPlayers.length + ' off court</span></div>';
+
+  if (confirmedOuts.length) {
+    scenHtml += '<div class="oo-chip-group-lbl out">Confirmed out</div><div class="oo-chips">' + confirmedOuts.map((p) => {
+      const k = foldName(p.name);
+      const on = offSet.has(k);
+      return '<button type="button" class="oo-schip' + (on ? ' active-out' : '') + '" data-toggle-off="' + esc(k) + '">' +
+        '<span class="chk">' + (on ? '✓' : '') + '</span>' + esc(p.name) + (!on ? ' <span class="tag-ni">not included</span>' : '') + '</button>';
+    }).join("") + '</div>';
+  }
+  if (qdPlayers.length) {
+    scenHtml += '<div class="oo-chip-group-lbl q">Questionable / Doubtful (optional)</div><div class="oo-chips">' + qdPlayers.map((p) => {
+      const k = foldName(p.name);
+      const on = offSet.has(k);
+      return '<button type="button" class="oo-schip' + (on ? ' active-out' : '') + '" data-toggle-off="' + esc(k) + '">' +
+        '<span class="chk">' + (on ? '✓' : '') + '</span>' + esc(p.name) + ' ' + injuryTag(p.injury) + (!on ? ' <span class="tag-ni">not included</span>' : '') + '</button>';
+    }).join("") + '</div>';
+  }
+  scenHtml += '<div class="oo-chip-group-lbl">Custom scenario</div>';
+  if (customSelected.length) {
+    scenHtml += '<div class="oo-chips" style="margin-bottom:0.4rem;">' + customSelected.map((p) => {
+      const k = foldName(p.name);
+      return '<button type="button" class="oo-schip active-custom" data-toggle-off="' + esc(k) + '"><span class="chk">×</span>' + esc(p.name) + '</button>';
+    }).join("") + '</div>';
+  }
+  scenHtml += '<div class="oo-custom-add"><input type="search" id="ooCustomSearch" placeholder="Also remove a player" autocomplete="off"><div id="ooCustomDd" class="oo-custom-dd" style="display:none;"></div></div></div>';
+
+  // Compute rotation impact for active teammates
+  const rotation = cur.players.filter((p) => !offSet.has(foldName(p.name)) && !ooIsConfirmedOut(p)).map((m) => {
+    const projMin = shownMinutes(m).proj || normalMinutes(m) || 0;
+    const impact = selectedOffPlayers.length ? ooImpactForMate(m, cur.t, selectedOffPlayers) : null;
+    return { mate: m, projMin, impact };
+  }).filter((x) => x.impact && (x.impact.minOn >= 15 && x.impact.minOff >= 15));
+
+  if (!selectedOffPlayers.length) {
+    scenHtml += '<div class="note" style="padding:0.9rem;background:var(--card2);border:1px solid var(--border);border-radius:10px;">Select at least one player above (or use Custom scenario) to see who picks up the production when they sit.</div>';
+    body.innerHTML = scenHtml;
+  } else {
+    // 4 Biggest Beneficiaries cards
+    const eligible = rotation.filter((x) => x.projMin >= 12);
+    const benPool = eligible.length ? eligible : rotation;
+    const benStats = ["fpts", "usg", "ast", "reb"];
+    scenHtml += '<div class="oo-head-bar" style="margin-top:0.2rem;"><h3>Biggest beneficiaries <span class="head-meta">Players projected for 12+ minutes tonight. Click one for his player card.</span></h3></div>';
+    scenHtml += '<div class="oo-ben-grid">' + benStats.map((stKey) => {
+      const cands = benPool.filter((x) => stKey === "fpts" || x.impact.on.hasComp).map((x) => ({ ...x, st: ooPickStat(x.impact, stKey) })).sort((a, b) => b.st.gain - a.st.gain);
+      const top = cands[0];
+      if (!top) return '<div class="oo-ben-card"><div class="oo-ben-k">' + esc(ooStatTitle(stKey)) + '</div><div class="note" style="margin-top:0.3rem;">No sample</div></div>';
+      return '<div class="oo-ben-card" data-open-player="' + esc(top.mate.name) + '">' +
+        '<div class="oo-ben-k">' + esc(ooStatTitle(stKey)) + '</div>' +
+        '<div class="oo-ben-name">' + esc(top.mate.name) + '</div>' +
+        '<div class="oo-ben-gain">' + ooFmtGain(top.st.gain, stKey) + '</div>' +
+        '<div class="oo-ben-split"><div><small>Baseline</small><b>' + ooFmtStat(top.st.base, stKey) + '</b></div><span style="color:var(--good);font-weight:800;">→</span><div style="text-align:right;"><small>With off</small><b>' + ooFmtStat(top.st.off, stKey) + '</b></div></div>' +
+        '<div class="oo-ben-foot">' + Math.round(top.impact.minOff) + ' min off, ' + Math.round(top.impact.minOn) + ' on ' + ooSampleBadges(top.impact) + '</div>' +
+        '</div>';
+    }).join("") + '</div>';
+
+    // Production impact table with stat switcher
+    const statBtns = [
+      ["fpts", ooSiteLabel() + " pts"],
+      ["usg", "Usage"],
+      ["pts", "Points"],
+      ["reb", "Rebounds"],
+      ["ast", "Assists"],
+    ];
+    const sortedRot = rotation.map((x) => ({ ...x, st: ooPickStat(x.impact, ooScenStat) })).sort((a, b) => b.st.gain - a.st.gain);
+    scenHtml += '<div class="oo-head-bar"><h3>Production impact</h3><div class="oo-stat-pills" id="ooScenStatPills">' +
+      statBtns.map(([k, lbl]) => '<button type="button" data-scstat="' + k + '" class="' + (ooScenStat === k ? 'on' : '') + '">' + esc(lbl) + '</button>').join("") +
+      '</div></div>';
+    scenHtml += '<div class="log-wrap"><table><thead><tr><th>Player</th><th>Pos</th><th>Sal</th><th>Proj min</th><th>Baseline</th><th>With off</th><th>Gain (' + esc(ooStatUnit(ooScenStat)) + ')</th><th>Sample</th></tr></thead><tbody>' +
+      (sortedRot.length ? sortedRot.map((x) => {
+        const pos = x.mate.pos && !OO_CAPTAIN.has(x.mate.pos) ? x.mate.pos : (x.mate.positions || "");
+        const sal = x.mate.salary ? "$" + Number(x.mate.salary).toLocaleString("en-US") : "—";
+        const gCls = x.st.gain >= 0 ? "pos" : "neg";
+        return '<tr><td>' + nameBtn(x.mate.name) + '</td><td>' + esc(pos) + '</td><td>' + sal + '</td><td>' + (x.projMin ? x.projMin.toFixed(0) : '—') + '</td>' +
+          '<td>' + ooFmtStat(x.st.base, ooScenStat) + '</td><td><b>' + ooFmtStat(x.st.off, ooScenStat) + '</b></td>' +
+          '<td class="oo-gain-val ' + gCls + '" style="font-size:0.86rem;">' + ooFmtGain(x.st.gain, ooScenStat) + '</td>' +
+          '<td style="font-size:0.74rem;color:var(--muted);">' + Math.round(x.impact.minOff) + ' off / ' + Math.round(x.impact.minOn) + ' on ' + ooSampleBadges(x.impact) + '</td></tr>';
+      }).join("") : '<tr><td colspan="8" class="note">No on/off sample available for this combination yet.</td></tr>') +
+      '</tbody></table></div>';
+    body.innerHTML = scenHtml;
+  }
+
+  // Bind toggles, player cards, stat switcher, and custom player search
+  bindNames(body);
+  body.querySelectorAll("[data-toggle-off]").forEach((btn) => {
+    btn.onclick = () => {
+      const k = btn.dataset.toggleOff;
+      if (offSet.has(k)) offSet.delete(k); else offSet.add(k);
+      renderTeamScenario();
+    };
+  });
+  body.querySelectorAll("[data-open-player]").forEach((card) => {
+    card.onclick = () => openPlayer(card.dataset.openPlayer);
+  });
+  body.querySelectorAll("[data-scstat]").forEach((btn) => {
+    btn.onclick = () => { ooScenStat = btn.dataset.scstat; renderTeamScenario(); };
+  });
+  const inp = document.getElementById("ooCustomSearch");
+  const dd = document.getElementById("ooCustomDd");
+  if (inp && dd) {
+    const showOpts = () => {
+      const q = inp.value.trim().toLowerCase();
+      const cands = activeRoster.filter((p) => !offSet.has(foldName(p.name)) && (!q || p.name.toLowerCase().includes(q))).slice(0, 10);
+      if (!cands.length) { dd.style.display = "none"; return; }
+      dd.innerHTML = cands.map((p) => '<button type="button" class="oo-custom-opt" data-add-off="' + esc(foldName(p.name)) + '"><span>' + esc(p.name) + '</span><span style="color:var(--muted);">' + esc(p.pos || "") + ' · ' + Math.round(shownMinutes(p).proj || normalMinutes(p)) + 'm</span></button>').join("");
+      dd.style.display = "block";
+      dd.querySelectorAll("[data-add-off]").forEach((b) => {
+        b.onclick = () => { offSet.add(b.dataset.addOff); renderTeamScenario(); };
+      });
+    };
+    inp.oninput = showOpts;
+    inp.onfocus = showOpts;
+    inp.onblur = () => setTimeout(() => { dd.style.display = "none"; }, 180);
+  }
+}
+
+// ---- 1c. Correlations (Fisher z 95% CI from nba_game_log.csv) ----
+function corrGetSaved() {
+  try {
+    const raw = localStorage.getItem(CORR_SAVED_KEY);
+    return new Set(raw ? JSON.parse(raw) : []);
+  } catch (e) { return new Set(); }
+}
+function corrToggleSaved(pairId) {
+  const s = corrGetSaved();
+  if (s.has(pairId)) s.delete(pairId); else s.add(pairId);
+  try { localStorage.setItem(CORR_SAVED_KEY, JSON.stringify([...s])); } catch (e) {}
+  renderCorrelations();
+}
+function corrComputeAll() {
+  if (!logByName || !logByName.size) return null;
+  // Determine current NBA season start dynamically (Oct 1 of latest season)
+  let maxT = 0;
+  logByName.forEach((list) => { if (list.length && list[0].t > maxT) maxT = list[0].t; });
+  if (!maxT) return null;
+  const maxD = new Date(maxT);
+  const seasonYear = maxD.getUTCMonth() >= 9 ? maxD.getUTCFullYear() : maxD.getUTCFullYear() - 1;
+  const seasonStart = Date.UTC(seasonYear, 9, 1);
+  const cacheKey = seasonYear + "|" + logByName.size + "|" + maxT;
+  if (corrCache && corrCache.cacheKey === cacheKey) return corrCache;
+
+  // Group games by team|date
+  const teamGames = new Map();
+  logByName.forEach((list) => {
+    list.forEach((g) => {
+      if (!g || g.t < seasonStart || !(g.min > 0)) return;
+      const tm = canonTeam(g.team);
+      if (!tm) return;
+      const gKey = tm + "|" + g.t;
+      if (!teamGames.has(gKey)) teamGames.set(gKey, { team: tm, entries: new Map() });
+      const pKey = foldName(g.player);
+      teamGames.get(gKey).entries.set(pKey, {
+        key: pKey,
+        name: g.player,
+        team: tm,
+        dk: g.fpts || dkFpts(g),
+        fd: fdFpts(g),
+      });
+    });
+  });
+
+  const accBySite = { dk: new Map(), fd: new Map() };
+  teamGames.forEach(({ team, entries }) => {
+    const arr = [...entries.values()];
+    if (arr.length < 2) return;
+    for (let i = 0; i < arr.length; i++) {
+      for (let j = i + 1; j < arr.length; j++) {
+        const a = arr[i].key < arr[j].key ? arr[i] : arr[j];
+        const b = arr[i].key < arr[j].key ? arr[j] : arr[i];
+        const pid = team + "|" + a.key + "|" + b.key;
+        ["dk", "fd"].forEach((site) => {
+          let rec = accBySite[site].get(pid);
+          if (!rec) {
+            rec = { id: pid, team, aKey: a.key, aName: a.name, bKey: b.key, bName: b.name, n: 0, sx: 0, sy: 0, sx2: 0, sy2: 0, sxy: 0 };
+            accBySite[site].set(pid, rec);
+          }
+          const x = a[site], y = b[site];
+          rec.n += 1; rec.sx += x; rec.sy += y; rec.sx2 += x * x; rec.sy2 += y * y; rec.sxy += x * y;
+        });
+      }
+    }
+  });
+
+  const finalize = (map) => {
+    const out = [];
+    map.forEach((rec) => {
+      if (rec.n < 6) return;
+      const num = rec.n * rec.sxy - rec.sx * rec.sy;
+      const dx = rec.n * rec.sx2 - rec.sx * rec.sx;
+      const dy = rec.n * rec.sy2 - rec.sy * rec.sy;
+      if (dx <= 0 || dy <= 0) return;
+      const rRaw = num / Math.sqrt(dx * dy);
+      const r = Math.max(-0.9999, Math.min(0.9999, rRaw));
+      const z = 0.5 * Math.log((1 + r) / (1 - r));
+      const se = 1 / Math.sqrt(rec.n - 3);
+      const ciLow = Math.tanh(z - 1.96 * se);
+      const ciHigh = Math.tanh(z + 1.96 * se);
+      const clearOfZero = ciLow > 0 || ciHigh < 0;
+      out.push({
+        id: rec.id,
+        team: rec.team,
+        aKey: rec.aKey,
+        aName: rec.aName,
+        bKey: rec.bKey,
+        bName: rec.bName,
+        n: rec.n,
+        r,
+        ciLow,
+        ciHigh,
+        clearOfZero,
+        smallSample: rec.n < 20,
+      });
+    });
+    return out;
+  };
+
+  corrCache = {
+    cacheKey,
+    bySite: { dk: finalize(accBySite.dk), fd: finalize(accBySite.fd) },
+  };
+  return corrCache;
+}
+function ooWireCorrControls() {
+  ["ooCorrScope", "ooCorrMinGames", "ooCorrMinProj", "ooCorrSearch"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && !el.dataset.wired) {
+      el.dataset.wired = "1";
+      el.oninput = renderCorrelations;
+      el.onchange = renderCorrelations;
+    }
+  });
+  const savedBtn = document.getElementById("ooCorrSavedBtn");
+  if (savedBtn && !savedBtn.dataset.wired) {
+    savedBtn.dataset.wired = "1";
+    savedBtn.onclick = () => { corrSavedOnly = !corrSavedOnly; renderCorrelations(); };
+  }
+  const sub = document.getElementById("ooCorrSubnav");
+  if (sub && !sub.dataset.wired) {
+    sub.dataset.wired = "1";
+    sub.querySelectorAll("[data-corrview]").forEach((b) => {
+      b.onclick = () => { corrSubView = b.dataset.corrview; renderCorrelations(); };
+    });
+  }
+}
+function renderCorrelations() {
+  ooWireCorrControls();
+  const host = document.getElementById("ooCorrBody");
+  if (!host) return;
+  if (!logByName) {
+    host.innerHTML = '<div class="note">Loading season game logs to compute teammate correlations…</div>';
+    ensureLogs().then(() => { if (ooActiveSection === "corr") renderCorrelations(); });
+    return;
+  }
+
+  const saved = corrGetSaved();
+  const savedBtn = document.getElementById("ooCorrSavedBtn");
+  if (savedBtn) {
+    savedBtn.textContent = "★ Saved pairs (" + saved.size + ")";
+    savedBtn.style.borderColor = corrSavedOnly ? "var(--aqua)" : "";
+    savedBtn.style.color = corrSavedOnly ? "var(--aqua)" : "";
+  }
+  document.querySelectorAll("#ooCorrSubnav [data-corrview]").forEach((b) => {
+    const on = b.dataset.corrview === corrSubView;
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+
+  const computed = corrComputeAll();
+  const allPairs = computed ? computed.bySite[siteIsFd() ? "fd" : "dk"] : [];
+  const scope = document.getElementById("ooCorrScope")?.value || "slate";
+  const minGames = Number(document.getElementById("ooCorrMinGames")?.value || 12);
+  const minProj = Number(document.getElementById("ooCorrMinProj")?.value || 0);
+  const search = (document.getElementById("ooCorrSearch")?.value || "").trim().toLowerCase();
+
+  // Map slate players for proj minutes & injury tags
+  const slateTeams = ooSlateTeamsSet();
+  const playerMap = new Map();
+  (pool && pool.length ? pool : allRows).forEach((p) => {
+    if (!p || !p.name || OO_CAPTAIN.has(p.pos)) return;
+    const k = foldName(p.name) + "|" + canonTeam(p.team);
+    if (!playerMap.has(k)) playerMap.set(k, p);
+  });
+  const getP = (key, team) => playerMap.get(key + "|" + team);
+  const projMinOf = (key, team) => {
+    const p = getP(key, team);
+    return p ? (shownMinutes(p).proj || normalMinutes(p) || 0) : 0;
+  };
+
+  const filtered = allPairs.filter((pair) => {
+    if (corrSavedOnly && !saved.has(pair.id)) return false;
+    if (pair.n < minGames) return false;
+    if (scope === "slate" && slateTeams.size && !slateTeams.has(pair.team)) return false;
+    if (minProj > 0) {
+      const pA = getP(pair.aKey, pair.team);
+      const pB = getP(pair.bKey, pair.team);
+      if (scope === "slate" && (!pA || !pB)) return false;
+      if (pA && ooIsConfirmedOut(pA)) return false;
+      if (pB && ooIsConfirmedOut(pB)) return false;
+      if (projMinOf(pair.aKey, pair.team) < minProj || projMinOf(pair.bKey, pair.team) < minProj) return false;
+    }
+    if (search) {
+      const hay = (pair.aName + " " + pair.bName + " " + pair.team).toLowerCase();
+      if (!hay.includes(search)) return false;
+    }
+    return true;
+  });
+
+  const clearCount = filtered.filter((p) => p.clearOfZero).length;
+  const luckCount = Math.round(filtered.length * 0.05);
+  const legendHtml = '<div class="corr-legend">' +
+    '<div><b>-1</b><span class="corr-grad"></span><b>+1</b> &nbsp;·&nbsp; <span class="corr-dot pos"></span>95% range is clear of zero</div>' +
+    '<div><b>' + filtered.length + '</b> pairs · <b>' + clearCount + '</b> clear of zero (luck alone gives about ' + luckCount + ')</div>' +
+    '</div>';
+
+  if (corrSubView === "leaders") {
+    const posPairs = filtered.filter((p) => p.r > 0).sort((a, b) => corrSortMode === "raw" ? (b.r - a.r) : (b.ciLow - a.ciLow || b.r - a.r));
+    const negPairs = filtered.filter((p) => p.r < 0).sort((a, b) => corrSortMode === "raw" ? (a.r - b.r) : (a.ciHigh - b.ciHigh || a.r - b.r));
+
+    const renderList = (list, side) => {
+      const limit = corrShowTop25[side] ? 25 : 10;
+      const slice = list.slice(0, limit);
+      if (!slice.length) return '<div class="note" style="padding:0.8rem;">No matching pairs for these filters.</div>';
+      return slice.map((p) => {
+        const pA = getP(p.aKey, p.team), pB = getP(p.bKey, p.team);
+        const qA = pA && ooIsQD(pA) ? " " + injuryTag(pA.injury) : "";
+        const qB = pB && ooIsQD(pB) ? " " + injuryTag(pB.injury) : "";
+        const pct = Math.min(100, Math.round(Math.abs(p.r) * 100));
+        const starred = saved.has(p.id);
+        const ciTip = "95% CI: [" + (p.ciLow >= 0 ? "+" : "") + p.ciLow.toFixed(2) + ", " + (p.ciHigh >= 0 ? "+" : "") + p.ciHigh.toFixed(2) + "] across " + p.n + " games";
+        return '<div class="corr-row" title="' + esc(ciTip) + '">' +
+          '<button type="button" class="corr-star' + (starred ? ' on' : '') + '" data-cstar="' + esc(p.id) + '" aria-label="Save pair">' + (starred ? '★' : '☆') + '</button>' +
+          '<div><div class="corr-pair-name">' + esc(ooShortName(p.aName)) + qA + ' + ' + esc(ooShortName(p.bName)) + qB + '</div>' +
+          '<div class="corr-pair-sub">' + esc(p.team) + ' · ' + p.n + ' games' + (p.smallSample ? ' <span class="oo-pill-sm">small sample</span>' : '') + '</div>' +
+          '<div class="corr-bar-track"><div class="corr-bar-fill ' + side + '" style="width:' + pct + '%;"></div></div></div>' +
+          '<div class="corr-val ' + side + '">' + (p.clearOfZero ? '<span class="corr-dot ' + side + '"></span>' : '') + (p.r >= 0 ? '+' : '−') + Math.abs(p.r).toFixed(2) + '</div>' +
+          '</div>';
+      }).join("") + (list.length > 10 ? '<button type="button" class="corr-more" data-cmore="' + side + '">' + (corrShowTop25[side] ? 'Show top 10 ↑' : 'View top 25 →') + '</button>' : '');
+    };
+
+    host.innerHTML = legendHtml +
+      '<div class="row" style="align-items:center;margin-bottom:0.6rem;">' +
+      '<label>Sort by <select id="ooCorrSort"><option value="conf"' + (corrSortMode === "conf" ? ' selected' : '') + '>Statistical confidence</option><option value="raw"' + (corrSortMode === "raw" ? ' selected' : '') + '>Raw correlation (r)</option></select></label>' +
+      '<span class="note">Ranked by the conservative end of the 95% confidence interval, so small samples don&#39;t top the list.</span></div>' +
+      '<div class="corr-cols">' +
+      '<div class="corr-panel pos"><div class="corr-panel-hd"><b>Positive correlations</b><span>tend to go off together</span></div>' + renderList(posPairs, "pos") + '</div>' +
+      '<div class="corr-panel neg"><div class="corr-panel-hd"><b>Negative correlations</b><span>one is up when the other is down</span></div>' + renderList(negPairs, "neg") + '</div>' +
+      '</div>';
+
+    const sortSel = document.getElementById("ooCorrSort");
+    if (sortSel) sortSel.onchange = () => { corrSortMode = sortSel.value; renderCorrelations(); };
+    host.querySelectorAll("[data-cstar]").forEach((b) => b.onclick = () => corrToggleSaved(b.dataset.cstar));
+    host.querySelectorAll("[data-cmore]").forEach((b) => b.onclick = () => { corrShowTop25[b.dataset.cmore] = !corrShowTop25[b.dataset.cmore]; renderCorrelations(); });
+    return;
+  }
+
+  if (corrSubView === "matrix") {
+    const teams = [...new Set(filtered.map((p) => p.team))].sort();
+    if (!teams.length) { host.innerHTML = legendHtml + '<div class="note">No team pairs match these filters. Try lowering Min games or Proj. minutes.</div>'; return; }
+    if (!corrMatrixTeam || !teams.includes(corrMatrixTeam)) corrMatrixTeam = teams[0];
+    const teamPairs = filtered.filter((p) => p.team === corrMatrixTeam);
+    const pNames = new Map();
+    const pairLookup = new Map();
+    teamPairs.forEach((p) => {
+      pNames.set(p.aKey, p.aName);
+      pNames.set(p.bKey, p.bName);
+      pairLookup.set(p.aKey + "|" + p.bKey, p);
+      pairLookup.set(p.bKey + "|" + p.aKey, p);
+    });
+    const keys = [...pNames.keys()].sort((a, b) => projMinOf(b, corrMatrixTeam) - projMinOf(a, corrMatrixTeam) || pNames.get(a).localeCompare(pNames.get(b))).slice(0, 12);
+
+    const cellBg = (r) => {
+      const a = Math.min(0.65, Math.abs(r) * 0.72);
+      return r >= 0 ? 'rgba(0,210,170,' + a.toFixed(2) + ')' : 'rgba(239,68,68,' + a.toFixed(2) + ')';
+    };
+
+    host.innerHTML = legendHtml +
+      '<div class="oo-team-strip">' + teams.map((t) => '<button type="button" class="oo-tpill' + (t === corrMatrixTeam ? ' on' : '') + '" data-mxt="' + esc(t) + '">' + esc(t) + '</button>').join("") + '</div>' +
+      '<div class="log-wrap"><table class="corr-mx-table"><thead><tr><th class="row-hd">' + esc(OO_TEAM_FULL[corrMatrixTeam] || corrMatrixTeam) + '</th>' +
+      keys.map((k) => '<th>' + esc(ooShortName(pNames.get(k))) + '</th>').join("") + '</tr></thead><tbody>' +
+      keys.map((rk) => '<tr><th class="row-hd">' + esc(ooShortName(pNames.get(rk))) + '</th>' + keys.map((ck) => {
+        if (rk === ck) return '<td style="color:var(--muted);background:rgba(139,147,167,0.08);">—</td>';
+        const pr = pairLookup.get(rk + "|" + ck);
+        if (!pr) return '<td style="color:var(--muted);">·</td>';
+        const tip = pr.aName + " + " + pr.bName + ": r=" + (pr.r >= 0 ? "+" : "") + pr.r.toFixed(2) + ", 95% CI [" + pr.ciLow.toFixed(2) + ", " + pr.ciHigh.toFixed(2) + "], " + pr.n + " games";
+        return '<td class="corr-mx-cell" style="background:' + cellBg(pr.r) + ';" title="' + esc(tip) + '">' + (pr.clearOfZero ? '● ' : '') + (pr.r >= 0 ? '+' : '−') + Math.abs(pr.r).toFixed(2) + '</td>';
+      }).join("") + '</tr>').join("") + '</tbody></table></div>';
+
+    host.querySelectorAll("[data-mxt]").forEach((b) => b.onclick = () => { corrMatrixTeam = b.dataset.mxt; renderCorrelations(); });
+    return;
+  }
+
+  // Player Explorer
+  const pIndex = new Map();
+  filtered.forEach((p) => {
+    const ka = p.aKey + "|" + p.team, kb = p.bKey + "|" + p.team;
+    if (!pIndex.has(ka)) pIndex.set(ka, { id: ka, key: p.aKey, name: p.aName, team: p.team, list: [] });
+    if (!pIndex.has(kb)) pIndex.set(kb, { id: kb, key: p.bKey, name: p.bName, team: p.team, list: [] });
+    pIndex.get(ka).list.push({ mateKey: p.bKey, mateName: p.bName, pair: p });
+    pIndex.get(kb).list.push({ mateKey: p.aKey, mateName: p.aName, pair: p });
+  });
+  const playersArr = [...pIndex.values()].sort((a, b) => a.team.localeCompare(b.team) || a.name.localeCompare(b.name));
+  if (!playersArr.length) { host.innerHTML = legendHtml + '<div class="note">No players match these filters.</div>'; return; }
+  if (!corrExplorerKey || !pIndex.has(corrExplorerKey)) corrExplorerKey = playersArr[0].id;
+  const selP = pIndex.get(corrExplorerKey);
+  const mates = [...selP.list].sort((a, b) => b.pair.r - a.pair.r);
+
+  host.innerHTML = legendHtml +
+    '<div class="row" style="align-items:center;margin-bottom:0.7rem;">' +
+    '<label>Select player <select id="ooCorrPlayerSel">' + playersArr.map((p) => '<option value="' + esc(p.id) + '"' + (p.id === corrExplorerKey ? ' selected' : '') + '>' + esc(p.team + " — " + p.name) + '</option>').join("") + '</select></label>' +
+    '</div>' +
+    '<div class="log-wrap"><table><thead><tr><th>★</th><th>Teammate</th><th>Games</th><th>r (' + esc(ooSiteLabel()) + ')</th><th>95% CI range</th><th>CI bounds</th></tr></thead><tbody>' +
+    mates.map(({ mateName, pair }) => {
+      const side = pair.r >= 0 ? "pos" : "neg";
+      const loPct = ((pair.ciLow + 1) / 2) * 100;
+      const hiPct = ((pair.ciHigh + 1) / 2) * 100;
+      const ptPct = ((pair.r + 1) / 2) * 100;
+      const starred = saved.has(pair.id);
+      return '<tr><td><button type="button" class="corr-star' + (starred ? ' on' : '') + '" data-cstar="' + esc(pair.id) + '">' + (starred ? '★' : '☆') + '</button></td>' +
+        '<td>' + nameBtn(mateName) + (pair.smallSample ? ' <span class="oo-pill-sm">small sample</span>' : '') + '</td>' +
+        '<td>' + pair.n + '</td>' +
+        '<td class="corr-val ' + side + '" style="text-align:left;">' + (pair.clearOfZero ? '<span class="corr-dot ' + side + '"></span>' : '') + (pair.r >= 0 ? '+' : '−') + Math.abs(pair.r).toFixed(2) + '</td>' +
+        '<td><div class="corr-ci-bar"><div class="corr-ci-zero"></div><div class="corr-ci-span" style="left:' + loPct.toFixed(1) + '%;width:' + Math.max(2, hiPct - loPct).toFixed(1) + '%;background:' + (pair.r >= 0 ? 'var(--good)' : 'var(--bad)') + ';opacity:0.75;"></div><div class="corr-ci-pt" style="left:' + ptPct.toFixed(1) + '%;"></div></div></td>' +
+        '<td style="font-size:0.74rem;color:var(--muted);">[' + (pair.ciLow >= 0 ? '+' : '') + pair.ciLow.toFixed(2) + ', ' + (pair.ciHigh >= 0 ? '+' : '') + pair.ciHigh.toFixed(2) + ']</td></tr>';
+    }).join("") + '</tbody></table></div>';
+
+  bindNames(host);
+  const psel = document.getElementById("ooCorrPlayerSel");
+  if (psel) psel.onchange = () => { corrExplorerKey = psel.value; renderCorrelations(); };
+  host.querySelectorAll("[data-cstar]").forEach((b) => b.onclick = () => corrToggleSaved(b.dataset.cstar));
+}
+
+// ---- 2. Injury Report Tab ----
+function injWireFilters() {
+  ["injFilterStatus", "injFilterSearch", "injSlateOnly"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el && !el.dataset.wired) {
+      el.dataset.wired = "1";
+      el.oninput = renderInjuryReportTab;
+      el.onchange = renderInjuryReportTab;
+    }
+  });
+}
+function renderInjuryReportTab() {
+  injWireFilters();
+  const body = document.getElementById("injReportBody");
+  const kpis = document.getElementById("injKpis");
+  const metaEl = document.getElementById("injTabMeta");
+  if (!body) return;
+  if (!playerNotesIndex) loadPlayerNotes().then(() => {
+    const t = document.getElementById("tab-injuries");
+    if (t && t.style.display !== "none") renderInjuryReportTab();
+  });
+
+  const statusFilter = document.getElementById("injFilterStatus")?.value || "all";
+  const search = (document.getElementById("injFilterSearch")?.value || "").trim().toLowerCase();
+  const slateOnly = document.getElementById("injSlateOnly")?.checked !== false;
+  const slateTeams = ooSlateTeamsSet();
+  const teams = slateOnly && slateTeams.size ? [...slateTeams] : [...new Set(allRows.map((p) => canonTeam(p.team)).filter(Boolean))];
+
+  let totalOut = 0, totalDoubt = 0, totalQ = 0, teamsMissingReg = 0;
+  const teamCards = [];
+
+  teams.forEach((t) => {
+    const players = ooTeamPlayers(t, slateOnly);
+    const outs = [];
+    const qds = [];
+    players.forEach((p) => {
+      const rec = playerNotesFor(p);
+      const isOut = ooIsConfirmedOut(p);
+      const isD = ooIsDoubtful(p);
+      const isQ = !isOut && !isD && isQStatus(p.injury);
+      if (!isOut && !isD && !isQ) return;
+      const injuryStr = (rec && rec.injury) || p.injuryFeed || "";
+      const latestNote = (rec && rec.notes && rec.notes[0]) ? rec.notes[0] : null;
+      const noteText = latestNote ? (latestNote.headline || latestNote.text || "") : (p.news || "");
+      const hay = (p.name + " " + t + " " + (OO_TEAM_FULL[t] || "") + " " + injuryStr + " " + noteText).toLowerCase();
+      if (search && !hay.includes(search)) return;
+      const item = { p, isOut, isD, isQ, isReg: ooIsRegular(p), injuryStr, noteText, latestNote };
+      if (isOut) { totalOut += 1; outs.push(item); }
+      else { if (isD) totalDoubt += 1; else totalQ += 1; qds.push(item); }
+    });
+    const regMissing = outs.filter((x) => x.isReg).length;
+    if (regMissing > 0) teamsMissingReg += 1;
+
+    const showOuts = statusFilter === "qd" ? [] : outs;
+    const showQds = statusFilter === "out" ? [] : qds;
+    if (!showOuts.length && !showQds.length) return;
+    showOuts.sort((a, b) => (b.isReg - a.isReg) || normalMinutes(b.p) - normalMinutes(a.p));
+    showQds.sort((a, b) => (b.isD - a.isD) || normalMinutes(b.p) - normalMinutes(a.p));
+    teamCards.push({ team: t, players, outs: showOuts, qds: showQds, regMissing, totalOuts: outs.length });
+  });
+
+  teamCards.sort((a, b) => b.regMissing - a.regMissing || b.totalOuts - a.totalOuts || b.qds.length - a.qds.length || a.team.localeCompare(b.team));
+
+  if (metaEl) metaEl.textContent = (siteIsFd() ? "FanDuel" : "DraftKings") + " · sorted by regulars missing";
+  if (kpis) {
+    kpis.innerHTML =
+      '<div class="inj-kpi"><div class="k">Teams missing regulars</div><div class="v" style="color:var(--aqua);">' + teamsMissingReg + '</div></div>' +
+      '<div class="inj-kpi"><div class="k">Confirmed Out</div><div class="v" style="color:var(--bad);">' + totalOut + '</div></div>' +
+      '<div class="inj-kpi"><div class="k">Doubtful</div><div class="v" style="color:#fb923c;">' + totalDoubt + '</div></div>' +
+      '<div class="inj-kpi"><div class="k">Questionable / GTD</div><div class="v" style="color:#fbbf24;">' + totalQ + '</div></div>';
+  }
+
+  if (!teamCards.length) {
+    body.innerHTML = '<div class="note" style="padding:0.9rem;background:var(--card2);border:1px solid var(--border);border-radius:10px;">No injuries match this filter right now.</div>';
+    return;
+  }
+
+  const unit = ooStatUnit("fpts");
+  body.innerHTML = teamCards.map((tc) => {
+    const meta = ooTeamMeta(tc.team);
+    const metaBits = [meta.vsAt, meta.tipCt, meta.teamTotal ? "team total " + meta.teamTotal.toFixed(1) : ""].filter(Boolean).join(" · ");
+    const outRowsHtml = tc.outs.map((item) => {
+      const p = item.p;
+      // Top 3 beneficiaries when THIS player is off
+      const bens = tc.players.filter((m) => !ooIsConfirmedOut(m) && !samePlayer(m.name, p.name)).map((m) => {
+        const imp = ooImpactForMate(m, tc.team, [p]);
+        if (!imp || imp.minOn < 25 || imp.minOff < 25) return null;
+        const st = ooPickStat(imp, "fpts");
+        return st.gain > 0 ? { mate: m, imp, st } : null;
+      }).filter(Boolean).sort((a, b) => b.st.gain - a.st.gain).slice(0, 3);
+
+      const pos = p.pos && !OO_CAPTAIN.has(p.pos) ? p.pos : (p.positions || "");
+      const sal = p.salary ? "$" + Number(p.salary).toLocaleString("en-US") : "";
+      const starterBadge = p.starter === "Yes" ? ' <span class="oo-pill-combo">Projected Starter</span>' : "";
+      const benHtml = '<div class="inj-ben-box"><div class="inj-ben-title">Top beneficiaries (' + esc(unit) + ')</div>' +
+        (bens.length ? bens.map((b) => '<div class="inj-ben-item"><span>' + nameBtn(b.mate.name) + ' <span class="cs-sub">' + Math.round(b.imp.minOff) + 'm off</span></span><span class="inj-ben-gain">+' + b.st.gain.toFixed(1) + '</span></div>').join("")
+          : '<div class="note" style="font-size:0.74rem;">No 25+ min on/off sample yet.</div>') +
+        '</div>';
+
+      return '<div class="inj-row"><div>' +
+        '<div class="inj-p-head">' + nameBtn(p.name) + ' ' + injuryTag(p.injury) + starterBadge + '</div>' +
+        '<div class="inj-p-sub">' + [pos, sal, item.injuryStr].filter(Boolean).map(esc).join(" · ") + '</div>' +
+        (item.noteText ? '<div class="inj-p-note">' + esc(item.noteText.slice(0, 240)) + (item.noteText.length > 240 ? '…' : '') + '</div>' : '') +
+        '</div>' + benHtml + '</div>';
+    }).join("");
+
+    const qdRowsHtml = tc.qds.map((item) => {
+      const p = item.p;
+      const pos = p.pos && !OO_CAPTAIN.has(p.pos) ? p.pos : (p.positions || "");
+      const sal = p.salary ? "$" + Number(p.salary).toLocaleString("en-US") : "";
+      return '<div class="inj-row q-row"><div>' +
+        '<div class="inj-p-head">' + nameBtn(p.name) + ' ' + injuryTag(p.injury) + '</div>' +
+        '<div class="inj-p-sub">' + [pos, sal, item.injuryStr].filter(Boolean).map(esc).join(" · ") + '</div>' +
+        (item.noteText ? '<div class="inj-p-note">' + esc(item.noteText.slice(0, 200)) + (item.noteText.length > 200 ? '…' : '') + '</div>' : '') +
+        '</div><button type="button" class="secondary" style="font-size:0.75rem;white-space:nowrap;" data-inj-whatif="' + esc(tc.team) + '" data-inj-player="' + esc(p.name) + '">Test if OUT →</button></div>';
+    }).join("");
+
+    return '<div class="inj-team-card"><div class="inj-team-hd"><div>' +
+      '<div class="inj-team-title">' + esc(meta.fullName) + ' <span class="oo-out-badge" style="margin-left:0.35rem;">' + tc.regMissing + ' regular' + (tc.regMissing === 1 ? '' : 's') + ' out</span></div>' +
+      '<div class="inj-team-meta">' + esc(metaBits || tc.team) + '</div></div>' +
+      '<button type="button" class="secondary" style="font-size:0.76rem;" data-inj-scen="' + esc(tc.team) + '">Team Scenario →</button></div>' +
+      outRowsHtml + qdRowsHtml + '</div>';
+  }).join("");
+
+  bindNames(body);
+  body.querySelectorAll("[data-inj-scen]").forEach((b) => b.onclick = () => openTeamScenario(b.dataset.injScen));
+  body.querySelectorAll("[data-inj-whatif]").forEach((b) => b.onclick = () => openTeamScenario(b.dataset.injWhatif, b.dataset.injPlayer));
+}
+
 function renderOnOff() {
+  ooWireSectionNav();
+  ooApplySection();
+  const meta = document.getElementById("ooSiteMeta");
+  if (meta) meta.textContent = (siteIsFd() ? "FanDuel" : "DraftKings") + " scoring";
+  if (ooActiveSection === "board") { renderOnOffBoard(); return; }
+  if (ooActiveSection === "scenarios") { renderTeamScenario(); return; }
+  if (ooActiveSection === "corr") { renderCorrelations(); return; }
   const sel = document.getElementById("onoffTeam");
   if (sel && sel.dataset.filled !== "1") {
     const teams = [...new Set(allRows.map((p) => canonTeam(p.team)).filter(Boolean))].sort();
@@ -7881,6 +9242,10 @@ function refreshBoards() {
   renderGamePreview();
   renderStacks();
   renderHand();
+  const onoffTab = document.getElementById("tab-onoff");
+  if (onoffTab && onoffTab.style.display !== "none") renderOnOff();
+  const injTab = document.getElementById("tab-injuries");
+  if (injTab && injTab.style.display !== "none") renderInjuryReportTab();
 }
 function applyPlayerAction(name, act) {
   const rows = rowsNamed(name);
@@ -12871,13 +14236,14 @@ function renderHand() {
 document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
   document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
   t.classList.add("active");
-  ["builder", "cheatsheet", "slate", "game", "dvp", "onoff", "stacks", "leverage", "variations", "howto"].forEach((id) => {
+  ["builder", "cheatsheet", "slate", "game", "dvp", "onoff", "injuries", "stacks", "leverage", "variations", "howto"].forEach((id) => {
     document.getElementById("tab-" + id).style.display = t.dataset.tab === id ? "block" : "none";
   });
   if (t.dataset.tab === "howto" && t.scrollIntoView) { try { t.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" }); } catch (e) {} }
   if (t.dataset.tab === "variations") renderHand();
   if (t.dataset.tab === "dvp") { renderDvp(); ensureLogs().then(() => renderDvp()); }
   if (t.dataset.tab === "onoff") renderOnOff();
+  if (t.dataset.tab === "injuries") renderInjuryReportTab();
   if (t.dataset.tab === "leverage") renderLeverage();
 });
 
